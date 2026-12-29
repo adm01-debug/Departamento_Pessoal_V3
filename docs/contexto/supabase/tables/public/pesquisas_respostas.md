@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 7 |
+| policies | 8 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -116,6 +116,16 @@
 | roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM pesquisas p   WHERE ((p.id = pesquisas_respostas.pesquisa_id) AND (p.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))))` |
 | WITH CHECK | `(EXISTS ( SELECT 1    FROM pesquisas p   WHERE ((p.id = pesquisas_respostas.pesquisa_id) AND (p.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))))` |
+
+### `responde_em_nome_proprio`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role))) OR (colaborador_id IS NULL) OR sou_o_colaborador(colaborador_id))` |
 
 
 ## Triggers

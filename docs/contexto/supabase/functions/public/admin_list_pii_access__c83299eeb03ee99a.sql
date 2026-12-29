@@ -18,7 +18,7 @@ BEGIN
 
   IF NOT (
     public.has_role(v_uid, 'admin'::app_role)
-    OR public.user_can_manage_tenant_storage(v_uid, _empresa_id)
+    OR COALESCE(public.pode_gerir_rh(_empresa_id), false)
   ) THEN
     RAISE EXCEPTION 'TENANT_FORBIDDEN' USING ERRCODE = '42501';
   END IF;

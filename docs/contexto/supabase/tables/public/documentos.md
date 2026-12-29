@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 6 |
+| policies | 8 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -111,6 +111,16 @@
 | USING | `((colaborador_id IS NULL) AND (empresa_id IS NOT NULL) AND pode_gerir_rh(empresa_id))` |
 | WITH CHECK | `((colaborador_id IS NULL) AND (empresa_id IS NOT NULL) AND pode_gerir_rh(empresa_id))` |
 
+### `proprio_entra_sem_validacao`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role))) OR ((validado IS NOT TRUE) AND (validado_por IS NULL)))` |
+
 ### `tenant_documentos`
 
 | campo | valor |
@@ -120,6 +130,16 @@
 | roles | authenticated |
 | USING | `(colaborador_id IN ( SELECT colaboradores.id    FROM colaboradores   WHERE (colaboradores.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))))` |
 | WITH CHECK | `(colaborador_id IN ( SELECT colaboradores.id    FROM colaboradores   WHERE (colaboradores.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))))` |
+
+### `validado_so_rh_exclui`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role))) OR (validado IS NOT TRUE))` |
+| WITH CHECK |  |
 
 
 ## Triggers

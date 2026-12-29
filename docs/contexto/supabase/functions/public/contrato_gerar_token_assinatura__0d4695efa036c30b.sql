@@ -21,7 +21,7 @@ BEGIN
   LEFT JOIN public.colaboradores c ON c.id = cg.colaborador_id AND c.empresa_id = cg.empresa_id
   WHERE cg.id = p_contrato_id;
 
-  IF v_empresa IS NULL THEN RAISE EXCEPTION 'Contrato não encontrado'; END IF;
+  IF v_empresa IS NULL OR NOT COALESCE(public.pode_gerir_rh(v_empresa), false) THEN RAISE EXCEPTION 'Contrato não encontrado'; END IF;
   IF length(v_expected_cpf) <> 11 THEN
     RAISE EXCEPTION 'Contrato sem CPF verificável do signatário' USING ERRCODE = '23514';
   END IF;

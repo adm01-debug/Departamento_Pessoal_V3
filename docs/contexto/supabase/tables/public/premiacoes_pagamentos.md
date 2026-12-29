@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 7 |
+| policies | 8 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -135,6 +135,16 @@
 | roles | authenticated |
 | USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
 | WITH CHECK | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
+
+### `empresa_da_campanha`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM premiacoes_campanhas c   WHERE ((c.id = premiacoes_pagamentos.campanha_id) AND pertence_a_empresa(c.empresa_id))))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM premiacoes_campanhas c   WHERE ((c.id = premiacoes_pagamentos.campanha_id) AND pertence_a_empresa(c.empresa_id))))` |
 
 
 ## Triggers

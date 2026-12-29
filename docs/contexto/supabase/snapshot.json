@@ -100599,9 +100599,13 @@
             {
               "file": "src/services/lgpd/trilhaAcessoPiiService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -100612,7 +100616,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "faf22084f0d3d71e",
+        "definition_sha": "2649289da59b4091",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -100638,9 +100642,13 @@
             {
               "file": "supabase/migrations/20261217040000_admin_list_pii_alerts.verify.sql",
               "hits": 8
+            },
+            {
+              "file": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -100651,7 +100659,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "8a1379095e932280",
+        "definition_sha": "fb570004e8b6ea18",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -100888,9 +100896,13 @@
             {
               "file": "supabase/migrations/20261211190500_replay_admissao_documento_upload_rh.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -100901,7 +100913,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7de80f345437b9e4",
+        "definition_sha": "e47f7e0538b7c981",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -101568,9 +101580,13 @@
             {
               "file": "src/hooks/useAssinarAvisoFerias.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -101581,7 +101597,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "11962298a35e5ef5",
+        "definition_sha": "0268fb54838d11f7",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -104512,9 +104528,13 @@
             {
               "file": "supabase/migrations/20260912152000_p0_pgcrypto_routine_search_path.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -104525,7 +104545,7 @@
           "search_path=pg_catalog, public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "556a73307f80ed11",
+        "definition_sha": "7bdb1019db276739",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -113027,7 +113047,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 109,
+          "code_total_files": 110,
           "cron": [],
           "db": [
             "public.criar_feedback_seguro",
@@ -113045,7 +113065,6 @@
             "public.pode_editar_feedback",
             "public.pode_finalizar_feedback",
             "public.situacao_aprovacao",
-            "public.sugerir_proxima_medida",
             "public.validar_potencial_avaliacao",
             "public.verificar_pin_quiosque"
           ],
@@ -113408,7 +113427,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 98,
+          "code_total_files": 100,
           "cron": [],
           "db": [
             "public._is_admin_bypass",
@@ -113453,7 +113472,6 @@
             "public.solicitar_adiantamento_13_ferias",
             "public.sst_regimento_notificar_pendentes",
             "public.sst_regimento_pendentes_lista",
-            "public.sst_regimento_publicar",
             "public.user_can_manage_tenant_storage",
             "public.vincular_funcionario_relogio"
           ],
@@ -114192,7 +114210,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 104,
+          "code_total_files": 109,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -114228,7 +114246,10 @@
           ],
           "triggers": [],
           "views": [
-            "public.contas_bancarias_decrypted"
+            "public.contas_bancarias_decrypted",
+            "public.dp_security_advisors",
+            "public.dp_slow_queries",
+            "public.v_slow_queries_top50"
           ]
         },
         "comment": "Admin global do usuário. SECDEF com auto-escopo: só responde sobre o próprio auth.uid() (ou contexto de backend sem JWT, ex. service_role nas edge functions). Padrão idêntico a get_user_empresas (20260730125644) — antes revelava o admin de qualquer empresa (A-088).",
@@ -115357,9 +115378,13 @@
             {
               "file": "supabase/migrations/20260722101753_35b6be04-0274-4e97-986f-1e45f18286ed.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -115370,7 +115395,7 @@
           "search_path=pg_catalog, public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "07b97a6b25603c42",
+        "definition_sha": "723b02f84581052f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -115498,9 +115523,13 @@
             {
               "file": "supabase/migrations/20260722101753_35b6be04-0274-4e97-986f-1e45f18286ed.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -115511,7 +115540,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d810d8c4b4ccbe0f",
+        "definition_sha": "2d96cf5af747a56b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -116214,7 +116243,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 44,
+          "code_total_files": 45,
           "cron": [],
           "db": [
             "public.clinicas_proximas",
@@ -116821,9 +116850,17 @@
             {
               "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
               "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 26,
+          "code_total_files": 28,
           "cron": [],
           "db": [
             "public.aprovar_despesa",
@@ -117047,11 +117084,15 @@
               "hits": 3
             }
           ],
-          "code_total_files": 75,
+          "code_total_files": 80,
           "cron": [],
           "db": [
             "public.admin_definir_pin_quiosque",
+            "public.admin_list_pii_access",
+            "public.admin_list_pii_alerts",
+            "public.admissao_anexar_documento_rh",
             "public.aplicar_medida_folha_ponto",
+            "public.assinar_aviso_ferias",
             "public.associar_pis_colaborador_afdt",
             "public.claim_admission_esocial_event",
             "public.colaborador_conferencia_resolver",
@@ -117060,6 +117101,7 @@
             "public.comissao_pode_ver",
             "public.complete_admission_esocial_event",
             "public.consumir_pendencias_medida_no_holerite",
+            "public.contrato_gerar_token_assinatura",
             "public.contrato_montar_variaveis",
             "public.criar_batida_da_divergencia_afdt",
             "public.decrypt_dados_bancarios_tenant",
@@ -117076,6 +117118,8 @@
             "public.medida_arquivar",
             "public.medida_enviar_aprovacao",
             "public.medida_rejeitar",
+            "public.next_cnab_sequencial",
+            "public.notificar_divergencias_afdt",
             "public.pcs_pode_gerir_plano",
             "public.pode_decidir_ajuste_ponto",
             "public.pode_ver_arquivo_de_pessoa",
@@ -117083,7 +117127,10 @@
             "public.reprocessar_ponto_relogio",
             "public.resolver_divergencia_afdt",
             "public.rpc_colaboradores_rh",
-            "public.salvar_whatsapp_config"
+            "public.salvar_whatsapp_config",
+            "public.sst_cat_dashboard",
+            "public.sst_regimento_publicar",
+            "public.sugerir_proxima_medida"
           ],
           "triggers": [],
           "views": [
@@ -122246,9 +122293,17 @@
             {
               "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
               "hits": 10
+            },
+            {
+              "file": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 22,
+          "code_total_files": 24,
           "cron": [],
           "db": [
             "public.colaborador_usa_relogio_por_id",
@@ -122329,9 +122384,13 @@
             {
               "file": "supabase/migrations/20260722101753_35b6be04-0274-4e97-986f-1e45f18286ed.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -122342,7 +122401,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7e31324ec6193e67",
+        "definition_sha": "85573f59a1589674",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -122660,9 +122719,13 @@
             {
               "file": "supabase/migrations/20260912152000_p0_pgcrypto_routine_search_path.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -122673,7 +122736,7 @@
           "search_path=pg_catalog, public, extensions"
         ],
         "definition": null,
-        "definition_sha": "43a17c51336e90d1",
+        "definition_sha": "e6d25461a3cc49bf",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -122821,9 +122884,13 @@
             {
               "file": "src/services/medidasDisciplinaresService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -122834,7 +122901,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "48b5f26d483bbe0c",
+        "definition_sha": "bd3f16881d2c610b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -124722,10 +124789,9 @@
               "hits": 10
             }
           ],
-          "code_total_files": 43,
+          "code_total_files": 44,
           "cron": [],
           "db": [
-            "public.admissao_anexar_documento_rh",
             "public.contrato_gerar_token_assinatura",
             "public.contrato_resolver_template",
             "public.contrato_revogar_token",
@@ -124790,14 +124856,15 @@
             {
               "file": "supabase/migrations/20261217040000_admin_list_pii_alerts.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
-          "db": [
-            "public.admin_list_pii_access",
-            "public.admin_list_pii_alerts"
-          ],
+          "db": [],
           "triggers": [],
           "views": []
         },
@@ -157190,6 +157257,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ajustes_ponto.proprio_entra_pendente",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.ajustes_ponto.tenant_ajustes_ponto",
         "severity": "BAIXA"
       },
@@ -157406,6 +157479,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.automacao_logs.so_administrador",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.backup_logs.acesso_por_papel_delete",
         "severity": "BAIXA"
       },
@@ -157604,6 +157683,24 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.beneficio_regras_elegibilidade.rh_altera",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.beneficio_regras_elegibilidade.rh_exclui",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.beneficio_regras_elegibilidade.rh_inclui",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.beneficio_utilizacao.Colaboradores podem ver seu próprio extrato de benefícios",
         "severity": "BAIXA"
       },
@@ -157713,6 +157810,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.bitrix24_sync_logs.Admins can view bitrix24_sync_logs",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.bitrix24_sync_logs.administrador_inclui",
         "severity": "BAIXA"
       },
       {
@@ -158193,6 +158296,24 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.competencias_config.Competências acessíveis por empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.competencias_config.gestao_altera",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.competencias_config.gestao_exclui",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.competencias_config.gestao_inclui",
         "severity": "BAIXA"
       },
       {
@@ -159062,7 +159183,19 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.documentos.proprio_entra_sem_validacao",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.documentos.tenant_documentos",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.documentos.validado_so_rh_exclui",
         "severity": "BAIXA"
       },
       {
@@ -160610,6 +160743,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.logs_sincronizacao.rh_le",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.logs_sistema.Apenas administradores veem logs do sistema",
         "severity": "BAIXA"
       },
@@ -161294,6 +161433,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.pendencias.gestao_le",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.pensoes.acesso_por_papel_delete",
         "severity": "BAIXA"
       },
@@ -161523,6 +161668,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.pesquisas_respostas.pesquisas_respostas_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.pesquisas_respostas.responde_em_nome_proprio",
         "severity": "BAIXA"
       },
       {
@@ -163851,6 +164002,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.workflows_execucoes.empresa_workflows_exec",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.workflows_execucoes.processo_por_papel",
         "severity": "BAIXA"
       },
       {
@@ -171374,6 +171531,30 @@
         "statements": 1,
         "statements_sha": "cab5ffc9e11e7ef8",
         "version": "20261227170000"
+      },
+      {
+        "name": "regra_da_empresa_pelo_registro_pai",
+        "statements": 1,
+        "statements_sha": "466abe7383b2779d",
+        "version": "20261229100000"
+      },
+      {
+        "name": "quem_grava_cadastros_e_registros",
+        "statements": 1,
+        "statements_sha": "cb6712fc6563cd68",
+        "version": "20261229101000"
+      },
+      {
+        "name": "leitura_de_registro_de_pessoa",
+        "statements": 1,
+        "statements_sha": "9b47430b7dfbe4db",
+        "version": "20261229102000"
+      },
+      {
+        "name": "paineis_e_funcoes_por_papel",
+        "statements": 1,
+        "statements_sha": "baa44f2f86f7aaad",
+        "version": "20261229103000"
       }
     ],
     "policies": [
@@ -172039,6 +172220,18 @@
         "with_check": "(colaborador_id IN ( SELECT p.id\n   FROM colaboradores_publicos p\n  WHERE pode_gerir_pessoas(p.empresa_id)))"
       },
       {
+        "cmd": "INSERT",
+        "name": "proprio_entra_pendente",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ajustes_ponto",
+        "using": null,
+        "with_check": "(( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role))) OR (((status)::text = 'pendente'::text) AND (aprovado_por IS NULL) AND (aprovado_em IS NULL)))"
+      },
+      {
         "cmd": "ALL",
         "name": "tenant_ajustes_ponto",
         "permissive": "PERMISSIVE",
@@ -172533,6 +172726,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "so_administrador",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "automacao_logs",
+        "using": "is_admin(auth.uid())",
+        "with_check": null
+      },
+      {
         "cmd": "DELETE",
         "name": "acesso_por_papel_delete",
         "permissive": "RESTRICTIVE",
@@ -172968,6 +173173,42 @@
         "with_check": "(((empresa_id IS NULL) AND (is_admin(auth.uid()) OR pg_has_role('dp_mcp_role'::name, 'USAGE'::text))) OR pertence_a_empresa(empresa_id))"
       },
       {
+        "cmd": "UPDATE",
+        "name": "rh_altera",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "beneficio_regras_elegibilidade",
+        "using": "(is_admin(auth.uid()) OR pode_gerir_rh(empresa_id))",
+        "with_check": "(is_admin(auth.uid()) OR pode_gerir_rh(empresa_id))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "rh_exclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "beneficio_regras_elegibilidade",
+        "using": "(is_admin(auth.uid()) OR pode_gerir_rh(empresa_id))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "rh_inclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "beneficio_regras_elegibilidade",
+        "using": null,
+        "with_check": "(is_admin(auth.uid()) OR pode_gerir_rh(empresa_id))"
+      },
+      {
         "cmd": "SELECT",
         "name": "Colaboradores podem ver seu próprio extrato de benefícios",
         "permissive": "PERMISSIVE",
@@ -173197,6 +173438,18 @@
         "table": "bitrix24_sync_logs",
         "using": "is_admin(auth.uid())",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "administrador_inclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "bitrix24_sync_logs",
+        "using": null,
+        "with_check": "is_admin(auth.uid())"
       },
       {
         "cmd": "INSERT",
@@ -174040,6 +174293,30 @@
         "with_check": "((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)) AND (EXISTS ( SELECT 1\n   FROM (clinicas_partners c\n     JOIN user_empresas ue ON ((ue.empresa_id = c.empresa_id)))\n  WHERE ((c.id = clinicas_partners_horarios.clinica_id) AND (ue.user_id = auth.uid())))))"
       },
       {
+        "cmd": "UPDATE",
+        "name": "rh_altera",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "clinicas_partners_horarios",
+        "using": "(EXISTS ( SELECT 1\n   FROM clinicas_partners c\n  WHERE ((c.id = clinicas_partners_horarios.clinica_id) AND pode_gerir_rh(c.empresa_id))))",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM clinicas_partners c\n  WHERE ((c.id = clinicas_partners_horarios.clinica_id) AND pode_gerir_rh(c.empresa_id))))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "rh_exclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "clinicas_partners_horarios",
+        "using": "(EXISTS ( SELECT 1\n   FROM clinicas_partners c\n  WHERE ((c.id = clinicas_partners_horarios.clinica_id) AND pode_gerir_rh(c.empresa_id))))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "clinicas_servicos_via_clinica",
         "permissive": "PERMISSIVE",
@@ -174050,6 +174327,30 @@
         "table": "clinicas_partners_servicos",
         "using": "(EXISTS ( SELECT 1\n   FROM (clinicas_partners c\n     JOIN user_empresas ue ON ((ue.empresa_id = c.empresa_id)))\n  WHERE ((c.id = clinicas_partners_servicos.clinica_id) AND (ue.user_id = auth.uid()))))",
         "with_check": "((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)) AND (EXISTS ( SELECT 1\n   FROM (clinicas_partners c\n     JOIN user_empresas ue ON ((ue.empresa_id = c.empresa_id)))\n  WHERE ((c.id = clinicas_partners_servicos.clinica_id) AND (ue.user_id = auth.uid())))))"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "rh_altera",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "clinicas_partners_servicos",
+        "using": "(EXISTS ( SELECT 1\n   FROM clinicas_partners c\n  WHERE ((c.id = clinicas_partners_servicos.clinica_id) AND pode_gerir_rh(c.empresa_id))))",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM clinicas_partners c\n  WHERE ((c.id = clinicas_partners_servicos.clinica_id) AND pode_gerir_rh(c.empresa_id))))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "rh_exclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "clinicas_partners_servicos",
+        "using": "(EXISTS ( SELECT 1\n   FROM clinicas_partners c\n  WHERE ((c.id = clinicas_partners_servicos.clinica_id) AND pode_gerir_rh(c.empresa_id))))",
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -174411,6 +174712,42 @@
         "table": "competencias_config",
         "using": "(((empresa_id IS NULL) AND (is_admin(auth.uid()) OR pg_has_role('dp_mcp_role'::name, 'USAGE'::text))) OR pertence_a_empresa(empresa_id))",
         "with_check": "(((empresa_id IS NULL) AND (is_admin(auth.uid()) OR pg_has_role('dp_mcp_role'::name, 'USAGE'::text))) OR pertence_a_empresa(empresa_id))"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "gestao_altera",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "competencias_config",
+        "using": "(is_admin(auth.uid()) OR pode_gerir_pessoas(empresa_id))",
+        "with_check": "(is_admin(auth.uid()) OR pode_gerir_pessoas(empresa_id))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "gestao_exclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "competencias_config",
+        "using": "(is_admin(auth.uid()) OR pode_gerir_pessoas(empresa_id))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "gestao_inclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "competencias_config",
+        "using": null,
+        "with_check": "(is_admin(auth.uid()) OR pode_gerir_pessoas(empresa_id))"
       },
       {
         "cmd": "DELETE",
@@ -176421,6 +176758,18 @@
         "with_check": "((colaborador_id IS NULL) AND (empresa_id IS NOT NULL) AND pode_gerir_rh(empresa_id))"
       },
       {
+        "cmd": "INSERT",
+        "name": "proprio_entra_sem_validacao",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "documentos",
+        "using": null,
+        "with_check": "(( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role))) OR ((validado IS NOT TRUE) AND (validado_por IS NULL)))"
+      },
+      {
         "cmd": "ALL",
         "name": "tenant_documentos",
         "permissive": "PERMISSIVE",
@@ -176431,6 +176780,18 @@
         "table": "documentos",
         "using": "(colaborador_id IN ( SELECT colaboradores.id\n   FROM colaboradores\n  WHERE (colaboradores.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))))",
         "with_check": "(colaborador_id IN ( SELECT colaboradores.id\n   FROM colaboradores\n  WHERE (colaboradores.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "validado_so_rh_exclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "documentos",
+        "using": "(( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role))) OR (validado IS NOT TRUE))",
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -176504,6 +176865,18 @@
         "table": "documentos_admissao",
         "using": "( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))",
         "with_check": "( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "empresa_da_admissao",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "documentos_admissao",
+        "using": "(EXISTS ( SELECT 1\n   FROM admissoes a\n  WHERE ((a.id = documentos_admissao.admissao_id) AND pode_gerir_rh(a.empresa_id))))",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM admissoes a\n  WHERE ((a.id = documentos_admissao.admissao_id) AND pode_gerir_rh(a.empresa_id))))"
       },
       {
         "cmd": "ALL",
@@ -177241,6 +177614,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "gestao_ou_propria",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "epis_fichas",
+        "using": "(pode_gerir_pessoas(empresa_id) OR sou_o_colaborador(colaborador_id))",
+        "with_check": null
+      },
+      {
         "cmd": "INSERT",
         "name": "Assinatura inserida por admin/rh",
         "permissive": "PERMISSIVE",
@@ -177262,6 +177647,18 @@
         "schema": "public",
         "table": "epis_fichas_assinaturas",
         "using": "(EXISTS ( SELECT 1\n   FROM (epis_fichas f\n     JOIN user_empresas ue ON ((ue.empresa_id = f.empresa_id)))\n  WHERE ((f.id = epis_fichas_assinaturas.ficha_id) AND (ue.user_id = auth.uid()))))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "rh_ou_propria",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "epis_fichas_assinaturas",
+        "using": "(EXISTS ( SELECT 1\n   FROM epis_fichas f\n  WHERE ((f.id = epis_fichas_assinaturas.ficha_id) AND (pode_gerir_rh(f.empresa_id) OR sou_o_colaborador(f.colaborador_id)))))",
         "with_check": null
       },
       {
@@ -177299,6 +177696,18 @@
         "table": "epis_fichas_itens",
         "using": null,
         "with_check": "(EXISTS ( SELECT 1\n   FROM epis_fichas f\n  WHERE ((f.id = epis_fichas_itens.ficha_id) AND pode_gerir_rh(f.empresa_id))))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "ficha_que_a_pessoa_le",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "epis_fichas_itens",
+        "using": "(EXISTS ( SELECT 1\n   FROM epis_fichas f\n  WHERE (f.id = epis_fichas_itens.ficha_id)))",
+        "with_check": null
       },
       {
         "cmd": "DELETE",
@@ -178236,6 +178645,18 @@
         "schema": "public",
         "table": "ferias_aprovacoes_log",
         "using": "(auth.uid() IN ( SELECT user_roles.user_id\n   FROM user_roles\n  WHERE (user_roles.role = ANY (ARRAY['admin'::app_role, 'rh'::app_role, 'gestor'::app_role]))))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "ferias_que_a_pessoa_le",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ferias_aprovacoes_log",
+        "using": "(EXISTS ( SELECT 1\n   FROM ferias f\n  WHERE (f.id = ferias_aprovacoes_log.ferias_id)))",
         "with_check": null
       },
       {
@@ -180437,6 +180858,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "rh_le",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "logs_sincronizacao",
+        "using": "(is_admin(auth.uid()) OR pode_gerir_rh(empresa_id))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "Apenas administradores veem logs do sistema",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -180665,6 +181098,18 @@
         "table": "medidas_disciplinares_anexos",
         "using": "( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))",
         "with_check": "( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "empresa_da_medida",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "medidas_disciplinares_anexos",
+        "using": "(EXISTS ( SELECT 1\n   FROM medidas_disciplinares m\n  WHERE ((m.id = medidas_disciplinares_anexos.medida_id) AND pode_gerir_rh(m.empresa_id))))",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM medidas_disciplinares m\n  WHERE ((m.id = medidas_disciplinares_anexos.medida_id) AND pode_gerir_rh(m.empresa_id))))"
       },
       {
         "cmd": "DELETE",
@@ -182127,6 +182572,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "gestao_le",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "pendencias",
+        "using": "(is_admin(auth.uid()) OR pode_gerir_pessoas(empresa_id))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "view_pendencias",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -182256,6 +182713,42 @@
         "table": "periodos_aquisitivos",
         "using": "(colaborador_id IN ( SELECT p.id\n   FROM colaboradores_publicos p\n  WHERE pode_gerir_pessoas(p.empresa_id)))",
         "with_check": "(colaborador_id IN ( SELECT p.id\n   FROM colaboradores_publicos p\n  WHERE pode_gerir_pessoas(p.empresa_id)))"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "rh_altera",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "periodos_aquisitivos",
+        "using": "(EXISTS ( SELECT 1\n   FROM colaboradores c\n  WHERE ((c.id = periodos_aquisitivos.colaborador_id) AND pode_gerir_rh(c.empresa_id))))",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM colaboradores c\n  WHERE ((c.id = periodos_aquisitivos.colaborador_id) AND pode_gerir_rh(c.empresa_id))))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "rh_exclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "periodos_aquisitivos",
+        "using": "(EXISTS ( SELECT 1\n   FROM colaboradores c\n  WHERE ((c.id = periodos_aquisitivos.colaborador_id) AND pode_gerir_rh(c.empresa_id))))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "rh_inclui",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "periodos_aquisitivos",
+        "using": null,
+        "with_check": "(EXISTS ( SELECT 1\n   FROM colaboradores c\n  WHERE ((c.id = periodos_aquisitivos.colaborador_id) AND pode_gerir_rh(c.empresa_id))))"
       },
       {
         "cmd": "DELETE",
@@ -182703,6 +183196,18 @@
         "table": "pesquisas_respostas",
         "using": "(EXISTS ( SELECT 1\n   FROM pesquisas p\n  WHERE ((p.id = pesquisas_respostas.pesquisa_id) AND (p.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))))",
         "with_check": "(EXISTS ( SELECT 1\n   FROM pesquisas p\n  WHERE ((p.id = pesquisas_respostas.pesquisa_id) AND (p.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)))))"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "responde_em_nome_proprio",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "pesquisas_respostas",
+        "using": null,
+        "with_check": "(( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role))) OR (colaborador_id IS NULL) OR sou_o_colaborador(colaborador_id))"
       },
       {
         "cmd": "DELETE",
@@ -183382,6 +183887,18 @@
         "with_check": "( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))"
       },
       {
+        "cmd": "ALL",
+        "name": "empresa_da_campanha",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "premiacoes_pagamentos",
+        "using": "(EXISTS ( SELECT 1\n   FROM premiacoes_campanhas c\n  WHERE ((c.id = premiacoes_pagamentos.campanha_id) AND pertence_a_empresa(c.empresa_id))))",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM premiacoes_campanhas c\n  WHERE ((c.id = premiacoes_pagamentos.campanha_id) AND pertence_a_empresa(c.empresa_id))))"
+      },
+      {
         "cmd": "SELECT",
         "name": "Premiacoes regras scoped",
         "permissive": "PERMISSIVE",
@@ -183416,6 +183933,18 @@
         "table": "premiacoes_regras",
         "using": null,
         "with_check": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "empresa_da_campanha",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "premiacoes_regras",
+        "using": "(EXISTS ( SELECT 1\n   FROM premiacoes_campanhas c\n  WHERE ((c.id = premiacoes_regras.campanha_id) AND pertence_a_empresa(c.empresa_id))))",
+        "with_check": "(EXISTS ( SELECT 1\n   FROM premiacoes_campanhas c\n  WHERE ((c.id = premiacoes_regras.campanha_id) AND pertence_a_empresa(c.empresa_id))))"
       },
       {
         "cmd": "ALL",
@@ -186014,6 +186543,30 @@
         "with_check": null
       },
       {
+        "cmd": "INSERT",
+        "name": "assina_em_nome_proprio",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_regimento_assinaturas",
+        "using": null,
+        "with_check": "(pode_gerir_rh(empresa_id) OR sou_o_colaborador(colaborador_id))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "rh_ou_propria",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_regimento_assinaturas",
+        "using": "(pode_gerir_rh(empresa_id) OR sou_o_colaborador(colaborador_id))",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "Leitura por empresa do usuario",
         "permissive": "PERMISSIVE",
@@ -188575,6 +189128,18 @@
         "with_check": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))"
       },
       {
+        "cmd": "SELECT",
+        "name": "processo_por_papel",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "workflows_execucoes",
+        "using": "(pode_gerir_rh(empresa_id) OR (solicitante_id = auth.uid()) OR ((entidade_tipo <> 'admissao'::text) AND pode_gerir_pessoas(empresa_id)))",
+        "with_check": null
+      },
+      {
         "cmd": "DELETE",
         "name": "acesso_por_papel_delete",
         "permissive": "RESTRICTIVE",
@@ -188609,6 +189174,18 @@
         "table": "workflows_historico",
         "using": "( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))",
         "with_check": "( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "processo_que_a_pessoa_le",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "workflows_historico",
+        "using": "(EXISTS ( SELECT 1\n   FROM workflows_execucoes e\n  WHERE (e.id = workflows_historico.execucao_id)))",
+        "with_check": null
       },
       {
         "cmd": "DELETE",
@@ -202494,7 +203071,7 @@
       },
       {
         "comment": "Vista de advisors para CI: lista problemas de seguranca detectaveis automaticamente.\nNo CI: SELECT COUNT(*) FROM dp_security_advisors WHERE severity='HIGH'; deve ser 0.",
-        "definition": " SELECT 'RLS_DISABLED'::text AS category,\n    pg_tables.tablename AS object_name,\n    'HIGH'::text AS severity,\n    ('ALTER TABLE public.'::text || pg_tables.tablename::text) || ' ENABLE ROW LEVEL SECURITY'::text AS fix_sql\n   FROM pg_tables\n  WHERE pg_tables.schemaname = 'public'::name AND pg_tables.tablename ~~ 'dp_%'::text AND pg_tables.tablename !~~ 'dp_audit_log_20%'::text AND NOT (pg_tables.tablename IN ( SELECT pg_class.relname\n           FROM pg_class\n          WHERE pg_class.relrowsecurity = true))\nUNION ALL\n SELECT 'FUNCTION_NO_COMMENT'::text AS category,\n    p.proname AS object_name,\n    'LOW'::text AS severity,\n    ('COMMENT ON FUNCTION public.'::text || p.proname::text) || ' IS ''...'';'::text AS fix_sql\n   FROM pg_proc p\n     JOIN pg_namespace n ON n.oid = p.pronamespace\n  WHERE n.nspname = 'public'::name AND p.proname ~~ 'dp_%'::text AND NOT (EXISTS ( SELECT 1\n           FROM pg_description d\n          WHERE d.objoid = p.oid AND d.description IS NOT NULL));",
+        "definition": " SELECT category,\n    object_name,\n    severity,\n    fix_sql\n   FROM ( SELECT 'RLS_DISABLED'::text AS category,\n            pg_tables.tablename AS object_name,\n            'HIGH'::text AS severity,\n            ('ALTER TABLE public.'::text || pg_tables.tablename::text) || ' ENABLE ROW LEVEL SECURITY'::text AS fix_sql\n           FROM pg_tables\n          WHERE pg_tables.schemaname = 'public'::name AND pg_tables.tablename ~~ 'dp_%'::text AND pg_tables.tablename !~~ 'dp_audit_log_20%'::text AND NOT (pg_tables.tablename IN ( SELECT pg_class.relname\n                   FROM pg_class\n                  WHERE pg_class.relrowsecurity = true))\n        UNION ALL\n         SELECT 'FUNCTION_NO_COMMENT'::text AS category,\n            p.proname AS object_name,\n            'LOW'::text AS severity,\n            ('COMMENT ON FUNCTION public.'::text || p.proname::text) || ' IS ''...'';'::text AS fix_sql\n           FROM pg_proc p\n             JOIN pg_namespace n ON n.oid = p.pronamespace\n          WHERE n.nspname = 'public'::name AND p.proname ~~ 'dp_%'::text AND NOT (EXISTS ( SELECT 1\n                   FROM pg_description d\n                  WHERE d.objoid = p.oid AND d.description IS NOT NULL))) painel\n  WHERE CURRENT_USER <> 'authenticated'::name OR is_admin(auth.uid());",
         "depends_on": [
           "pg_catalog.pg_tables"
         ],
@@ -202510,7 +203087,7 @@
       },
       {
         "comment": "Queries com media > 100ms. Usar para tuning de performance.\nRequer: pg_stat_statements instalado (ja esta).",
-        "definition": " SELECT \"left\"(query, 200) AS query_snippet,\n    calls,\n    round(mean_exec_time::numeric, 2) AS avg_ms,\n    round(total_exec_time::numeric, 2) AS total_ms,\n    round(stddev_exec_time::numeric, 2) AS stddev_ms,\n    rows,\n    round(100.0 * shared_blks_hit::numeric / NULLIF(shared_blks_hit + shared_blks_read, 0)::numeric, 2) AS cache_hit_pct\n   FROM extensions.pg_stat_statements\n  WHERE mean_exec_time > 100::double precision AND query !~~ '%pg_stat_statements%'::text\n  ORDER BY mean_exec_time DESC;",
+        "definition": " SELECT query_snippet,\n    calls,\n    avg_ms,\n    total_ms,\n    stddev_ms,\n    rows,\n    cache_hit_pct\n   FROM ( SELECT \"left\"(pg_stat_statements.query, 200) AS query_snippet,\n            pg_stat_statements.calls,\n            round(pg_stat_statements.mean_exec_time::numeric, 2) AS avg_ms,\n            round(pg_stat_statements.total_exec_time::numeric, 2) AS total_ms,\n            round(pg_stat_statements.stddev_exec_time::numeric, 2) AS stddev_ms,\n            pg_stat_statements.rows,\n            round(100.0 * pg_stat_statements.shared_blks_hit::numeric / NULLIF(pg_stat_statements.shared_blks_hit + pg_stat_statements.shared_blks_read, 0)::numeric, 2) AS cache_hit_pct\n           FROM extensions.pg_stat_statements\n          WHERE pg_stat_statements.mean_exec_time > 100::double precision AND pg_stat_statements.query !~~ '%pg_stat_statements%'::text\n          ORDER BY pg_stat_statements.mean_exec_time DESC) painel\n  WHERE CURRENT_USER <> 'authenticated'::name OR is_admin(auth.uid());",
         "depends_on": [
           "extensions.pg_stat_statements"
         ],
@@ -203157,7 +203734,7 @@
       },
       {
         "comment": null,
-        "definition": " SELECT \"substring\"(query, 1, 500) AS query_sample,\n    calls,\n    round(mean_exec_time::numeric, 2) AS mean_ms,\n    round(max_exec_time::numeric, 2) AS max_ms,\n    round(total_exec_time::numeric, 2) AS total_ms,\n    round(stddev_exec_time::numeric, 2) AS stddev_ms,\n    rows,\n    round(shared_blks_hit::numeric / NULLIF(shared_blks_hit + shared_blks_read, 0)::numeric * 100::numeric, 2) AS cache_hit_pct\n   FROM extensions.pg_stat_statements pss\n  WHERE query !~~* '%pg_stat_statements%'::text AND query !~~* '%pg_catalog%'::text\n  ORDER BY total_exec_time DESC\n LIMIT 50;",
+        "definition": " SELECT query_sample,\n    calls,\n    mean_ms,\n    max_ms,\n    total_ms,\n    stddev_ms,\n    rows,\n    cache_hit_pct\n   FROM ( SELECT \"substring\"(pss.query, 1, 500) AS query_sample,\n            pss.calls,\n            round(pss.mean_exec_time::numeric, 2) AS mean_ms,\n            round(pss.max_exec_time::numeric, 2) AS max_ms,\n            round(pss.total_exec_time::numeric, 2) AS total_ms,\n            round(pss.stddev_exec_time::numeric, 2) AS stddev_ms,\n            pss.rows,\n            round(pss.shared_blks_hit::numeric / NULLIF(pss.shared_blks_hit + pss.shared_blks_read, 0)::numeric * 100::numeric, 2) AS cache_hit_pct\n           FROM extensions.pg_stat_statements pss\n          WHERE pss.query !~~* '%pg_stat_statements%'::text AND pss.query !~~* '%pg_catalog%'::text\n          ORDER BY pss.total_exec_time DESC\n         LIMIT 50) painel\n  WHERE CURRENT_USER <> 'authenticated'::name OR is_admin(auth.uid());",
         "depends_on": [
           "extensions.pg_stat_statements"
         ],

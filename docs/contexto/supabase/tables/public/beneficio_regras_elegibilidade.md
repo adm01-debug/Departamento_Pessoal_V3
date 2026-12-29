@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -60,6 +60,36 @@
 | roles | authenticated, dp_mcp_role |
 | USING | `(((empresa_id IS NULL) AND (is_admin(auth.uid()) OR pg_has_role('dp_mcp_role'::name, 'USAGE'::text))) OR pertence_a_empresa(empresa_id))` |
 | WITH CHECK | `(((empresa_id IS NULL) AND (is_admin(auth.uid()) OR pg_has_role('dp_mcp_role'::name, 'USAGE'::text))) OR pertence_a_empresa(empresa_id))` |
+
+### `rh_altera`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(is_admin(auth.uid()) OR pode_gerir_rh(empresa_id))` |
+| WITH CHECK | `(is_admin(auth.uid()) OR pode_gerir_rh(empresa_id))` |
+
+### `rh_exclui`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(is_admin(auth.uid()) OR pode_gerir_rh(empresa_id))` |
+| WITH CHECK |  |
+
+### `rh_inclui`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(is_admin(auth.uid()) OR pode_gerir_rh(empresa_id))` |
 
 
 ## Triggers

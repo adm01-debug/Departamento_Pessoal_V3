@@ -28,7 +28,7 @@ BEGIN
   WHERE id = p_ferias_id
   FOR UPDATE;
 
-  IF v_empresa IS NULL THEN
+  IF v_empresa IS NULL OR NOT COALESCE(public.pode_gerir_rh(v_empresa), false) THEN
     RAISE EXCEPTION 'ferias não encontrada' USING ERRCODE = '02000';
   END IF;
 

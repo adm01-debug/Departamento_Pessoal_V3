@@ -1351,3 +1351,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261227150000 | [avisos_exame_backup_ip_e_cargos](migrations/20261227150000_avisos_exame_backup_ip_e_cargos.sql) | 1 |
 | 20261227160000 | [gravacoes_que_falhavam](migrations/20261227160000_gravacoes_que_falhavam.sql) | 1 |
 | 20261227170000 | [editar_feriado_volta_a_gravar](migrations/20261227170000_editar_feriado_volta_a_gravar.sql) | 1 |
+| 20261229100000 | [regra_da_empresa_pelo_registro_pai](migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql) | 1 |
+| 20261229101000 | [quem_grava_cadastros_e_registros](migrations/20261229101000_quem_grava_cadastros_e_registros.sql) | 1 |
+| 20261229102000 | [leitura_de_registro_de_pessoa](migrations/20261229102000_leitura_de_registro_de_pessoa.sql) | 1 |
+| 20261229103000 | [paineis_e_funcoes_por_papel](migrations/20261229103000_paineis_e_funcoes_por_papel.sql) | 1 |

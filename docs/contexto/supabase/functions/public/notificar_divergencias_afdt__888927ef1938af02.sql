@@ -23,7 +23,7 @@ BEGIN
   -- Autorização: apenas admins ou membros da empresa
   IF NOT (
     public.has_role(auth.uid(), 'admin'::app_role)
-    OR EXISTS (SELECT 1 FROM public.user_empresas WHERE user_id = auth.uid() AND empresa_id = v_empresa)
+    OR COALESCE(public.pode_gerir_rh(v_empresa), false)
   ) THEN
     RAISE EXCEPTION 'Sem permissão para notificar divergências desta empresa';
   END IF;
@@ -47,6 +47,7 @@ BEGIN
     SELECT DISTINCT ue.user_id
     FROM public.user_empresas ue
     WHERE ue.empresa_id = v_empresa
+      AND (public.has_role(ue.user_id, 'rh'::public.app_role) OR public.has_role(ue.user_id, 'admin'::public.app_role))
   ),
   inseridas AS (
     INSERT INTO public.notificacoes (

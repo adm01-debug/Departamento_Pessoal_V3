@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -64,6 +64,16 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM (epis_fichas f      JOIN user_empresas ue ON ((ue.empresa_id = f.empresa_id)))   WHERE ((f.id = epis_fichas_assinaturas.ficha_id) AND (ue.user_id = auth.uid()))))` |
+| WITH CHECK |  |
+
+### `rh_ou_propria`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM epis_fichas f   WHERE ((f.id = epis_fichas_assinaturas.ficha_id) AND (pode_gerir_rh(f.empresa_id) OR sou_o_colaborador(f.colaborador_id)))))` |
 | WITH CHECK |  |
 
 

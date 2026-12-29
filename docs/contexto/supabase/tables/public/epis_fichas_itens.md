@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -81,6 +81,16 @@
 | roles | authenticated |
 | USING |  |
 | WITH CHECK | `(EXISTS ( SELECT 1    FROM epis_fichas f   WHERE ((f.id = epis_fichas_itens.ficha_id) AND pode_gerir_rh(f.empresa_id))))` |
+
+### `ficha_que_a_pessoa_le`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM epis_fichas f   WHERE (f.id = epis_fichas_itens.ficha_id)))` |
+| WITH CHECK |  |
 
 
 ## Triggers

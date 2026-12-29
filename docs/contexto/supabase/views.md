@@ -250,24 +250,29 @@ SELECT config_key,
 
 
 ```sql
-SELECT 'RLS_DISABLED'::text AS category,
-    pg_tables.tablename AS object_name,
-    'HIGH'::text AS severity,
-    ('ALTER TABLE public.'::text || pg_tables.tablename::text) || ' ENABLE ROW LEVEL SECURITY'::text AS fix_sql
-   FROM pg_tables
-  WHERE pg_tables.schemaname = 'public'::name AND pg_tables.tablename ~~ 'dp_%'::text AND pg_tables.tablename !~~ 'dp_audit_log_20%'::text AND NOT (pg_tables.tablename IN ( SELECT pg_class.relname
-           FROM pg_class
-          WHERE pg_class.relrowsecurity = true))
-UNION ALL
- SELECT 'FUNCTION_NO_COMMENT'::text AS category,
-    p.proname AS object_name,
-    'LOW'::text AS severity,
-    ('COMMENT ON FUNCTION public.'::text || p.proname::text) || ' IS ''...'';'::text AS fix_sql
-   FROM pg_proc p
-     JOIN pg_namespace n ON n.oid = p.pronamespace
-  WHERE n.nspname = 'public'::name AND p.proname ~~ 'dp_%'::text AND NOT (EXISTS ( SELECT 1
-           FROM pg_description d
-          WHERE d.objoid = p.oid AND d.description IS NOT NULL));
+SELECT category,
+    object_name,
+    severity,
+    fix_sql
+   FROM ( SELECT 'RLS_DISABLED'::text AS category,
+            pg_tables.tablename AS object_name,
+            'HIGH'::text AS severity,
+            ('ALTER TABLE public.'::text || pg_tables.tablename::text) || ' ENABLE ROW LEVEL SECURITY'::text AS fix_sql
+           FROM pg_tables
+          WHERE pg_tables.schemaname = 'public'::name AND pg_tables.tablename ~~ 'dp_%'::text AND pg_tables.tablename !~~ 'dp_audit_log_20%'::text AND NOT (pg_tables.tablename IN ( SELECT pg_class.relname
+                   FROM pg_class
+                  WHERE pg_class.relrowsecurity = true))
+        UNION ALL
+         SELECT 'FUNCTION_NO_COMMENT'::text AS category,
+            p.proname AS object_name,
+            'LOW'::text AS severity,
+            ('COMMENT ON FUNCTION public.'::text || p.proname::text) || ' IS ''...'';'::text AS fix_sql
+           FROM pg_proc p
+             JOIN pg_namespace n ON n.oid = p.pronamespace
+          WHERE n.nspname = 'public'::name AND p.proname ~~ 'dp_%'::text AND NOT (EXISTS ( SELECT 1
+                   FROM pg_description d
+                  WHERE d.objoid = p.oid AND d.description IS NOT NULL))) painel
+  WHERE CURRENT_USER <> 'authenticated'::name OR is_admin(auth.uid());
 ```
 
 ## public.dp_slow_queries (view)
@@ -283,16 +288,24 @@ UNION ALL
 
 
 ```sql
-SELECT "left"(query, 200) AS query_snippet,
+SELECT query_snippet,
     calls,
-    round(mean_exec_time::numeric, 2) AS avg_ms,
-    round(total_exec_time::numeric, 2) AS total_ms,
-    round(stddev_exec_time::numeric, 2) AS stddev_ms,
+    avg_ms,
+    total_ms,
+    stddev_ms,
     rows,
-    round(100.0 * shared_blks_hit::numeric / NULLIF(shared_blks_hit + shared_blks_read, 0)::numeric, 2) AS cache_hit_pct
-   FROM extensions.pg_stat_statements
-  WHERE mean_exec_time > 100::double precision AND query !~~ '%pg_stat_statements%'::text
-  ORDER BY mean_exec_time DESC;
+    cache_hit_pct
+   FROM ( SELECT "left"(pg_stat_statements.query, 200) AS query_snippet,
+            pg_stat_statements.calls,
+            round(pg_stat_statements.mean_exec_time::numeric, 2) AS avg_ms,
+            round(pg_stat_statements.total_exec_time::numeric, 2) AS total_ms,
+            round(pg_stat_statements.stddev_exec_time::numeric, 2) AS stddev_ms,
+            pg_stat_statements.rows,
+            round(100.0 * pg_stat_statements.shared_blks_hit::numeric / NULLIF(pg_stat_statements.shared_blks_hit + pg_stat_statements.shared_blks_read, 0)::numeric, 2) AS cache_hit_pct
+           FROM extensions.pg_stat_statements
+          WHERE pg_stat_statements.mean_exec_time > 100::double precision AND pg_stat_statements.query !~~ '%pg_stat_statements%'::text
+          ORDER BY pg_stat_statements.mean_exec_time DESC) painel
+  WHERE CURRENT_USER <> 'authenticated'::name OR is_admin(auth.uid());
 ```
 
 ## public.evento_fila_motivos (view)
@@ -1776,18 +1789,27 @@ UNION ALL
 
 
 ```sql
-SELECT "substring"(query, 1, 500) AS query_sample,
+SELECT query_sample,
     calls,
-    round(mean_exec_time::numeric, 2) AS mean_ms,
-    round(max_exec_time::numeric, 2) AS max_ms,
-    round(total_exec_time::numeric, 2) AS total_ms,
-    round(stddev_exec_time::numeric, 2) AS stddev_ms,
+    mean_ms,
+    max_ms,
+    total_ms,
+    stddev_ms,
     rows,
-    round(shared_blks_hit::numeric / NULLIF(shared_blks_hit + shared_blks_read, 0)::numeric * 100::numeric, 2) AS cache_hit_pct
-   FROM extensions.pg_stat_statements pss
-  WHERE query !~~* '%pg_stat_statements%'::text AND query !~~* '%pg_catalog%'::text
-  ORDER BY total_exec_time DESC
- LIMIT 50;
+    cache_hit_pct
+   FROM ( SELECT "substring"(pss.query, 1, 500) AS query_sample,
+            pss.calls,
+            round(pss.mean_exec_time::numeric, 2) AS mean_ms,
+            round(pss.max_exec_time::numeric, 2) AS max_ms,
+            round(pss.total_exec_time::numeric, 2) AS total_ms,
+            round(pss.stddev_exec_time::numeric, 2) AS stddev_ms,
+            pss.rows,
+            round(pss.shared_blks_hit::numeric / NULLIF(pss.shared_blks_hit + pss.shared_blks_read, 0)::numeric * 100::numeric, 2) AS cache_hit_pct
+           FROM extensions.pg_stat_statements pss
+          WHERE pss.query !~~* '%pg_stat_statements%'::text AND pss.query !~~* '%pg_catalog%'::text
+          ORDER BY pss.total_exec_time DESC
+         LIMIT 50) painel
+  WHERE CURRENT_USER <> 'authenticated'::name OR is_admin(auth.uid());
 ```
 
 ## public.v_system_health (view)

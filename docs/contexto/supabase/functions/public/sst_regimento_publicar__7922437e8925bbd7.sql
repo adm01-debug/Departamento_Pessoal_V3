@@ -11,7 +11,7 @@ BEGIN
   SELECT * INTO v_doc FROM public.sst_regimento_documentos WHERE id = p_documento_id;
   IF NOT FOUND THEN RAISE EXCEPTION 'Documento não encontrado'; END IF;
 
-  IF NOT (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'rh')) THEN
+  IF NOT COALESCE(public.pode_gerir_rh(v_doc.empresa_id), false) THEN
     RAISE EXCEPTION 'Sem permissão';
   END IF;
 

@@ -12,7 +12,7 @@ DECLARE
   v_just text;
 BEGIN
   -- Segurança: valida que o usuário pertence à empresa
-  IF NOT (p_empresa_id = ANY (SELECT get_user_empresas(auth.uid()))) THEN
+  IF NOT COALESCE(public.pode_gerir_rh(p_empresa_id), false) THEN
     RAISE EXCEPTION 'Acesso negado: empresa % fora do escopo do usuário', p_empresa_id
       USING ERRCODE = 'insufficient_privilege';
   END IF;

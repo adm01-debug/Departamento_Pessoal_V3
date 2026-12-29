@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -61,6 +61,26 @@
 | roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM (clinicas_partners c      JOIN user_empresas ue ON ((ue.empresa_id = c.empresa_id)))   WHERE ((c.id = clinicas_partners_horarios.clinica_id) AND (ue.user_id = auth.uid()))))` |
 | WITH CHECK | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'rh'::app_role)) AND (EXISTS ( SELECT 1    FROM (clinicas_partners c      JOIN user_empresas ue ON ((ue.empresa_id = c.empresa_id)))   WHERE ((c.id = clinicas_partners_horarios.clinica_id) AND (ue.user_id = auth.uid())))))` |
+
+### `rh_altera`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM clinicas_partners c   WHERE ((c.id = clinicas_partners_horarios.clinica_id) AND pode_gerir_rh(c.empresa_id))))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM clinicas_partners c   WHERE ((c.id = clinicas_partners_horarios.clinica_id) AND pode_gerir_rh(c.empresa_id))))` |
+
+### `rh_exclui`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM clinicas_partners c   WHERE ((c.id = clinicas_partners_horarios.clinica_id) AND pode_gerir_rh(c.empresa_id))))` |
+| WITH CHECK |  |
 
 
 ## Triggers

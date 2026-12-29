@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 6 |
+| policies | 7 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -109,6 +109,16 @@
 | roles | authenticated |
 | USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
 | WITH CHECK | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
+
+### `empresa_da_admissao`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM admissoes a   WHERE ((a.id = documentos_admissao.admissao_id) AND pode_gerir_rh(a.empresa_id))))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM admissoes a   WHERE ((a.id = documentos_admissao.admissao_id) AND pode_gerir_rh(a.empresa_id))))` |
 
 
 ## Triggers

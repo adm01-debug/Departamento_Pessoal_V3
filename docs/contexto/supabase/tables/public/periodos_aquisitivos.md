@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -85,6 +85,36 @@
 | roles | authenticated |
 | USING | `(colaborador_id IN ( SELECT p.id    FROM colaboradores_publicos p   WHERE pode_gerir_pessoas(p.empresa_id)))` |
 | WITH CHECK | `(colaborador_id IN ( SELECT p.id    FROM colaboradores_publicos p   WHERE pode_gerir_pessoas(p.empresa_id)))` |
+
+### `rh_altera`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM colaboradores c   WHERE ((c.id = periodos_aquisitivos.colaborador_id) AND pode_gerir_rh(c.empresa_id))))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM colaboradores c   WHERE ((c.id = periodos_aquisitivos.colaborador_id) AND pode_gerir_rh(c.empresa_id))))` |
+
+### `rh_exclui`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM colaboradores c   WHERE ((c.id = periodos_aquisitivos.colaborador_id) AND pode_gerir_rh(c.empresa_id))))` |
+| WITH CHECK |  |
+
+### `rh_inclui`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM colaboradores c   WHERE ((c.id = periodos_aquisitivos.colaborador_id) AND pode_gerir_rh(c.empresa_id))))` |
 
 
 ## Triggers

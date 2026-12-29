@@ -15,10 +15,7 @@ BEGIN
   IF NOT service_request AND (
     actor IS NULL OR (
       NOT public.is_admin(actor)
-      AND NOT EXISTS (
-        SELECT 1 FROM public.user_empresas ue
-        WHERE ue.user_id = actor AND ue.empresa_id = p_empresa_id
-      )
+      AND NOT COALESCE(public.pode_gerir_rh(p_empresa_id), false)
     )
   ) THEN
     RAISE EXCEPTION 'CNAB sequence outside caller tenant' USING ERRCODE = '42501';

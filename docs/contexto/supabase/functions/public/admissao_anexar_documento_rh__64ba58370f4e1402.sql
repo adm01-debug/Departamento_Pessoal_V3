@@ -19,7 +19,7 @@ BEGIN
   IF v_empresa IS NULL THEN
     RAISE EXCEPTION 'admissao inexistente' USING ERRCODE = 'P0002';
   END IF;
-  IF NOT public.user_belongs_to_empresa(auth.uid(), v_empresa) THEN
+  IF NOT COALESCE(public.pode_gerir_rh(v_empresa), false) THEN
     RAISE EXCEPTION 'sem acesso a admissao' USING ERRCODE = '42501';
   END IF;
   IF _url IS NULL

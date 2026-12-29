@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -54,6 +54,16 @@
 | roles | authenticated |
 | USING | `is_admin(auth.uid())` |
 | WITH CHECK |  |
+
+### `administrador_inclui`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `is_admin(auth.uid())` |
 
 ### `bitrix24_sync_logs_insert`
 

@@ -7,7 +7,7 @@ AS $function$
 DECLARE
   v_result JSONB;
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM public.user_empresas WHERE user_id = auth.uid() AND empresa_id = p_empresa_id) THEN
+  IF NOT COALESCE(public.pode_gerir_rh(p_empresa_id), false) THEN
     RAISE EXCEPTION 'Acesso negado';
   END IF;
 
