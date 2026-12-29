@@ -198,7 +198,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
               </p>
             </div>
           </div>
-          <Button size="sm" className="h-7 px-3 text-[11px] shrink-0" onClick={() => setOpen(true)}>
+          <Button size="sm" className="px-3 text-[11px] shrink-0" onClick={() => setOpen(true)}>
             <Plus className="mr-1 h-3 w-3" />
             Adicionar
           </Button>

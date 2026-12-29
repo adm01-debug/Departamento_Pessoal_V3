@@ -162,7 +162,7 @@ export default function ContabilidadePage() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <Select value={selectedFolha} onValueChange={setSelectedFolha}>
-                <SelectTrigger className="w-[200px] rounded-xl border-border">
+                <SelectTrigger className="w-full sm:w-[200px] rounded-xl border-border">
                   <SelectValue placeholder="Selecionar Folha" />
                 </SelectTrigger>
                 <SelectContent>

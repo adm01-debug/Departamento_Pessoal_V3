@@ -103,6 +103,7 @@ const SSTPage = lazy(() => import('@/pages/SSTPage'));
 const EPIsPage = lazy(() => import('@/pages/EPIsPage'));
 const CalculadoraRescisaoPage = lazy(() => import('@/pages/CalculadoraRescisaoPage'));
 const ImportacaoPage = lazy(() => import('@/pages/ImportacaoPage'));
+const ConferenciaCadastroPage = lazy(() => import('@/pages/ConferenciaCadastroPage'));
 const DashboardExecutivoPage = lazy(() => import('@/pages/DashboardExecutivoPage'));
 const IndicadoresPessoalPage = lazy(() => import('@/pages/IndicadoresPessoalPage'));
 const AdminTelemetriaPage = lazy(() => import('@/pages/AdminTelemetriaPage'));
@@ -505,6 +506,16 @@ export default function App() {
           element={
             <PermissionRoute permission="desligamentos.read" exigirMfa={false}>
               <LazyPage Component={CalculadoraRescisaoPage} />
+            </PermissionRoute>
+          }
+        />
+        {/* So administrador e RH tem colaboradores.create; o gestor nao abre.
+            Muda CPF, salario e situacao: pede o segundo fator, como a ficha. */}
+        <Route
+          path="conferencia-cadastro"
+          element={
+            <PermissionRoute permission="colaboradores.create">
+              <LazyPage Component={ConferenciaCadastroPage} />
             </PermissionRoute>
           }
         />

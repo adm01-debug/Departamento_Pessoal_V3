@@ -9,17 +9,26 @@ test.describe('Tela de Login (público)', () => {
   });
 
   test('exibe erro com credenciais inválidas', async ({ page }) => {
+    // Resposta simulada: esta suíte roda em toda PR contra o serviço publicado, e cada
+    // execução gravaria uma tentativa de login. O login de verdade é provado em auth.setup.ts.
+    const enviados: unknown[] = [];
+    await page.route('**/functions/v1/auth-login', (rota) => {
+      enviados.push(rota.request().postDataJSON());
+      return rota.fulfill({
+        status: 401,
+        contentType: 'application/json',
+        headers: { 'access-control-allow-origin': '*' },
+        body: JSON.stringify({ success: false, error: 'Credenciais inválidas', code: 'INVALID_CREDENTIALS' }),
+      });
+    });
+
     await page.goto('/login');
     await page.getByLabel(/e-?mail/i).first().fill('inexistente@teste.local');
     await page.getByLabel(/senha|password/i).first().fill('senha-errada-123');
     await page.getByRole('button', { name: /entrar|login|acessar/i }).first().click();
 
-    // Aceita qualquer feedback de erro (toast, alert, mensagem inline).
-    // Budget 20s: o submit passa por checkLock (edge auth-login) + signIn no
-    // GoTrue e cold-start de edge function pode ultrapassar 10s no CI
-    // (evidência: botão ainda disabled no snapshot da falha de 2026-10-28).
-    const erro = page.locator('[role="alert"], [data-sonner-toast], .text-destructive').first();
-    await expect(erro).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText('Email ou senha inválidos.').first()).toBeVisible({ timeout: 20_000 });
+    expect(enviados).toEqual([{ email: 'inexistente@teste.local', password: 'senha-errada-123' }]);
   });
 
   test('protege rotas privadas redirecionando para /login', async ({ page }) => {
