@@ -334,7 +334,7 @@ export function montarResumoFinanceiro(pagamentos: PagamentoHub[]): ResumoFinanc
     {
       label: 'Divergências',
       value: divergentes.reduce((acc, p) => acc + divergenciaDoPagamento(p), 0),
-      color: 'hsl(var(--destructive))',
+      color: 'hsl(var(--destructive-vivid))',
     },
   ];
 

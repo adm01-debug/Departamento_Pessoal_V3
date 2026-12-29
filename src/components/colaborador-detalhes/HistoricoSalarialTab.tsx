@@ -12,6 +12,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import { useHistoricoSalarial, useCriarRegistroSalarial } from '@/hooks/useColaboradorDetalhes';
+import { formatDate } from '@/utils/format';
 
 const MOTIVOS = [
   'Promoção',
@@ -62,7 +63,7 @@ export function HistoricoSalarialTab({ colaboradorId }: { colaboradorId: string 
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-lg">Histórico Salarial</CardTitle>
+        <CardTitle className="text-heading">Histórico Salarial</CardTitle>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button size="sm">
@@ -144,7 +145,7 @@ export function HistoricoSalarialTab({ colaboradorId }: { colaboradorId: string 
             <TableBody>
               {data.map((h) => (
                 <TableRow key={h.id}>
-                  <TableCell>{h.data_vigencia}</TableCell>
+                  <TableCell className="whitespace-nowrap tabular-nums">{formatDate(h.data_vigencia)}</TableCell>
                   <TableCell>{h.salario_anterior ? formatCurrency(h.salario_anterior) : '-'}</TableCell>
                   <TableCell className="font-semibold">{formatCurrency(h.salario_novo)}</TableCell>
                   <TableCell>

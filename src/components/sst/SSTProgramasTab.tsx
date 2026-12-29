@@ -304,7 +304,7 @@ export function SSTProgramasTab() {
       {/* Risk Matrix */}
       <Card className="rounded-2xl">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-display flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 text-warning" />
             Matriz de Risco (Probabilidade × Severidade)
           </CardTitle>

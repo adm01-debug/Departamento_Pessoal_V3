@@ -125,13 +125,20 @@ export default function HoleritesPage() {
 
   return (
     <>
-      <PageTitle title="Holerites Digitais" description="Consulta e emissão de demonstrativos de pagamento" />
+      <PageTitle title="Holerites" description="Consulta e emissão de demonstrativos de pagamento" />
       <PageLayout
-        title="Holerites Digitais"
+        title="Holerites"
         description="Gestão de demonstrativos de pagamento por competência"
         icon={<FileText className="h-5 w-5 text-primary-foreground" />}
         gradient="from-blue-600 to-indigo-600"
-        actions={<DistribuirHoleritesButton competencia={mesFiltro} />}
+        actions={
+          <DistribuirHoleritesButton
+            competencia={mesFiltro}
+            motivoDesabilitado={
+              isError ? 'Os holerites não carregaram. Tente novamente antes de distribuir.' : undefined
+            }
+          />
+        }
       >
         <div className="space-y-6">
           {/* Filtros em uma linha acima dos indicadores: como quadro lateral quase vazio
@@ -166,9 +173,9 @@ export default function HoleritesPage() {
           {/* Summary KPIs */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
-              { label: 'Total Proventos', value: totals.proventos, gradient: 'from-emerald-500 to-teal-500' },
-              { label: 'Total Descontos', value: totals.descontos, gradient: 'from-rose-500 to-red-500' },
-              { label: 'Total Líquido', value: totals.liquido, gradient: 'from-blue-500 to-indigo-500' },
+              { label: 'Total Proventos', value: totals.proventos, gradient: 'from-success to-success/70' },
+              { label: 'Total Descontos', value: totals.descontos, gradient: 'from-destructive to-destructive/70' },
+              { label: 'Total Líquido', value: totals.liquido, gradient: 'from-info to-info/70' },
             ].map((kpi, i) => (
               <motion.div
                 key={kpi.label}
@@ -181,7 +188,11 @@ export default function HoleritesPage() {
                   <CardContent className="p-5">
                     <p className="text-xs text-muted-foreground font-medium mb-1">{kpi.label}</p>
                     <p className="text-2xl font-display font-bold tabular-nums">
-                      <AnimatedNumber value={kpi.value} format={formatCurrency} />
+                      {isError ? (
+                        <span className="text-muted-foreground">—</span>
+                      ) : (
+                        <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
+                      )}{' '}
                     </p>
                   </CardContent>
                 </Card>
@@ -200,8 +211,9 @@ export default function HoleritesPage() {
                   <p className="text-sm text-muted-foreground animate-pulse">Carregando demonstrativos...</p>
                 </div>
               ) : isError ? (
-                <div className="py-10">
+                <div>
                   <EstadoErroConsulta
+                    variante="compacto"
                     data-testid="holerites-erro"
                     titulo="Não foi possível carregar os holerites"
                     descricao="Os demonstrativos desta competência não chegaram. Isto não significa que o colaborador não tenha holerite gerado."
@@ -223,11 +235,11 @@ export default function HoleritesPage() {
                   <Table>
                     <TableHeader>
                       <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border">
-                        <TableHead className="font-display font-bold h-12">Colaborador</TableHead>
-                        <TableHead className="font-display font-bold h-12 text-right">Proventos</TableHead>
-                        <TableHead className="font-display font-bold h-12 text-right">Descontos</TableHead>
-                        <TableHead className="font-display font-bold h-12 text-right">Líquido</TableHead>
-                        <TableHead className="w-20 text-center font-display font-bold h-12">PDF</TableHead>
+                        <TableHead className="font-display font-bold">Colaborador</TableHead>
+                        <TableHead className="font-display font-bold text-right">Proventos</TableHead>
+                        <TableHead className="font-display font-bold text-right">Descontos</TableHead>
+                        <TableHead className="font-display font-bold text-right">Líquido</TableHead>
+                        <TableHead className="w-20 text-center font-display font-bold">PDF</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -244,16 +256,16 @@ export default function HoleritesPage() {
                             >
                               <TableCell>
                                 <div className="flex flex-col">
-                                  <span className="font-bold text-slate-800">{colab?.nome_completo || 'N/A'}</span>
+                                  <span className="font-bold text-foreground">{colab?.nome_completo || 'N/A'}</span>
                                   <span className="text-[10px] text-muted-foreground uppercase tracking-tighter">
                                     {colab?.cargo || 'CARGO N/D'} • CPF: {colab?.cpf ? pii.cpf(colab.cpf) : '---'}
                                   </span>
                                 </div>
                               </TableCell>
-                              <TableCell className="text-right text-emerald-600 font-medium tabular-nums">
+                              <TableCell className="text-right text-success font-medium tabular-nums">
                                 {formatCurrency(Number(h.total_proventos))}
                               </TableCell>
-                              <TableCell className="text-right text-rose-600 font-medium tabular-nums">
+                              <TableCell className="text-right text-destructive-vivid font-medium tabular-nums">
                                 {formatCurrency(Number(h.total_descontos))}
                               </TableCell>
                               <TableCell className="text-right font-display font-bold text-primary tabular-nums">

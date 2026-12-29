@@ -81,13 +81,7 @@ export function ProximasAtividadesCard({
           // sem esse hover): dá respiro entre o ícone/texto e o contorno do
           // hover, e junto do `p-4` do `CardContent` abaixo evita que o glow
           // fique cortado pela borda do card/scroll.
-          <li
-            key={i}
-            className={cn(
-              'flex items-center gap-2.5 rounded-lg transition-shadow hover:shadow-glow',
-              !bare && 'px-2 py-2'
-            )}
-          >
+          <li key={i} className={cn('flex items-center gap-2.5 rounded-lg', !bare && 'px-2 py-2')}>
             <div
               className={cn(
                 'grid shrink-0 place-items-center rounded-full',
@@ -125,13 +119,12 @@ export function ProximasAtividadesCard({
     // da tela; o que não couber aqui dentro rola, não estica o card.
     <Card className="flex h-[280px] flex-col overflow-hidden border rounded-xl">
       <CardHeader className="flex flex-row items-center justify-between p-3 pb-1.5 space-y-0">
-        <CardTitle className="flex items-center gap-2 text-base">
+        <CardTitle className="text-heading flex items-center gap-2">
           <div className="p-1.5 rounded-lg bg-primary/10 text-primary">
             <Clock className="h-4 w-4" />
           </div>
           Próximas Atividades
         </CardTitle>
-        <span className="shrink-0 text-overline text-info normal-case tracking-normal">Ver todas</span>
       </CardHeader>
       {/* Padding por lado (não o atalho `p-4`, que colidiria com essas
           exceções por lado dependendo da ordem de geração do Tailwind):

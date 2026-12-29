@@ -64,6 +64,7 @@ import { SlidingIndicator } from '@/components/ui/sliding-indicator';
 import { cardVariants } from '@/components/dashboard/MetricCard';
 import { cn } from '@/lib/utils';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 // DOMÍNIO CANÔNICO: a página não fala mais com o Supabase direto — ver
 // `src/services/onboardingJornadaService.ts` e `src/hooks/useJornadaOnboarding.ts`.
 import {
@@ -93,6 +94,7 @@ import {
   type OrdemOnboarding,
 } from '@/components/admissoes/onboardingDerivacoes';
 import type { KitOnboarding, KitOnboardingInput } from '@/services/onboardingJornadaService';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /** Teto do `custom` da cascata (mesma trava das outras grades do produto). */
 const MAX_STAGGER_INDEX = 5;
@@ -231,7 +233,7 @@ function combinaChip(linha: LinhaOnboarding, chip: ChipAtivo | ChipConcluido): b
  */
 function GradeOnboarding({ linhas, acoes }: { linhas: LinhaOnboarding[]; acoes: OnboardingAcoes }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {linhas.map((linha, index) => (
         <motion.div
           key={String(linha.colaborador.id)}
@@ -303,7 +305,8 @@ function EstadoErroJornada({ onTentarNovamente }: { onTentarNovamente: () => voi
 }
 
 export default function OnboardingPage() {
-  const [activeTab, setActiveTab] = useState('ativos');
+  const [abaNaUrl, setAba] = useAbaNaUrl('ativos', ['ativos', 'concluidos']);
+  const activeTab = abaNaUrl;
   const { empresaAtual } = useEmpresas();
   // Deep link `/onboarding?colaborador=<id>` — o atalho contextual de Admissões
   // chega aqui já focado no colaborador certo.
@@ -545,7 +548,7 @@ export default function OnboardingPage() {
 
   /** Trocar de aba reinicia o chip: cada aba tem o SEU conjunto de chips. */
   const trocarAba = (aba: string) => {
-    setActiveTab(aba);
+    setAba(aba);
     setChip('todos');
     setPagina(1);
   };
@@ -599,7 +602,7 @@ export default function OnboardingPage() {
     <>
       <PageTitle title="Onboarding" description="Acompanhamento de novos colaboradores" />
       <PageLayout
-        title={kitsAbertos ? undefined : 'Jornada de Onboarding'}
+        title={kitsAbertos ? undefined : 'Onboarding'}
         description={
           kitsAbertos ? undefined : 'Acompanhe a integração, acessos, equipamentos e adaptação dos colaboradores.'
         }
@@ -771,13 +774,13 @@ export default function OnboardingPage() {
                     <SlidingIndicator atual={activeTab === 'concluidos' ? 1 : 0} />
                     <TabsTrigger
                       value="ativos"
-                      className="relative z-10 gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
+                      className="relative z-10 gap-1.5 border border-transparent px-3 py-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
                     >
                       <Clock className="h-3.5 w-3.5" /> Em andamento ({resumo.emAndamento})
                     </TabsTrigger>
                     <TabsTrigger
                       value="concluidos"
-                      className="relative z-10 gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
+                      className="relative z-10 gap-1.5 border border-transparent px-3 py-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" /> Concluídos ({resumo.concluidos})
                     </TabsTrigger>
@@ -946,9 +949,7 @@ export default function OnboardingPage() {
                   {painelAberto && (
                     <div className="flex flex-wrap items-end gap-2 border-t border-border pt-3">
                       <div className="flex flex-col gap-1">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          Início da jornada
-                        </span>
+                        <span className="text-overline text-muted-foreground">Início da jornada</span>
                         <Select
                           value={periodo}
                           onValueChange={(v) => {
@@ -1006,7 +1007,7 @@ export default function OnboardingPage() {
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="hidden text-[11px] text-muted-foreground sm:inline">Ordenar por</span>
+                    <span className="hidden text-caption text-muted-foreground sm:inline">Ordenar por</span>
                     <Select value={ordem} onValueChange={alterarOrdenacao}>
                       <SelectTrigger
                         aria-label="Ordenar a jornada"

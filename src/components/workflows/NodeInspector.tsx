@@ -28,7 +28,7 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
           <X className="h-3 w-3" />
         </Button>
       </div>
-      <CardContent className="p-3 space-y-3">
+      <CardContent className="space-y-3">
         <div>
           <Label htmlFor="wf-node-nome" className="text-xs font-body">
             Nome

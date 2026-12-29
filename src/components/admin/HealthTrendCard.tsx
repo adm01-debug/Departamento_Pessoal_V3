@@ -49,7 +49,7 @@ export function HealthTrendCard() {
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="text-base flex items-center gap-2">
+        <CardTitle className="text-heading flex items-center gap-2">
           <Activity className="h-4 w-4" />
           Saúde da bridge — últimas {samples.length}/{KEEP} amostras
         </CardTitle>

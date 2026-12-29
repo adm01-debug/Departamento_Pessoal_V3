@@ -21,10 +21,7 @@ export function S2400CDP({ dados }: { dados: Record<string, unknown> }) {
           <CardContent className="p-4 flex items-start gap-3">
             <User className="h-4 w-4 text-primary mt-1" />
             <div>
-              <Label
-                className="text-[10px] uppercase text-muted-foreground font-bold tracking-wider"
-                htmlFor={`benefici-rio-label-${uid}`}
-              >
+              <Label className="text-overline text-muted-foreground" htmlFor={`benefici-rio-label-${uid}`}>
                 Beneficiário
               </Label>
               <p className="font-display font-bold text-sm" id={`benefici-rio-label-${uid}`}>
@@ -39,16 +36,13 @@ export function S2400CDP({ dados }: { dados: Record<string, unknown> }) {
           <CardContent className="p-4 flex items-start gap-3">
             <Calendar className="h-4 w-4 text-primary mt-1" />
             <div>
-              <Label
-                className="text-[10px] uppercase text-primary font-bold tracking-wider"
-                htmlFor={`in-cio-do-benef-cio-label-${uid}`}
-              >
+              <Label className="text-overline text-primary" htmlFor={`in-cio-do-benef-cio-label-${uid}`}>
                 Início do Benefício
               </Label>
               <p className="font-display font-bold text-sm text-primary" id={`in-cio-do-benef-cio-label-${uid}`}>
                 {d.dtIniBenef || '-'}
               </p>
-              <p className="text-[10px] text-primary/70 italic">Concessão previdenciária</p>
+              <p className="text-caption text-primary/70 italic">Concessão previdenciária</p>
             </div>
           </CardContent>
         </Card>
@@ -62,7 +56,7 @@ export function S2400CDP({ dados }: { dados: Record<string, unknown> }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`tipo-de-benef-cio-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`tipo-de-benef-cio-label-${uid}`}>
               Tipo de Benefício
             </Label>
             <div className="flex items-center gap-2" id={`tipo-de-benef-cio-label-${uid}`}>
@@ -72,7 +66,7 @@ export function S2400CDP({ dados }: { dados: Record<string, unknown> }) {
           </div>
 
           <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`origem-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`origem-label-${uid}`}>
               Origem
             </Label>
             <p className="text-xs font-semibold uppercase" id={`origem-label-${uid}`}>

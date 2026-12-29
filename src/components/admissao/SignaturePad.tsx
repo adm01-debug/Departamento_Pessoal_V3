@@ -92,7 +92,7 @@ export function SignaturePad({ onSave, onClear }: SignaturePadProps) {
           onTouchEnd={stopDrawing}
         />
         {isEmpty && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none text-muted-foreground/40 text-sm font-medium">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none text-muted-foreground text-sm font-medium">
             Assine aqui
           </div>
         )}

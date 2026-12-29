@@ -42,7 +42,7 @@ export function FolhaAuditTimeline({ competencia, empresaId }: { competencia: st
   return (
     <Card className="border shadow-elevated rounded-2xl overflow-hidden mt-6">
       <CardHeader className="bg-muted/30 pb-3">
-        <CardTitle className="text-sm font-display flex items-center gap-2">
+        <CardTitle className="text-heading font-display flex items-center gap-2">
           <History className="h-4 w-4 text-primary" /> Trilha de Processamento (Competência {competencia})
         </CardTitle>
       </CardHeader>
@@ -80,7 +80,7 @@ export function FolhaAuditTimeline({ competencia, empresaId }: { competencia: st
                         {format(new Date(log.created_at), 'dd/MM HH:mm', { locale: ptBR })}
                       </span>
                     </div>
-                    <p className="text-[11px] font-medium leading-snug">
+                    <p className="text-caption font-medium leading-snug">
                       {log.colaborador?.nome_completo || 'Sistema'}
                     </p>
                     {log.mensagem && (

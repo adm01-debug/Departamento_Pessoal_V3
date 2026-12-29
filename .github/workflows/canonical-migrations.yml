@@ -712,6 +712,7 @@ jobs:
           20261227140000_comissao_cargo_na_data.sql \
           20261227150000_avisos_exame_backup_ip_e_cargos.sql \
           20261227160000_gravacoes_que_falhavam.sql \
+          20261227170000_editar_feriado_volta_a_gravar.sql \
           20261228090000_folha_provisoria_nao_fecha.sql \
           20261228091000_adiantamento_13_ferias_metade_do_salario.sql \
           20261228092000_divisor_da_hora_por_data.sql \
