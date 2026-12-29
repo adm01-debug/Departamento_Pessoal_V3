@@ -277,7 +277,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'lg:grid-cols-5|text-\[10px\] shrink-0|ChevronRight' src/components/folha/FolhaPipeline.tsx` = 0 (hoje 4). Em /folha/calcular, a 1366x768 e a 1920 px, as 5 etapas mostram nome, descrição e selo inteiros, sem texto sobre texto, e cada etapa tem `scrollWidth <= clientWidth`. Em 1024 e 375 px as etapas aparecem em lista, sem corte. O teste citado passa.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E012 — Mostrar colaboradores como número e o valor inteiro nos 7 indicadores da folha
 
@@ -323,7 +323,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c '<AnimatedTabsTrigger' src/pages/ColaboradorDetalhesPage.tsx` sem resultado (hoje 9). Em /colaboradores/:id, a 1366x768 e a 375 px, nos dois temas, cada uma das 9 abas, quando ativa, mostra ícone e texto na mesma linha e legíveis. A barra tem até 48 px de altura (hoje 74). Se não couber, a barra rola por dentro e a página não. O teste citado passa. `npm run verificar:layout` e `npm run verificar:tipografia` passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E014 — Impedir que nome longo expulse Status e Ações da lista de colaboradores
 
@@ -515,7 +515,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -nP '(?<!2)xl:(grid-cols-\[minmax|contain-size|min-h-0|overflow-y-auto|pr-1)' src/pages/PremiacoesPage.tsx src/components/premiacoes/PagamentosTab.tsx src/components/premiacoes/CampanhaLateral.tsx src/components/premiacoes/PagamentosLateral.tsx` retorna 0 linhas (hoje 8, contando o comentário da L782). Em 1366x768 as tabelas de Campanhas e Pagamentos não têm rolagem horizontal e todos os botões da coluna Ações aparecem inteiros, com o menu de reticências na linha de rascunho. Em 1366 a lateral aparece inteira abaixo da tabela, sem sobreposição. Em 1536 e 1920 ela continua ao lado e as tabelas não rolam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 [x] [ ]
 
@@ -583,7 +583,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c 'px-12|rounded-xl px-8' src/pages/EmpresaFormPage.tsx` sem resultado (hoje 2). Em /empresas/novo e /empresas/editar/mock-empresa-1, 375: os 2 botões inteiros, empilhados, com 12px entre eles e "Finalizar Cadastro" em cima. Em 1366x768: lado a lado, alinhados à direita, com o principal à direita.
 - **Impacto:** A · **Esforço:** P · **Risco:** B
 - **Depende de:** —
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E039 — Mostrar todas as 18 abas de Configurações, com nomes por extenso
 
@@ -711,7 +711,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -c "^\s+card: '0 1px" tailwind.config.js` = 1 (hoje sem resultado). Em /dashboard no tema claro, 1366x768 e 1920: um Card padrão tem box-shadow calculado de 0 1px 2px com preto a 6%, e o contorno se destaca do fundo. No Card clicável, passar o mouse aumenta a sombra em tom escuro. No tema escuro o visual segue igual ao de hoje a olho nu. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** A · **Esforço:** P · **Risco:** M
 - **Depende de:** E042
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E048 — Trocar as classes que não geram estilo por tokens que existem
 
@@ -725,7 +725,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** rg -n 'shadow-(glow-sm|glow-lg|glow-lime|float|elegant)\b|duration-normal|p-card-space|p-section|space-y-section|font-heading|animate-(slide-up|bounce-in|float|glow-pulse|pop|wiggle)\b' src -g '!**/**tests**/**' -g '!**/avaliacao/**' = 0 (hoje 40). rg -n 'duration-(fast|slow|normal)\b' src -g '!**/**tests**/**' = 0 (hoje 13). rg -c 'transition-duration-base: 200ms' src/index.css = 1 (hoje nenhuma). Em 1366x768, na aba Banco de Horas, o botão do cabeçalho computa transition-duration de 0,2s. Vitest de BancoHorasCabecalho e PontoAcoesCabecalho passa. npm run verificar:layout e npm run verificar:tipografia passam.
 - **Impacto:** M · **Esforço:** M · **Risco:** B
 - **Depende de:** E042, E044, E047
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E049 — Organizar as camadas de sobreposição em 5 níveis com nome
 
@@ -1500,7 +1500,7 @@ Maior efeito por esforço, já na ordem de execução: nenhuma depende de etapa 
 - **Aceite:** `rg -n 'h-full w-full table-fixed|min-w-\[104px\]|h-\[22px\] w-\[22px\] rounded|w-\[34px\]" />' src/components/banco-horas/ExtratoBancoHoras.tsx` = 0 (hoje 4). `rg -n 'border-primary bg-primary' src/components/banco-horas/CabecalhoBancoHoras.tsx` = 0 (hoje 1). Em 1366x768: linhas de 48px (as 8 somam 384px, hoje 560px), texto da busca inteiro e só 'Lançar horas' em limão. O teste BancoHorasCabecalho passa.
 - **Impacto:** M · **Esforço:** M · **Risco:** M
 - **Depende de:** E042, E044, E069, E075
-- **Status:** [ ]
+- **Status:** [x]
 
 ### E094 — Encurtar o vazio de aprovações e alinhar a tabela de Horas Extras
 
