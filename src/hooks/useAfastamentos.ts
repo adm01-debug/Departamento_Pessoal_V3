@@ -49,6 +49,8 @@ export function useAfastamentos() {
     afastamentos: crud.items,
     configs: configsQuery.data || [],
     isLoading: crud.isLoading || configsQuery.isLoading,
+    isError: crud.isError,
+    refetch: crud.refetch,
     isCriando: crud.isCreating,
     isAtualizando: crud.isUpdating,
     filtros,

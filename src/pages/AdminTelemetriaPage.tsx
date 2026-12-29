@@ -1,10 +1,9 @@
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
-import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { telemetriaService, type LinhaTelemetria } from '@/services/telemetriaService';
-import { Activity, RefreshCw, Download, FileText } from 'lucide-react';
+import { Activity, RefreshCw } from 'lucide-react';
 import { TelemetryCharts } from '@/components/admin/telemetry/TelemetryCharts';
 import { TelemetryStatsCards } from '@/components/admin/telemetry/TelemetryStatsCards';
 import { TelemetryTopOffenders } from '@/components/admin/telemetry/TelemetryTopOffenders';
@@ -73,122 +72,7 @@ export default function AdminTelemetriaPage() {
     staleTime: 10000,
   });
 
-  const getPeriodLabel = () => {
-    if (timeFilter === 'custom' && customDateFrom) {
-      return `${format(customDateFrom, 'dd/MM/yyyy')} a ${customDateTo ? format(customDateTo, 'dd/MM/yyyy') : 'hoje'}`;
-    }
-    const labels: Record<string, string> = {
-      '1h': 'Última hora',
-      '6h': 'Últimas 6h',
-      '24h': 'Últimas 24h',
-      '7d': 'Últimos 7 dias',
-    };
-    return labels[timeFilter] || timeFilter;
-  };
 
-  const handleExportCSV = () => {
-    if (!rows.length) {
-      toast.error('Nenhum dado para exportar');
-      return;
-    }
-    const headers = [
-      'Data/Hora',
-      'Operação',
-      'Tabela/RPC',
-      'Duração (ms)',
-      'Severidade',
-      'Registros',
-      'Limit',
-      'Offset',
-      'Count Mode',
-      'Erro',
-    ];
-    const csvRows = rows.map((r) => [
-      new Date(r.created_at).toLocaleString('pt-BR'),
-      r.operation,
-      r.table_name || r.rpc_name || '-',
-      r.duration_ms,
-      r.severity,
-      r.record_count ?? '-',
-      r.query_limit ?? '-',
-      r.query_offset ?? '-',
-      r.count_mode ?? '-',
-      r.error_message || '',
-    ]);
-    const blob = new Blob(
-      ['\uFEFF' + [headers.join(';'), ...csvRows.map((r) => r.map((c) => csvEscapeCell(c, ';')).join(';'))].join('\n')],
-      { type: 'text/csv;charset=utf-8;' }
-    );
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `telemetria_${format(new Date(), 'yyyy-MM-dd')}_${timeFilter}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-    toast.success(`${rows.length} registros exportados para CSV`);
-  };
-
-  const handleExportPDF = async () => {
-    if (!rows.length) {
-      toast.error('Nenhum dado para exportar');
-      return;
-    }
-    try {
-      const { default: jsPDF } = await import('jspdf');
-      const { default: autoTable } = await import('jspdf-autotable');
-      const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-      doc.setFontSize(16);
-      doc.text('Telemetria de Queries', 14, 15);
-      doc.setFontSize(9);
-      doc.text(
-        `Exportado em ${new Date().toLocaleString('pt-BR')} · Período: ${getPeriodLabel()} · ${rows.length} registros`,
-        14,
-        22
-      );
-      autoTable(doc, {
-        head: [
-          [
-            'Data/Hora',
-            'Operação',
-            'Tabela/RPC',
-            'Duração',
-            'Severidade',
-            'Records',
-            'Limit',
-            'Offset',
-            'Count',
-            'Erro',
-          ],
-        ],
-        body: rows.map((r) => [
-          new Date(r.created_at).toLocaleString('pt-BR'),
-          r.operation,
-          r.rpc_name || r.table_name || '-',
-          r.duration_ms >= 1000 ? `${(r.duration_ms / 1000).toFixed(1)}s` : `${r.duration_ms}ms`,
-          r.severity === 'very_slow'
-            ? 'Muito Lenta'
-            : r.severity === 'slow'
-              ? 'Lenta'
-              : r.severity === 'error'
-                ? 'Erro'
-                : r.severity,
-          r.record_count ?? '-',
-          r.query_limit ?? '-',
-          r.query_offset ?? '-',
-          r.count_mode ?? '-',
-          (r.error_message || '-').substring(0, 40),
-        ]),
-        startY: 28,
-        styles: { fontSize: 7, cellPadding: 1.5 },
-        headStyles: { fillColor: [41, 37, 36], textColor: 255 },
-        alternateRowStyles: { fillColor: [245, 245, 244] },
-      });
-      doc.save(`telemetria_${format(new Date(), 'yyyy-MM-dd')}_${timeFilter}.pdf`);
-      toast.success('PDF exportado com sucesso');
-    } catch {
-      toast.error('Erro ao gerar PDF');
-    }
-  };
 
   // Stats
   const verySlow = rows.filter((r) => r.severity === 'very_slow').length;
@@ -221,15 +105,7 @@ export default function AdminTelemetriaPage() {
               <p className="text-sm text-muted-foreground">Monitoramento de performance do banco externo</p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button variant="outline" size="sm" onClick={handleExportCSV}>
-              <Download className="h-3.5 w-3.5 mr-1.5" />
-              CSV
-            </Button>
-            <Button variant="outline" size="sm" onClick={handleExportPDF}>
-              <FileText className="h-3.5 w-3.5 mr-1.5" />
-              PDF
-            </Button>
+          <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}>
               <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? 'animate-spin' : ''}`} />
               Atualizar

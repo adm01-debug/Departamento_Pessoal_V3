@@ -51,7 +51,6 @@ const UsuariosPage = lazy(() => import('@/pages/UsuariosPage'));
 const PerfilPage = lazy(() => import('@/pages/PerfilPage'));
 const NotificacoesPage = lazy(() => import('@/pages/NotificacoesPage'));
 const IntegracoesPage = lazy(() => import('@/pages/IntegracoesPage'));
-const BackupPage = lazy(() => import('@/pages/BackupPage'));
 const OrganogramaPage = lazy(() => import('@/pages/OrganogramaPage'));
 const PortalPage = lazy(() => import('@/pages/PortalPage'));
 const AvaliacaoPage = lazy(() => import('@/pages/AvaliacaoPage'));
@@ -514,14 +513,6 @@ export default function App() {
             <PermissionRoute permission="colaboradores.create" exigirMfa={false}>
               <LazyPage Component={ImportacaoPage} />
             </PermissionRoute>
-          }
-        />
-        <Route
-          path="backup"
-          element={
-            <AdminRoute>
-              <LazyPage Component={BackupPage} />
-            </AdminRoute>
           }
         />
         <Route path="notificacoes" element={<LazyPage Component={NotificacoesPage} />} />

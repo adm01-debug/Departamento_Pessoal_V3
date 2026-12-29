@@ -24,7 +24,6 @@ vi.mock('@/services/edgeFunctionsService', () => ({
     backupServidor: vi.fn().mockResolvedValue({
       counts: { colaboradores: 100 },
       path: 'emp/backup.json',
-      signed_url: null,
       sha256: 'a'.repeat(64),
       integrity_verified: true,
     }),
