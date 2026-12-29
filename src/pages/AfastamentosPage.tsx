@@ -1,15 +1,8 @@
 import { useState, useMemo } from 'react';
-<<<<<<< HEAD
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import type { TipoAfastamento, StatusAfastamento, AfastamentoCrudItem } from '@/types/afastamentos';
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-import type { TipoAfastamento, StatusAfastamento, AfastamentoCrudItem } from '@/types/afastamentos';
-=======
 import type { TipoAfastamento, AfastamentoCrudItem } from '@/types/afastamentos';
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
 import { useAfastamentos, useProrrogacoesAfastamento } from '@/hooks/useAfastamentos';
 import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
-import { useEmpresas } from '@/hooks/useEmpresas';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
@@ -55,15 +48,7 @@ import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 import { dataLocal } from '@/utils/dateLocal';
 
 export default function AfastamentosPage() {
-<<<<<<< HEAD
   const { afastamentos, isLoading, isError, refetch, filtros, setFiltros } = useAfastamentos();
-  const { empresaAtual } = useEmpresas();
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-  const { afastamentos, isLoading, filtros, setFiltros } = useAfastamentos();
-  const { empresaAtual } = useEmpresas();
-=======
-  const { afastamentos, isLoading, filtros, setFiltros } = useAfastamentos();
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
   const { prorrogacoes, isLoading: loadProrr } = useProrrogacoesAfastamento(undefined);
 
   const [activeTab, setActiveTab] = useAbaNaUrl('afastamentos', ['afastamentos', 'prorrogacoes']);
@@ -239,140 +224,6 @@ export default function AfastamentosPage() {
                 </ScrollArea>
               </DropdownMenuContent>
             </DropdownMenu>
-<<<<<<< HEAD
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label="Baixar"
-                  className="shadow-xs"
-                  title="Exportar afastamentos"
-                >
-                  <Download className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Exportar Relatório</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={async () => {
-                    if (!empresaAtual?.id) {
-                      toast.error('Selecione uma empresa para exportar o relatório');
-                      return;
-                    }
-                    void registrarAcessoPII('afastamentos', 'export', {
-                      empresaId: empresaAtual?.id,
-                    });
-                    await afastamentoService.exportarRelatorio(empresaAtual!.id, {
-                      empresa_id: empresaAtual!.id,
-                      status: filtros.status as StatusAfastamento | undefined,
-                      tipo: selectedTipo ?? undefined,
-                    });
-                    toast.success('Relatório exportado com sucesso em CSV');
-                  }}
-                >
-                  <Download className="h-4 w-4 mr-2" /> CSV (Planilha)
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={async () => {
-                    const dataToExport = filteredAfastamentos.map((af) => ({
-                      colaborador: af.colaborador?.nome_completo || '-',
-                      tipo: rotuloTipoAfastamento(af.tipo),
-                      cid: af.cid || '-',
-                      inicio: format(dataLocal(af.data_inicio), 'dd/MM/yyyy'),
-                      fim: format(dataLocal(af.data_fim_prevista), 'dd/MM/yyyy'),
-                      dias: af.dias_total ?? 0,
-                      status: af.status ?? '-',
-                      diasInss: af.dias_inss || 0,
-                      pericia: af.data_pericia ? format(dataLocal(af.data_pericia), 'dd/MM/yyyy') : '-',
-                    }));
-
-                    void registrarAcessoPII('afastamentos', 'export', {
-                      empresaId: empresaAtual?.id,
-                      registroCount: dataToExport.length,
-                    });
-                    try {
-                      await gerarAfastamentosPDF('Relatório de Afastamentos e Auditoria Detalhada', dataToExport, {
-                        cid: filtros.cid,
-                        status: filtros.status,
-                        tipo: selectedTipo ?? undefined,
-                      });
-                      toast.success('Exportação PDF concluída com excelência');
-                    } catch (e) {
-                      toast.error('Erro ao gerar PDF avançado');
-                    }
-                  }}
-                >
-                  <FileText className="h-4 w-4 mr-2" /> PDF (auditoria detalhada)
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon" aria-label="Baixar" className="shadow-xs" title="Exportar Dados">
-                  <Download className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Exportar Relatório</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={async () => {
-                    if (!empresaAtual?.id) {
-                      toast.error('Selecione uma empresa para exportar o relatório');
-                      return;
-                    }
-                    void registrarAcessoPII('afastamentos', 'export', {
-                      empresaId: empresaAtual?.id,
-                    });
-                    await afastamentoService.exportarRelatorio(empresaAtual!.id, {
-                      empresa_id: empresaAtual!.id,
-                      status: filtros.status as StatusAfastamento | undefined,
-                      tipo: selectedTipo ?? undefined,
-                    });
-                    toast.success('Relatório exportado com sucesso em CSV');
-                  }}
-                >
-                  <Download className="h-4 w-4 mr-2" /> CSV (Planilha)
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={async () => {
-                    const dataToExport = filteredAfastamentos.map((af) => ({
-                      colaborador: af.colaborador?.nome_completo || '-',
-                      tipo: rotuloTipoAfastamento(af.tipo),
-                      cid: af.cid || '-',
-                      inicio: format(dataLocal(af.data_inicio), 'dd/MM/yyyy'),
-                      fim: format(dataLocal(af.data_fim_prevista), 'dd/MM/yyyy'),
-                      dias: af.dias_total ?? 0,
-                      status: af.status ?? '-',
-                      diasInss: af.dias_inss || 0,
-                      pericia: af.data_pericia ? format(dataLocal(af.data_pericia), 'dd/MM/yyyy') : '-',
-                    }));
-
-                    void registrarAcessoPII('afastamentos', 'export', {
-                      empresaId: empresaAtual?.id,
-                      registroCount: dataToExport.length,
-                    });
-                    try {
-                      await gerarAfastamentosPDF('Relatório de Afastamentos e Auditoria Detalhada', dataToExport, {
-                        cid: filtros.cid,
-                        status: filtros.status,
-                        tipo: selectedTipo ?? undefined,
-                      });
-                      toast.success('Exportação PDF concluída com excelência');
-                    } catch (e) {
-                      toast.error('Erro ao gerar PDF avançado');
-                    }
-                  }}
-                >
-                  <FileText className="h-4 w-4 mr-2" /> PDF (Auditoria Detalhada 10/10)
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
           </div>
         </div>
 

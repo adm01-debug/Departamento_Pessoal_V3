@@ -17,15 +17,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { loggerService } from '@/services/loggerService';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-<<<<<<< HEAD
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
-import { csvEscapeCell } from '@/utils/csv';
 import { PageLayout } from '@/components/layout';
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
-import { csvEscapeCell } from '@/utils/csv';
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
 
 type EventoContrato = {
   id: string;

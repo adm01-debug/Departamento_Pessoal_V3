@@ -132,19 +132,7 @@ export function SSTIncidentesTab() {
 
       <Card className="rounded-2xl overflow-hidden">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
-<<<<<<< HEAD
           <CardTitle className="text-heading font-display">Histórico de Ocorrências</CardTitle>
-          <Button size="sm" variant="ghost" className="text-xs h-8" onClick={exportarOcorrencias}>
-            Exportar CSV
-          </Button>
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-          <CardTitle className="text-sm font-display">Histórico de Ocorrências</CardTitle>
-          <Button size="sm" variant="ghost" className="text-xs h-8" onClick={exportarOcorrencias}>
-            Exportar CSV
-          </Button>
-=======
-          <CardTitle className="text-sm font-display">Histórico de Ocorrências</CardTitle>
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
         </CardHeader>
         <Table>
           <TableHeader>

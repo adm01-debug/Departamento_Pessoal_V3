@@ -2,31 +2,13 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/AppSidebar.tsx e os imports de cada tela)",
   "resumo": {
-<<<<<<< HEAD
-    "urls": 126,
-    "telas": 119,
-    "itens_de_menu": 99,
-    "urls_admin": 25,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-    "urls": 125,
-    "telas": 118,
+    "urls": 123,
+    "telas": 116,
     "itens_de_menu": 98,
-    "urls_admin": 25,
-=======
-    "urls": 124,
-    "telas": 117,
-    "itens_de_menu": 97,
     "urls_admin": 24,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
     "urls_publicas": 10,
-<<<<<<< HEAD
-    "hooks_distintos": 214,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-    "hooks_distintos": 211,
-=======
-    "hooks_distintos": 208,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-    "problemas": 0
+    "hooks_distintos": 210,
+    "problemas": 2
   },
   "urls": [
     {
@@ -321,15 +303,6 @@
       "caminho": "/beneficios/novo",
       "componente": "BeneficioFormPage",
       "arquivo": "src/pages/BeneficioFormPage.tsx",
-      "layout": false,
-      "protegida": true,
-      "admin": false,
-      "redireciona": null
-    },
-    {
-      "caminho": "/calculadora-rescisao",
-      "componente": "CalculadoraRescisaoPage",
-      "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
       "layout": false,
       "protegida": true,
       "admin": false,
@@ -744,15 +717,6 @@
       "caminho": "/horas-extras",
       "componente": "HorasExtrasPage",
       "arquivo": "src/pages/HorasExtrasPage.tsx",
-      "layout": false,
-      "protegida": true,
-      "admin": false,
-      "redireciona": null
-    },
-    {
-      "caminho": "/importacao",
-      "componente": "ImportacaoPage",
-      "arquivo": "src/pages/ImportacaoPage.tsx",
       "layout": false,
       "protegida": true,
       "admin": false,
@@ -1844,8 +1808,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -1946,8 +1908,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2298,8 +2258,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2402,8 +2360,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2748,8 +2704,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2862,8 +2816,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -2910,13 +2862,7 @@
           "rotulo": "Regimento Interno"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 31,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 11,
-=======
-      "arquivos_lidos": 8,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2977,8 +2923,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -3026,8 +2970,7 @@
           "rotulo": "Segurança (Alertas)"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3066,13 +3009,6 @@
           "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 7,
-      "hooks": [],
-=======
-      "arquivos_lidos": 6,
-      "hooks": [],
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "buckets": [],
       "edges": [
         "OCR",
@@ -3091,8 +3027,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -3195,8 +3129,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -3240,8 +3172,7 @@
           "rotulo": "Telemetria"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3298,8 +3229,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -3328,23 +3257,6 @@
         "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 9,
-      "hooks": [],
-      "buckets": [],
-      "edges": [],
-      "rpcs": [
-        "dp_telemetria_listar",
-        "dp_telemetria_purgar"
-=======
-      "arquivos_lidos": 8,
-      "hooks": [],
-      "buckets": [],
-      "edges": [],
-      "rpcs": [
-        "dp_telemetria_listar",
-        "dp_telemetria_purgar"
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       ],
       "imports_quebrados": []
     },
@@ -3360,13 +3272,7 @@
           "rotulo": "Admissões"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 204,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 201,
-=======
-      "arquivos_lidos": 197,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 200,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -3728,13 +3634,7 @@
           "rotulo": "Afastamentos"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 56,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 53,
-=======
-      "arquivos_lidos": 51,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 54,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -4388,13 +4288,7 @@
           "rotulo": "Auditoria"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 35,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 33,
-=======
-      "arquivos_lidos": 28,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4417,22 +4311,10 @@
           "arquivo": "src/hooks/useMountEffects.ts"
         },
         {
-<<<<<<< HEAD
           "nome": "usePermissions",
           "arquivo": "src/hooks/usePermissions.ts"
         },
         {
-          "nome": "usePiiMask",
-          "arquivo": "src/hooks/usePiiMask.ts"
-        },
-        {
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-          "nome": "usePiiMask",
-          "arquivo": "src/hooks/usePiiMask.ts"
-        },
-        {
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
           "nome": "usePWA",
           "arquivo": "src/hooks/usePWA.ts"
         },
@@ -4527,13 +4409,7 @@
           "rotulo": "Avaliação & Performance"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 241,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 239,
-=======
-      "arquivos_lidos": 232,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 234,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4823,212 +4699,6 @@
       "imports_quebrados": []
     },
     {
-<<<<<<< HEAD
-      "arquivo": "src/pages/BackupPage.tsx",
-      "componente": "BackupPage",
-      "urls": [
-        "/backup"
-      ],
-      "menu": [
-        {
-          "grupo": "Administração",
-          "rotulo": "Backup e Exportação"
-        }
-      ],
-      "arquivos_lidos": 31,
-      "hooks": [
-        {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useEmpresa",
-          "arquivo": "src/contexts/EmpresaContext.tsx"
-        },
-        {
-          "nome": "useEmpresas",
-          "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
-      "rpcs": [
-        "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
-        "get_my_user_empresas",
-        "get_security_alerts_summary",
-        "log_frontend_error",
-        "record_pii_access",
-        "set_own_default_empresa"
-      ],
-      "tabelas": [
-        "empresas",
-        "permissions",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
-      ],
-      "imports_quebrados": []
-    },
-    {
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivo": "src/pages/BackupPage.tsx",
-      "componente": "BackupPage",
-      "urls": [
-        "/backup"
-      ],
-      "menu": [
-        {
-          "grupo": "Administração",
-          "rotulo": "Backup e Exportação"
-        }
-      ],
-      "arquivos_lidos": 29,
-      "hooks": [
-        {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useEmpresa",
-          "arquivo": "src/contexts/EmpresaContext.tsx"
-        },
-        {
-          "nome": "useEmpresas",
-          "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
-      "rpcs": [
-        "admin_associar_usuario_empresa",
-        "get_my_user_empresas",
-        "get_security_alerts_summary",
-        "log_frontend_error",
-        "record_pii_access",
-        "set_own_default_empresa"
-      ],
-      "tabelas": [
-        "empresas",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
-      ],
-      "imports_quebrados": []
-    },
-    {
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "arquivo": "src/pages/BancoHorasPage.tsx",
       "componente": "BancoHorasPage",
       "urls": [
@@ -5040,13 +4710,7 @@
           "rotulo": "Banco de Horas"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 199,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 197,
-=======
-      "arquivos_lidos": 190,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 192,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5464,13 +5128,7 @@
           "rotulo": "Benefícios"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 117,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 114,
-=======
-      "arquivos_lidos": 113,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 116,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -5731,117 +5389,6 @@
       "imports_quebrados": []
     },
     {
-      "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
-      "componente": "CalculadoraRescisaoPage",
-      "urls": [
-        "/calculadora-rescisao"
-      ],
-      "menu": [
-        {
-          "grupo": "Administração",
-          "rotulo": "Rescisão"
-        }
-      ],
-      "arquivos_lidos": 43,
-      "hooks": [
-        {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useDataAccessLog",
-          "arquivo": "src/hooks/useDataAccessLog.ts"
-        },
-        {
-          "nome": "useEmpresas",
-          "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
-      "rpcs": [
-        "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
-        "get_audit_trail",
-        "get_my_user_empresas",
-        "get_security_alerts_summary",
-        "listar_auditoria",
-        "log_frontend_error",
-        "record_pii_access",
-        "registrar_auditoria",
-        "set_own_default_empresa"
-      ],
-      "tabelas": [
-        "colaboradores",
-        "desligamentos",
-        "empresas",
-        "historico_rescisoes",
-        "notificacoes",
-        "permissions",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
-      ],
-      "imports_quebrados": []
-    },
-    {
       "arquivo": "src/pages/CanalContabilidadePage.tsx",
       "componente": "CanalContabilidadePage",
       "urls": [
@@ -5853,13 +5400,7 @@
           "rotulo": "Canal Contabilidade"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 178,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 175,
-=======
-      "arquivos_lidos": 171,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -6164,13 +5705,7 @@
           "rotulo": "Canal de Ética"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 175,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 173,
-=======
-      "arquivos_lidos": 169,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6512,13 +6047,7 @@
           "rotulo": "Centros de Custo"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 175,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 173,
-=======
-      "arquivos_lidos": 169,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6833,13 +6362,7 @@
         "/colaboradores/:id"
       ],
       "menu": [],
-<<<<<<< HEAD
-      "arquivos_lidos": 232,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 229,
-=======
-      "arquivos_lidos": 225,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 228,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -7496,13 +7019,7 @@
         "/colaboradores/novo"
       ],
       "menu": [],
-<<<<<<< HEAD
-      "arquivos_lidos": 185,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 182,
-=======
-      "arquivos_lidos": 178,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -7881,8 +7398,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -7937,13 +7452,7 @@
           "rotulo": "Comunicação Interna"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 176,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 173,
-=======
-      "arquivos_lidos": 169,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -8244,13 +7753,7 @@
           "rotulo": "Configurações"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 197,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 194,
-=======
-      "arquivos_lidos": 188,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 191,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -8588,13 +8091,7 @@
           "rotulo": "Contabilidade"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 106,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 103,
-=======
-      "arquivos_lidos": 102,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 105,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -8876,13 +8373,7 @@
           "rotulo": "Contratos Gerados"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 31,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 11,
-=======
-      "arquivos_lidos": 9,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8945,8 +8436,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-contrato-pdf",
@@ -9071,8 +8560,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-contrato-pdf",
@@ -9126,13 +8613,7 @@
           "rotulo": "Controle de Acesso"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 175,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 173,
-=======
-      "arquivos_lidos": 169,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9429,13 +8910,7 @@
           "rotulo": "Convênios"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 179,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 176,
-=======
-      "arquivos_lidos": 172,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -9921,13 +9396,7 @@
           "rotulo": "Dashboard"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 77,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "arquivos_lidos": 76,
-=======
-      "arquivos_lidos": 75,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -10165,13 +9634,7 @@
           "rotulo": "Descontos & Consignados"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 185,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 182,
-=======
-      "arquivos_lidos": 178,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -10493,13 +9956,7 @@
           "rotulo": "Desligamentos"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 69,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 65,
-=======
-      "arquivos_lidos": 60,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 64,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -10628,13 +10085,7 @@
           "rotulo": "Despesas"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 177,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 175,
-=======
-      "arquivos_lidos": 171,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 173,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10931,13 +10382,7 @@
           "rotulo": "Documentos"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 108,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 106,
-=======
-      "arquivos_lidos": 105,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 107,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11168,13 +10613,7 @@
         "/empresas/novo"
       ],
       "menu": [],
-<<<<<<< HEAD
-      "arquivos_lidos": 119,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 116,
-=======
-      "arquivos_lidos": 115,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 118,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -11453,13 +10892,7 @@
           "rotulo": "EPIs"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 181,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 178,
-=======
-      "arquivos_lidos": 174,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -11764,13 +11197,7 @@
           "rotulo": "Escalas"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 175,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 173,
-=======
-      "arquivos_lidos": 169,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12198,13 +11625,7 @@
           "rotulo": "Exames"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 180,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 178,
-=======
-      "arquivos_lidos": 174,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12506,13 +11927,7 @@
           "rotulo": "Faltas"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 176,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 173,
-=======
-      "arquivos_lidos": 169,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -12917,13 +12332,7 @@
           "rotulo": "Férias"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 148,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 145,
-=======
-      "arquivos_lidos": 143,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 146,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -13309,8 +12718,6 @@
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
@@ -13362,13 +12769,7 @@
           "rotulo": "Bancário (CNAB/Pix)"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 103,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 101,
-=======
-      "arquivos_lidos": 100,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 102,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13593,13 +12994,7 @@
           "rotulo": "Compliance Folha"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 32,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 31,
-=======
-      "arquivos_lidos": 28,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13698,13 +13093,7 @@
         "/folha/calcular"
       ],
       "menu": [],
-<<<<<<< HEAD
-      "arquivos_lidos": 224,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 222,
-=======
-      "arquivos_lidos": 215,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 217,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13751,22 +13140,10 @@
           "arquivo": "src/hooks/useMountEffects.ts"
         },
         {
-<<<<<<< HEAD
           "nome": "usePermissions",
           "arquivo": "src/hooks/usePermissions.ts"
         },
         {
-          "nome": "usePiiMask",
-          "arquivo": "src/hooks/usePiiMask.ts"
-        },
-        {
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-          "nome": "usePiiMask",
-          "arquivo": "src/hooks/usePiiMask.ts"
-        },
-        {
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
           "nome": "usePWA",
           "arquivo": "src/hooks/usePWA.ts"
         },
@@ -14049,13 +13426,7 @@
           "rotulo": "Folha de Pagamento"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 78,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "arquivos_lidos": 75,
-=======
-      "arquivos_lidos": 72,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "hooks": [
         {
           "nome": "useAuth",
@@ -14094,22 +13465,10 @@
           "arquivo": "src/hooks/useMountEffects.ts"
         },
         {
-<<<<<<< HEAD
-          "nome": "usePDFExport",
-          "arquivo": "src/hooks/usePDFExport.ts"
-        },
-        {
           "nome": "usePermissions",
           "arquivo": "src/hooks/usePermissions.ts"
         },
         {
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-          "nome": "usePDFExport",
-          "arquivo": "src/hooks/usePDFExport.ts"
-        },
-        {
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
           "nome": "usePWA",
           "arquivo": "src/hooks/usePWA.ts"
         },
@@ -14439,13 +13798,7 @@
           "rotulo": "Holerites"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 181,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 179,
-=======
-      "arquivos_lidos": 175,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14857,119 +14210,6 @@
       "imports_quebrados": []
     },
     {
-      "arquivo": "src/pages/ImportacaoPage.tsx",
-      "componente": "ImportacaoPage",
-      "urls": [
-        "/importacao"
-      ],
-      "menu": [
-        {
-          "grupo": "Administração",
-          "rotulo": "Importação"
-        }
-      ],
-      "arquivos_lidos": 39,
-      "hooks": [
-        {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useEmpresa",
-          "arquivo": "src/contexts/index.ts"
-        },
-        {
-          "nome": "useEmpresas",
-          "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useImportacaoColaboradores",
-          "arquivo": "src/hooks/useImportacaoColaboradores.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePiiMask",
-          "arquivo": "src/hooks/usePiiMask.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
-      "rpcs": [
-        "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
-        "get_my_user_empresas",
-        "get_security_alerts_summary",
-        "log_frontend_error",
-        "rpc_colaboradores_rh",
-        "set_own_default_empresa"
-      ],
-      "tabelas": [
-        "colaboradores",
-        "empresas",
-        "permissions",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
-      ],
-      "imports_quebrados": []
-    },
-    {
       "arquivo": "src/pages/IndicadoresPessoalPage.tsx",
       "componente": "IndicadoresPessoalPage",
       "urls": [
@@ -15366,13 +14606,7 @@
           "rotulo": "LGPD"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 183,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 180,
-=======
-      "arquivos_lidos": 175,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 178,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -15757,13 +14991,7 @@
           "rotulo": "Lotações"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 175,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 173,
-=======
-      "arquivos_lidos": 169,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16061,13 +15289,7 @@
           "rotulo": "Reincidência (Analytics)"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 33,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "arquivos_lidos": 31,
-=======
-      "arquivos_lidos": 29,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "hooks": [
         {
           "nome": "useAuth",
@@ -16173,13 +15395,7 @@
           "rotulo": "Medidas Disciplinares"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 194,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "arquivos_lidos": 190,
-=======
-      "arquivos_lidos": 186,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -16506,13 +15722,7 @@
           "rotulo": "Movimentações"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 176,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 173,
-=======
-      "arquivos_lidos": 169,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -16981,13 +16191,7 @@
           "rotulo": "Obrigações Fiscais"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 187,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 184,
-=======
-      "arquivos_lidos": 180,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 183,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -17534,13 +16738,7 @@
           "rotulo": "Passivo Trabalhista"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 30,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 36,
-=======
-      "arquivos_lidos": 33,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17617,14 +16815,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-<<<<<<< HEAD
-        "record_pii_access",
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-        "record_pii_access",
-        "registrar_auditoria",
-=======
-        "registrar_auditoria",
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -17650,13 +16840,7 @@
           "rotulo": "Pensões"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 178,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 175,
-=======
-      "arquivos_lidos": 171,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18061,13 +17245,7 @@
           "rotulo": "Pesquisas de Clima"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 185,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 183,
-=======
-      "arquivos_lidos": 179,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18368,13 +17546,7 @@
           "rotulo": "Cargos & Salários (PCS)"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 38,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 35,
-=======
-      "arquivos_lidos": 34,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -18511,13 +17683,7 @@
           "rotulo": "Planos de Saúde"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 187,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "arquivos_lidos": 183,
-=======
-      "arquivos_lidos": 179,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -18901,13 +18067,7 @@
           "rotulo": "Ponto"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 247,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 243,
-=======
-      "arquivos_lidos": 238,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 242,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -19267,13 +18427,7 @@
           "rotulo": "Meu Portal"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 117,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 114,
-=======
-      "arquivos_lidos": 113,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 116,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -19519,13 +18673,7 @@
           "rotulo": "Premiações"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 208,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 205,
-=======
-      "arquivos_lidos": 199,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 202,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -19839,13 +18987,7 @@
           "rotulo": "Promo Brindes"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 175,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 173,
-=======
-      "arquivos_lidos": 169,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20147,13 +19289,7 @@
           "rotulo": "Provisões"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 106,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "arquivos_lidos": 103,
-=======
-      "arquivos_lidos": 100,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "hooks": [
         {
           "nome": "useAuth",
@@ -20379,13 +19515,7 @@
           "rotulo": "Recrutamento"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 219,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 216,
-=======
-      "arquivos_lidos": 211,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 214,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -20723,13 +19853,7 @@
           "rotulo": "Relatórios"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 42,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 39,
-=======
-      "arquivos_lidos": 33,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -20756,22 +19880,10 @@
           "arquivo": "src/hooks/useMountEffects.ts"
         },
         {
-<<<<<<< HEAD
-          "nome": "usePDFExport",
-          "arquivo": "src/hooks/usePDFExport.ts"
-        },
-        {
           "nome": "usePermissions",
           "arquivo": "src/hooks/usePermissions.ts"
         },
         {
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-          "nome": "usePDFExport",
-          "arquivo": "src/hooks/usePDFExport.ts"
-        },
-        {
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
           "nome": "usePiiMask",
           "arquivo": "src/hooks/usePiiMask.ts"
         },
@@ -20822,13 +19934,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
-<<<<<<< HEAD
         "comissao_pode_ver",
-        "get_audit_trail",
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-        "get_audit_trail",
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -20842,17 +19948,7 @@
         "ferias",
         "folha_itens",
         "folhas_pagamento",
-<<<<<<< HEAD
-        "log_envio_relatorios",
-        "notificacoes",
         "permissions",
-        "relatorios_agendados",
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-        "log_envio_relatorios",
-        "notificacoes",
-        "relatorios_agendados",
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -20870,13 +19966,7 @@
           "rotulo": "Rubricas"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 175,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 173,
-=======
-      "arquivos_lidos": 169,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21286,13 +20376,7 @@
           "rotulo": "Seguros de Vida"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 187,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "arquivos_lidos": 183,
-=======
-      "arquivos_lidos": 179,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -21630,13 +20714,7 @@
           "rotulo": "Sindicatos"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 175,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 173,
-=======
-      "arquivos_lidos": 169,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21938,13 +21016,7 @@
           "rotulo": "SST"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 54,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "arquivos_lidos": 51,
-=======
-      "arquivos_lidos": 48,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -22083,13 +21155,7 @@
           "rotulo": "Times"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 175,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 173,
-=======
-      "arquivos_lidos": 169,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -22386,13 +21452,7 @@
           "rotulo": "Treinamentos"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 235,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "arquivos_lidos": 231,
-=======
-      "arquivos_lidos": 227,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -22703,13 +21763,7 @@
           "rotulo": "Turnos & Escalas"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 194,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 193,
-=======
-      "arquivos_lidos": 189,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 190,
       "hooks": [
         {
           "nome": "useAuth",
@@ -23126,13 +22180,7 @@
           "rotulo": "Vales"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 176,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 173,
-=======
-      "arquivos_lidos": 169,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -23573,13 +22621,7 @@
           "rotulo": "Workflows"
         }
       ],
-<<<<<<< HEAD
-      "arquivos_lidos": 180,
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-      "arquivos_lidos": 177,
-=======
-      "arquivos_lidos": 173,
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -24063,7 +23105,6 @@
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CargosPage.tsx",
@@ -24104,7 +23145,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -24175,7 +23215,6 @@
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -24211,7 +23250,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -24511,7 +23549,6 @@
     "useDataAccessLog": {
       "arquivo": "src/hooks/useDataAccessLog.ts",
       "telas": [
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/DesligamentosPage.tsx",
         "src/pages/FeriasPage.tsx",
@@ -24643,7 +23680,6 @@
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
         "src/pages/HoleritesPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LotacoesPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",
@@ -24705,7 +23741,6 @@
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CargosPage.tsx",
@@ -24745,7 +23780,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -25036,7 +24070,6 @@
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -25072,7 +24105,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -25147,12 +24179,6 @@
       "telas": [
         "src/pages/ConveniosPage.tsx",
         "src/pages/FolhaPagamentoPage.tsx"
-      ]
-    },
-    "useImportacaoColaboradores": {
-      "arquivo": "src/hooks/useImportacaoColaboradores.ts",
-      "telas": [
-        "src/pages/ImportacaoPage.tsx"
       ]
     },
     "useIncidentesColaborador": {
@@ -25364,7 +24390,6 @@
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -25400,7 +24425,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -25480,7 +24504,6 @@
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -25516,7 +24539,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -25649,11 +24671,9 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -25689,7 +24709,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -25741,7 +24760,6 @@
         "src/pages/FolhaCompliancePage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
         "src/pages/HoleritesPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/PensoesPage.tsx",
         "src/pages/PlanosSaudePage.tsx",
         "src/pages/RecrutamentoPage.tsx",
@@ -26042,7 +25060,6 @@
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -26079,7 +25096,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -26205,11 +25221,9 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
-        "src/pages/CalculadoraRescisaoPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
         "src/pages/CentrosCustoPage.tsx",
@@ -26245,7 +25259,6 @@
         "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/ImportacaoPage.tsx",
         "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
@@ -26315,5 +25328,16 @@
       "/seguranca"
     ]
   },
-  "problemas": []
+  "problemas": [
+    {
+      "tipo": "menu_sem_rota",
+      "id": "/calculadora-rescisao",
+      "detalhe": "item \"Rescisão\" (Administração) nao casa com nenhuma <Route>: cai no NotFound"
+    },
+    {
+      "tipo": "menu_sem_rota",
+      "id": "/importacao",
+      "detalhe": "item \"Importação\" (Administração) nao casa com nenhuma <Route>: cai no NotFound"
+    }
+  ]
 }

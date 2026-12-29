@@ -251,32 +251,6 @@ export default function ProvisoesPage() {
                 />
               </div>
               <div className="flex items-center gap-2">
-<<<<<<< HEAD
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-9 gap-1.5 rounded-xl"
-                  onClick={() => handleExport('csv')}
-                >
-                  <FileSpreadsheet className="h-4 w-4" /> CSV
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-9 gap-1.5 rounded-xl"
-                  onClick={() => handleExport('pdf')}
-                >
-                  <FileText className="h-4 w-4" /> PDF
-                </Button>
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-                <Button variant="outline" size="sm" className="gap-1.5 rounded-xl" onClick={() => handleExport('csv')}>
-                  <FileSpreadsheet className="h-4 w-4" /> CSV
-                </Button>
-                <Button variant="outline" size="sm" className="gap-1.5 rounded-xl" onClick={() => handleExport('pdf')}>
-                  <FileText className="h-4 w-4" /> PDF
-                </Button>
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
                 <TooltipProvider>
                   <TooltipUI>
                     <TooltipTrigger asChild>

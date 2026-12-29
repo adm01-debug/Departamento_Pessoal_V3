@@ -242,42 +242,8 @@ export function GestaoRegistrosPonto() {
                   >
                     <ShieldCheck className="h-3 w-3" /> Fechar Período
                   </Button>
-<<<<<<< HEAD
-                  <Button
-                    variant="ghost"
-                    size="sm"
                     className="h-full px-2 text-caption gap-1 border-r rounded-none hover:bg-info/10"
-                    onClick={() => exportData('csv')}
-                  >
-                    <Download className="h-3 w-3" /> CSV
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
                     className="h-full px-2 text-caption gap-1 rounded-none hover:bg-destructive/10"
-                    onClick={() => exportData('pdf')}
-                  >
-                    <FileText className="h-3 w-3" /> PDF
-                  </Button>
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-full px-2 text-[10px] gap-1 border-r rounded-none hover:bg-info/10"
-                    onClick={() => exportData('csv')}
-                  >
-                    <Download className="h-3 w-3" /> CSV
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-full px-2 text-[10px] gap-1 rounded-none hover:bg-destructive/10"
-                    onClick={() => exportData('pdf')}
-                  >
-                    <FileText className="h-3 w-3" /> PDF
-                  </Button>
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
                 </div>
               </div>
             </div>

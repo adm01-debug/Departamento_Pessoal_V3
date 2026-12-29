@@ -449,30 +449,7 @@ export default function DocumentosPage() {
                         >
                           <History className="h-4 w-4" />
                         </Button>
-<<<<<<< HEAD
-                        <Button
-                          aria-label={`Baixar ${doc.nome || doc.nome_arquivo || 'documento'}`}
-                          variant="ghost"
                           size="icon-sm"
-                          className="rounded-xl hover:bg-success/10"
-                          onClick={() => handleDownload(doc)}
-                          title="Download"
-                        >
-                          <Download className="h-4 w-4" />
-                        </Button>
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-                        <Button
-                          aria-label={`Baixar ${doc.nome || doc.nome_arquivo || 'documento'}`}
-                          variant="ghost"
-                          size="icon"
-                          className="rounded-xl hover:bg-success/10"
-                          onClick={() => handleDownload(doc)}
-                          title="Download"
-                        >
-                          <Download className="h-4 w-4" />
-                        </Button>
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
                         <ConfirmDialog
                           trigger={
                             <Button

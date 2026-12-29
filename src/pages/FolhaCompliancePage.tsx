@@ -18,25 +18,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-<<<<<<< HEAD
-import { Download, ShieldCheck, Loader2, FileSearch } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-import { Download, ShieldCheck, Loader2, FileSearch } from 'lucide-react';
-=======
-import { ShieldCheck, Loader2, FileSearch } from 'lucide-react';
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
 import { cn } from '@/lib/utils';
 import { MetricasFolhaDashboard } from '@/components/folha/MetricasFolhaDashboard';
-<<<<<<< HEAD
-import { todayLocalISO } from '@/utils/dateLocal';
-import { csvEscapeCell } from '@/utils/csv';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-import { todayLocalISO } from '@/utils/dateLocal';
-import { csvEscapeCell } from '@/utils/csv';
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
 
 type ComplianceRow = {
   audit_id: string | null;

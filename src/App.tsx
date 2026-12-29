@@ -499,46 +499,14 @@ export default function App() {
 
         {/* Utilitários */}
         <Route path="assistente-ia" element={<LazyPage Component={AssistenteIAPage} />} />
-<<<<<<< HEAD
-        <Route
           path="calculadora-rescisao"
-          element={
             <PermissionRoute permission="desligamentos.read" exigirMfa={false}>
               <LazyPage Component={CalculadoraRescisaoPage} />
             </PermissionRoute>
-          }
-        />
-        <Route
           path="importacao"
-          element={
             <PermissionRoute permission="colaboradores.create" exigirMfa={false}>
               <LazyPage Component={ImportacaoPage} />
             </PermissionRoute>
-          }
-        />
-        <Route
-          path="backup"
-          element={
-            <AdminRoute>
-              <LazyPage Component={BackupPage} />
-            </AdminRoute>
-          }
-        />
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-        <Route path="calculadora-rescisao" element={<LazyPage Component={CalculadoraRescisaoPage} />} />
-        <Route path="importacao" element={<LazyPage Component={ImportacaoPage} />} />
-        <Route
-          path="backup"
-          element={
-            <AdminRoute>
-              <LazyPage Component={BackupPage} />
-            </AdminRoute>
-          }
-        />
-=======
-        <Route path="calculadora-rescisao" element={<LazyPage Component={CalculadoraRescisaoPage} />} />
-        <Route path="importacao" element={<LazyPage Component={ImportacaoPage} />} />
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
         <Route path="notificacoes" element={<LazyPage Component={NotificacoesPage} />} />
         <Route
           path="usuarios"

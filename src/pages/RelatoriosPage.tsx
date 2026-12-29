@@ -16,15 +16,6 @@ import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { RelatorioNaTelaDialog, type RelatorioAberto } from '@/components/relatorios/RelatorioNaTelaDialog';
 import { currentCompetenciaLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
-<<<<<<< HEAD
-import { auditoriaService } from '@/services/auditoriaService';
-import { toCsv } from '@/utils/csv';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-import { auditoriaService } from '@/services/auditoriaService';
-import { toCsv } from '@/utils/csv';
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
 
 const relatorios: ReportDef[] = [
   {
@@ -351,13 +342,7 @@ async function fetchReportData(id: string, empresaId?: string) {
 }
 
 export default function RelatoriosPage() {
-<<<<<<< HEAD
   const [aba, setAba] = useAbaNaUrl('analytics', ['analytics', 'exportar', 'agendados']);
-  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
-=======
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
   const { empresaAtual } = useEmpresas();
   const [generating, setGenerating] = useState<string | null>(null);
   const pii = usePiiMask();
@@ -486,16 +471,8 @@ export default function RelatoriosPage() {
     <>
       <PageTitle title="Relatórios" description="Relatórios gerenciais" />
       <PageLayout
-<<<<<<< HEAD
         title="Relatórios"
-        description="Dashboards, tendências e exportações"
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-        title="Relatórios Analíticos"
-        description="Dashboards, tendências e exportações"
-=======
-        title="Relatórios Analíticos"
         description="Dashboards, tendências e listagens na tela"
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
         icon={<BarChart3 className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-primary"
       >
@@ -505,22 +482,8 @@ export default function RelatoriosPage() {
               <TabsTrigger value="analytics" className="font-body">
                 📊 Analytics
               </TabsTrigger>
-<<<<<<< HEAD
-              <TabsTrigger value="exportar" className="font-body">
-                📥 Exportar
-              </TabsTrigger>
-              <TabsTrigger value="agendados" className="font-body">
-                ⏰ Agendamentos
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-              <TabsTrigger value="exportar" className="rounded-lg font-body">
-                📥 Exportar
-              </TabsTrigger>
-              <TabsTrigger value="agendados" className="rounded-lg font-body">
-                ⏰ Agendamentos
-=======
-              <TabsTrigger value="relatorios" className="rounded-lg font-body">
-                📋 Relatórios
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
+              <TabsTrigger value="relatorios" className="font-body">
+                ?? Relat?rios
               </TabsTrigger>
             </TabsList>
           </div>
@@ -538,97 +501,7 @@ export default function RelatoriosPage() {
             <RelatoriosListaTab relatorios={relatorios} generating={generating} onVer={verRelatorio} />
           </TabsContent>
         </Tabs>
-<<<<<<< HEAD
-        <Dialog
-          open={!!emailDialog}
-          onOpenChange={(o) => {
-            if (!o) setEmailDialog(null);
-          }}
-        >
-          <DialogContent className="max-w-md">
-            <DialogHeader>
-              <DialogTitle className="flex items-center gap-2">
-                <Mail className="h-5 w-5" /> Enviar Relatório por Email
-              </DialogTitle>
-            </DialogHeader>
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label className="font-body" htmlFor={`destinat-rio-label-${uid}`}>
-                  Destinatário
-                </Label>
-                <Input
-                  type="email"
-                  placeholder="email@empresa.com"
-                  value={emailTo}
-                  onChange={(e) => setEmailTo(e.target.value)}
-                  className="rounded-xl"
-                  id={`destinat-rio-label-${uid}`}
-                />
-              </div>
-              <p className="text-sm text-muted-foreground font-body">
-                Relatório:{' '}
-                <span className="font-semibold text-foreground">
-                  {relatorios.find((r) => r.id === emailDialog)?.title}
-                </span>
-              </p>
-              <Button
-                onClick={handleSendEmail}
-                disabled={sendingEmail || !emailTo.trim()}
-                className="w-full rounded-xl font-body"
-              >
-                {sendingEmail ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Send className="h-4 w-4 mr-2" />}
-                {sendingEmail ? 'Enviando...' : 'Enviar por Email'}
-              </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-||||||| parent of 5521229533 (feat: retira a exportação de dados da tela e do servidor)
-        <Dialog
-          open={!!emailDialog}
-          onOpenChange={(o) => {
-            if (!o) setEmailDialog(null);
-          }}
-        >
-          <DialogContent className="max-w-md rounded-2xl">
-            <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 font-display">
-                <Mail className="h-5 w-5" /> Enviar Relatório por Email
-              </DialogTitle>
-            </DialogHeader>
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label className="font-body" htmlFor={`destinat-rio-label-${uid}`}>
-                  Destinatário
-                </Label>
-                <Input
-                  type="email"
-                  placeholder="email@empresa.com"
-                  value={emailTo}
-                  onChange={(e) => setEmailTo(e.target.value)}
-                  className="rounded-xl"
-                  id={`destinat-rio-label-${uid}`}
-                />
-              </div>
-              <p className="text-sm text-muted-foreground font-body">
-                Relatório:{' '}
-                <span className="font-semibold text-foreground">
-                  {relatorios.find((r) => r.id === emailDialog)?.title}
-                </span>
-              </p>
-              <Button
-                onClick={handleSendEmail}
-                disabled={sendingEmail || !emailTo.trim()}
-                className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
-              >
-                {sendingEmail ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Send className="h-4 w-4 mr-2" />}
-                {sendingEmail ? 'Enviando...' : 'Enviar por Email'}
-              </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-=======
         <RelatorioNaTelaDialog relatorio={aberto} onFechar={() => setAberto(null)} />
->>>>>>> 5521229533 (feat: retira a exportação de dados da tela e do servidor)
       </PageLayout>
     </>
   );
