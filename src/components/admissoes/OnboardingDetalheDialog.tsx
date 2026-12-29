@@ -130,7 +130,7 @@ function LinhaTarefa({
         <Button
           size="sm"
           variant="ghost"
-          className="h-7 shrink-0 gap-1 text-[11px] text-success hover:bg-success/10 hover:text-success"
+          className="shrink-0 gap-1 text-[11px] text-success hover:bg-success/10 hover:text-success"
           disabled={concluindo}
           onClick={() => {
             if (tarefa.id != null) onConcluir(String(tarefa.id));

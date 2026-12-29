@@ -207,7 +207,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
               )}
               <Button
                 onClick={() => navigate('/ponto')}
-                className="mt-auto h-11 w-full rounded-lg text-control gap-1 sm:h-10"
+                className="h-11 sm:h-10 mt-auto w-full rounded-lg text-control gap-1"
               >
                 Registrar Ponto <ChevronRight className="h-4 w-4" />
               </Button>
