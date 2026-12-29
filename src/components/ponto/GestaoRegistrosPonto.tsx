@@ -59,7 +59,7 @@ export function GestaoRegistrosPonto() {
       const { data, error } = await supabase
         .from('registros_ponto')
         .select(
-          '*, colaborador:colaboradores_publicos!registros_ponto_colaborador_id_fkey(nome_completo, cargo, departamento, foto_url)'
+          '*, colaborador:colaboradores!registros_ponto_colaborador_id_fkey(nome_completo, cargo, departamento, foto_url)'
         )
         .eq('empresa_id', empresaAtual.id)
         .gte('data', filtroData)
@@ -77,7 +77,7 @@ export function GestaoRegistrosPonto() {
       if (!empresaAtual?.id) return [];
       const { data, error } = await supabase
         .from('batidas_ponto')
-        .select('*, colaborador:colaboradores_publicos(nome_completo)')
+        .select('*, colaborador:colaboradores(nome_completo)')
         .eq('empresa_id', empresaAtual.id)
         .gte('data', filtroData)
         .lte('data', filtroFim);
@@ -453,7 +453,7 @@ export function GestaoRegistrosPonto() {
                                 {r.entrada_esperada ? `${r.entrada_esperada} - ${r.saida_esperada}` : 'Não def.'}
                               </TableCell>
                               <TableCell
-                                className={`font-mono text-sm ${temAtraso ? 'text-destructive font-bold' : ''}`}
+                                className={`text-numeric text-sm ${temAtraso ? 'text-destructive font-bold' : ''}`}
                               >
                                 {formatTime(r.entrada_1)}
                               </TableCell>

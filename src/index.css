@@ -132,11 +132,11 @@
        turquesa. Valor por tema logo abaixo. */
     --aqua: 174 72% 36%;
     --success: 142 71% 38%;
-    --success-foreground: 0 0% 100%;
+    --success-foreground: 240 20% 6%;
     --warning: 38 92% 50%;
     --warning-foreground: 240 20% 10%;
     --info: 199 89% 48%;
-    --info-foreground: 0 0% 100%;
+    --info-foreground: 240 20% 6%;
     /* Vermelho vibrante das ações destrutivas de Horas Extras e veredito
        translúcido do histórico (design do Muri). Consumidos por `bg-danger*`
        e `text-status-*` do tailwind.config.js. */
@@ -148,6 +148,14 @@
     --input: 240 8% 87%;
     --ring: 68 100% 48%;
     --radius: 0.75rem;
+    /* ─── TIPOGRAFIA (E046) ───
+       Fonte unica das familias. `font-display`/`.text-h*`/`.text-data` usam a
+       de titulo (Outfit) e o restante da interface usa a de texto (Plus Jakarta
+       Sans). As classes do Tailwind leem estes mesmos tokens — trocar familia
+       aqui troca em todo o sistema. */
+    --font-titulo: 'Outfit', system-ui, sans-serif;
+    --font-interface: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-codigo: 'JetBrains Mono', ui-monospace, monospace;
 
     /* ─── SPACING TOKENS ─── */
     --space-page: 1.5rem;
@@ -189,9 +197,9 @@
     --text-body-sm: 0.8125rem;
     --text-label: 0.75rem;
     --text-badge: 0.625rem;
-    --chart-1: 68 100% 48%;
+    --chart-1: 68 100% 29%;
     --chart-2: 142 71% 38%;
-    --chart-3: 38 92% 50%;
+    --chart-3: 38 92% 40%;
     --chart-4: 262 83% 58%;
     --chart-5: 0 72% 51%;
 
@@ -217,7 +225,7 @@
     --coins: 45 93% 48%;
     --coins-foreground: 240 20% 10%;
     --streak: 24 95% 52%;
-    --streak-foreground: 0 0% 100%;
+    --streak-foreground: 240 20% 6%;
     --level: 199 89% 48%;
     --level-foreground: 0 0% 100%;
 
@@ -286,11 +294,11 @@
     /* Turquesa do board de Admissões (etapa eSocial) — ver a nota do `:root`. */
     --aqua: 174 70% 46%;
     --success: 142 76% 40%;
-    --success-foreground: 60 10% 92%;
+    --success-foreground: 240 20% 6%;
     --warning: 38 92% 52%;
     --warning-foreground: 240 20% 6%;
     --info: 199 89% 50%;
-    --info-foreground: 60 10% 92%;
+    --info-foreground: 240 20% 6%;
     --danger-primary: 0 84% 60%;
     --danger-hover: 0 78% 52%;
     --status-aprovada: 142 76% 40%;
@@ -328,7 +336,7 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: var(--font-interface);
     font-variant-numeric: tabular-nums;
   }
 
@@ -338,7 +346,7 @@
   h4,
   h5,
   h6 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-titulo);
     letter-spacing: -0.025em;
   }
 
@@ -346,33 +354,33 @@
   .text-display-xl {
     font-size: var(--text-display-xl);
     line-height: 1.1;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-titulo);
     font-weight: 600;
     letter-spacing: -0.03em;
   }
   .text-display {
     font-size: var(--text-display);
     line-height: 1.2;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-titulo);
     font-weight: 600;
     letter-spacing: -0.025em;
   }
   .text-h1 {
     font-size: var(--text-h1);
     line-height: 1.3;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-titulo);
     font-weight: 600;
   }
   .text-h2 {
     font-size: var(--text-h2);
     line-height: 1.35;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-titulo);
     font-weight: 600;
   }
   .text-h3 {
     font-size: var(--text-h3);
     line-height: 1.4;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-titulo);
     font-weight: 500;
   }
   .text-body {
@@ -1315,4 +1323,99 @@
     translate: none;
     scale: none;
   }
+}
+/* ─────────────────────────────────────────────────────────────────────────
+   ESCALA DE TEXTO — `@utility` no nível raiz (etapa E044)
+
+   Antes viviam dentro de `@layer base`, então perdiam para o tamanho padrão
+   da tag (um `h1` continuava com os 32px do navegador) e não aceitavam
+   `sm:`. Como `@utility`, a classe vence a tag e as variantes respondem; o
+   que veio depois na pilha (`text-sm`, `font-bold`, `leading-none` e as cores)
+   continua vencendo, como hoje.
+   ───────────────────────────────────────────────────────────────────────── */
+
+@utility text-display {
+  font-size: var(--text-display);
+  line-height: 1.2;
+  font-family: var(--font-titulo);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+@utility text-h1 {
+  font-size: var(--text-h1);
+  line-height: 1.3;
+  font-family: var(--font-titulo);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+@utility text-h3 {
+  font-size: var(--text-h3);
+  line-height: 1.4;
+  font-family: var(--font-titulo);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+@utility text-heading {
+  font-size: var(--text-heading);
+  line-height: 1.3;
+  font-family: var(--font-titulo);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+@utility text-body {
+  font-size: var(--text-body);
+  line-height: 1.5;
+  font-family: var(--font-interface);
+  font-weight: 400;
+}
+@utility text-caption {
+  font-size: var(--text-caption);
+  line-height: 1.4;
+  font-family: var(--font-interface);
+}
+/* VALOR NUMERICO EM DESTAQUE (KPI) — 24px, peso 600, entrelinha 1.1. */
+@utility text-data {
+  font-size: var(--text-data);
+  line-height: 1.1;
+  font-family: var(--font-titulo);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: hsl(var(--data-foreground));
+  font-variant-numeric: tabular-nums;
+}
+/* NUMERO DA INTERFACE (dinheiro, horas, percentuais, contagens): família
+   oficial do sistema, alinhamento por `tabular-nums`. */
+@utility text-numeric {
+  font-family: var(--font-interface);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+@utility text-overline {
+  font-size: var(--text-overline);
+  line-height: 1.4;
+  font-family: var(--font-interface);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+/** Controles (Button, Input, Select, Textarea) — 14 px, peso 500. */
+@utility text-control {
+  font-size: var(--text-control);
+  line-height: 1.5;
+  font-family: var(--font-interface);
+  font-weight: 500;
+}
+/** Rótulo de campo/controle — 12 px, peso 500. */
+@utility text-label {
+  font-size: var(--text-label);
+  line-height: 1.4;
+  font-family: var(--font-interface);
+  font-weight: 500;
+}
+/** Selo/badge compacto — 12 px, peso 500. */
+@utility text-badge {
+  font-size: var(--text-badge);
+  line-height: 1.5;
+  font-family: var(--font-interface);
+  font-weight: 500;
 }

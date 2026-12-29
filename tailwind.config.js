@@ -19,12 +19,14 @@ export default {
         xp: { DEFAULT: 'hsl(var(--xp-text))' },
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'sans-serif'],
-        body: ['"Outfit"', 'sans-serif'],
-        // `sans` explícito: sem ele, `font-sans` cairia no system-ui e criaria
-        // uma identidade tipográfica paralela (design do Muri).
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        // E046: display e body entregavam a familia um do outro. Agora cada
+        // classe le o token do src/index.css, entao o nome da classe (usado em
+        // ~1.700 lugares) segue intacto e o papel visual e o correto: display
+        // = titulos (Outfit), body/sans = interface (Plus Jakarta Sans).
+        display: ['var(--font-titulo)'],
+        body: ['var(--font-interface)'],
+        sans: ['var(--font-interface)'],
+        mono: ['var(--font-codigo)'],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -41,6 +43,13 @@ export default {
         },
         muted: { DEFAULT: 'hsl(var(--muted))', foreground: 'hsl(var(--muted-foreground))' },
         accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' },
+        chart: {
+          1: 'hsl(var(--chart-1))',
+          2: 'hsl(var(--chart-2))',
+          3: 'hsl(var(--chart-3))',
+          4: 'hsl(var(--chart-4))',
+          5: 'hsl(var(--chart-5))',
+        },
         popover: { DEFAULT: 'hsl(var(--popover))', foreground: 'hsl(var(--popover-foreground))' },
         card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
         success: { DEFAULT: 'hsl(var(--success))', foreground: 'hsl(var(--success-foreground))' },

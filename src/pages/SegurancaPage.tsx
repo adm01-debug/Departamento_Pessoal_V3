@@ -43,7 +43,6 @@ import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 export default function SegurancaPage() {
   const qc = useQueryClient();
@@ -176,7 +175,7 @@ export default function SegurancaPage() {
                     </div>
                     <span className="text-sm font-medium text-muted-foreground">{stat.label}</span>
                   </div>
-                  <div className="text-data">{stat.value}</div>
+                  <div className="text-3xl font-bold font-display">{stat.value}</div>
                 </CardContent>
               </Card>
             </motion.div>
@@ -342,11 +341,7 @@ export default function SegurancaPage() {
                         <XAxis dataKey="dia" className="text-xs" />
                         <YAxis allowDecimals={false} className="text-xs" />
                         <RechartsTooltip />
-                        <Legend
-                          wrapperStyle={LEGENDA_GRAFICO}
-                          iconSize={8}
-                          formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
-                        />
+                        <Legend />
                         <Bar
                           dataKey="sucesso"
                           name="Sucesso"
@@ -531,7 +526,7 @@ export default function SegurancaPage() {
                   ) : (
                     blockedIps?.map((ip) => (
                       <TableRow key={ip.id}>
-                        <TableCell className="font-mono text-sm font-bold">{ip.ip_address}</TableCell>
+                        <TableCell className="font-mono text-sm font-semibold">{ip.ip_address}</TableCell>
                         <TableCell className="text-sm">{ip.reason}</TableCell>
                         <TableCell className="text-xs">{format(new Date(ip.blocked_at), 'dd/MM HH:mm')}</TableCell>
                         <TableCell className="text-xs">

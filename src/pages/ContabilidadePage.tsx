@@ -62,7 +62,7 @@ export default function ContabilidadePage() {
       const [lan, pla, fls] = await Promise.all([
         contabilidadeService.listLancamentos(empresaId!),
         contabilidadeService.listPlanoContas(empresaId!),
-        folhaService.list(undefined, empresaId!),
+        folhaService.list(),
       ]);
       return {
         lancamentos: (lan ?? []) as Lancamento[],
@@ -191,7 +191,7 @@ export default function ContabilidadePage() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-body">Contas Ativas</p>
-                  <p className="text-data">{planoContas.length}</p>
+                  <p className="text-xl font-display font-bold">{planoContas.length}</p>
                 </div>
               </CardContent>
             </Card>
@@ -202,7 +202,7 @@ export default function ContabilidadePage() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-body">Total Lançamentos</p>
-                  <p className="text-data">{lancamentos.length}</p>
+                  <p className="text-xl font-display font-bold">{lancamentos.length}</p>
                 </div>
               </CardContent>
             </Card>
@@ -213,7 +213,7 @@ export default function ContabilidadePage() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-body">Status SPED</p>
-                  <p className="text-heading">Pronto para Envio</p>
+                  <p className="text-xl font-display font-bold">Pronto para Envio</p>
                 </div>
               </CardContent>
             </Card>
@@ -329,7 +329,7 @@ export default function ContabilidadePage() {
                     <TableBody>
                       {planoContas.map((p) => (
                         <TableRow key={p.id}>
-                          <TableCell className="font-mono font-bold">{p.codigo}</TableCell>
+                          <TableCell className="font-mono font-semibold">{p.codigo}</TableCell>
                           <TableCell className="font-body">{p.nome}</TableCell>
                           <TableCell className="capitalize font-body text-xs">{p.tipo}</TableCell>
                           <TableCell className="capitalize font-body text-xs">{p.natureza}</TableCell>

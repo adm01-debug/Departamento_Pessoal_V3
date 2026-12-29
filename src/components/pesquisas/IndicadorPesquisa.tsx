@@ -39,9 +39,9 @@
  * `caixa` (token semântico da métrica, vindo da página), a variação continua em
  * `text-success`, e borda/fundo em gradiente são os que a tela já aprovou.
  *
- * `font-display` é Plus Jakarta Sans — a MESMA família de `font-sans` no
- * `tailwind.config.js`; entra aqui só para o valor carregar a mesma declaração
- * do Dashboard, sem trocar a tipografia da tela.
+ * `font-display` é Outfit (família de título) — a MESMA família de `h1`–`h6`
+ * no `src/index.css` desde a E046; entra aqui só para o valor carregar a mesma
+ * declaração do Dashboard, sem trocar a tipografia da tela.
  *
  * A variação é um texto JÁ FORMATADO ("+25%", "+12 p.p.") — o componente não
  * sabe de onde ela vem: quem monta a página decide (ver `VARIACAO_INDICADORES`

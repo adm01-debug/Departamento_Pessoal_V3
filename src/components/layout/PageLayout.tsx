@@ -76,7 +76,7 @@ export function PageLayout({
                         variant="ghost"
                         size="icon"
                         onClick={handleBack}
-                        className="w-9 rounded-xl border border-border hover:border-primary/30 hover:bg-primary/5 shrink-0 transition-all"
+                        className="h-9 w-9 rounded-xl border border-border/30 hover:border-primary/30 hover:bg-primary/5 shrink-0 transition-all"
                         aria-label="Voltar à página anterior"
                       >
                         <ArrowLeft className="h-4 w-4" />
@@ -90,8 +90,8 @@ export function PageLayout({
               )}
               {icon && <div className={cn('p-2.5 rounded-xl bg-gradient-to-br shadow-lg', gradient)}>{icon}</div>}
               <div>
-                {title && <h1 className="text-2xl font-display font-medium tracking-tight">{title}</h1>}
-                {description && <p className="text-muted-foreground font-body mt-0.5">{description}</p>}
+                {title && <h1 className="text-h1">{title}</h1>}
+                {description && <p className="text-body text-muted-foreground mt-0.5">{description}</p>}
               </div>
             </div>
             {actions && <div className="flex items-center gap-2">{actions}</div>}

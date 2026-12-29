@@ -7,7 +7,6 @@ import { Users, UserPlus, UserMinus, TrendingUp } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { ClipRevelacaoGrafico } from '@/components/ui/revelacaoGrafico';
-import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 export interface EvolucaoPonto {
   mes: string;
@@ -52,7 +51,7 @@ function StatLine({
   } as const;
 
   return (
-    <div className="flex items-center gap-3 py-2 border-b border-border last:border-0">
+    <div className="flex items-center gap-3 py-2 border-b border-border/30 last:border-0">
       <div className={cn('grid h-8 w-8 shrink-0 place-items-center rounded-full', toneStyles[tone])}>
         <Icon className="h-4 w-4" />
       </div>
@@ -101,7 +100,7 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
   // página que cabe quase inteira num viewport) — 400px deixava o
   // gráfico com muito espaço morto acima/abaixo da linha de dados.
   return (
-    <Card className="flex h-[250px] flex-col overflow-hidden border rounded-xl">
+    <Card className="flex h-[250px] flex-col overflow-hidden border border-border/60 rounded-xl">
       <CardHeader className="flex flex-row items-start justify-between gap-3 p-3 pb-1.5 space-y-0">
         <div className="min-w-0">
           {/* `text-base` (não `.text-heading`): `CardTitle` já injeta `text-2xl`
@@ -177,8 +176,8 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
                   <AreaChart data={serie} margin={{ top: 6, right: 6, bottom: 0, left: 0 }}>
                     <defs>
                       <linearGradient id="hoc-grad-colaboradores" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.35} />
-                        <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                        <stop offset="0%" stopColor="hsl(var(--chart-1))" stopOpacity={0.35} />
+                        <stop offset="100%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
                       </linearGradient>
                       <linearGradient id="hoc-grad-admissoes" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="hsl(var(--info))" stopOpacity={0.3} />
@@ -206,8 +205,19 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
                       strokeOpacity={0.8}
                       horizontalPoints={[0, 45, 90, 135, 180]}
                     />
-                    <XAxis dataKey="mes" tick={EIXO_GRAFICO} axisLine={false} tickLine={false} />
-                    <YAxis tick={EIXO_GRAFICO} axisLine={false} tickLine={false} width={26} allowDecimals={false} />
+                    <XAxis
+                      dataKey="mes"
+                      tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
+                      axisLine={false}
+                      tickLine={false}
+                      width={26}
+                      allowDecimals={false}
+                    />
                     <TooltipGrafico
                       contentStyle={{
                         backgroundColor: 'hsl(var(--card))',
@@ -220,7 +230,7 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
                       type="monotone"
                       dataKey="colaboradores"
                       name="Colaboradores"
-                      stroke="hsl(var(--primary))"
+                      stroke="hsl(var(--chart-1))"
                       strokeWidth={2.5}
                       fill="url(#hoc-grad-colaboradores)"
                       dot={{ r: 3 }}
@@ -259,7 +269,7 @@ export function HeadcountOverviewCard({ evolucao, totalAtivos, isLoading, isEmpt
           </div>
         </div>
 
-        <div className="hidden min-w-0 flex-col justify-center border-l border-border pl-3 xl:flex">
+        <div className="hidden min-w-0 flex-col justify-center border-l border-border/30 pl-3 xl:flex">
           <StatLine
             icon={Users}
             label="Colaboradores"
