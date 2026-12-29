@@ -33,7 +33,6 @@ import {
   CartesianGrid,
   ResponsiveContainer,
   Cell,
-  Legend,
   PieChart as RePieChart,
   Pie,
   AreaChart,
@@ -541,7 +540,6 @@ export default function PassivoTrabalhistaPage() {
                       ))}
                     </Pie>
                     <TooltipGrafico content={<ConteudoTooltipRosca formatarValor={formatCurrency} />} />
-                    <Legend verticalAlign="bottom" height={36} />
                   </RePieChart>
                 </ResponsiveContainer>
               </div>
