@@ -3,7 +3,7 @@
  * Roda em security-config.
  * Valida invariantes que, se violados, causam falhas silenciosas ou custos ocultos.
  */
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const WORKFLOWS_DIR = resolve(import.meta.dirname, '../../.github/workflows');
@@ -279,6 +279,27 @@ for (const file of files) {
   console.log(`\n── ${arquivo}: lista de migrations`);
   if (erros.length > 0) fail(`${arquivo}: ${erros.join('; ')}`);
   else pass(`lista de migrations inteira (${nomes.length})`);
+}
+
+// Programa .sh chamado direto (sem `bash` na frente) para com "Permission denied" (126) se não tiver permissão de
+// execução no repositório. Os testes chamam por `bash`, então só o fluxo de verdade mostraria a falha.
+{
+  const DIRETO_RE = /(?:^|[|;&(]|\brun:)\s*(?:\.\/)?([\w./-]+\.sh)\b/g;
+  const semPermissao = [];
+  let diretos = 0;
+  for (const file of files) {
+    readFileSync(join(WORKFLOWS_DIR, file), 'utf-8').split('\n').forEach((linha, i) => {
+      if (/^\s*#/.test(linha)) return;
+      for (const [, programa] of linha.matchAll(DIRETO_RE)) {
+        if (!existsSync(join(ROOT, programa))) continue;
+        diretos++;
+        if (!(statSync(join(ROOT, programa)).mode & 0o111)) semPermissao.push(`${file}:${i + 1} ${programa}`);
+      }
+    });
+  }
+  console.log('\n── programas .sh chamados direto');
+  if (semPermissao.length > 0) fail(`sem permissão de execução (git update-index --chmod=+x): ${semPermissao.join('; ')}`);
+  else pass(`${diretos} chamada(s) direta(s), todas com permissão`);
 }
 
 console.log(`\n─────────────────────────────────────────`);
