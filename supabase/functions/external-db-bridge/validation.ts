@@ -167,7 +167,7 @@ export const RPC_ALLOWLIST = new Set<string>([
   "sec_verify_seals_admin",
   "claim_admission_esocial_event", "complete_admission_esocial_event", "fail_admission_esocial_event",
   // folha / financeiro
-  "get_personnel_cost_projection", "aprovar_despesa", "rejeitar_despesa",
+  "get_personnel_cost_projection", "aprovar_despesa", "rejeitar_despesa", "cancelar_despesa_propria",
   "next_cnab_sequencial", "processar_ajuste_aprovado",
   // Comissao (DD-32): percentual de 4% ajustavel pela Diretora Financeira.
   // salvar/ /autorizar_ checam comissao_pode_ajustar() por dentro (admin ou

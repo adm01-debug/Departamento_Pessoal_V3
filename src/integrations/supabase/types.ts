@@ -25999,6 +25999,36 @@ export type Database = {
         Args: { attempts: number }
         Returns: string
       }
+      cancelar_despesa_propria: {
+        Args: { _despesa_id: string }
+        Returns: {
+          aprovado_em: string | null
+          aprovado_por: string | null
+          categoria: string
+          colaborador_id: string
+          comprovante_url: string | null
+          created_at: string | null
+          data_despesa: string
+          descricao: string
+          empresa_id: string | null
+          folha_id: string | null
+          id: string
+          integrado_folha_em: string | null
+          observacoes: string | null
+          observacoes_aprovador: string | null
+          rejeitado_motivo: string | null
+          status: string | null
+          tipo: string
+          updated_at: string | null
+          valor: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "despesas"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       candidatura_na_minha_empresa: {
         Args: { _candidatura_id: string }
         Returns: boolean
