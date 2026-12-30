@@ -144,12 +144,12 @@ export const menuGroups: MenuGroup[] = [
         permissao: 'desligamentos.read',
       },
       { icon: Target, label: 'Performance & Gestão 10/10', path: '/avaliacao', color: 'text-warning' },
-      { icon: Trophy, label: 'Hub de Premiações', path: '/premiacoes', color: 'text-primary' },
+      { icon: Trophy, label: 'Premiações', path: '/premiacoes', color: 'text-primary' },
 
       { icon: GraduationCap, label: 'Treinamentos', path: '/treinamentos', color: 'text-info' },
       {
         icon: UserSearch,
-        label: 'Recrutamento & Seleção',
+        label: 'Recrutamento',
         path: '/recrutamento',
         color: 'text-success',
         permissao: 'auditoria.read',
@@ -221,11 +221,11 @@ export const menuGroups: MenuGroup[] = [
         tambemRh: true,
         tambemComissao: true,
       },
-      { icon: TrendingDown, label: 'Hub de Descontos Estratégicos', path: '/descontos', color: 'text-destructive' },
+      { icon: TrendingDown, label: 'Descontos & Consignados', path: '/descontos', color: 'text-destructive' },
       { icon: Receipt, label: 'Reembolsos & Despesas', path: '/despesas', color: 'text-destructive' },
       {
         icon: Landmark,
-        label: 'Gestão Bancária',
+        label: 'Bancário (CNAB/Pix)',
         path: '/financeiro-bancario',
         color: 'text-info',
         permissao: 'folha.read',
@@ -265,7 +265,7 @@ export const menuGroups: MenuGroup[] = [
       },
       { icon: Landmark, label: 'Convênios', path: '/convenios', color: 'text-info' },
       { icon: Gift, label: 'Vales', path: '/vales', color: 'text-warning' },
-      { icon: Heart, label: 'Planos e Seguros', path: '/planos-saude', color: 'text-destructive' },
+      { icon: Heart, label: 'Planos de Saúde', path: '/planos-saude', color: 'text-destructive' },
       { icon: ShieldCheck, label: 'Seguros de Vida', path: '/seguros-vida', color: 'text-primary' },
       { icon: Users, label: 'Pensões', path: '/pensoes', color: 'text-muted-foreground' },
     ],
@@ -278,7 +278,7 @@ export const menuGroups: MenuGroup[] = [
     items: [
       { icon: Building2, label: 'Empresas', path: '/empresas', color: 'text-info', permissao: 'auditoria.read' },
       { icon: Briefcase, label: 'Cargos', path: '/cargos', color: 'text-warning' },
-      { icon: TrendingUp, label: 'Plano de Cargos e Salários', path: '/cargos-salarios', color: 'text-success' },
+      { icon: TrendingUp, label: 'Cargos & Salários (PCS)', path: '/cargos-salarios', color: 'text-success' },
       { icon: Building2, label: 'Departamentos', path: '/departamentos', color: 'text-info' },
       { icon: Wallet, label: 'Centros de Custo', path: '/centros-custo', color: 'text-warning' },
       { icon: MapPin, label: 'Locais de Trabalho', path: '/locais-trabalho', color: 'text-success' },
@@ -293,9 +293,9 @@ export const menuGroups: MenuGroup[] = [
       { icon: FileCheck, label: 'Documentos', path: '/documentos', color: 'text-warning' },
       { icon: FileText, label: 'Gerador de Documentos', path: '/gerador-documentos', color: 'text-info' },
       { icon: PenTool, label: 'Assinaturas Digitais', path: '/assinaturas', color: 'text-primary' },
-      { icon: FileCheck, label: 'Central eSocial', path: '/esocial', color: 'text-success', permissao: 'folha.read' },
+      { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success', permissao: 'folha.read' },
       { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', permissao: 'auditoria.read' },
-      { icon: ShieldCheck, label: 'LGPD — Proteção de Dados', path: '/lgpd', color: 'text-primary', adminOnly: true },
+      { icon: ShieldCheck, label: 'LGPD', path: '/lgpd', color: 'text-primary', adminOnly: true },
       {
         icon: Database,
         label: 'Governança de dados pessoais',
@@ -333,7 +333,7 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-success',
         adminOnly: true,
       },
-      { icon: Shield, label: 'Saúde e Segurança do Trabalho', path: '/sst', color: 'text-success' },
+      { icon: Shield, label: 'SST', path: '/sst', color: 'text-success' },
       {
         icon: Building2,
         label: 'Clínicas Credenciadas',
@@ -349,7 +349,7 @@ export const menuGroups: MenuGroup[] = [
         adminOnly: true,
       },
       { icon: FileCheck, label: 'ASO Digital', path: '/admin/sst/aso', color: 'text-primary', adminOnly: true },
-      { icon: HardHat, label: 'Equipamentos de Proteção Individual', path: '/epis', color: 'text-warning' },
+      { icon: HardHat, label: 'EPIs', path: '/epis', color: 'text-warning' },
       { icon: Fingerprint, label: 'Fichas de EPI', path: '/admin/sst/epis', color: 'text-warning', adminOnly: true },
       {
         icon: ShieldAlert,
@@ -372,7 +372,7 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-primary',
         adminOnly: true,
       },
-      { icon: Heart, label: 'Exames Ocupacionais', path: '/exames', color: 'text-destructive' },
+      { icon: Heart, label: 'Exames', path: '/exames', color: 'text-destructive' },
     ],
   },
   {
@@ -381,9 +381,9 @@ export const menuGroups: MenuGroup[] = [
     icon: Settings,
     color: 'text-muted-foreground',
     items: [
-      { icon: BarChart3, label: 'Relatórios Analíticos', path: '/relatorios', color: 'text-info' },
-      { icon: GitBranch, label: 'Workflows de Aprovação', path: '/workflows', color: 'text-info' },
-      { icon: Shield, label: 'Saúde e Segurança do Trabalho', path: '/sst', color: 'text-success' },
+      { icon: BarChart3, label: 'Relatórios', path: '/relatorios', color: 'text-info' },
+      { icon: GitBranch, label: 'Workflows', path: '/workflows', color: 'text-info' },
+      { icon: Shield, label: 'SST', path: '/sst', color: 'text-success' },
       {
         icon: Calculator,
         label: 'Calculadora de Rescisão',
@@ -403,7 +403,7 @@ export const menuGroups: MenuGroup[] = [
       { icon: Shield, label: 'Usuários', path: '/usuarios', color: 'text-warning', adminOnly: true },
       {
         icon: UserCog,
-        label: 'Papéis de acesso e gateway MCP',
+        label: 'Papéis de Acesso',
         path: '/administracao-papeis',
         color: 'text-warning',
         adminOnly: true,

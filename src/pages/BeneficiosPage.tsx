@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -12,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { beneficioService } from '@/services';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { Edit, Gift, LayoutDashboard, List, History, Settings, ArrowRight, Power, Trash2, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -23,8 +25,10 @@ import { BeneficiosDashboard } from '@/components/beneficios/BeneficiosDashboard
 import { CustoBeneficiosPorTipo } from '@/components/beneficios/CustoBeneficiosPorTipo';
 import { BeneficioHistorico } from '@/components/beneficios/BeneficioHistorico';
 import { AdesoesBeneficioDialog, type BeneficioResumo } from '@/components/beneficios/AdesoesBeneficioDialog';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function BeneficiosPage() {
+  const [aba, setAba] = useAbaNaUrl('dashboard', ['dashboard', 'gestao', 'auditoria']);
   const [search, setSearch] = useState('');
   const [adesoesDe, setAdesoesDe] = useState<BeneficioResumo | null>(null);
   const { empresaAtual } = useEmpresas();
@@ -33,7 +37,12 @@ export default function BeneficiosPage() {
   const queryClient = useQueryClient();
   const empresaId = empresaAtual?.id;
 
-  const { data: beneficios = [], isLoading } = useQuery({
+  const {
+    data: beneficios = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['beneficios-full', empresaId],
     queryFn: () => beneficioService.listComAdesao(empresaId!),
     enabled: !!empresaId,
@@ -69,19 +78,23 @@ export default function BeneficiosPage() {
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao atualizar benefício.')),
   });
 
+  if (isError)
+    return (
+      <EstadoErroConsulta titulo="Não foi possível carregar os benefícios" onTentarNovamente={() => void refetch()} />
+    );
+
   const filtered = beneficios.filter((b) => !search || b.nome.toLowerCase().includes(search.toLowerCase()));
   const formatCurrency = (v: number | null) => (v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
   return (
     <>
-      <PageTitle title="Benefícios Inteligentes" description="Gestão estratégica de benefícios e adesões" />
+      <PageTitle title="Benefícios" description="Gestão estratégica de benefícios e adesões" />
       <PageLayout
         title="Benefícios"
         description="Gestão estratégica e análise de custos de benefícios"
         icon={<Gift className="h-5 w-5 text-primary-foreground" />}
-        gradient="from-xp to-store"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
               size="sm"
@@ -90,29 +103,25 @@ export default function BeneficiosPage() {
             >
               <Settings className="h-4 w-4" /> Regras
             </Button>
-            <Button
-              onClick={() => navigate('/beneficios/novo')}
-              size="sm"
-              className="rounded-xl bg-gradient-to-r from-xp to-store hover:opacity-90 shadow-lg font-body"
-            >
+            <Button onClick={() => navigate('/beneficios/novo')} size="sm" className="rounded-xl font-body">
               Novo Benefício
             </Button>
           </div>
         }
       >
-        <Tabs defaultValue="dashboard" className="space-y-6">
-          <TabsList className="bg-muted/50 p-1 rounded-xl">
-            <TabsTrigger value="dashboard" className="rounded-lg gap-2">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-6">
+          {' '}
+          <TabsList className="p-1">
+            <TabsTrigger value="dashboard" className="gap-2">
               <LayoutDashboard className="h-4 w-4" /> Dashboard
             </TabsTrigger>
-            <TabsTrigger value="gestao" className="rounded-lg gap-2">
+            <TabsTrigger value="gestao" className="gap-2">
               <List className="h-4 w-4" /> Gestão de Planos
             </TabsTrigger>
-            <TabsTrigger value="auditoria" className="rounded-lg gap-2">
+            <TabsTrigger value="auditoria" className="gap-2">
               <History className="h-4 w-4" /> Auditoria
             </TabsTrigger>
           </TabsList>
-
           <TabsContent value="dashboard" className="space-y-6">
             {isLoading ? (
               <div className="flex justify-center p-12">
@@ -128,7 +137,6 @@ export default function BeneficiosPage() {
               </>
             )}
           </TabsContent>
-
           <TabsContent value="gestao" className="space-y-6">
             <DataTableToolbar search={search} onSearchChange={setSearch} searchPlaceholder="Buscar benefício..." />
 
@@ -167,9 +175,7 @@ export default function BeneficiosPage() {
                       return (
                         <TableRow key={b.id} className="hover:bg-accent/30 transition-colors group">
                           <TableCell className="font-body font-medium">{b.nome}</TableCell>
-                          <TableCell className="font-body capitalize text-xs text-muted-foreground">
-                            {b.tipo || '-'}
-                          </TableCell>
+                          <TableCell className="font-body text-xs text-muted-foreground">{rotulo(b.tipo)}</TableCell>
                           <TableCell className="font-body text-right text-xs">{formatCurrency(b.valor)}</TableCell>
                           <TableCell className="font-body text-center">
                             <Badge
@@ -265,11 +271,10 @@ export default function BeneficiosPage() {
               </motion.div>
             )}
           </TabsContent>
-
           <TabsContent value="auditoria" className="space-y-6">
             <Card className="border rounded-2xl overflow-hidden shadow-xs">
               <CardHeader className="bg-muted/30 pb-4">
-                <CardTitle className="text-sm font-display flex items-center justify-between">
+                <CardTitle className="text-heading font-display flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <History className="h-4 w-4 text-primary" /> Histórico de Movimentações de Benefícios
                   </div>

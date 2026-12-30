@@ -11,6 +11,7 @@ import { Users, DollarSign, Calendar, TrendingUp, Cake, BarChart3, FileText, Loa
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
@@ -25,6 +26,7 @@ import { currentCompetenciaLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 import { auditoriaService } from '@/services/auditoriaService';
 import { toCsv } from '@/utils/csv';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const relatorios: ReportDef[] = [
   {
@@ -379,6 +381,7 @@ function exportCSV(title: string, rows: Record<string, unknown>[], columns: stri
 }
 
 export default function RelatoriosPage() {
+  const [aba, setAba] = useAbaNaUrl('analytics', ['analytics', 'exportar', 'agendados']);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const [generating, setGenerating] = useState<string | null>(null);
@@ -390,7 +393,11 @@ export default function RelatoriosPage() {
   const [emailTo, setEmailTo] = useState('');
   const [sendingEmail, setSendingEmail] = useState(false);
 
-  const { data: analytics } = useQuery({
+  const {
+    data: analytics,
+    isError: erroAnalytics,
+    refetch: refazerAnalytics,
+  } = useQuery({
     queryKey: ['relatorios_analytics', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -557,21 +564,21 @@ export default function RelatoriosPage() {
     <>
       <PageTitle title="Relatórios" description="Relatórios gerenciais" />
       <PageLayout
-        title="Relatórios Analíticos"
+        title="Relatórios"
         description="Dashboards, tendências e exportações"
         icon={<BarChart3 className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-primary"
       >
-        <Tabs defaultValue="analytics">
+        <Tabs value={aba} onValueChange={setAba}>
           <div className="flex flex-col items-start gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between">
-            <TabsList className="rounded-xl">
-              <TabsTrigger value="analytics" className="rounded-lg font-body">
+            <TabsList>
+              <TabsTrigger value="analytics" className="font-body">
                 📊 Analytics
               </TabsTrigger>
-              <TabsTrigger value="exportar" className="rounded-lg font-body">
+              <TabsTrigger value="exportar" className="font-body">
                 📥 Exportar
               </TabsTrigger>
-              <TabsTrigger value="agendados" className="rounded-lg font-body">
+              <TabsTrigger value="agendados" className="font-body">
                 ⏰ Agendamentos
               </TabsTrigger>
             </TabsList>
@@ -587,7 +594,14 @@ export default function RelatoriosPage() {
             </Select>
           </div>
           <TabsContent value="analytics">
-            <RelatoriosAnalyticsTab analytics={analytics} />
+            {erroAnalytics ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar os analytics"
+                onTentarNovamente={() => void refazerAnalytics()}
+              />
+            ) : (
+              <RelatoriosAnalyticsTab analytics={analytics} />
+            )}
           </TabsContent>
           <TabsContent value="exportar">
             <RelatoriosExportTab
@@ -608,9 +622,9 @@ export default function RelatoriosPage() {
             if (!o) setEmailDialog(null);
           }}
         >
-          <DialogContent className="max-w-md rounded-2xl">
+          <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 font-display">
+              <DialogTitle className="flex items-center gap-2">
                 <Mail className="h-5 w-5" /> Enviar Relatório por Email
               </DialogTitle>
             </DialogHeader>
@@ -637,7 +651,7 @@ export default function RelatoriosPage() {
               <Button
                 onClick={handleSendEmail}
                 disabled={sendingEmail || !emailTo.trim()}
-                className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
+                className="w-full rounded-xl font-body"
               >
                 {sendingEmail ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Send className="h-4 w-4 mr-2" />}
                 {sendingEmail ? 'Enviando...' : 'Enviar por Email'}
