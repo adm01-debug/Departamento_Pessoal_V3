@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 12:20 UTC
+
+- **functions** alterado (1): `public.definir_divisor_hora(p_a_partir_de date, p_horas numeric, p_motivo text)`
+
 ## 2026-12-30 10:18 UTC
 
 - **colunas** adicionado (1): `public.empresas.cnae`

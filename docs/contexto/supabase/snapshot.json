@@ -105773,11 +105773,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/services/folha/parametrosFolhaService.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261228092000_divisor_da_hora_por_data.verify.sql",
               "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
