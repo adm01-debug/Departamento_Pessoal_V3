@@ -169,6 +169,12 @@ export const RPC_ALLOWLIST = new Set<string>([
   // folha / financeiro
   "get_personnel_cost_projection", "aprovar_despesa", "rejeitar_despesa", "cancelar_despesa_propria",
   "next_cnab_sequencial", "processar_ajuste_aprovado",
+  // Jornada padrao (20261228140000) e liquido negativo (20261228160000): as
+  // tres sao SECURITY DEFINER com a checagem dentro — is_admin, ou RH que
+  // gerencia todas as empresas; e pode_gerir_rh(empresa da folha) nas duas de
+  // liquido, que recusam com 42501. Sem a entrada, a tela que ja existe para
+  // elas nao alcanca o banco pela bridge.
+  "definir_jornada_padrao", "folha_liquidos_negativos", "registrar_liquido_negativo",
   // Comissao (DD-32): percentual de 4% ajustavel pela Diretora Financeira.
   // salvar/ /autorizar_ checam comissao_pode_ajustar() por dentro (admin ou
   // e-mail autorizado) e gravam historico append-only. Ver

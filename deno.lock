@@ -334,7 +334,7 @@
       "dependencies": [
         "@eslint/object-schema",
         "debug@4.4.3",
-        "minimatch@11.0.30"
+        "minimatch@11.0.31"
       ]
     },
     "@eslint/config-helpers@0.7.0": {
@@ -2977,7 +2977,7 @@
         "@typescript-eslint/visitor-keys",
         "@typescript/native@npm:typescript@6.0.3",
         "debug@4.4.3",
-        "minimatch@11.0.30",
+        "minimatch@11.0.31",
         "semver@7.8.6",
         "tinyglobby",
         "ts-api-utils",
@@ -3687,7 +3687,7 @@
     "define-lazy-prop@2.0.0": {
       "integrity": "sha512-Ds09qNh8yw3khSjiJjiUInaGX9xlqZDY7JVryGxdxV7NPeuqQfplOpQ66yJFZut3jLa5zOwkXw1g9EI2uKh4Og=="
     },
-    "degenerator@7.0.3_quickjs-wasi@3.11.1": {
+    "degenerator@7.0.3_quickjs-wasi@3.12.0": {
       "integrity": "sha512-S8H4B93G4WUY8TR1P1AlQoie4Ar7CJKCvPjj+c9RXIq3XbIIqstBHNjTz4Go1uyBVXz/hZMhvhpWCFx6cdWiqQ==",
       "dependencies": [
         "ast-types",
@@ -3892,7 +3892,7 @@
         "imurmurhash",
         "is-glob",
         "json-stable-stringify-without-jsonify",
-        "minimatch@11.0.30",
+        "minimatch@11.0.31",
         "natural-compare",
         "optionator"
       ],
@@ -4191,7 +4191,7 @@
     "glob@14.0.9": {
       "integrity": "sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==",
       "dependencies": [
-        "minimatch@11.0.30",
+        "minimatch@11.0.31",
         "minipass",
         "path-scurry"
       ]
@@ -4844,8 +4844,8 @@
     "min-indent@1.0.1": {
       "integrity": "sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg=="
     },
-    "minimatch@11.0.30": {
-      "integrity": "sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==",
+    "minimatch@11.0.31": {
+      "integrity": "sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==",
       "dependencies": [
         "@isaacs/nonrecursive-glob-match",
         "brace-expansion@5.1.6"
@@ -5077,7 +5077,7 @@
         "socks-proxy-agent"
       ]
     },
-    "pac-resolver@9.0.4_quickjs-wasi@3.11.1": {
+    "pac-resolver@9.0.4_quickjs-wasi@3.12.0": {
       "integrity": "sha512-sEIoC63XxrVgcvfYaTKz8sFBeyBIIPcavp2QO1/F0+rp8hoTGaHFIyXCLGDK28cl3bw3Z+UJdSEX21m5BgxuBw==",
       "dependencies": [
         "degenerator",
@@ -5257,8 +5257,8 @@
         "side-channel"
       ]
     },
-    "quickjs-wasi@3.11.1": {
-      "integrity": "sha512-HyJrexkSUl4LaMswMJC4tX1uNvr0KVbpNL7p3MDdbvwrkPmEJYbXW0SYpCgfEacEurvWBM95kzNe51SU42fe9A=="
+    "quickjs-wasi@3.12.0": {
+      "integrity": "sha512-hE78hEjGwRPXtMK3+hbBbGTg2Ms/DXF5dhZkpaEqpHwF9FkrlrZ4RKtb1UMbEdUoTlH7EfqX+MvGrvwzP7XzwQ=="
     },
     "raf@3.4.1": {
       "integrity": "sha512-Sq4CW4QhwOHE8ucn6J34MqtZCeWFP2aQSmrlroYgqAV1PjStIhJXxYuTgUIfkEk7zTLjmIjLmU5q+fbD1NnOJA==",

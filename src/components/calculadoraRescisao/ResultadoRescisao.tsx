@@ -40,6 +40,7 @@ import { MotionCard, entradaCard } from '@/components/ui/entrada-cards';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
 import { cn } from '@/lib/utils';
 import { avisoProvisorio } from '@/calculators/tabelas';
+import { avisoPagoAMais } from '@/utils/rescisaoVerbas';
 import { fmt, type RescisaoResult } from '@/utils/rescisaoCalc';
 import {
   aliquotaEfetiva,
@@ -392,6 +393,11 @@ export function ResultadoRescisao({
         {result?.tabelasProvisorias?.length ? (
           <p role="alert" className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm text-warning">
             {avisoProvisorio(result.tabelasProvisorias)}
+          </p>
+        ) : null}
+        {avisoPagoAMais(result) ? (
+          <p role="alert" className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm text-warning">
+            {avisoPagoAMais(result)}
           </p>
         ) : null}
         {/* ── KPIs superiores ──────────────────────────────────────────── */}
