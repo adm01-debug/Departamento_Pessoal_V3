@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35dbd470e5` · branch `main` · 2026-12-30 10:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57b2066b52` · branch `main` · 2026-12-30 11:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -185,7 +185,7 @@
 | `dp_mcp_config` | Configuracao e versoes do MCP e schema. Usar como fonte de verdade para CI/CD. Item 13: antes de cada deploy, verificar: SELECT config_val FROM dp_mcp_config WHERE config_key='schema_version' | 5 colunas | migration |
 | `dp_retention_policy` | Politicas retencao LGPD. dry_run+disabled por padrao — ativar somente apos validar. | 12 colunas | migration |
 | `dp_user_roles` | Atribuicao de roles a usuarios. Gerenciado pelo role rh ou admin. Integracao: JWT claims devem incluir role via custom claim (Supabase Auth hook). Exemplo de hook SQL: SELECT role FROM dp_user_roles WHERE user_id = uid AND active = true LIMIT 1. | 8 colunas | migration |
-| `empresas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | migration |
+| `empresas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 30 colunas | migration |
 | `emprestimos_consignados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `entity_versions` | Histórico de versões de registros para auditoria e recuperação | 8 colunas | migration |
 | `epis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |

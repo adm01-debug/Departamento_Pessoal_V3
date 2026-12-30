@@ -26690,6 +26690,7 @@
     "bairro": "string | null",
     "cep": "string | null",
     "cidade": "string | null",
+    "cnae": "string | null",
     "cnpj": "string | null",
     "complemento": "string | null",
     "cor_identificacao": "string | null",
@@ -26734,8 +26735,7 @@
      "updated_by",
      "encerrada_em",
      "encerrada_motivo",
-     "encerrada_por",
-     "cnae"
+     "encerrada_por"
     ],
     "so_no_types": []
    },

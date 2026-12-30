@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1261,
+ "total": 1262,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1211
+  "unit": 1212
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 1007
+   "arquivos": 1008
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -8547,6 +8547,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/schemas/__tests__/empresaCnae.test.ts",
+   "tipo": "unit",
+   "linhas": 15,
+   "testa": [
+    "src/schemas/empresa.ts",
+    "src/schemas/tableColumns.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
    "tipo": "unit",
    "linhas": 204,
@@ -12563,6 +12573,7 @@
   "src/schemas/colaborador.ts": 3,
   "src/schemas/colaboradorDetalhes.ts": 1,
   "src/schemas/common.ts": 2,
+  "src/schemas/empresa.ts": 1,
   "src/schemas/esocial/helpers.ts": 1,
   "src/schemas/esocial/naoPeriodicosValidators.ts": 2,
   "src/schemas/esocial/periodicosValidators.ts": 1,
@@ -12575,7 +12586,7 @@
   "src/schemas/manutencaoObservabilidade.ts": 4,
   "src/schemas/medidasIntegracao.ts": 1,
   "src/schemas/papeisAcesso.ts": 1,
-  "src/schemas/tableColumns.ts": 1,
+  "src/schemas/tableColumns.ts": 2,
   "src/schemas/validate.ts": 1,
   "src/services/admissaoService.ts": 1,
   "src/services/afastamentoService.ts": 1,

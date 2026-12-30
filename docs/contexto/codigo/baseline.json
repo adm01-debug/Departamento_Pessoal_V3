@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "35dbd470e5efb5bf97e3b02136430b419c18d763",
+  "commit": "57b2066b52c4cf42a8762a49cc6020a34531d03d",
   "branch": "main",
-  "data_commit": "2026-12-30T10:05:54Z",
+  "data_commit": "2026-12-30T10:50:46Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "57b2066",
+    "data": "2026-12-30",
+    "assunto": "feat(empresas): campo CNAE principal no cadastro de empresa (#2191)"
+   },
+   {
+    "sha": "fc1d585",
+    "data": "2026-12-30",
+    "assunto": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#2073)"
+   },
    {
     "sha": "35dbd47",
     "data": "2026-12-30",
@@ -121,19 +131,9 @@
     "sha": "b504789",
     "data": "2026-12-29",
     "assunto": "feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019) (#2144)"
-   },
-   {
-    "sha": "e009ca2",
-    "data": "2026-12-29",
-    "assunto": "chore(deps-dev): bump do grupo testing (2 atualizacoes) (#2150)"
-   },
-   {
-    "sha": "f6a8a94",
-    "data": "2026-12-29",
-    "assunto": "chore(deps): bump do grupo react-ecosystem (3 atualizacoes) (#2149)"
    }
   ],
-  "arquivos_mudados_7d": 1387,
+  "arquivos_mudados_7d": 1390,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -218,16 +218,16 @@
     "mudancas": 16
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 16
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 15
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5708,
-  "arquivos_codigo": 3170,
-  "linhas_codigo": 606947,
+  "arquivos_total": 5709,
+  "arquivos_codigo": 3171,
+  "linhas_codigo": 606983,
   "rotas": 127,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 462,
   "migrations": 1690,
   "cron_jobs": 46,
-  "testes": 1261,
+  "testes": 1262,
   "workflows": 24,
   "scripts": 310,
   "docs_md": 471
@@ -1356,7 +1356,7 @@
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 29388
+   "linhas": 29391
   },
   "src/lib": {
    "arquivos": 55,
@@ -1372,15 +1372,15 @@
   },
   "src/pages": {
    "arquivos": 199,
-   "linhas": 68414
+   "linhas": 68429
   },
   "src/providers": {
    "arquivos": 6,
    "linhas": 181
   },
   "src/schemas": {
-   "arquivos": 44,
-   "linhas": 10775
+   "arquivos": 45,
+   "linhas": 10792
   },
   "src/services": {
    "arquivos": 253,
@@ -1400,7 +1400,7 @@
   },
   "src/types": {
    "arquivos": 14,
-   "linhas": 1102
+   "linhas": 1103
   },
   "src/utils": {
    "arquivos": 97,
@@ -1446,11 +1446,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 27870
+   "linhas": 27873
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4580
+   "linhas": 4581
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

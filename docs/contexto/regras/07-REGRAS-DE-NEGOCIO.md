@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `35dbd470e5` · branch `main` · 2026-12-30 10:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57b2066b52` · branch `main` · 2026-12-30 11:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2213,7 +2213,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **empresaSchema** (`src/schemas/empresa.ts`, z.object):
   ```ts
-  { razao_social: z.string().min(3, 'Razão social deve ter no mínimo 3 caracteres'), nome_fantasia: z.string().optional(), // `min(14)` só contava caracteres: CNPJ com dígito verificador errado entrava // no cadastro e só era recusado depois, no eSocial/DCTFWeb. Mesmo tratamento // que `colaborador.ts` já dá a CPF e PIS (etapa 139). cnpj: z.string().refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'), inscricao_estadual: z.string().optional(), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), cep: z.string().optional(), logradouro: z.string().optional(), numero: z.string().optional(), bairro: z.string().optional(), cidade: z.string().optional(), uf: z.string().max(2).optional(), ativa: z.boolean().default(true), }
+  { razao_social: z.string().min(3, 'Razão social deve ter no mínimo 3 caracteres'), nome_fantasia: z.string().optional(), // `min(14)` só contava caracteres: CNPJ com dígito verificador errado entrava // no cadastro e só era recusado depois, no eSocial/DCTFWeb. Mesmo tratamento // que `colaborador.ts` já dá a CPF e PIS (etapa 139). cnpj: z.string().refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'), inscricao_estadual: z.string().optional(), cnae: z.string().optional(), email: z.string().email('Email inválido').optional().or(z.literal('')), telefone: z.string().optional(), cep: z.string().optional(), logradouro: z.string().optional(), numero: z.string().optional(), bairro: z.string().optional(), cidade: z.string().optional(), uf: z.string().max(2).optional(), ativa: z.boo …
   ```
   - Regras cruzadas (refine): “CNPJ inválido (dígito verificador não confere)”
 - **feriasSchemaBase** (`src/schemas/ferias.ts`, z.object):
@@ -6387,7 +6387,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `admin` | `supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql` |
 
-## K. Testes como especificação (13508 testes em 1210 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13511 testes em 1211 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6691,7 +6691,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useProximosEventos.test.ts` | 13 | useProximosEventos · returns an empty list when nothing is upcoming · includes a future ASO expiration and a future document expiration, sorted by date · ignores expired/past dates … |
 | `src/hooks/ferias/__tests__/useElegibilidadeAdiantamento13.test.ts` | 13 | elegibilidadeAdiantamento13 · permite quando dentro do prazo, sem duplicidade e sem solicitação · bloqueia quando já enviado à contabilidade, antes de olhar a view · bloqueia quando a view ainda não respondeu … |
 | `src/pages/__tests__/AdministracaoPapeisPage.test.tsx` | 13 | AdministracaoPapeisPage · lista usuários com os papéis vigentes e o histórico de quem concedeu · avisa que ninguém vê governança quando a tabela de papéis está vazia · em modo leitura não oferece conceder, revogar nem reativar … |
-| … +910 linhas — lista completa em `context.json` | | |
+| … +911 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

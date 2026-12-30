@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `35dbd470e5efb5bf97e3b02136430b419c18d763` (2026-12-30T10:05:54Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `57b2066b52c4cf42a8762a49cc6020a34531d03d` (2026-12-30T10:50:46Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2838), SQL (1802), Markdown (471), JavaScript (324), Shell (77), JSON (64), YAML (59), Python (9)
+- linguagens: TypeScript (2839), SQL (1802), Markdown (471), JavaScript (324), Shell (77), JSON (64), YAML (59), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5708 |
-| arquivos_codigo | 3170 |
-| linhas_codigo | 606947 |
+| arquivos_total | 5709 |
+| arquivos_codigo | 3171 |
+| linhas_codigo | 606983 |
 | rotas | 127 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 462 |
 | migrations | 1690 |
 | cron_jobs | 46 |
-| testes | 1261 |
+| testes | 1262 |
 | workflows | 24 |
 | scripts | 310 |
 | docs_md | 471 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (646), src/pages (120), src/contexts (3)
 - hooks: src/hooks (139), src/components (11), src/contexts (4)
 - servicos_logica: src/services (120), src/utils (48), src/lib (32)
-- testes: co-localizado (__tests__) (1007), co-localizado (*.test) (186), e2e/ (38)
+- testes: co-localizado (__tests__) (1008), co-localizado (*.test) (186), e2e/ (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (12)
@@ -437,8 +437,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40176 nós · 89560 arestas · 3771 comunidades · grafo do commit `35dbd470`
-- comunidades maiores: lucide-react (634), @tanstack/react-query (599), react (567), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (438), cn (399), ref_node_fs (392), App.tsx (356), createErrorResponse (326), table.tsx (320), client.ts (319)
+- 40186 nós · 89576 arestas · 3605 comunidades · grafo do commit `57b2066b`
+- comunidades maiores: @tanstack/react-query (676), useEmpresas (531), lucide-react (515), canonical_schema.sql (502), 20260831_corrected_public.sql (492), App.tsx (488), ref_node_fs (401), cn (382), react (362), vitest (347), createErrorResponse (336), DashboardPage.tsx (200)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatCurrency() (src/utils/format.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -448,11 +448,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (20)
 - package-lock.json (17)
 - docs/auditoria-design/PLANO-150.md (16)
+- src/integrations/supabase/types.ts (16)
 - scripts/automation.config.json (15)
-- src/integrations/supabase/types.ts (15)
-- .github/workflows/ci.yml (14)
+- .github/workflows/ci.yml (13)
 - inventario/estado/rotas.json (13)
-- src/schemas/tableColumns.ts (12)
+- src/schemas/tableColumns.ts (13)
 - src/components/metabase/MetabaseEmbed.tsx (11)
 - supabase/functions/external-db-bridge/validation.test.ts (11)
 - supabase/functions/external-db-bridge/validation.ts (11)
@@ -723,6 +723,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-30 `57b2066` feat(empresas): campo CNAE principal no cadastro de empresa (#2191)
+- 2026-12-30 `fc1d585` chore(ci): para de publicar prévia da Vercel em ramo de agente (#2073)
 - 2026-12-30 `35dbd47` chore: troca documento interno de segurança por ponteiro (#2049)
 - 2026-12-30 `126abcb` docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1863)
 - 2026-12-30 `06ec1e6` chore: atualiza o grafo do Graphify [auto] (#2147)
@@ -736,8 +738,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `c7e2ae0` feat(colaboradores): tela de conferencia das diferencas e do cadastro incompleto (E231) (#2176)
 - 2026-12-29 `6ec85c9` fix(contrato): leitura e assinatura por link usam a mesma conferência (DDL, não mergear sem o dono) (#2170)
 - 2026-12-29 `33cca2e` fix(design): 13 etapas do PLANO-150 — avisos, selects, rodapés mobile, tipografia duplicada e camadas z-index (#2162)
-- 2026-12-29 `aa5165f` fix(design): 124 bordas com opacidade escrita a mao viram border-border (PLANO-150 E083) (#2163)
-- 2026-12-29 `4717d78` fix(design): altura dos botões em 32, 36 ou 40 px (E075 do PLANO-150) (#2166)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

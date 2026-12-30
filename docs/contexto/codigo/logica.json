@@ -514,7 +514,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 27870,
+   "linhas": 27873,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1861,7 +1861,7 @@
     "empresaSchema"
    ],
    "export_default": null,
-   "linhas": 24,
+   "linhas": 25,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1876,7 +1876,7 @@
    "usado_por_modulos": [
     "schemas"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -2461,7 +2461,7 @@
     "TABLE_COLUMNS"
    ],
    "export_default": null,
-   "linhas": 4580,
+   "linhas": 4581,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2476,7 +2476,7 @@
     "pages",
     "schemas"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
