@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+  ListChecks,
   Database,
   Repeat,
   ServerCog,
@@ -62,7 +63,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { useState, memo, useCallback, useEffect, useMemo } from 'react';
+import { useState, memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useQueryClient, useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
@@ -143,7 +144,7 @@ export const menuGroups: MenuGroup[] = [
         permissao: 'desligamentos.read',
       },
       { icon: Target, label: 'Avaliação & Performance', path: '/avaliacao', color: 'text-warning' },
-      { icon: Trophy, label: 'Premiações 10/10', path: '/premiacoes', color: 'text-primary' },
+      { icon: Trophy, label: 'Premiações', path: '/premiacoes', color: 'text-primary' },
 
       { icon: GraduationCap, label: 'Treinamentos', path: '/treinamentos', color: 'text-info' },
       {
@@ -153,7 +154,7 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-success',
         permissao: 'auditoria.read',
       },
-      { icon: ClipboardList, label: 'Pesquisas Clima', path: '/pesquisas-clima', color: 'text-info' },
+      { icon: ClipboardList, label: 'Pesquisas de Clima', path: '/pesquisas-clima', color: 'text-info' },
       { icon: ShieldAlert, label: 'Medidas Disciplinares', path: '/medidas-disciplinares', color: 'text-destructive' },
       {
         icon: Repeat,
@@ -194,7 +195,13 @@ export const menuGroups: MenuGroup[] = [
       // branch `muri` tinha: a lacuna e da propria main.
       { icon: CalendarX, label: 'Faltas', path: '/faltas', color: 'text-destructive' },
       { icon: Calendar, label: 'Feriados', path: '/feriados', color: 'text-warning' },
-      { icon: Fingerprint, label: 'Controle Acesso', path: '/controle-acesso', color: 'text-primary', adminOnly: true },
+      {
+        icon: Fingerprint,
+        label: 'Controle de Acesso',
+        path: '/controle-acesso',
+        color: 'text-primary',
+        adminOnly: true,
+      },
     ],
   },
   {
@@ -284,7 +291,7 @@ export const menuGroups: MenuGroup[] = [
     color: 'text-warning',
     items: [
       { icon: FileCheck, label: 'Documentos', path: '/documentos', color: 'text-warning' },
-      { icon: FileText, label: 'Gerador Docs', path: '/gerador-documentos', color: 'text-info' },
+      { icon: FileText, label: 'Gerador de Documentos', path: '/gerador-documentos', color: 'text-info' },
       { icon: PenTool, label: 'Assinaturas', path: '/assinaturas', color: 'text-primary' },
       { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success', permissao: 'folha.read' },
       { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', permissao: 'auditoria.read' },
@@ -305,12 +312,12 @@ export const menuGroups: MenuGroup[] = [
       },
       {
         icon: FileText,
-        label: 'Templates de Contrato',
+        label: 'Modelos de Contrato',
         path: '/configuracoes/contratos-templates',
         color: 'text-info',
         adminOnly: true,
       },
-      { icon: Megaphone, label: 'Canal Ética', path: '/canal-etica', color: 'text-warning' },
+      { icon: Megaphone, label: 'Canal de Ética', path: '/canal-etica', color: 'text-warning' },
     ],
   },
   {
@@ -341,7 +348,7 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-info',
         adminOnly: true,
       },
-      { icon: FileCheck, label: 'ASO Workflow', path: '/admin/sst/aso', color: 'text-primary', adminOnly: true },
+      { icon: FileCheck, label: 'ASO Digital', path: '/admin/sst/aso', color: 'text-primary', adminOnly: true },
       { icon: HardHat, label: 'EPIs', path: '/epis', color: 'text-warning' },
       { icon: Fingerprint, label: 'Fichas de EPI', path: '/admin/sst/epis', color: 'text-warning', adminOnly: true },
       {
@@ -351,7 +358,13 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-destructive',
         adminOnly: true,
       },
-      { icon: FileText, label: 'CAT Eletrônica', path: '/admin/sst/cat', color: 'text-warning', adminOnly: true },
+      {
+        icon: FileText,
+        label: 'CAT Eletrônica (S-2210)',
+        path: '/admin/sst/cat',
+        color: 'text-warning',
+        adminOnly: true,
+      },
       {
         icon: ClipboardList,
         label: 'Regimento Interno',
@@ -379,7 +392,14 @@ export const menuGroups: MenuGroup[] = [
         permissao: 'desligamentos.read',
       },
       { icon: Users, label: 'Importação', path: '/importacao', color: 'text-info', permissao: 'colaboradores.create' },
-      { icon: Megaphone, label: 'Comunicação', path: '/comunicacao-interna', color: 'text-warning' },
+      {
+        icon: ListChecks,
+        label: 'Conferência de Cadastro',
+        path: '/conferencia-cadastro',
+        color: 'text-info',
+        permissao: 'colaboradores.create',
+      },
+      { icon: Megaphone, label: 'Comunicação Interna', path: '/comunicacao-interna', color: 'text-warning' },
       { icon: Shield, label: 'Usuários', path: '/usuarios', color: 'text-warning', adminOnly: true },
       {
         icon: UserCog,
@@ -424,7 +444,7 @@ export const menuGroups: MenuGroup[] = [
       },
       {
         icon: Activity,
-        label: 'Diagnóstico Migração',
+        label: 'Diagnóstico da Migração',
         path: '/admin/diagnostico-migracao',
         color: 'text-muted-foreground',
         adminOnly: true,
@@ -466,6 +486,9 @@ const portalItem: MenuItem = { icon: UserCircle, label: 'Meu Portal', path: '/po
 
 interface AppSidebarProps {
   onSearchOpen?: () => void;
+  /** E124: controlado pelo MainLayout para a coluna e o menu recolherem juntos. */
+  collapsed?: boolean;
+  onToggleCollapsed?: () => void;
 }
 
 const SidebarMenuItem = memo(function SidebarMenuItem({
@@ -724,8 +747,7 @@ const SystemStatus = memo(function SystemStatus({ collapsed }: { collapsed: bool
   );
 });
 
-export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
-  const [collapsed, setCollapsed] = useState(false);
+export function AppSidebar({ onSearchOpen, collapsed = false, onToggleCollapsed }: AppSidebarProps) {
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
     menuGroups.forEach((group) => {
@@ -762,12 +784,32 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
       .toUpperCase()
       .slice(0, 2);
   const currentPath = location.pathname;
+  const navRef = useRef<HTMLElement>(null);
+
+  const itemAtivo = useMemo(() => {
+    const itens = visibleGroups.flatMap((g) => g.items.map((i) => ({ path: i.path, grupoId: g.id })));
+    return itens
+      .filter((i) => currentPath === i.path || currentPath.startsWith(`${i.path}/`))
+      .sort((a, b) => b.path.length - a.path.length)[0];
+  }, [visibleGroups, currentPath]);
+
+  // E122: rola o menu até o item da tela aberta, sem fechar nem reordenar grupos.
+  useEffect(() => {
+    const alvo = itemAtivo;
+    if (!alvo) return;
+
+    const frame = requestAnimationFrame(() => {
+      const link = navRef.current?.querySelector<HTMLElement>(`a[href="${alvo.path}"]`);
+      link?.scrollIntoView?.({ block: 'nearest' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [currentPath, collapsed, itemAtivo]);
 
   return (
     <TooltipProvider delayDuration={0}>
       <aside
         className={cn(
-          'h-screen bg-sidebar border-r border-sidebar-border flex flex-col transition-all duration-300 ease-in-out',
+          'h-screen bg-sidebar border-r border-sidebar-border flex flex-col transition-[width] duration-base ease-out',
           collapsed ? 'w-16' : 'w-64'
         )}
       >
@@ -788,21 +830,23 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
             <div className="flex items-center gap-0.5">
               {!collapsed && <NotificationBell />}
               {!collapsed && <ThemeToggle />}
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setCollapsed(!collapsed)}
-                className="h-8 w-8 hover:bg-sidebar-accent"
-                aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
-                aria-expanded={!collapsed}
-                title={collapsed ? 'Expandir menu' : 'Recolher menu'}
-              >
-                {collapsed ? (
-                  <ChevronRight className="h-4 w-4" aria-hidden />
-                ) : (
-                  <ChevronLeft className="h-4 w-4" aria-hidden />
-                )}
-              </Button>
+              {onToggleCollapsed && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={onToggleCollapsed}
+                  className="h-8 w-8 hover:bg-sidebar-accent"
+                  aria-label={collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
+                  aria-expanded={!collapsed}
+                  title={collapsed ? 'Expandir menu' : 'Recolher menu'}
+                >
+                  {collapsed ? (
+                    <ChevronRight className="h-4 w-4" aria-hidden />
+                  ) : (
+                    <ChevronLeft className="h-4 w-4" aria-hidden />
+                  )}
+                </Button>
+              )}
             </div>
           </div>
           {!collapsed && (
@@ -841,14 +885,14 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
         <div className="mx-3 h-px bg-sidebar-border" />
 
         {/* Navigation */}
-        <nav className="flex-1 p-2 space-y-1 overflow-y-auto scrollbar-thin">
+        <nav ref={navRef} className="flex-1 p-2 space-y-1 overflow-y-auto scrollbar-thin">
           {visibleGroups.map((group) => (
             <SidebarMenuGroup
               key={group.id}
               group={group}
               collapsed={collapsed}
               currentPath={currentPath}
-              isOpen={openGroups[group.id] ?? true}
+              isOpen={(openGroups[group.id] ?? true) || itemAtivo?.grupoId === group.id}
               onToggle={() => toggleGroup(group.id)}
             />
           ))}
