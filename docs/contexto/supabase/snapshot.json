@@ -70029,6 +70029,19 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "data_desligamento",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "vw_colaboradores_completo",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "colaborador_id",
         "nullable": true,
         "position": 1,
@@ -135750,12 +135763,6 @@
           "table": "vw_cadastro_incompleto"
         },
         {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
-          "schema": "public",
-          "table": "vw_colaboradores_completo"
-        },
-        {
           "grantee": "dp_mcp_role",
           "privileges": "SELECT",
           "schema": "public",
@@ -135763,7 +135770,7 @@
         },
         {
           "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "MAINTAIN, SELECT",
           "schema": "public",
           "table": "vw_colaboradores_completo"
         },
@@ -172810,6 +172817,12 @@
         "statements": 1,
         "statements_sha": "baa44f2f86f7aaad",
         "version": "20261229103000"
+      },
+      {
+        "name": "situacao_de_acesso",
+        "statements": 1,
+        "statements_sha": "d20778ce6bdac089",
+        "version": "20261229130000"
       }
     ],
     "policies": [
@@ -205433,8 +205446,8 @@
         "security_invoker": true
       },
       {
-        "comment": null,
-        "definition": " SELECT c.id,\n    c.nome_completo,\n    c.cpf,\n    c.email_corporativo,\n    c.data_admissao,\n    c.status,\n    e.nome_fantasia AS empresa_nome,\n    c.departamento AS departamento_nome,\n    c.cargo AS cargo_nome,\n    c.empresa_id\n   FROM colaboradores c\n     LEFT JOIN empresas e ON c.empresa_id = e.id\n  WHERE c.status::text = 'ativo'::text;",
+        "comment": "Leitura entre sistemas: situacao de acesso (ativo ou desligado, com a data). Nao acrescentar ferias, afastamento nem motivo. So a conta de servico le; as telas usam colaboradores_publicos.",
+        "definition": " SELECT c.id,\n    c.nome_completo,\n    c.cpf,\n    c.email_corporativo,\n    c.data_admissao,\n        CASE\n            WHEN c.status::text = 'desligado'::text THEN c.status\n            ELSE 'ativo'::status_colaborador\n        END AS status,\n    e.nome_fantasia AS empresa_nome,\n    c.departamento AS departamento_nome,\n    c.cargo AS cargo_nome,\n    c.empresa_id,\n        CASE\n            WHEN c.status::text = 'desligado'::text THEN c.data_desligamento\n            ELSE NULL::date\n        END AS data_desligamento\n   FROM colaboradores c\n     LEFT JOIN empresas e ON e.id = c.empresa_id\n  WHERE c.status::text = ANY (ARRAY['ativo'::text, 'ferias'::text, 'afastado'::text, 'desligado'::text]);",
         "depends_on": [
           "public.colaboradores",
           "public.empresas"

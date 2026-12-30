@@ -1335,9 +1335,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.vw_cadastro_incompleto | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.vw_cadastro_incompleto | dp_mcp_role | SELECT |
 | public.vw_cadastro_incompleto | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.vw_colaboradores_completo | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.vw_colaboradores_completo | dp_mcp_role | SELECT |
-| public.vw_colaboradores_completo | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.vw_colaboradores_completo | service_role | MAINTAIN, SELECT |
 | public.vw_colaboradores_situacao_cadastro | authenticated | SELECT |
 | public.vw_colaboradores_situacao_cadastro | dp_mcp_role | SELECT |
 | public.vw_colaboradores_situacao_cadastro | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

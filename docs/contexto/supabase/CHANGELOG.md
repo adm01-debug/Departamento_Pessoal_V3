@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 05:14 UTC
+
+- **colunas** adicionado (1): `public.vw_colaboradores_completo.data_desligamento`
+- **grants** removido (1): `public.vw_colaboradores_completo:authenticated`
+- **grants** alterado (1): `public.vw_colaboradores_completo:service_role`
+- **migrations** adicionado (1): `20261229130000_situacao_de_acesso`
+- **views** alterado (1): `public.vw_colaboradores_completo`
+
 ## 2026-12-29 22:12 UTC
 
 - **colunas** adicionado (1): `public.contrato_assinatura_tokens.erros_cpf`

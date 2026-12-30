@@ -2192,7 +2192,7 @@ SELECT id,
 | opções | security_invoker=true |
 | depende de | public.colaboradores, public.empresas |
 | populada | n/a |
-| comentário |  |
+| comentário | Leitura entre sistemas: situacao de acesso (ativo ou desligado, com a data). Nao acrescentar ferias, afastamento nem motivo. So a conta de servico le; as telas usam colaboradores_publicos. |
 
 
 ```sql
@@ -2201,14 +2201,21 @@ SELECT c.id,
     c.cpf,
     c.email_corporativo,
     c.data_admissao,
-    c.status,
+        CASE
+            WHEN c.status::text = 'desligado'::text THEN c.status
+            ELSE 'ativo'::status_colaborador
+        END AS status,
     e.nome_fantasia AS empresa_nome,
     c.departamento AS departamento_nome,
     c.cargo AS cargo_nome,
-    c.empresa_id
+    c.empresa_id,
+        CASE
+            WHEN c.status::text = 'desligado'::text THEN c.data_desligamento
+            ELSE NULL::date
+        END AS data_desligamento
    FROM colaboradores c
-     LEFT JOIN empresas e ON c.empresa_id = e.id
-  WHERE c.status::text = 'ativo'::text;
+     LEFT JOIN empresas e ON e.id = c.empresa_id
+  WHERE c.status::text = ANY (ARRAY['ativo'::text, 'ferias'::text, 'afastado'::text, 'desligado'::text]);
 ```
 
 ## public.vw_colaboradores_situacao_cadastro (view)
