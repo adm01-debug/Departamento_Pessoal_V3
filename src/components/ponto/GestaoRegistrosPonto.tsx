@@ -336,7 +336,7 @@ export function GestaoRegistrosPonto() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 px-2 text-[10px] text-primary hover:bg-primary/20"
+                      className="px-2 text-[10px] text-primary hover:bg-primary/20"
                       disabled={aprovarLote.isPending}
                       onClick={() => aprovarLote.mutate(selecionadosVisiveis)}
                     >

@@ -41,6 +41,30 @@ export function requiresCallerScopedExternalClient(action: string, rpcName?: str
   return requiresAuthenticatedBridgeSession(action, rpcName);
 }
 
+/**
+ * Rotinas públicas que contam erros por endereço. O banco só acredita no endereço
+ * informado pela ponte quando a chamada vem com a chave do servidor; com a chave
+ * pública ele enxergaria o endereço da própria ponte, igual para todo mundo. A
+ * rotina é SECURITY DEFINER e confere o link: a chave não dá acesso a mais nada.
+ */
+export const RPCS_COM_ENDERECO = new Set<string>([
+  "contrato_preview_url_por_token",
+  "contrato_assinar_por_token",
+]);
+
+export function informaEndereco(action: string, rpcName: string | undefined, sameProject: boolean): boolean {
+  return action === "rpc" && sameProject && !!rpcName && RPCS_COM_ENDERECO.has(rpcName);
+}
+
+/** O endereço vem só da rede: o que a página mandar em `p_ip` é descartado. */
+export function semEnderecoDaPagina(
+  rpcName: string,
+  args: Record<string, unknown> | null | undefined,
+): Record<string, unknown> {
+  const { p_ip, ...resto } = args ?? {};
+  return RPCS_COM_ENDERECO.has(rpcName) || p_ip === undefined ? resto : { ...resto, p_ip };
+}
+
 /** Detect keys that must never be used by an unauthenticated bridge call. */
 export function isPrivilegedSupabaseKey(key: string | null | undefined): boolean {
   if (!key) return false;

@@ -382,7 +382,7 @@ function EstadoVazio({ icone: Icone, titulo, descricao, tom = 'muted', acao }: E
       <p className="text-xs font-medium">{titulo}</p>
       <p className="max-w-[300px] text-caption leading-snug text-muted-foreground">{descricao}</p>
       {acao && (
-        <Button variant="outline" size="sm" className="h-7 mt-1  text-[11px]" onClick={acao.onClick}>
+        <Button variant="outline" size="sm" className="mt-1 text-[11px]" onClick={acao.onClick}>
           {acao.rotulo}
         </Button>
       )}
