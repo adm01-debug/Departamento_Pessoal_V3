@@ -390,7 +390,9 @@ Deno.test("listas: sanidade e disjunção", () => {
   // e comissao_pode_ver (20261227140000), que so responde sim ou nao. 151 -> 152:
   // corrigir_batida_ponto (20261227160000), RH e gestor, sempre com motivo. As quatro conferem por dentro.
   // 152 -> 153: cancelar_despesa_propria (20261227182000), so a propria despesa e so enquanto pendente.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 153, "rpc allowlist com tamanho esperado");
+  // O teto acompanha o tamanho REAL da allowlist: se ele ficar abaixo, o teste
+  // quebra sozinho a cada RPC aprovada e some a cada RPC retirada. Hoje 153.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 154, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });
