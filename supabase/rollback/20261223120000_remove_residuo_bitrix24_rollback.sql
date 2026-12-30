@@ -9,24 +9,64 @@ BEGIN;
 -- e dentro da mesma transacao o catalogo (pg_depend e pg_rewrite) continua
 -- devolvendo o estado anterior ao DROP. Consultando depois, a lista sai vazia e
 -- o desfazer perde 12 views e 6 materializadas.
+-- Fecha em cadeia: uma materializada que le outra materializada que le
+-- colaboradores tambem cai no DROP TABLE CASCADE.
 CREATE TEMP TABLE _dp_fora ON COMMIT DROP AS
-  SELECT DISTINCT r.ev_class AS oid
-    FROM pg_depend d
-    JOIN pg_rewrite r ON r.oid = d.objid
-   WHERE d.refobjid = 'public.colaboradores'::regclass
-     AND r.ev_class <> d.refobjid
-  UNION
-  SELECT DISTINCT r.ev_class
-    FROM pg_depend d
-    JOIN pg_rewrite r ON r.oid = d.objid
-   WHERE d.refobjid = 'public.colaboradores_publicos'::regclass
-     AND r.ev_class <> d.refobjid;
+  WITH RECURSIVE dep(oid) AS (
+    SELECT r.ev_class
+      FROM pg_depend d
+      JOIN pg_rewrite r ON r.oid = d.objid
+     WHERE d.refobjid IN ('public.colaboradores'::regclass,
+                          'public.colaboradores_publicos'::regclass)
+       AND r.ev_class <> d.refobjid
+    UNION
+    SELECT r.ev_class
+      FROM pg_depend d
+      JOIN pg_rewrite r ON r.oid = d.objid
+      JOIN dep ON dep.oid = d.refobjid
+     WHERE r.ev_class <> d.refobjid
+  )
+  SELECT DISTINCT oid FROM dep;
 
 -- O DROP TABLE CASCADE tambem leva as regras de acesso de OUTRAS tabelas que
 -- citam colaboradores na condicao (60 hoje). A definicao delas sobrevive ao
 -- DROP no catalogo, mas a lista de nomes nao: guardar aqui.
-CREATE TEMP TABLE _dp_pol ON COMMIT DROP AS
-  SELECT p.oid,
+CREATE TEMP TABLE _dp_idx ON COMMIT DROP AS
+SELECT indexdef FROM pg_indexes WHERE schemaname = 'public' AND tablename = 'colaboradores';
+
+-- Gatilhos da tabela: tambem somem no DROP TABLE.
+CREATE TEMP TABLE _dp_trg ON COMMIT DROP AS
+SELECT t.tgname, pg_get_triggerdef(t.oid) AS def, t.tgenabled
+  FROM pg_trigger t
+ WHERE t.tgrelid = 'public.colaboradores'::regclass AND NOT t.tgisinternal;
+
+-- Acessos da tabela que volta.
+CREATE TEMP TABLE _dp_acl_tab ON COMMIT DROP ASSELECT a.grantee, a.privilege_type
+  FROM pg_class c
+ CROSS JOIN LATERAL aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a
+ WHERE c.oid = 'public.colaboradores'::regclass
+   AND a.grantee <> c.relowner AND a.grantee <> 0;
+
+-- Acessos (grant) de funcoes e views do ponto: o catalogo devolve o estado
+-- anterior ao DDL dentro da mesma transacao, entao a foto precisa ser aqui.
+CREATE TEMP TABLE _dp_grants ON COMMIT DROP AS
+SELECT c.relname AS nome, false AS eh_funcao, a.grantee, a.privilege_type
+  FROM pg_class c
+  JOIN pg_namespace n ON n.oid = c.relnamespace AND n.nspname = 'public'
+ CROSS JOIN LATERAL aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a
+ WHERE c.relkind IN ('v', 'm') AND a.grantee <> c.relowner
+UNION ALL
+SELECT p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS nome,
+       true, a.grantee, a.privilege_type
+  FROM pg_proc p
+  JOIN pg_namespace n ON n.oid = p.pronamespace AND n.nspname = 'public'
+ CROSS JOIN LATERAL aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a
+ WHERE p.prokind = 'f' AND a.grantee <> p.proowner
+   AND p.proname IN ('colaboradores_visiveis', 'rpc_colaboradores_rh',
+                     'rpc_colaboradores_publicos', 'rpc_colaborador_por_id',
+                     'colaborador_contrato');
+
+CREATE TEMP TABLE _dp_pol ON COMMIT DROP AS  SELECT p.oid,
          p.polrelid,
          c.relname AS tabela,
          p.polname  AS nome,
@@ -57,6 +97,7 @@ DO $fix$
 DECLARE
   v_cols     text;
   v_dep      record;
+  v_feitas   int;
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_attribute
                   WHERE attrelid = 'public.colaboradores'::regclass
@@ -126,21 +167,86 @@ BEGIN
       LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum
      WHERE a.attrelid = 'public.colaboradores'::regclass
        AND a.attnum > 0 AND NOT a.attisdropped;
-
     DROP TABLE public.colaboradores CASCADE;
     EXECUTE 'CREATE TABLE public.colaboradores (' || v_cols || ')';
+    FOR v_dep IN SELECT indexdef FROM _dp_idx LOOP
+      EXECUTE v_dep.indexdef;
+    END LOOP;
+    FOR v_dep IN SELECT a.grantee, a.privilege_type FROM _dp_acl_tab a LOOP
+      EXECUTE format('GRANT %s ON public.colaboradores TO %I',
+                     v_dep.privilege_type, pg_get_userbyid(v_dep.grantee));
+    END LOOP;
 
     -- Funcoes primeiro: as views dependem delas.
     FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'f' ORDER BY oid LOOP
       EXECUTE v_dep.def;
     END LOOP;
+    -- Materializadas em ordem de dependencia: mv_passivo_trabalhista le outras
+    -- materializadas e nao pode nascer antes delas. A view comum
+    -- v_passivo_summary tambem le mv_passivo_trabalhista, entao as materializadas
+    -- vem antes de todas as views comuns.
+    WHILE EXISTS (SELECT 1 FROM _dp_dep WHERE tipo = 'm') LOOP
+      SELECT count(*) INTO v_feitas FROM _dp_dep WHERE tipo = 'm';
+      FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'm' ORDER BY oid LOOP
+        IF NOT EXISTS (SELECT 1 FROM _dp_dep f
+                        WHERE f.tipo = 'm' AND f.oid <> v_dep.oid
+                          AND v_dep.def ~ ('\m' || f.nome || '[^a-z0-9_]')) THEN
+          EXECUTE 'CREATE MATERIALIZED VIEW public.' || quote_ident(v_dep.nome)
+               || ' AS ' || v_dep.def;
+          IF v_dep.idx IS NOT NULL THEN EXECUTE v_dep.idx; END IF;
+          DELETE FROM _dp_dep WHERE oid = v_dep.oid AND tipo = 'm';
+        END IF;
+      END LOOP;
+      EXIT WHEN (SELECT count(*) FROM _dp_dep WHERE tipo = 'm') >= v_feitas;
+    END LOOP;
     FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'v' ORDER BY oid LOOP
       EXECUTE 'CREATE VIEW public.' || quote_ident(v_dep.nome) || ' AS ' || v_dep.def;
     END LOOP;
-    FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'm' ORDER BY oid LOOP
-      EXECUTE 'CREATE MATERIALIZED VIEW public.' || quote_ident(v_dep.nome)
-           || ' AS ' || v_dep.def;
-      IF v_dep.idx IS NOT NULL THEN EXECUTE v_dep.idx; END IF;
+    FOR v_dep IN SELECT nome, eh_funcao, grantee, privilege_type FROM _dp_grants
+                  ORDER BY eh_funcao DESC, nome, grantee, privilege_type LOOP
+      BEGIN
+        EXECUTE format('GRANT %s ON %s public.%s TO %s',
+                       v_dep.privilege_type,
+                       CASE WHEN v_dep.eh_funcao THEN 'FUNCTION' ELSE 'TABLE' END,
+                       v_dep.nome,
+                       CASE WHEN v_dep.grantee = 0 THEN 'PUBLIC'
+                            ELSE quote_ident(pg_get_userbyid(v_dep.grantee)) END);
+      EXCEPTION WHEN undefined_object OR undefined_table OR undefined_function THEN
+        RAISE NOTICE 'sem como conceder % em %', v_dep.privilege_type, v_dep.nome;
+      END;
+    END LOOP;
+    -- Funcao que nasce pelo CREATE FUNCTION da EXECUTE a PUBLIC: quem o original
+    -- nao dava acesso precisa perder de volta.
+    FOR v_dep IN SELECT p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS nome
+                   FROM pg_proc p
+                   JOIN pg_namespace n ON n.oid = p.pronamespace AND n.nspname = 'public'
+                  WHERE p.proname IN ('colaboradores_visiveis', 'rpc_colaboradores_rh',
+                                      'rpc_colaboradores_publicos', 'rpc_colaborador_por_id',
+                                      'colaborador_contrato') LOOP
+      -- anon e authenticated recebem EXECUTE explicito por padrao no schema; se o
+      -- original nao dava, tem de sair (PUBLIC sozinho nao basta).
+      IF NOT EXISTS (SELECT 1 FROM _dp_grants g
+                      WHERE g.eh_funcao AND g.nome = v_dep.nome
+                        AND g.grantee = 'anon'::regrole::oid) THEN
+        EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM PUBLIC, anon', v_dep.nome);
+      ELSE
+        EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM PUBLIC', v_dep.nome);
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM _dp_grants g
+                      WHERE g.eh_funcao AND g.nome = v_dep.nome
+                        AND g.grantee = 'authenticated'::regrole::oid) THEN
+        EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM authenticated', v_dep.nome);
+      END IF;
+    END LOOP;
+    -- Gatilhos por ultimo: dependem das funcoes recriadas acima.
+    FOR v_dep IN SELECT tgname, def, tgenabled FROM _dp_trg ORDER BY tgname LOOP
+      EXECUTE v_dep.def;
+      IF v_dep.tgenabled <> 'O' THEN
+        EXECUTE format('ALTER TABLE public.colaboradores %s TRIGGER %I',
+                       CASE v_dep.tgenabled WHEN 'D' THEN 'DISABLE'
+                                            WHEN 'R' THEN 'ENABLE REPLICA'
+                                            ELSE 'ENABLE ALWAYS' END, v_dep.tgname);
+      END IF;
     END LOOP;
 
     -- Regras de acesso das outras tabelas: voltam depois das views porque a
@@ -454,6 +560,7 @@ $vv$;
 
 -- 7. Permissoes da view --------------------------------------------------
 GRANT SELECT ON public.v_colaboradores_pii_projetada TO authenticated;
+GRANT ALL ON public.v_colaboradores_pii_projetada TO service_role;
 
 -- Desfazer de 20261223120000_remove_residuo_bitrix24.sql
 --
