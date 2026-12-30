@@ -472,7 +472,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       <Button
                         onClick={() => saveDados.mutate()}
                         disabled={saveDados.isPending || !formData.nome_completo || !formData.cpf}
-                        className="h-14 px-10 rounded-2xl text-lg font-bold shadow-glow"
+                        className="h-14 w-full px-6 rounded-2xl font-bold shadow-glow sm:w-auto sm:px-10"
                       >
                         {saveDados.isPending ? <Loader2 className="w-5 h-5 animate-spin mr-2" /> : null}
                         Próxima Etapa <ArrowRight className="w-5 h-5 ml-2" />
@@ -600,14 +600,14 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       })}
                     </div>
 
-                    <div className="flex justify-between pt-6 border-t border-border">
+                    <div className="flex flex-col-reverse gap-3 pt-6 border-t border-border sm:flex-row sm:justify-between">
                       <Button variant="ghost" onClick={() => setStep(0)} className="h-12 rounded-xl">
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
                       <Button
                         onClick={() => markDocsUploaded.mutate()}
                         disabled={markDocsUploaded.isPending}
-                        className="h-14 px-10 rounded-2xl text-lg font-bold shadow-glow"
+                        className="h-14 w-full px-6 rounded-2xl font-bold shadow-glow sm:w-auto sm:px-10"
                       >
                         Tudo Pronto <ArrowRight className="w-5 h-5 ml-2" />
                       </Button>
@@ -654,7 +654,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       </div>
                     </div>
 
-                    <div className="flex justify-between pt-6 border-t border-border">
+                    <div className="flex flex-col-reverse gap-3 pt-6 border-t border-border sm:flex-row sm:justify-between">
                       <Button variant="ghost" onClick={() => setStep(1)} className="h-12 rounded-xl">
                         <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
                       </Button>
@@ -662,7 +662,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                         onClick={() => signContract.mutate()}
                         disabled={signContract.isPending || !signature}
                         className={cn(
-                          ' px-10 rounded-2xl text-lg font-bold transition-all',
+                          ' w-full px-6 rounded-2xl font-bold transition-all sm:w-auto sm:px-10',
                           signature
                             ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow'
                             : 'bg-muted text-muted-foreground'
