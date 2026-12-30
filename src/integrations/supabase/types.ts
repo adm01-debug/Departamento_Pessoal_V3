@@ -5654,6 +5654,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           email_destinatario: string | null
+          erros_cpf: number
           empresa_id: string
           expira_em: string
           id: string
@@ -5675,6 +5676,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           email_destinatario?: string | null
+          erros_cpf?: number
           empresa_id: string
           expira_em: string
           id?: string
@@ -5696,6 +5698,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           email_destinatario?: string | null
+          erros_cpf?: number
           empresa_id?: string
           expira_em?: string
           id?: string
@@ -24852,6 +24855,7 @@ export type Database = {
           cargo_nome: string | null
           cpf: string | null
           data_admissao: string | null
+          data_desligamento: string | null
           departamento_nome: string | null
           email_corporativo: string | null
           empresa_id: string | null
@@ -26177,7 +26181,7 @@ export type Database = {
         Returns: Json
       }
       contrato_preview_url_por_token: {
-        Args: { p_token: string }
+        Args: { p_cpf?: string; p_token: string }
         Returns: Json
       }
       contrato_resolver_template: {

@@ -22,7 +22,10 @@ import {
   PUBLIC_RPCS,
   isPrivilegedSupabaseKey,
   requiresAuthenticatedBridgeSession,
+  informaEndereco,
   requiresCallerScopedExternalClient,
+  RPCS_COM_ENDERECO,
+  semEnderecoDaPagina,
   resolveExternalPublicKey,
 } from './access.ts';
 import { BodySchema, ON_CONFLICT_COLUMNS_RE, toUpsertOptions } from "./request-schema.ts";
@@ -249,6 +252,30 @@ Deno.test("bridge auth: apenas RPCs públicas por token dispensam sessão", () =
   for (const rpc of ["resolve_security_alert", "contrato_revogar_token", "medida_aprovar"]) {
     ok(requiresAuthenticatedBridgeSession("rpc", rpc), `${rpc} continua protegida por sessão`);
   }
+});
+
+Deno.test("contrato por link: só leitura e assinatura informam o endereço, e só no próprio projeto", () => {
+  ok(RPCS_COM_ENDERECO.size === 2, "lista fechada");
+  for (const rpc of RPCS_COM_ENDERECO) {
+    ok(PUBLIC_RPCS.has(rpc), `${rpc} já é pública`);
+    ok(informaEndereco("rpc", rpc, true), `${rpc} informa o endereço`);
+    ok(!informaEndereco("rpc", rpc, false), `${rpc} não leva a chave do servidor a outro projeto`);
+  }
+  for (const action of ["select", "insert", "update", "delete", "upsert"]) {
+    ok(!informaEndereco(action, "contrato_assinar_por_token", true), `${action} nunca usa a chave do servidor`);
+  }
+  for (const rpc of PUBLIC_RPCS) {
+    ok(informaEndereco("rpc", rpc, true) === RPCS_COM_ENDERECO.has(rpc), `${rpc}: só as duas`);
+  }
+  ok(!informaEndereco("rpc", undefined, true), "sem nome, não");
+});
+
+Deno.test("contrato por link: o endereço que a página manda é descartado", () => {
+  const args = { p_token: "t", p_ip: "1.2.3.4" };
+  ok(!("p_ip" in semEnderecoDaPagina("contrato_assinar_por_token", args)), "assinatura descarta p_ip");
+  ok(semEnderecoDaPagina("contrato_assinar_por_token", args).p_token === "t", "o resto segue igual");
+  ok(semEnderecoDaPagina("contrato_verificar_autenticidade_v2", args).p_ip === "1.2.3.4", "as outras não mudam");
+  ok(Object.keys(semEnderecoDaPagina("contrato_assinar_por_token", null)).length === 0, "sem argumentos");
 });
 
 Deno.test("bridge data client: operações genéricas nunca usam credencial privilegiada", () => {
