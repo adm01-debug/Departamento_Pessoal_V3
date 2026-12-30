@@ -10,7 +10,7 @@ import type { Tables } from '@/integrations/supabase/types';
 
 /** Colunas liberadas por GRANT de coluna em `ponto_rep_dispositivos` — sem `token_hash`. */
 export const COLUNAS_COLETOR =
-  'id, empresa_id, nome, unidade, token_prefixo, ativo, revogado_em, ultimo_contato_em, ultima_marcacao_em, versao_coletor, created_at, updated_at';
+  'id, empresa_id, nome, unidade, token_prefixo, ativo, revogado_em, ultimo_contato_em, ultima_marcacao_em, versao_coletor, created_at, updated_at, numero_rep, tipo_rep';
 
 export type ColetorPonto = Omit<Tables<'ponto_rep_dispositivos'>, 'token_hash' | 'criado_por'>;
 
@@ -65,6 +65,12 @@ export const coletoresService = {
     const linha = Array.isArray(data) ? data[0] : null;
     if (!linha?.token) throw new Error('O banco não devolveu o token do coletor.');
     return { dispositivo_id: linha.dispositivo_id, token: linha.token };
+  },
+
+  /** Número de fabricação (17 dígitos), que o arquivo fiscal de jornada exige. */
+  async definirNumero(dispositivoId: string, numero: string): Promise<void> {
+    const { error } = await supabase.rpc('definir_numero_relogio', { _dispositivo_id: dispositivoId, _numero: numero });
+    if (error) throw error;
   },
 
   async revogar(dispositivoId: string): Promise<void> {

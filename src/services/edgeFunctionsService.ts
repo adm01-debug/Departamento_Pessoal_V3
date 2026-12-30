@@ -610,6 +610,8 @@ export const edgeFunctionsService = {
     ferias_id?: string;
     /** AAAA-MM do gozo: define a tabela de INSS e IRRF. */
     competencia?: string;
+    /** Horas dos meses do período sem ponto, informadas pelo RH. */
+    horas_sem_ponto?: { he50: number; he100: number; noturno: number };
   }) => {
     const idemKey = `calcular-ferias:${params.colaborador_id ?? 'anon'}:${Date.now()}`;
     return retryWithIdempotency({
@@ -646,8 +648,6 @@ export const edgeFunctionsService = {
     data_pagamento?: string;
     /** Art. 480 CLT: perdas reais apuradas do empregador (teto = art. 479). */
     indenizacao_art_480_prejuizo?: number;
-    /** 13º do ano já pago; obrigatório para não pagar de novo. */
-    decimo_terceiro_pago: { primeira: number; segunda: number };
   }) => handleInvoke<{ resultado?: RescisaoResult }>('calcular-rescisao', { body: params }),
 
   /**

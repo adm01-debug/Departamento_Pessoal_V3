@@ -5,7 +5,7 @@ import { hasValidServiceSecret, verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, createErrorResponse, validateRequest } from '../_shared/contract.ts';
 import { separarTimestampDataHora } from '../_shared/timestamp.ts';
-import { podeGerirPessoas, type AdminClient } from '../_shared/authz.ts';
+import { podeGerirRh, type AdminClient } from '../_shared/authz.ts';
 import { classificarConflitoInsert } from './conflitoBatida.ts';
 import { schemaBatidaOffline, schemaLoteOffline } from './schemaBatida.ts';
 import {
@@ -182,7 +182,7 @@ export async function handler(req: Request): Promise<Response> {
     });
 
     // Horário do aparelho só vira batida direto quando quem envia pode decidir o ajuste desta pessoa
-    // (RH, ou o gestor para a equipe). Nos demais casos vira pedido de ajuste, com aprovação.
+    // (o RH). Nos demais casos vira pedido de ajuste, com aprovação.
     const decide = new Map<string, boolean>();
     const podeDecidir = async (colaboradorId: string, empresaId: string): Promise<boolean> => {
       if (!decide.has(colaboradorId)) {
@@ -196,10 +196,10 @@ export async function handler(req: Request): Promise<Response> {
       return decide.get(colaboradorId)!;
     };
 
-    // Quem pode enviar: a própria pessoa, o RH ou o gestor.
-    const gerePessoas = new Set<string>();
+    // Quem pode enviar: a própria pessoa ou o RH, que também responde pelo quiosque.
+    const gereRh = new Set<string>();
     for (const empresa of derivedEmpresaIds) {
-      if (await podeGerirPessoas(supabase as unknown as AdminClient, userId, empresa)) gerePessoas.add(empresa);
+      if (await podeGerirRh(supabase as unknown as AdminClient, userId, empresa)) gereRh.add(empresa);
     }
 
     // Semente do contador de ordem = MAX(ordem) já existente por (colaborador_id, data)
@@ -308,8 +308,8 @@ export async function handler(req: Request): Promise<Response> {
           recusar('Quem está neste aparelho não tem acesso a esta empresa', 'FORBIDDEN');
           continue;
         }
-        if (!ehAPropriaPessoa.has(reg.colaborador_id) && !gerePessoas.has(empresaDaPessoa)) {
-          recusar('Só a própria pessoa, o RH ou o gestor registra este ponto', 'FORBIDDEN');
+        if (!ehAPropriaPessoa.has(reg.colaborador_id) && !gereRh.has(empresaDaPessoa)) {
+          recusar('Só a própria pessoa ou o RH registra este ponto', 'FORBIDDEN');
           continue;
         }
 

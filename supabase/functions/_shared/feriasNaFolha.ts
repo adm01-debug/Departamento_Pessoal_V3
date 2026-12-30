@@ -10,9 +10,10 @@
 // Férias que atravessam dois meses são divididas pelos dias; a soma fecha no centavo.
 // Abono, 1ª parcela do 13º e IRRF do recibo ficam no mês em que as férias começam.
 import { roundCents, somaCents } from './money.ts';
+import { dobraForaDoInss } from './tabelasLegais.ts';
 
 export const FERIAS_FOLHA_SELECT =
-  'colaborador_id, data_inicio, data_fim, dias_gozo, status, cancelado, valor_ferias, valor_terco, valor_abono, valor_terco_abono, descontos_inss, descontos_irrf, valor_adiantamento_13, pagamento_confirmado_em';
+  'colaborador_id, data_inicio, data_fim, dias_gozo, status, cancelado, valor_ferias, valor_terco, valor_abono, valor_terco_abono, descontos_inss, descontos_irrf, valor_adiantamento_13, pagamento_confirmado_em, periodo:periodos_aquisitivos!ferias_periodo_aquisitivo_id_fkey(em_dobra)';
 
 type Valor = number | string | null | undefined;
 export interface FeriasRegistro {
@@ -30,6 +31,7 @@ export interface FeriasRegistro {
   descontos_irrf?: Valor;
   valor_adiantamento_13?: Valor;
   pagamento_confirmado_em?: string | null;
+  periodo?: { em_dobra?: boolean | null } | null;
 }
 
 export interface EventoFerias {
@@ -176,8 +178,12 @@ export function feriasDoMes(registros: FeriasRegistro[], competencia: string): M
         incideFgts: bases.includes('F'),
       });
     };
-    linha('1050', `Férias (${p.dias} dias)`, p.ferias, 'IF');
-    linha('1051', '1/3 Constitucional Férias', p.terco, 'IF');
+    // O recibo guarda férias e 1/3 já em dobro: com a chave ligada, metade sai das bases.
+    const dobra = dobraForaDoInss() && f.periodo?.em_dobra === true;
+    const metade = (v: number) => (dobra ? roundCents(v / 2) : 0);
+    linha('1050', `Férias (${p.dias} dias)`, roundCents(p.ferias - metade(p.ferias)), 'IF');
+    linha('1051', '1/3 Constitucional Férias', roundCents(p.terco - metade(p.terco)), 'IF');
+    linha('1057', 'Dobra das férias vencidas (CLT, art. 137)', somaCents([metade(p.ferias), metade(p.terco)]));
     linha('1052', 'Abono Pecuniário', p.abono);
     linha('1053', '1/3 sobre Abono', p.tercoAbono);
     linha('1056', '1ª parcela do 13º paga com as férias', p.parcela13, 'F');

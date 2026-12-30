@@ -16,6 +16,7 @@ const BASE: CandidatoFormValores = {
   pretensao_salarial: null,
   origem: null,
   observacoes: null,
+  resumo_para_gestor: null,
 };
 
 function candidato(over: Partial<CandidatoRow> = {}): CandidatoRow {
@@ -40,6 +41,13 @@ function candidato(over: Partial<CandidatoRow> = {}): CandidatoRow {
 }
 
 describe('validarCandidato', () => {
+  it('resumo para o gestor não leva e-mail, telefone nem CPF, e aceita período de anos', () => {
+    const com = (resumo_para_gestor: string) => validarCandidato({ ...BASE, nome: 'Ana', resumo_para_gestor });
+    for (const t of ['fala com ana@exemplo.com', 'ligar (61) 99999-8888', '61999998888', 'CPF 529.982.247-25'])
+      expect(com(t)).toMatch(/resumo para o gestor/);
+    expect(com('Compras de 2019-2023, 10 anos de casa')).toBeNull();
+  });
+
   it('exige nome', () => {
     expect(validarCandidato({ ...BASE, nome: '   ' })).toBe('Informe o nome do candidato.');
   });

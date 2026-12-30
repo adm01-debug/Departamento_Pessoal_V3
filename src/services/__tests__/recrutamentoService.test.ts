@@ -4,10 +4,10 @@ import { recrutamentoService } from '../recrutamentoService';
 
 const EMPRESA_ID = '00000000-0000-4000-8000-000000000001';
 
-const { mockFrom } = vi.hoisted(() => ({ mockFrom: vi.fn() }));
+const { mockFrom, mockRpc } = vi.hoisted(() => ({ mockFrom: vi.fn(), mockRpc: vi.fn() }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: (...a: unknown[]) => deepChain(mockFrom(...a)) },
+  supabase: { from: (...a: unknown[]) => deepChain(mockFrom(...a)), rpc: (...a: unknown[]) => mockRpc(...a) },
 }));
 
 function setupListChain(data: unknown, error: { message: string; code?: string } | null = null) {
@@ -225,9 +225,38 @@ describe('recrutamentoService.listarCandidaturas', () => {
   });
 
   it('returns candidaturas without vaga filter', async () => {
-    const records = [{ id: 'cu1' }];
+    const records = [{ id: 'cu1', candidato: { id: 'c1', nome: 'Ana' } }];
     setupListChain(records);
     expect(await recrutamentoService.listarCandidaturas(EMPRESA_ID)).toEqual(records);
+    expect(mockRpc).not.toHaveBeenCalled();
+  });
+
+  it('gestor recebe nome e resumo do RH, sem currículo, CPF, telefone nem e-mail', async () => {
+    setupListChain([
+      { id: 'cu1', candidato_id: 'c1', candidato: null },
+      { id: 'cu2', candidato_id: 'c2', candidato: null },
+    ]);
+    mockRpc.mockResolvedValue({
+      data: [{ candidato_id: 'c1', nome: 'Ana', resumo: 'Dez anos em compras' }],
+      error: null,
+    });
+    const [ana, outro] = await recrutamentoService.listarCandidaturas(EMPRESA_ID);
+    expect(mockRpc).toHaveBeenCalledWith('candidatos_das_minhas_vagas', { _empresa_id: EMPRESA_ID });
+    expect(ana.candidato).toMatchObject({
+      nome: 'Ana',
+      resumo_para_gestor: 'Dez anos em compras',
+      curriculo_url: null,
+      cpf: null,
+      telefone: null,
+      email: null,
+    });
+    expect(outro.candidato).toBeNull();
+  });
+
+  it('falha ao ler os nomes aparece como erro', async () => {
+    setupListChain([{ id: 'cu1', candidato_id: 'c1', candidato: null }]);
+    mockRpc.mockResolvedValue({ data: null, error: { message: 'recusado' } });
+    await expect(recrutamentoService.listarCandidaturas(EMPRESA_ID)).rejects.toMatchObject({ message: 'recusado' });
   });
 
   it('filters by vaga_id when provided', async () => {

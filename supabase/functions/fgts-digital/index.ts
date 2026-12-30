@@ -111,7 +111,7 @@ Deno.serve(async (req) => {
     // reapresentada com o MESMO protocolo: o cliente reenvia a Idempotency-Key
     // no header e nao pode receber 409 nem uma segunda guia pela mesma
     // intencao (thread ANALYSIS ...0006 da PR #822).
-    const { data: existente } = await service
+    const { data: existente, error: existenteErr } = await service
       .from('guias_fgts_digital')
       .select('id, status, gfd_protocolo')
       .eq('empresa_id', p.empresa_id)
@@ -119,6 +119,7 @@ Deno.serve(async (req) => {
       .eq('tipo', p.tipo)
       .limit(1)
       .maybeSingle();
+    if (existenteErr) throw existenteErr;
     if (existente) {
       // O par (empresa, competencia, tipo) tem no maximo uma guia, entao
       // devolver o protocolo existente e correto tanto para retry quanto para

@@ -5,8 +5,7 @@
 import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
-import { avosDesdeInicio } from '../_shared/avos.ts';
-import { type DecimoTerceiroPago, decimoTerceiroNaRescisao, encargoDo13 } from '../_shared/decimoTerceiroRescisao.ts';
+import { avosDesdeInicio, avosMesCivil } from '../_shared/avos.ts';
 import { conferirTabelas } from '../_shared/tabelasLegais.ts';
 import { OBSERVACAO_SEGURO, parcelaSeguroDesemprego, SEGURO_SEM_TABELA } from '../_shared/seguroDesemprego.ts';
 
@@ -17,7 +16,7 @@ export const round2 = roundCents;
 export const trunc2 = truncCents;
 const DIA_MS = 1000 * 60 * 60 * 24;
 
-/** Avos de férias, contados da admissão. O 13º conta o mês do calendário (`decimoTerceiroRescisao.ts`). */
+/** Avos de férias, contados da admissão. O 13º usa `avosMesCivil` (mês do calendário). */
 export const calcularAvos = avosDesdeInicio;
 
 // Anos completos de serviço pela regra do aniversário (Lei 12.506/2011).
@@ -59,8 +58,6 @@ export interface RescisaoMotorParams {
   /** Art. 480 CLT: perdas reais apuradas do empregador (teto = valor do
    *  art. 479). Omitido: presume-se o teto (cenário conservador). */
   indenizacaoArt480Prejuizo?: number;
-  /** 13º do ano já pago. Quem chama precisa perguntar: omitido, a conta paga o ano inteiro. */
-  decimoTerceiroPago?: DecimoTerceiroPago;
 }
 
 /**
@@ -134,16 +131,16 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
   const feriasVencidasValor = p.feriasVencidas ? salarioBase : 0;
   const tercoFerias = round2((feriasProporcionais + feriasVencidasValor) / 3);
 
-  // 4. 13º: ano da saída, avo do ano seguinte e o que já foi pago.
-  const decimo = decimoTerceiroNaRescisao({
-    salario: salarioBase,
-    admissao: adm,
-    desligamento: desl,
-    fimProjetado: dataFimProjetada,
-    parte: tipo === 'justa_causa' ? 0 : tipo === 'culpa_reciproca' ? 0.5 : 1,
-    pago: p.decimoTerceiroPago,
-  });
-  const decimoTerceiro = decimo.provento;
+  // 4. 13º proporcional (Lei 4.090/62) — ano-base do desligamento.
+  const inicioAno = new Date(desl.getFullYear(), 0, 1);
+  const dataBase13 = adm > inicioAno ? adm : inicioAno;
+  const meses13 = Math.min(12, avosMesCivil(dataBase13, dataFimProjetada));
+  let decimoTerceiro = 0;
+  if (tipo !== 'justa_causa' && tipo !== 'culpa_reciproca') {
+    decimoTerceiro = round2((salarioBase / 12) * meses13);
+  } else if (tipo === 'culpa_reciproca') {
+    decimoTerceiro = round2(((salarioBase / 12) * meses13) / 2);
+  }
 
   // 5. Indenizações arts. 479/480 CLT — 50% dos dias restantes do contrato a prazo.
   let indenizacaoArt479 = 0;
@@ -170,7 +167,7 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
   }
 
   // 6. FGTS + multa (Art. 18 Lei 8.036/90) — multa FORA do líquido (GRRF).
-  const fgtsRescisao = trunc2(Math.max(0, saldoSalario + avisoIndenizado + decimo.baseFgts) * 0.08);
+  const fgtsRescisao = trunc2((saldoSalario + avisoIndenizado + decimoTerceiro) * 0.08);
   let multaFGTS = 0;
   // A multa de 40% só existe em dispensa sem justa causa: o término no prazo
   // natural (ou o pedido do empregado) não é dispensa — saque sem multa.
@@ -198,13 +195,13 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
   );
   const tabelasProvisorias = conferirTabelas(referencia, ['INSS', 'IRRF']);
   const inssA = calcularINSS(saldoSalario, referencia);
-  const inssB = encargoDo13((base) => calcularINSS(base, referencia), decimo);
+  const inssB = calcularINSS(decimoTerceiro, referencia);
   const inss = somaCents([inssA, inssB]);
   const irrfA = calcIRRF(saldoSalario, p.dependentes ?? 0, referencia);
   // Dependentes também abatem do 13º, que é tributado em separado (Lei 8.134/1990, art. 16, IV).
-  const irrfB = encargoDo13((base) => calcIRRF(base, p.dependentes ?? 0, referencia), decimo);
+  const irrfB = calcIRRF(decimoTerceiro, p.dependentes ?? 0, referencia);
   const irrf = somaCents([irrfA, irrfB]);
-  const totalDescontos = round2(somaCents([inss, irrf, descontoAvisoPrevio, indenizacaoArt480, decimo.adiantamento]));
+  const totalDescontos = round2(somaCents([inss, irrf, descontoAvisoPrevio, indenizacaoArt480]));
   // Descontos > proventos → saldo devedor do empregado (art. 480), não
   // líquido negativo (chk_desligamentos_valores_nao_negativos rejeitaria).
   const totalLiquido = Math.max(0, round2(totalProventos - totalDescontos));
@@ -236,9 +233,6 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
     feriasProporcionais,
     tercoFerias,
     decimoTerceiro,
-    decimoTerceiroAnoSeguinte: decimo.valorAnoSeguinte,
-    adiantamentoDecimoTerceiro: decimo.adiantamento,
-    decimoTerceiroPagoAMais: decimo.pagoAMais,
     indenizacaoArt479,
     indenizacaoArt480,
     multa477,
@@ -259,9 +253,7 @@ export function calcularRescisaoMotor(p: RescisaoMotorParams) {
     saldoDevedor,
     diasTrabalhados,
     mesesFerias: mesesFeriasPagos,
-    meses13: decimo.avosAno,
-    meses13AnoSeguinte: decimo.avosAnoSeguinte,
-    decimoTerceiroPago: p.decimoTerceiroPago ?? null,
+    meses13,
     diasAviso,
     diasAvisoNaoCumpridos,
     ...(tabelasProvisorias.length > 0 ? { tabelasProvisorias } : {}),

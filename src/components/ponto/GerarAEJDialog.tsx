@@ -32,7 +32,6 @@ export function GerarAEJDialog() {
     bytes: number;
     marcacoes: number;
     colaboradores: number;
-    sem_pis: number;
   } | null>(null);
 
   const handleGerar = async () => {
@@ -50,7 +49,9 @@ export function GerarAEJDialog() {
       if (!data?.ok) throw new Error(data?.error ?? 'Falha ao gerar AEJ');
 
       // Download client-side
-      const blob = new Blob([data.conteudo], { type: 'text/plain;charset=utf-8' });
+      // O leiaute oficial é ISO 8859-1: os bytes vêm prontos do servidor.
+      const bytes = Uint8Array.from(atob(data.conteudo_base64), (c) => c.charCodeAt(0));
+      const blob = new Blob([bytes], { type: 'text/plain;charset=iso-8859-1' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       const nomeArq = `AEJ_${empresaAtual.id.slice(0, 8)}_${inicio}_${fim}.txt`;
@@ -64,7 +65,6 @@ export function GerarAEJDialog() {
         bytes: data.tamanho_bytes,
         marcacoes: data.total_marcacoes,
         colaboradores: data.total_colaboradores,
-        sem_pis: data.colaboradores_sem_pis,
       });
       toast.success('AEJ gerado e baixado');
     } catch (e) {
@@ -86,7 +86,8 @@ export function GerarAEJDialog() {
         <DialogHeader>
           <DialogTitle>Gerar AEJ (Portaria MTP 671/2021)</DialogTitle>
           <DialogDescription>
-            Arquivo Eletrônico de Jornada com marcações do período. Fuso: America/Sao_Paulo.
+            Arquivo Eletrônico de Jornada do período, no leiaute oficial 002. Se faltar CPF, jornada ou o número do
+            relógio, a tela diz o que completar.
           </DialogDescription>
         </DialogHeader>
 
@@ -104,7 +105,7 @@ export function GerarAEJDialog() {
         {resultado && (
           <div className="rounded-md border border-border bg-muted/50 p-3 text-xs space-y-1">
             <p>
-              <strong>Colaboradores:</strong> {resultado.colaboradores} (sem PIS: {resultado.sem_pis})
+              <strong>Colaboradores:</strong> {resultado.colaboradores}
             </p>
             <p>
               <strong>Marcações:</strong> {resultado.marcacoes.toLocaleString('pt-BR')}

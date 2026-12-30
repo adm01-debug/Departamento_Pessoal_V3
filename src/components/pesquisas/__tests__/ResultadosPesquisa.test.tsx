@@ -2,7 +2,13 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-const estado: { perguntas: unknown[]; respostas: unknown[] } = { perguntas: [], respostas: [] };
+const estado: { perguntas: unknown[]; respostas: unknown[]; papel: string } = {
+  perguntas: [],
+  respostas: [],
+  papel: 'rh',
+};
+
+vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ hasRole: (papel: string) => papel === estado.papel }) }));
 
 vi.mock('@/services', () => ({
   pesquisaService: {
@@ -23,6 +29,7 @@ function montar(anonima = true) {
 }
 
 beforeEach(() => {
+  estado.papel = 'rh';
   estado.perguntas = [
     { id: 'p1', texto: 'Como você avalia a liderança?', tipo: 'escala' },
     { id: 'p2', texto: 'Indicaria a empresa?', tipo: 'sim_nao' },
@@ -77,5 +84,12 @@ describe('ResultadosPesquisa', () => {
     estado.perguntas = [];
     montar();
     expect(await screen.findByText(/não tem perguntas cadastradas/i)).toBeInTheDocument();
+  });
+
+  it('quem não é do RH vê o aviso, não uma pesquisa sem respostas', () => {
+    estado.papel = 'gestor';
+    montar();
+    expect(screen.getByText('As respostas são lidas só pelo RH.')).toBeInTheDocument();
+    expect(screen.queryByTestId('resultados-por-pergunta')).not.toBeInTheDocument();
   });
 });

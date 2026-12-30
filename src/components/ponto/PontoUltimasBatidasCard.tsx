@@ -197,7 +197,7 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
                     return (
                       <TableRow
                         key={batida.id ?? `${batida.colaborador_id ?? 'batida'}-${indice}`}
-                        className="border-border hover:bg-background/80 transition-colors"
+                        className="h-[1.9rem] border-border hover:bg-background/80 transition-colors"
                       >
                         <TableCell className="px-3 py-0 align-middle">
                           <span className="flex min-w-0 items-center gap-1.5">

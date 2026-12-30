@@ -5,7 +5,6 @@ import { formatarCpfDigitacao } from '@/lib/masks';
 import { avisoProvisorio } from '@/calculators/tabelas';
 import { auditoriaService, type TrilhaAuditoriaRegistro } from '@/services/auditoriaService';
 import { dataLocal } from '@/utils/dateLocal';
-import { referencia13 } from './rescisaoVerbas';
 
 interface RescisaoPdfForm {
   id?: string;
@@ -89,9 +88,6 @@ export function mapearResultadoDeDesligamento(d: {
     feriasProporcionais: n(dc?.feriasProporcionais ?? d.ferias_proporcionais),
     tercoFerias: n(dc?.tercoFerias ?? d.terco_constitucional),
     decimoTerceiro: n(dc?.decimoTerceiro ?? d.decimo_terceiro),
-    decimoTerceiroAnoSeguinte: dc?.decimoTerceiroAnoSeguinte,
-    adiantamentoDecimoTerceiro: dc?.adiantamentoDecimoTerceiro,
-    decimoTerceiroPagoAMais: dc?.decimoTerceiroPagoAMais,
     indenizacaoArt479: n(dc?.indenizacaoArt479),
     indenizacaoArt480: n(dc?.indenizacaoArt480),
     multa477: n(dc?.multa477),
@@ -108,8 +104,6 @@ export function mapearResultadoDeDesligamento(d: {
     diasTrabalhados: n(dc?.diasTrabalhados),
     mesesFerias: n(dc?.mesesFerias),
     meses13: n(dc?.meses13),
-    meses13AnoSeguinte: dc?.meses13AnoSeguinte,
-    decimoTerceiroPago: dc?.decimoTerceiroPago,
     diasAviso: n(dc?.diasAviso),
     diasAvisoNaoCumpridos: n(dc?.diasAvisoNaoCumpridos),
     tabelasProvisorias: dc?.tabelasProvisorias,
@@ -203,11 +197,7 @@ export async function gerarPDFRescisao(
       ['Férias Vencidas', result.feriasVencidas > 0 ? '30 dias' : '—', fmt(result.feriasVencidas)],
       ['Férias Proporcionais', `${result.mesesFerias}/12 avos`, fmt(result.feriasProporcionais)],
       ['1/3 Constitucional', '', fmt(result.tercoFerias)],
-      [
-        (result.decimoTerceiroPago?.segunda ?? 0) > 0 ? '13º (o do ano já foi pago)' : '13º Proporcional',
-        referencia13(result),
-        fmt(result.decimoTerceiro),
-      ],
+      ['13º Proporcional', `${result.meses13}/12 avos`, fmt(result.decimoTerceiro)],
       ...(result.indenizacaoArt479 > 0
         ? [['Indenização Art. 479 (contrato a prazo)', '', fmt(result.indenizacaoArt479)]]
         : []),
@@ -217,9 +207,6 @@ export async function gerarPDFRescisao(
       ['IRRF', '', `(${fmt(result.irrf)})`],
       ...(result.descontoAvisoPrevio > 0
         ? [['Aviso não cumprido (Art. 487 §2º)', '', `(${fmt(result.descontoAvisoPrevio)})`]]
-        : []),
-      ...((result.adiantamentoDecimoTerceiro ?? 0) > 0
-        ? [['1ª parcela do 13º já paga', '', `(${fmt(result.adiantamentoDecimoTerceiro!)})`]]
         : []),
       ...(result.indenizacaoArt480 > 0
         ? [['Indenização Art. 480 (contrato a prazo)', '', `(${fmt(result.indenizacaoArt480)})`]]

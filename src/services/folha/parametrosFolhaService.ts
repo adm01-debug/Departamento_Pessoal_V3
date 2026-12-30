@@ -13,9 +13,6 @@ export const PERCENTUAL_NOTURNO_PADRAO = 20;
 /** Tipo da linha em `parametros_fiscais` que guarda o divisor da hora. */
 export const TIPO_DIVISOR_HORA = 'divisor_hora';
 
-/** Tipo da linha em `parametros_fiscais` que guarda a jornada semanal. */
-export const TIPO_JORNADA_SEMANAL = 'jornada_semanal';
-
 /** Converte o texto da `configuracoes` em percentual utilizável (1–100). */
 export function normalizarPercentualNoturno(valor: unknown): number {
   const n = typeof valor === 'number' ? valor : Number(valor);
@@ -51,9 +48,19 @@ export const parametrosFolhaService = {
     return lerDivisores(data);
   },
 
-  /** O banco confere quem pede (administrador ou RH de todas as empresas), exige o motivo e registra. */
-  async definirDivisor(aPartirDe: string, horas: number, motivo: string): Promise<void> {
-    const { error } = await supabase.rpc('definir_divisor_hora', {
+  /** Jornada semanal por data; sem linha, 44 horas. */
+  async jornadas(): Promise<JornadaPorData[]> {
+    const { data, error } = await supabase
+      .from('parametros_fiscais')
+      .select('vigencia_inicio, valor_fixo')
+      .eq('tipo', 'jornada_semanal')
+      .eq('ativo', true);
+    if (error) throw error;
+    return lerJornadas(data);
+  },
+
+  async definirJornada(aPartirDe: string, horas: number, motivo: string): Promise<void> {
+    const { error } = await supabase.rpc('definir_jornada_padrao', {
       p_a_partir_de: aPartirDe,
       p_horas: horas,
       p_motivo: motivo,
@@ -61,20 +68,9 @@ export const parametrosFolhaService = {
     if (error) throw error;
   },
 
-  /** Jornada semanal por data (`parametros_fiscais`; sem linha, 44 horas). */
-  async jornadas(): Promise<JornadaPorData[]> {
-    const { data, error } = await supabase
-      .from('parametros_fiscais')
-      .select('vigencia_inicio, valor_fixo')
-      .eq('tipo', TIPO_JORNADA_SEMANAL)
-      .eq('ativo', true);
-    if (error) throw error;
-    return lerJornadas(data);
-  },
-
   /** O banco confere quem pede (administrador ou RH de todas as empresas), exige o motivo e registra. */
-  async definirJornada(aPartirDe: string, horas: number, motivo: string): Promise<void> {
-    const { error } = await supabase.rpc('definir_jornada_padrao', {
+  async definirDivisor(aPartirDe: string, horas: number, motivo: string): Promise<void> {
+    const { error } = await supabase.rpc('definir_divisor_hora', {
       p_a_partir_de: aPartirDe,
       p_horas: horas,
       p_motivo: motivo,

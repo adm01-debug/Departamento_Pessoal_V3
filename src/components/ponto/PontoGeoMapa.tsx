@@ -205,7 +205,7 @@ function DicaMarcador({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduzido ? 0 : 0.15, ease: 'easeOut' }}
       style={{ left: x, top: y }}
-      className="pointer-events-none absolute z-mapaDica w-[206px] -translate-x-1/2 -translate-y-[calc(100%+14px)] rounded-lg border border-border bg-popover px-2.5 py-2 text-left shadow-[0_12px_28px_-14px_hsl(0_0%_0%/0.85)]"
+      className="pointer-events-none absolute z-[600] w-[206px] -translate-x-1/2 -translate-y-[calc(100%+14px)] rounded-lg border border-border bg-popover px-2.5 py-2 text-left shadow-[0_12px_28px_-14px_hsl(0_0%_0%/0.85)]"
     >
       <div className="flex items-start justify-between gap-1 border-b border-border pb-1">
         <p className="min-w-0 truncate text-[11px] font-semibold leading-tight text-foreground">
@@ -564,12 +564,12 @@ export function PontoGeoMapa({ pontos, unidade, unidades, camadas, modo, reduzid
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-mapa h-full w-full mix-blend-screen"
+          className="pointer-events-none absolute inset-0 z-[401] h-full w-full mix-blend-screen"
         />
       )}
 
       {/* Controles de navegação (mesmo estilo dos botões de ícone do sistema). */}
-      <div className="absolute left-3 top-3 z-mapaControles flex flex-col gap-1.5">
+      <div className="absolute left-3 top-3 z-[500] flex flex-col gap-1.5">
         <BotaoMapa rotulo="Aproximar mapa" onClick={aproximar}>
           <Plus className="h-4 w-4" />
         </BotaoMapa>
@@ -589,7 +589,7 @@ export function PontoGeoMapa({ pontos, unidade, unidades, camadas, modo, reduzid
       </div>
 
       {/* Rodapé: unidade de referência + legenda (o canto direito é da escala). */}
-      <div className="pointer-events-none absolute inset-x-3 bottom-3 z-mapaControles flex flex-wrap items-end justify-between gap-2 pr-24">
+      <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[500] flex flex-wrap items-end justify-between gap-2 pr-24">
         <div className={cn('pointer-events-auto flex items-center gap-2 px-2.5 py-1.5', PELE_SOBRE_MAPA)}>
           <span className="grid w-7 shrink-0 place-items-center rounded-md bg-primary/15 text-primary">
             <Building2 className="h-3.5 w-3.5" />

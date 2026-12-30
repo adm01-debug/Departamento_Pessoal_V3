@@ -141,7 +141,7 @@ function CabecalhoCard({
       <Button
         variant="outline"
         size="sm"
-        className="px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
+        className="h-7 px-3 text-[11px] rounded-xl border-primary/40 bg-transparent text-primary hover:bg-primary/5 hover:text-primary shrink-0"
         onClick={() => navigate(`/colaboradores/editar/${colaboradorId}`)}
       >
         <Edit className="h-3 w-3 mr-1" /> Editar
@@ -680,8 +680,8 @@ export function TrabalhoHierarquiaTab({ colaboradorId }: { colaboradorId: string
               colaboradorId={colaboradorId}
             />
             <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-6">
-              <div className="space-y-2.5 sm:pr-6 sm:border-r sm:border-border">
-                <p className="text-overline text-muted-foreground pb-1 border-b border-border">Vínculo</p>
+              <div className="space-y-2.5 sm:pr-6 sm:border-r sm:border-border/20">
+                <p className="text-overline text-muted-foreground pb-1 border-b border-border/20">Vínculo</p>
                 <CampoVinculo
                   icon={UserIcon}
                   label="Tipo de vínculo"

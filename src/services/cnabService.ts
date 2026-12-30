@@ -114,6 +114,17 @@ interface FolhaItemRecord {
   colaborador?: { id: string; nome_completo: string; cpf: string };
 }
 
+/**
+ * Só quem tem o que receber vai para o banco. Líquido zero (mês inteiro de férias, já
+ * pago no recibo) e negativo (com a decisão do RH registrada) são normais: antes iam
+ * no CNAB 240 com esse valor e derrubavam o CNAB 400 de todo mundo.
+ */
+function comLiquidoAPagar(itens: FolhaItemRecord[]): FolhaItemRecord[] {
+  const aPagar = itens.filter((i) => Number(i.total_liquido) > 0);
+  if (aPagar.length === 0) throw new Error('Nenhum colaborador desta folha tem valor a receber.');
+  return aPagar;
+}
+
 type DataRecord = Record<string, unknown>;
 
 // Uma remessa por folha é garantida por índice único parcial. O bridge troca o
@@ -424,7 +435,7 @@ export async function montarFavorecidosRemessa(folhaId: string, dataPagamento: s
   );
   if (!itens.length) throw new Error('Nenhum pagamento encontrado para gerar CNAB.');
 
-  const typedItens = itens as FolhaItemRecord[];
+  const typedItens = comLiquidoAPagar(itens as FolhaItemRecord[]);
   // Contas em lotes de ids: `.in()` com 1000+ valores estoura a URL do
   // PostgREST e volta truncado/sem erro (etapa 247/TR-20).
   const typedContas = await lerContasPorColaborador(typedItens.map((i) => i.colaborador_id));
@@ -517,7 +528,7 @@ export async function montarItensPix(folhaId: string): Promise<FavorecidoPix[]> 
   );
   if (!itens.length) throw new Error('Nenhum pagamento encontrado para gerar lote PIX.');
 
-  const typedItens = itens as FolhaItemRecord[];
+  const typedItens = comLiquidoAPagar(itens as FolhaItemRecord[]);
   const typedContas = await lerContasPorColaborador(typedItens.map((i) => i.colaborador_id));
 
   const favorecidos: FavorecidoPix[] = [];
@@ -635,11 +646,15 @@ export const cnabService = {
     // Idempotency guard (C46/C47): reject if a remessa already exists in 'enviado'
     // status for this folha to prevent double-payment. Allow recovery if 'pendente'
     // (previous attempt failed before sending).
-    const { data: existingRemessa } = await (supabase.from('cnab_remessas') as unknown as QueryBuilderType)
+    const { data: existingRemessa, error: remessaErr } = await (
+      supabase.from('cnab_remessas') as unknown as QueryBuilderType
+    )
       .select('id, status, arquivo_remessa')
       .eq('empresa_id', empresaId)
       .eq('folha_id', folhaId)
       .maybeSingle();
+    // Sem saber se a remessa já existe, o pagamento sairia em dobro.
+    if (remessaErr) throw remessaErr;
 
     if (existingRemessa) {
       const rec = existingRemessa as CnabRemessaRecord;
@@ -667,7 +682,7 @@ export const cnabService = {
 
     if (!itens.length) throw new Error('Nenhum pagamento encontrado para gerar CNAB.');
 
-    const typedItens = itens as FolhaItemRecord[];
+    const typedItens = comLiquidoAPagar(itens as FolhaItemRecord[]);
     const colaboradorIds = typedItens.map((i) => i.colaborador_id);
     const typedContas = await lerContasPorColaborador(colaboradorIds);
 
@@ -1351,11 +1366,12 @@ export const cnabService = {
     // Idempotência (BUG-2.5): o CSV PIX pagável fica registrado em pix_lotes
     // igual ao CNAB240 — um lote por (empresa, folha). Remessa finalizada é
     // reutilizada; uma segunda geração nunca cria arquivo paralelo.
-    const { data: existingLote } = await (supabase.from('pix_lotes') as unknown as QueryBuilderType)
+    const { data: existingLote, error: loteErr } = await (supabase.from('pix_lotes') as unknown as QueryBuilderType)
       .select('id, status, arquivo_lote')
       .eq('empresa_id', empresaId)
       .eq('folha_id', folhaId)
       .maybeSingle();
+    if (loteErr) throw loteErr;
 
     if (existingLote) {
       const rec = existingLote as { id: string; status: string; arquivo_lote?: string | null };
@@ -1389,7 +1405,7 @@ export const cnabService = {
     if (hError) throw hError;
     if (!itens?.length) throw new Error('Nenhum pagamento encontrado para gerar lote PIX.');
 
-    const typedItens = itens as FolhaItemRecord[];
+    const typedItens = comLiquidoAPagar(itens as FolhaItemRecord[]);
     const colaboradorIds = typedItens.map((i) => i.colaborador_id);
     const typedContas = await lerContasPorColaborador(colaboradorIds);
 
@@ -1497,12 +1513,16 @@ export const cnabService = {
     if (!config) throw new Error('Configuração CNAB não encontrada.');
 
     // ── 2. Idempotency: se já enviado, retorna arquivo existente ───────
-    const { data: existingRemessa } = await (supabase.from('cnab_remessas') as unknown as QueryBuilderType)
+    const { data: existingRemessa, error: remessaErr } = await (
+      supabase.from('cnab_remessas') as unknown as QueryBuilderType
+    )
       .select('id, status, arquivo_remessa')
       .eq('empresa_id', empresaId)
       .eq('folha_id', folhaId)
       .eq('banco_codigo', config.banco_codigo)
       .maybeSingle();
+    // Sem saber se a remessa já existe, o pagamento sairia em dobro.
+    if (remessaErr) throw remessaErr;
 
     if (existingRemessa) {
       const rec = existingRemessa as CnabRemessaRecord;
@@ -1523,7 +1543,7 @@ export const cnabService = {
 
     if (!itens.length) throw new Error('Nenhum pagamento encontrado.');
 
-    const typedItens = itens as FolhaItemRecord[];
+    const typedItens = comLiquidoAPagar(itens as FolhaItemRecord[]);
     const colaboradorIds = typedItens.map((i) => i.colaborador_id);
 
     const typedContas = await lerContasPorColaborador(colaboradorIds);

@@ -169,12 +169,6 @@ export const RPC_ALLOWLIST = new Set<string>([
   // folha / financeiro
   "get_personnel_cost_projection", "aprovar_despesa", "rejeitar_despesa", "cancelar_despesa_propria",
   "next_cnab_sequencial", "processar_ajuste_aprovado",
-  // Jornada padrao (20261228140000) e liquido negativo (20261228160000): as
-  // tres sao SECURITY DEFINER com a checagem dentro — is_admin, ou RH que
-  // gerencia todas as empresas; e pode_gerir_rh(empresa da folha) nas duas de
-  // liquido, que recusam com 42501. Sem a entrada, a tela que ja existe para
-  // elas nao alcanca o banco pela bridge.
-  "definir_jornada_padrao", "folha_liquidos_negativos", "registrar_liquido_negativo",
   // Comissao (DD-32): percentual de 4% ajustavel pela Diretora Financeira.
   // salvar/ /autorizar_ checam comissao_pode_ajustar() por dentro (admin ou
   // e-mail autorizado) e gravam historico append-only. Ver
@@ -190,12 +184,16 @@ export const RPC_ALLOWLIST = new Set<string>([
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",
-  "registrar_pagamento_ferias", "solicitar_adiantamento_13_ferias", "definir_divisor_hora",
+  // so o gestor direto da pessoa, checado por dentro (20261229121000)
+  "ferias_para_o_gestor_decidir", "decidir_ferias_da_equipe",
+  "pedidos_da_equipe", "decidir_pedido_da_equipe",
+  "registrar_pagamento_ferias", "solicitar_adiantamento_13_ferias", "definir_divisor_hora", "definir_jornada_padrao",
+  "folha_liquidos_negativos", "registrar_liquido_negativo",
   "programacao_ferias_mover", "programacao_ferias_aprovar_gestor",
   "programacao_ferias_aprovar_rh", "programacao_ferias_rejeitar",
   "programacao_ferias_converter",
   // ponto / AFDT / AEJ
-  "registrar_batida_ponto", "corrigir_batida_ponto", "assinar_espelho_ponto", "verificar_espelho_ponto",
+  "registrar_batida_ponto", "corrigir_batida_ponto", "definir_numero_relogio", "definir_substitutos_do_cargo", "assinar_espelho_ponto", "verificar_espelho_ponto",
   // revogação da assinatura do espelho: a RPC valida has_role(uid,'admin') e
   // grava a evidência em ponto_espelhos_revogacoes por dentro. Sem ela na
   // allowlist a tela de espelhos assinados não desfaz uma assinatura errada.
@@ -263,6 +261,8 @@ export const RPC_ALLOWLIST = new Set<string>([
   "sst_extintores_dashboard", "sst_regimento_assinar",
   "sst_regimento_dashboard", "sst_regimento_notificar_pendentes",
   "sst_regimento_pendentes_lista", "sst_regimento_publicar",
+  // recrutamento: o gestor recebe so o nome e o resumo do RH, das vagas dele
+  "candidatos_das_minhas_vagas",
   // demais jornadas autenticadas
   "gerar_alertas_preditivos_ia", "vincular_colaborador_ao_usuario",
   // rescisão — bloqueio de pagamento sem homologação/assinatura (achado

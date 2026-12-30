@@ -65,7 +65,7 @@ vi.mock('sonner', () => ({
 }));
 vi.mock('@/services/pesquisaService', () => ({ pesquisaService: svc }));
 vi.mock('@/hooks/useEmpresas', () => ({ useEmpresas: () => ({ empresaAtual: { id: 'emp-1' } }) }));
-vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'user-1' } }) }));
+vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'user-1' }, hasRole: () => true }) }));
 vi.mock('@/components/layout', () => ({
   PageLayout: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
 }));

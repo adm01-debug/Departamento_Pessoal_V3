@@ -77,6 +77,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
   const telefone = limpar(pii.phone(exibida?.candidato?.telefone));
   const cargo = limpar(exibida?.vaga?.titulo);
   const departamento = limpar(exibida?.vaga?.departamento);
+  const resumo = limpar(exibida?.candidato?.resumo_para_gestor);
   const temContato = Boolean(email || telefone);
   // Ligar sai pela central do Hello (fila, gravação e histórico), não pelo
   // celular de quem está na tela. O número vai cru para o link — o mascarado
@@ -190,6 +191,19 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                   )}
                 </span>
               )}
+            </motion.div>
+          )}
+
+          {resumo && (
+            <motion.div
+              variants={cascadeItemVariants}
+              data-modal-faixa="resumo"
+              className="max-h-40 shrink-0 overflow-y-auto border-b border-border px-5 py-3 sm:px-6"
+            >
+              <h3 className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+                Resumo do RH
+              </h3>
+              <p className="mt-1 whitespace-pre-line text-[12.5px] text-foreground/85">{resumo}</p>
             </motion.div>
           )}
 

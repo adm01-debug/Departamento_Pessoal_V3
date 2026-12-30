@@ -204,9 +204,9 @@ export function ColaboradorTable({
                     </div>
                   </TableCell>
                   <TableCell className="hidden sm:table-cell py-2.5">
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col items-start">
                       <span className="font-body text-xs text-foreground whitespace-nowrap tabular-nums">
-                        {c.cpf ? pii.cpf(c.cpf) : '—'}
+                        {c.cpf ? pii.cpf(c.cpf) : '?'}
                       </span>{' '}
                       <span className="text-overline text-muted-foreground font-medium r">
                         MAT: {c.matricula || 'N/A'}
@@ -214,7 +214,7 @@ export function ColaboradorTable({
                     </div>
                   </TableCell>
                   <TableCell className="hidden md:table-cell py-2.5">
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col items-start">
                       <span
                         title={c.cargo || undefined}
                         className="font-body font-medium text-sm block max-w-[160px] truncate"

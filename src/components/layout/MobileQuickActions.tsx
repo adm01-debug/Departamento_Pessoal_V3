@@ -146,7 +146,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed bottom-0 left-0 right-0 z-modal bg-card rounded-t-[2.5rem] border-t border-border shadow-2xl p-6 pb-12 md:hidden"
+            className="fixed bottom-0 left-0 right-0 z-[70] bg-card rounded-t-[2.5rem] border-t border-border shadow-2xl p-6 pb-12 md:hidden"
           >
             {/* Handle */}
             <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mb-8" />

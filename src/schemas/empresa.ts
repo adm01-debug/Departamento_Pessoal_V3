@@ -9,7 +9,6 @@ export const empresaSchema = z.object({
   // que `colaborador.ts` já dá a CPF e PIS (etapa 139).
   cnpj: z.string().refine(validarCNPJ, 'CNPJ inválido (dígito verificador não confere)'),
   inscricao_estadual: z.string().optional(),
-  cnae: z.string().optional(),
   email: z.string().email('Email inválido').optional().or(z.literal('')),
   telefone: z.string().optional(),
   cep: z.string().optional(),

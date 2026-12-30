@@ -44,6 +44,7 @@ const VAZIO: CandidatoFormValores = {
   pretensao_salarial: null,
   origem: null,
   observacoes: null,
+  resumo_para_gestor: null,
 };
 
 function doCandidato(candidato: CandidatoRow | null): CandidatoFormValores {
@@ -59,6 +60,7 @@ function doCandidato(candidato: CandidatoRow | null): CandidatoFormValores {
     pretensao_salarial: candidato.pretensao_salarial ?? null,
     origem: candidato.origem ?? null,
     observacoes: candidato.observacoes ?? null,
+    resumo_para_gestor: candidato.resumo_para_gestor ?? null,
   };
 }
 
@@ -220,6 +222,22 @@ export function CandidatoFormDialog({
               maxLength={5000}
               rows={3}
             />
+          </div>
+
+          <div className="space-y-2 sm:col-span-2">
+            <Label htmlFor="candidato-resumo">Resumo para o gestor</Label>
+            <Textarea
+              id="candidato-resumo"
+              aria-describedby="candidato-resumo-ajuda"
+              value={valores.resumo_para_gestor ?? ''}
+              onChange={(e) => texto('resumo_para_gestor')(e.target.value)}
+              maxLength={2000}
+              rows={3}
+            />
+            <p id="candidato-resumo-ajuda" className="text-xs text-muted-foreground">
+              O gestor da vaga lê o nome e este texto, e mais nada do cadastro. Não escreva telefone, e-mail, CPF nem
+              endereço.
+            </p>
           </div>
         </div>
 

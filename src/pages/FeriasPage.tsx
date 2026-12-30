@@ -18,6 +18,7 @@ import {
 } from '@/components/ferias';
 import { FeriasColetivasTab } from '@/components/ferias/FeriasColetivasTab';
 import { FeriasRelatorioDialog } from '@/components/ferias/FeriasRelatorioDialog';
+import { HorasSemPontoDialog } from '@/components/ferias/HorasSemPontoDialog';
 import { useFerias } from '@/hooks/useFerias';
 import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useQuery } from '@tanstack/react-query';
@@ -52,6 +53,8 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { AusenciasDaEquipe } from '@/components/ferias/AusenciasDaEquipe';
+import { FeriasParaDecidir } from '@/components/ferias/FeriasParaDecidir';
 import { CalendarioFerias } from '@/components/ferias/CalendarioFerias';
 import { GerenciamentoPeriodos } from '@/components/ferias/GerenciamentoPeriodos';
 import { FeriasSaldoReport } from '@/components/ferias/FeriasSaldoReport';
@@ -78,6 +81,8 @@ export default function FeriasPage() {
   const { isAdmin, hasRole } = useAuth();
   // RLS de `ferias` só permite INSERT com pode_gerir_rh (admin ou RH da empresa).
   const podeSolicitar = isAdmin || hasRole('rh');
+  // O gestor não lê a tabela de férias: decide e consulta por telas sem salário nem valor.
+  const soGestor = !podeSolicitar && hasRole('gestor');
   const [statusFilter, setStatusFilter] = useState('');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -110,8 +115,18 @@ export default function FeriasPage() {
     colaboradores.map((c) => [c.id, c.nome_completo ?? 'Colaborador sem nome'])
   );
 
-  const { aprovarGestor, aprovarRH, enviarContabilidade, rejeitar, cancelar, rejeitando, cancelando } =
-    useFeriasAprovacao();
+  const {
+    aprovarGestor,
+    aprovarRH,
+    enviarContabilidade,
+    rejeitar,
+    cancelar,
+    rejeitando,
+    cancelando,
+    pontoIncompleto,
+    cancelarPontoIncompleto,
+    aprovandoRH,
+  } = useFeriasAprovacao();
   /** Solicitação escolhida para rejeitar/cancelar: o diálogo só abre com clique explícito. */
   const [rejeitarAlvo, setRejeitarAlvo] = useState<Ferias | null>(null);
   const [cancelarAlvo, setCancelarAlvo] = useState<Ferias | null>(null);
@@ -367,9 +382,11 @@ export default function FeriasPage() {
             <TabsTrigger value="calendario" className="gap-2 font-display">
               <CalendarDays className="h-4 w-4" /> Calendário
             </TabsTrigger>
-            <TabsTrigger value="periodos" className="gap-2 font-display">
-              <History className="h-4 w-4" /> Períodos Aquisitivos
-            </TabsTrigger>
+            {!soGestor && (
+              <TabsTrigger value="periodos" className="gap-2 font-display">
+                <History className="h-4 w-4" /> Períodos Aquisitivos
+              </TabsTrigger>
+            )}
             <TabsTrigger value="coletivas" className="gap-2 font-display">
               <FileDown className="h-4 w-4" /> Coletivas
             </TabsTrigger>
@@ -384,6 +401,7 @@ export default function FeriasPage() {
             <FeriasDashboard data={ferias} />
           </TabsContent>
           <TabsContent value="solicitacoes" className="space-y-6">
+            {soGestor && <FeriasParaDecidir />}
             <DataTableToolbar
               search={search}
               onSearchChange={(value) => {
@@ -529,7 +547,8 @@ export default function FeriasPage() {
             )}
           </TabsContent>
           <TabsContent value="calendario">
-            <CalendarioFerias />
+            {/* O gestor não lê a tabela de férias: vê só quem está fora e quando. */}
+            {!podeSolicitar && hasRole('gestor') ? <AusenciasDaEquipe /> : <CalendarioFerias />}
           </TabsContent>
           <TabsContent value="periodos">
             <div className="grid gap-6">
@@ -542,6 +561,16 @@ export default function FeriasPage() {
         </Tabs>
 
         <FeriasInsights stats={stats} />
+
+        {pontoIncompleto && (
+          <HorasSemPontoDialog
+            key={pontoIncompleto.id}
+            mensagem={pontoIncompleto.mensagem}
+            isPending={aprovandoRH}
+            onCancelar={cancelarPontoIncompleto}
+            onConfirmar={(horas) => aprovarRH(pontoIncompleto.id, horas)}
+          />
+        )}
       </PageLayout>
 
       <ConfirmDialog

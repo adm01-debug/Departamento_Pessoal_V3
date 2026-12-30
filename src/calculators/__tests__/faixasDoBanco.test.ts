@@ -3,6 +3,7 @@
 // cálculo; a conferência dele está em faixasTributariasService.test.ts.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { jornadaPorExtenso } from '@/utils/jornadaPorExtenso';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   comPolitica,
@@ -14,7 +15,9 @@ import {
   divisorSemDia,
   INSS,
   IRRF,
+  jornadaPadrao,
   lerDivisores,
+  lerJornadas,
   pesoDaHora,
   PLR,
   POLITICA_SEM_TABELA,
@@ -196,6 +199,34 @@ describe('divisor da hora, por data', () => {
         /Divisor da hora inválido/
       );
     }
+  });
+});
+
+describe('jornada semanal, por data', () => {
+  const linha = (vigencia_inicio: string, valor_fixo: number | null) => ({ vigencia_inicio, valor_fixo });
+
+  it('sem linha no banco, 44 horas; com linha, muda na data', () => {
+    expect(jornadaPadrao('2026-12-27', lerJornadas(null)).horas).toBe(44);
+    // Como sai do banco se o contador responder 42.
+    const regras = lerJornadas([linha('2027-02-01', 42), linha('1988-10-05', 44)]);
+    expect(['2020-01-01', '2027-01-31', '2027-02-01'].map((d) => jornadaPadrao(d, regras).horas)).toEqual([44, 44, 42]);
+    expect(regras).toHaveLength(2);
+  });
+
+  it('valor impossível é erro, não 44 calado', () => {
+    for (const ruim of [45, 0, null]) {
+      expect(() => lerJornadas([linha('2027-02-01', ruim)])).toThrow(/Jornada semanal inválida/);
+    }
+  });
+
+  it('por extenso, no modelo de contrato', () => {
+    expect([44, 42, 40, 30].map(jornadaPorExtenso)).toEqual([
+      '44 (quarenta e quatro) horas semanais',
+      '42 (quarenta e duas) horas semanais',
+      '40 (quarenta) horas semanais',
+      '30 (trinta) horas semanais',
+    ]);
+    expect(jornadaPorExtenso(37.5)).toBe('37,5 horas semanais');
   });
 });
 
