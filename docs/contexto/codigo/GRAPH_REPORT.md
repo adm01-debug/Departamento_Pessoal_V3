@@ -1,17 +1,17 @@
 # Graph Report - Departamento_Pessoal_V3  (2026-12-30)
 
 ## Corpus Check
-- 5587 files · ~6,631,542 words
+- 5590 files · ~6,631,752 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 49 file(s) not represented in the graph (top: (none) 17, .csv 9, .toml 6)
 
 ## Summary
-- 40147 nodes · 89507 edges · 3740 communities (1829 shown, 1911 thin omitted)
+- 40152 nodes · 89507 edges · 3745 communities (1829 shown, 1916 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 3317 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `50aca41f`
+- Built from commit: `f4d37723`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2558,10 +2558,12 @@
 - public.whatsapp_config
 - public.colaboradores
 - public.afastamentos
+- public.empresas
 - public.holerites
 - public.feedbacks_360_operacoes
 - public.feedbacks_360_operacoes
 - public.feedbacks_360_consolidacoes
+- public.empresas
 - public.parametros_fiscais
 - public.parametros_fiscais
 - public.folhas_pagamento
@@ -2594,7 +2596,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (3740 total, 1911 thin omitted)
+## Communities (3745 total, 1916 thin omitted)
 
 ### Community 0 - "lucide-react"
 Cohesion: 0.01
@@ -10003,8 +10005,8 @@ Nodes (3): "public"."sst_regimento_ass_imutavel", "trg_regimento_ass_no_delete",
 
 ## Knowledge Gaps
 - **12282 isolated node(s):** `session-start.sh script`, `PATH`, `capacitorConfig`, `nodeModulesDir`, `AUTH_FILE` (+12277 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 18668 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1911 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 18673 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **1916 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_

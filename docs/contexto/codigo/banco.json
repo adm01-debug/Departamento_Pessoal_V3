@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1688,
+ "migrations": 1690,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
@@ -26346,6 +26346,13 @@
      "default": null,
      "ref": null
     },
+    "cnae": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "cnae_principal": {
      "tipo": "varchar(10)",
      "nn": false,
@@ -26727,7 +26734,8 @@
      "updated_by",
      "encerrada_em",
      "encerrada_motivo",
-     "encerrada_por"
+     "encerrada_por",
+     "cnae"
     ],
     "so_no_types": []
    },

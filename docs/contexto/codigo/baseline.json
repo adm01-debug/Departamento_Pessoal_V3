@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "50aca41fe0ec4eeef903597015817bc7b5940e8e",
+  "commit": "f4d37723fb4a85541de5269ad08559bb51674c69",
   "branch": "main",
-  "data_commit": "2026-12-30T00:07:49-03:00",
+  "data_commit": "2026-12-30T01:40:06-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "f4d3772",
+    "data": "2026-12-30",
+    "assunto": "infra(banco): coluna empresas.cnae (#2056)"
+   },
    {
     "sha": "50aca41",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "5ccf3a5",
     "data": "2026-12-29",
     "assunto": "chore(gitleaks): registra 5 falsos positivos do retrato da branch contexto (#1989)"
-   },
-   {
-    "sha": "4bd3ae3",
-    "data": "2026-12-29",
-    "assunto": "fix: libera cálculos de 2027 com a tabela de INSS de 2026 provisória (#2085)"
    }
   ],
-  "arquivos_mudados_7d": 1386,
+  "arquivos_mudados_7d": 1390,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5705,
+  "arquivos_total": 5708,
   "arquivos_codigo": 3170,
   "linhas_codigo": 606947,
   "rotas": 127,
@@ -326,7 +326,7 @@
   "hooks": 161,
   "edge_functions": 80,
   "tabelas": 462,
-  "migrations": 1688,
+  "migrations": 1690,
   "cron_jobs": 46,
   "testes": 1261,
   "workflows": 24,
