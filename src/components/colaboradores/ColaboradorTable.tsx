@@ -204,7 +204,7 @@ export function ColaboradorTable({
                     </div>
                   </TableCell>
                   <TableCell className="hidden sm:table-cell py-2.5">
-                    <div className="flex flex-col items-start">
+                    <div className="flex flex-col items-center">
                       <span className="font-body text-xs text-foreground whitespace-nowrap tabular-nums">
                         {c.cpf ? pii.cpf(c.cpf) : '—'}
                       </span>{' '}
@@ -214,7 +214,7 @@ export function ColaboradorTable({
                     </div>
                   </TableCell>
                   <TableCell className="hidden md:table-cell py-2.5">
-                    <div className="flex flex-col items-start">
+                    <div className="flex flex-col items-center">
                       <span
                         title={c.cargo || undefined}
                         className="font-body font-medium text-sm block max-w-[160px] truncate"
