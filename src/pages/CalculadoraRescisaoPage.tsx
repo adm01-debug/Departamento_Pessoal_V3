@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useCallback, useId, useState } from 'react';
+import { useCallback, useId, useMemo, useState } from 'react';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -31,6 +31,13 @@ import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import type { Json, Database } from '@/integrations/supabase/types';
 import { validateTablePayload } from '@/schemas/validate';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { DecimoTerceiroPagoField } from '@/components/desligamentos/DecimoTerceiroPagoField';
+import {
+  pagoDaResposta,
+  respostaDaFolha,
+  useDecimoTerceiroRegistrado,
+  type Resposta13,
+} from '@/components/desligamentos/decimoTerceiroPago';
 
 // O enum `tipo_desligamento` do banco usa nomes distintos dos tipos do motor
 // (e não cobre culpa_reciproca — esse tipo fica só no histórico).
@@ -146,6 +153,8 @@ export default function CalculadoraRescisaoPage() {
     observacoes: '',
   });
   const [result, setResult] = useState<RescisaoResult | null>(null);
+  // Nulo = ninguém respondeu: vale o que a folha registrou para a pessoa importada.
+  const [resposta13, setResposta13] = useState<Resposta13 | null>(null);
   const [saving, setSaving] = useState(false);
   const [calcServidor, setCalcServidor] = useState(false);
   // Qual motor produziu o `result` em cena. Os dois botões escrevem no mesmo
@@ -184,6 +193,7 @@ export default function CalculadoraRescisaoPage() {
    */
   const limparColaboradorImportado = () => {
     setSelectedColabId(undefined);
+    setResposta13(null);
     setResult(null);
     setOrigemCalculo(null);
     setForm((p) => ({ ...p, nomeColaborador: '', cpf: '', cargo: '', salario: '', dataAdmissao: '' }));
@@ -201,6 +211,7 @@ export default function CalculadoraRescisaoPage() {
       // a consulta falhava: com dois homônimos, o desligamento ia para o id da
       // importação que falhou, carregando os dados da anterior.
       setSelectedColabId(id);
+      setResposta13(null);
       setForm((p) => ({
         ...p,
         nomeColaborador: data.nome_completo,
@@ -282,6 +293,13 @@ export default function CalculadoraRescisaoPage() {
     enabled: !!empresaAtual?.id,
   });
 
+  const anoSaida = /^\d{4}-/.test(form.dataDesligamento) ? Number(form.dataDesligamento.slice(0, 4)) : undefined;
+  const registro13 = useDecimoTerceiroRegistrado(selectedColabId, empresaAtual?.id, anoSaida);
+  const pago13 = useMemo(
+    () => pagoDaResposta(resposta13 ?? respostaDaFolha(registro13.data)),
+    [resposta13, registro13.data]
+  );
+
   const validarForm = useCallback(() => {
     if (!form.salario || !form.dataAdmissao || !form.dataDesligamento) {
       toast.error('Preencha salário, data de admissão e desligamento');
@@ -291,8 +309,12 @@ export default function CalculadoraRescisaoPage() {
       toast.error('Informe a data prevista de fim do contrato (arts. 479/480)');
       return false;
     }
+    if (!pago13) {
+      toast.error(`Informe quanto do 13º de ${anoSaida} já foi pago`);
+      return false;
+    }
     return true;
-  }, [form]);
+  }, [form, pago13, anoSaida]);
 
   const handleCalcServidor = async () => {
     if (!validarForm()) return;
@@ -314,6 +336,7 @@ export default function CalculadoraRescisaoPage() {
         indenizacao_art_480_prejuizo: form.indenizacaoArt480Prejuizo
           ? Number(form.indenizacaoArt480Prejuizo)
           : undefined,
+        decimo_terceiro_pago: pago13!,
       });
 
       const data = result;
@@ -352,6 +375,7 @@ export default function CalculadoraRescisaoPage() {
         terminoIniciativa: form.tipo === 'termino_contrato' ? form.terminoIniciativa : undefined,
         dataPagamento: form.dataPagamento || undefined,
         indenizacaoArt480Prejuizo: form.indenizacaoArt480Prejuizo ? Number(form.indenizacaoArt480Prejuizo) : undefined,
+        decimoTerceiroPago: pago13,
       });
     } catch (err) {
       toast.error(
@@ -363,7 +387,7 @@ export default function CalculadoraRescisaoPage() {
     registrarCalculo(result);
     setOrigemCalculo('local');
     toast.success('Rescisão calculada com sucesso!');
-  }, [form, validarForm, registrarCalculo]);
+  }, [form, validarForm, registrarCalculo, pago13]);
 
   const salvarHistorico = useCallback(async () => {
     if (!result || !user || !empresaAtual) return;
@@ -467,6 +491,8 @@ export default function CalculadoraRescisaoPage() {
     // cálculo velho ao lado dos dados novos já causou homologação errada.
     setResult(null);
     setOrigemCalculo(null);
+    // A resposta sobre o 13º vale para um ano só.
+    if (k === 'dataDesligamento' && String(v).slice(0, 4) !== form.dataDesligamento.slice(0, 4)) setResposta13(null);
     setForm((p) => ({ ...p, [k]: v }));
   };
 
@@ -783,6 +809,19 @@ export default function CalculadoraRescisaoPage() {
                   id={idCampo13}
                 />
               </div>
+              {anoSaida && (
+                <DecimoTerceiroPagoField
+                  ano={anoSaida}
+                  empresaId={empresaAtual?.id}
+                  colaboradorId={selectedColabId}
+                  resposta={resposta13}
+                  onResposta={(r) => {
+                    setResult(null);
+                    setOrigemCalculo(null);
+                    setResposta13(r);
+                  }}
+                />
+              )}
               <div className="flex items-center justify-between">
                 <Label htmlFor={idCampo14} className="font-body text-xs">
                   Aviso prévio trabalhado?
