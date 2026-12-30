@@ -7,13 +7,13 @@ import { roundCents } from '@/lib/money';
 /**
  * Calcula o valor das Horas Extras
  * @param salarioBase Salário base do colaborador
- * @param jornadaMensal Horas mensais (ex: 220)
+ * @param jornadaMensal Divisor da hora na data (`divisorDaHora`)
  * @param horasExtras Quantidade de horas extras realizadas
  * @param percentual Adicional (ex: 0.5 para 50%, 1.0 para 100%)
  */
 export function calcularHorasExtras(
   salarioBase: number,
-  jornadaMensal = 220,
+  jornadaMensal: number,
   horasExtras: number,
   percentual = 0.5
 ): number {

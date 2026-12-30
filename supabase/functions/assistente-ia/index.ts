@@ -6,8 +6,9 @@ import { corsHeaders, parseJsonBody, createValidationErrorResponse } from '../_s
 import { safeFetchWithRetry } from '../_shared/safe-fetch.ts';
 import { AI_CHAT_URL, AI_NO_THINKING, aiApiKey, aiModel } from '../_shared/aiProvider.ts';
 import { BodySchema, MAX_HISTORY } from './schema.ts';
+import { tabelasParaPrompt } from './tabelasParaPrompt.ts';
 
-const SYSTEM_PROMPT = `Voce e um assistente especialista em Departamento Pessoal brasileiro. Seu nome e "Assistente DP".
+const promptDoSistema = (hoje: string) => `Voce e um assistente especialista em Departamento Pessoal brasileiro. Seu nome e "Assistente DP".
 
 Voce tem conhecimento profundo sobre:
 - CLT (Consolidacao das Leis do Trabalho)
@@ -23,17 +24,15 @@ Voce tem conhecimento profundo sobre:
 
 Regras:
 1. Responda SEMPRE em portugues brasileiro
-2. Seja preciso com valores, percentuais e prazos (use dados de 2026)
+2. Seja preciso com valores, percentuais e prazos (use as tabelas oficiais abaixo)
 3. Quando fizer calculos, mostre o passo a passo
 4. Cite artigos da CLT quando relevante
 5. Se nao tiver certeza, informe e sugira consultar um advogado trabalhista
 6. Use formatacao clara com bullets e numeros quando apropriado
 7. Seja conciso mas completo
 
-Tabelas de referencia 2026:
-- INSS: Ate R$1.621,00 = 7,5% | R$1.621,01-R$2.902,84 = 9% | R$2.902,85-R$4.354,27 = 12% | R$4.354,28-R$8.475,55 = 14%
-- IRRF: Ate R$2.259,20 = isento | R$2.259,21-R$2.826,65 = 7,5% | R$2.826,66-R$3.751,05 = 15% | R$3.751,06-R$4.664,68 = 22,5% | Acima de R$4.664,68 = 27,5%
-- Salario minimo 2026: R$1.621,00
+Tabelas oficiais em vigor em ${hoje}:
+${tabelasParaPrompt(hoje)}
 - FGTS: 8% sobre remuneracao
 - Multa FGTS demissao sem justa causa: 40%`;
 
@@ -93,7 +92,7 @@ serve(async (req: Request): Promise<Response> => {
     }
 
     const messages = [
-      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'system', content: promptDoSistema(new Date().toISOString().slice(0, 10)) },
       ...history.slice(-MAX_HISTORY),
       { role: 'user', content: message },
     ];

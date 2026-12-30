@@ -1,6 +1,7 @@
 // Etapa 113 do QA — guarda contra a sexta cópia da tabela de INSS/IRRF.
-// O repositório já teve cinco implementações de IRRF e duas de INSS; o par
-// canônico é src/calculators/tabelas.ts ↔ supabase/functions/_shared/{inss,irrf}.ts.
+// O repositório já teve cinco implementações de IRRF e duas de INSS. Hoje a
+// tela e a Edge usam o mesmo cálculo (`_shared/{inss,irrf}.ts`) e a mesma tabela
+// (`_shared/tabelasLegais.ts`).
 // Duas garantias: (a) front e edge calculam igual; (b) nenhum outro arquivo de
 // edge contém os literais da tabela.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -12,8 +13,7 @@ import { calcIRRF as edgeIRRF } from '../../../supabase/functions/_shared/irrf.t
 
 const RAIZ = join(process.cwd(), 'supabase', 'functions');
 const PERMITIDOS = new Set([
-  join(RAIZ, '_shared', 'inss.ts'),
-  join(RAIZ, '_shared', 'irrf.ts'),
+  join(RAIZ, '_shared', 'tabelasLegais.ts'),
   join(RAIZ, '_shared', 'inss.test.ts'),
   join(RAIZ, '_shared', 'irrf.test.ts'),
 ]);
@@ -71,7 +71,7 @@ describe('nenhuma cópia da tabela de imposto fora dos módulos canônicos', () 
 
     expect(
       infratores,
-      `Tabela de imposto copiada em: ${infratores.join(', ')} — importe \`_shared/irrf.ts\`/\`_shared/inss.ts\`, não copie a tabela`
+      `Tabela de imposto copiada em: ${infratores.join(', ')} — importe de \`_shared/tabelasLegais.ts\`, não copie a tabela`
     ).toEqual([]);
   });
 });
