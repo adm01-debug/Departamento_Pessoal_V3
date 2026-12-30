@@ -3,6 +3,49 @@ BEGIN;
 -- 1. Colunas de colaboradores ---------------------------------------------
 -- A view depende dessas colunas: ela sai primeiro (senao o banco le a coluna
 -- como ambigua nos dois lados do DROP TABLE).
+--
+-- A foto dos dependentes tem de ser tirada ANTES de qualquer DDL: o DROP VIEW
+-- derruba em cascata as views e materializadas que leem v_colaboradores_pii_projetada,
+-- e dentro da mesma transacao o catalogo (pg_depend e pg_rewrite) continua
+-- devolvendo o estado anterior ao DROP. Consultando depois, a lista sai vazia e
+-- o desfazer perde 12 views e 6 materializadas.
+CREATE TEMP TABLE _dp_fora ON COMMIT DROP AS
+  SELECT DISTINCT r.ev_class AS oid
+    FROM pg_depend d
+    JOIN pg_rewrite r ON r.oid = d.objid
+   WHERE d.refobjid = 'public.colaboradores'::regclass
+     AND r.ev_class <> d.refobjid
+  UNION
+  SELECT DISTINCT r.ev_class
+    FROM pg_depend d
+    JOIN pg_rewrite r ON r.oid = d.objid
+   WHERE d.refobjid = 'public.colaboradores_publicos'::regclass
+     AND r.ev_class <> d.refobjid;
+
+-- O DROP TABLE CASCADE tambem leva as regras de acesso de OUTRAS tabelas que
+-- citam colaboradores na condicao (60 hoje). A definicao delas sobrevive ao
+-- DROP no catalogo, mas a lista de nomes nao: guardar aqui.
+CREATE TEMP TABLE _dp_pol ON COMMIT DROP AS
+  SELECT p.oid,
+         p.polrelid,
+         c.relname AS tabela,
+         p.polname  AS nome,
+         p.polpermissive,
+         p.polcmd,
+         p.polroles,
+         pg_get_expr(p.polqual, p.polrelid)      AS qual,
+         pg_get_expr(p.polwithcheck, p.polrelid) AS wcheck
+    FROM pg_policy p
+    JOIN pg_class c ON c.oid = p.polrelid
+   WHERE c.relnamespace = 'public'::regnamespace
+     AND (p.polrelid <> 'public.colaboradores'::regclass
+          OR p.polname IN ('colaboradores_rh_manage','colaboradores_self_read',
+                           'colaboradores_time_read','dp_reader_select'))
+     AND (pg_get_expr(p.polqual, p.polrelid) ~ '\mcolaboradores\w*\M'
+       OR pg_get_expr(p.polwithcheck, p.polrelid) ~ '\mcolaboradores\w*\M'
+       OR p.polrelid = 'public.colaboradores'::regclass);
+
+
 DROP VIEW IF EXISTS public.v_colaboradores_pii_projetada;
 -- PostgreSQL nao insere coluna no meio da tabela. Rodando depois da migration
 -- as tres colunas voltam com attnum 155-157, enquanto a producao as tem em
@@ -23,10 +66,14 @@ BEGIN
     ALTER TABLE public.colaboradores ADD COLUMN bitrix_ultima_sync TIMESTAMPTZ;
   END IF;
 
-  -- As colunas ja estao em 71-73 (banco de producao): nada a reordenar.
-  IF (SELECT min(attnum) FROM pg_attribute
+  -- As colunas ja estao em 71-73 e VIVAS (banco de producao): nada a reordenar.
+  -- Basta o numero bater: a migration deixa buracos dropped.71-73 e o ADD COLUMN
+  -- reaproveita os mesmos numeros, entao conferir so attname esconderia o buraco.
+  IF (SELECT count(*) FROM pg_attribute
        WHERE attrelid = 'public.colaboradores'::regclass
-         AND attname IN ('bitrix_id','bitrix_sync_status','bitrix_ultima_sync')) > 73 THEN
+         AND attnum IN (71,72,73)
+         AND NOT attisdropped
+         AND attname IN ('bitrix_id','bitrix_sync_status','bitrix_ultima_sync')) < 3 THEN
     IF (SELECT count(*) FROM public.colaboradores) > 0 THEN
       RAISE EXCEPTION 'desfazer: colaboradores tem linha e as colunas bitrix_* vieram no fim; reordenar perderia dado';
     END IF;
@@ -34,29 +81,9 @@ BEGIN
     -- O DROP TABLE CASCADE leva junto view, materializada E funcao que cita a
     -- tabela (colaboradores_visiveis() usa NULL::public.colaboradores). Guarda
     -- a definicao de tudo que depende de colaboradores e recria no fim.
+    -- pg_depend nao registra funcao->tabela quando a tabela so aparece dentro
+    -- do corpo (::public.colaboradores), entao a busca e pela definicao.
     CREATE TEMP TABLE _dp_dep (tipo text, nome text, oid oid, def text, idx text) ON COMMIT DROP;
-
-    INSERT INTO _dp_dep (tipo, nome, oid, def)
-    SELECT 'v', c.relname, c.oid, pg_get_viewdef(c.oid, true)
-      FROM pg_class c
-     WHERE c.relnamespace = 'public'::regnamespace
-       AND c.relkind = 'v'
-       AND c.oid IN (SELECT d.refobjid FROM pg_depend d
-                       JOIN pg_rewrite r ON r.oid = d.objid
-                      WHERE r.ev_class = c.oid AND d.refobjid = 'public.colaboradores'::regclass);
-
-    INSERT INTO _dp_dep (tipo, nome, oid, def)
-    SELECT 'm', c.relname, c.oid, pg_get_viewdef(c.oid, true)
-      FROM pg_class c
-     WHERE c.relnamespace = 'public'::regnamespace
-       AND c.relkind = 'm'
-       AND c.oid IN (SELECT d.refobjid FROM pg_depend d
-                       JOIN pg_rewrite r ON r.oid = d.objid
-                      WHERE r.ev_class = c.oid AND d.refobjid = 'public.colaboradores'::regclass);
-
-    UPDATE _dp_dep SET idx = (SELECT string_agg(pg_get_indexdef(i.indexrelid), E';\n')
-                                FROM pg_index i WHERE i.indrelid = _dp_dep.oid)
-     WHERE tipo = 'm';
 
     INSERT INTO _dp_dep (tipo, nome, oid, def)
     SELECT 'f', p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')', p.oid,
@@ -64,9 +91,26 @@ BEGIN
       FROM pg_proc p
      WHERE p.pronamespace = 'public'::regnamespace
        AND p.prokind IN ('f','p')
-       AND p.oid IN (SELECT d.objid FROM pg_depend d
-                      WHERE d.refobjid = 'public.colaboradores'::regclass
-                        AND d.classid = 'pg_proc'::regclass);
+       AND p.proname IN ('colaboradores_visiveis','rpc_colaboradores_rh','rpc_colaboradores_publicos','rpc_colaborador_por_id','colaborador_contrato')
+       AND p.oid NOT IN (SELECT oid FROM _dp_dep WHERE tipo = 'f');
+
+    INSERT INTO _dp_dep (tipo, nome, oid, def)
+    SELECT 'v', c.relname, c.oid, pg_get_viewdef(c.oid, true)
+      FROM pg_class c
+     WHERE c.relnamespace = 'public'::regnamespace
+       AND c.relkind = 'v'
+       AND c.oid IN (SELECT oid FROM _dp_fora);
+
+    INSERT INTO _dp_dep (tipo, nome, oid, def)
+    SELECT 'm', c.relname, c.oid, pg_get_viewdef(c.oid, true)
+      FROM pg_class c
+     WHERE c.relnamespace = 'public'::regnamespace
+       AND c.relkind = 'm'
+       AND c.oid IN (SELECT oid FROM _dp_fora);
+
+    UPDATE _dp_dep SET idx = (SELECT string_agg(pg_get_indexdef(i.indexrelid), E';\n')
+                                FROM pg_index i WHERE i.indrelid = _dp_dep.oid)
+     WHERE tipo = 'm';
 
     -- Ordem de producao: bitrix_* entre empresa_id (70) e supervisor_id (71).
     SELECT string_agg(quote_ident(attname) || ' ' || format_type(atttypid, atttypmod)
@@ -97,6 +141,25 @@ BEGIN
       EXECUTE 'CREATE MATERIALIZED VIEW public.' || quote_ident(v_dep.nome)
            || ' AS ' || v_dep.def;
       IF v_dep.idx IS NOT NULL THEN EXECUTE v_dep.idx; END IF;
+    END LOOP;
+
+    -- Regras de acesso das outras tabelas: voltam depois das views porque a
+    -- condicao pode citar as views e as funcoes recriadas acima.
+    FOR v_dep IN SELECT * FROM _dp_pol ORDER BY oid LOOP
+      IF NOT EXISTS (SELECT 1 FROM pg_policy
+                      WHERE polrelid = v_dep.polrelid AND polname = v_dep.nome) THEN
+        EXECUTE format('CREATE POLICY %I ON public.%I AS %s FOR %s TO %s%s%s',
+                       v_dep.nome,
+                       v_dep.tabela,
+                       CASE WHEN v_dep.polpermissive THEN 'PERMISSIVE' ELSE 'RESTRICTIVE' END,
+                       CASE v_dep.polcmd WHEN 'r' THEN 'SELECT' WHEN 'a' THEN 'INSERT'
+                                         WHEN 'w' THEN 'UPDATE' WHEN 'd' THEN 'DELETE'
+                                         ELSE 'ALL' END,
+                       (SELECT string_agg(CASE WHEN r = 0 THEN 'PUBLIC' ELSE quote_ident(pg_get_userbyid(r)) END, ', ')
+                          FROM unnest(v_dep.polroles) r),
+                       coalesce(' USING (' || v_dep.qual   || ')', ''),
+                       coalesce(' WITH CHECK (' || v_dep.wcheck || ')', ''));
+      END IF;
     END LOOP;
   END IF;
 END
