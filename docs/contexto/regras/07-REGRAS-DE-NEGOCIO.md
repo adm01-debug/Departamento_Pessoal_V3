@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `72f7fbb480` · branch `main` · 2026-12-30 02:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `50aca41fe0` · branch `main` · 2026-12-30 03:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2969,7 +2969,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `vw_batidas_dia` | `SELECT "bp"."id", "bp"."colaborador_id", "bp"."data", "bp"."hora", "bp"."ordem", "bp"."tipo", "bp"."origem", "bp"."ajustado", "bp"."latitude", "bp"."longitude", "bp"."dentro_raio", "bp"."empresa_id", "c"."nome_completo", "c"."foto_url", "c"."departamento" FROM ("public"."batidas_ponto" "bp" JOIN "pu …` |
 | `vw_batidas_resumo` | `SELECT "bp"."colaborador_id", "c"."nome_completo", "bp"."data", "bp"."empresa_id", "jsonb_agg"("jsonb_build_object"('ordem', "bp"."ordem", 'hora', ("bp"."hora")::"text", 'tipo', "bp"."tipo") ORDER BY "bp"."ordem") AS "batidas", "count"(*) AS "total_batidas", ("min"( CASE WHEN ("bp"."tipo" = 'entrada …` |
 | `vw_cadastro_incompleto` | `SELECT "id", "nome_completo", "empresa_id", "status", "array_remove"(ARRAY[ CASE WHEN (("cpf" IS NULL) OR ("cpf" = ''::"text")) THEN 'CPF'::"text" ELSE NULL::"text" END, CASE WHEN (("rg" IS NULL) OR ("rg" = ''::"text")) THEN 'RG'::"text" ELSE NULL::"text" END, CASE WHEN (("email" IS NULL) OR ("email …` |
-| `vw_colaboradores_completo` | `SELECT "c"."id", "c"."nome_completo", "c"."cpf", "c"."email_corporativo", "c"."data_admissao", "c"."status", "e"."nome_fantasia" AS "empresa_nome", "c"."departamento" AS "departamento_nome", "c"."cargo" AS "cargo_nome", "c"."empresa_id" FROM ("public"."colaboradores" "c" LEFT JOIN "public"."empresas …` |
+| `vw_colaboradores_completo` | `SELECT c.id, c.nome_completo, c.cpf, c.email_corporativo, c.data_admissao, c.status, e.nome_fantasia AS empresa_nome, c.departamento AS departamento_nome, c.cargo AS cargo_nome, c.empresa_id FROM public.colaboradores c LEFT JOIN public.empresas e ON c.empresa_id = e.id WHERE c.status::text = 'ativo' …` |
 | `vw_dashboard_time` | `SELECT "empresa_id", "count"(*) AS "total_colaboradores", "count"(*) FILTER (WHERE ("status" = 'ativo'::"public"."status_colaborador")) AS "ativos", "count"(*) FILTER (WHERE ("status" = 'afastado'::"public"."status_colaborador")) AS "afastados" FROM "public"."colaboradores" GROUP BY "empresa_id"` |
 | `vw_espelho_ponto_mensal` | `SELECT "bp"."colaborador_id", "bp"."data", "min"("bp"."hora") FILTER (WHERE ("bp"."tipo" = 'entrada'::"text")) AS "entrada_1", "max"("bp"."hora") FILTER (WHERE ("bp"."tipo" = 'saida'::"text")) AS "saida_1", "count"("bp"."id") AS "total_batidas", "c"."empresa_id" FROM ("public"."batidas_ponto" "bp" J …` |
 | `vw_faltas_mensal` | `SELECT "to_char"(("data")::timestamp with time zone, 'YYYY-MM'::"text") AS "mes", "empresa_id", "tipo", "count"(*) AS "total", "sum"("dias_total") AS "dias_total", "count"(*) FILTER (WHERE ("justificada" = true)) AS "justificadas", "count"(*) FILTER (WHERE (("justificada" = false) OR ("justificada" …` |

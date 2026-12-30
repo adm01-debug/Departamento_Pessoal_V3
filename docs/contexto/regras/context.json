@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "72f7fbb480847af8f8cd6e64767197ef06a13381",
+  "sha": "50aca41fe0ec4eeef903597015817bc7b5940e8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-30 02:19 UTC",
-  "files_total": 5719,
-  "code_files": 4963,
-  "code_lines": 733523
+  "generated_at": "2026-12-30 03:38 UTC",
+  "files_total": 5723,
+  "code_files": 4967,
+  "code_lines": 733600
  },
  "version": "1.3.2",
- "facts_hash": "d12e30049571a899",
+ "facts_hash": "5d1312d2844b7dd8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -421,7 +421,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1795,
+   ".sql": 1799,
    ".ts": 1491,
    ".tsx": 1347,
    ".mjs": 297,
@@ -83006,8 +83006,8 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    "vw_colaboradores_completo": {
-    "body": "SELECT \"c\".\"id\", \"c\".\"nome_completo\", \"c\".\"cpf\", \"c\".\"email_corporativo\", \"c\".\"data_admissao\", \"c\".\"status\", \"e\".\"nome_fantasia\" AS \"empresa_nome\", \"c\".\"departamento\" AS \"departamento_nome\", \"c\".\"cargo\" AS \"cargo_nome\", \"c\".\"empresa_id\" FROM (\"public\".\"colaboradores\" \"c\" LEFT JOIN \"public\".\"empresas\" \"e\" ON ((\"c\".\"empresa_id\" = \"e\".\"id\"))) WHERE ((\"c\".\"status\")::\"text\" = 'ativo'::\"text\")",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
+    "body": "SELECT c.id, c.nome_completo, c.cpf, c.email_corporativo, c.data_admissao, c.status, e.nome_fantasia AS empresa_nome, c.departamento AS departamento_nome, c.cargo AS cargo_nome, c.empresa_id FROM public.colaboradores c LEFT JOIN public.empresas e ON c.empresa_id = e.id WHERE c.status::text = 'ativo'::text",
+    "src": "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql"
    },
    "vw_dashboard_time": {
     "body": "SELECT \"empresa_id\", \"count\"(*) AS \"total_colaboradores\", \"count\"(*) FILTER (WHERE (\"status\" = 'ativo'::\"public\".\"status_colaborador\")) AS \"ativos\", \"count\"(*) FILTER (WHERE (\"status\" = 'afastado'::\"public\".\"status_colaborador\")) AS \"afastados\" FROM \"public\".\"colaboradores\" GROUP BY \"empresa_id\"",
@@ -84939,6 +84939,8 @@
    "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.verify.sql",
    "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
    "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.verify.sql",
+   "supabase/migrations/20261229130000_situacao_de_acesso.sql",
+   "supabase/migrations/20261229130000_situacao_de_acesso.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -84970,6 +84972,7 @@
    "supabase/rollback/20261228140000_jornada_padrao_por_data_rollback.sql",
    "supabase/rollback/20261228150000_aviso_ferias_sem_aprovacao_rollback.sql",
    "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql",
+   "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql",
    "supabase/seeds/bancos_seed.sql",
    "supabase/seeds/cargos_seed.sql",
    "supabase/seeds/cbos_seed.sql",
@@ -101449,6 +101452,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "vw_colaboradores_completo",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229130000_situacao_de_acesso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate, references, trigger",
+    "object": "vw_colaboradores_completo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229130000_situacao_de_acesso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "vw_colaboradores_completo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229130000_situacao_de_acesso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -103525,6 +103552,30 @@
     "objkind": "function",
     "roles": "anon, authenticated, service_role",
     "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "vw_colaboradores_completo",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete, references, trigger, maintain",
+    "object": "vw_colaboradores_completo",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "vw_colaboradores_completo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql"
    },
    {
     "kind": "grant",
@@ -124173,8 +124224,8 @@
   },
   {
    "module": "scripts",
-   "files": 358,
-   "lines": 61890,
+   "files": 359,
+   "lines": 61916,
    "tables": [
     "a",
     "anexos",
@@ -126724,8 +126775,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1686,
-   "lines": 132758,
+   "files": 1688,
+   "lines": 132795,
    "tables": [
     "colaboradores",
     "documentos",
@@ -126859,8 +126910,8 @@
   },
   {
    "module": "supabase/rollback",
-   "files": 21,
-   "lines": 2695,
+   "files": 22,
+   "lines": 2709,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -126887,7 +126938,8 @@
     "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql",
     "supabase/rollback/20261228140000_jornada_padrao_por_data_rollback.sql",
     "supabase/rollback/20261228150000_aviso_ferias_sem_aprovacao_rollback.sql",
-    "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql"
+    "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql",
+    "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql"
    ]
   },
   {
@@ -290795,8 +290847,8 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    "vw_colaboradores_completo": {
-    "body": "SELECT \"c\".\"id\", \"c\".\"nome_completo\", \"c\".\"cpf\", \"c\".\"email_corporativo\", \"c\".\"data_admissao\", \"c\".\"status\", \"e\".\"nome_fantasia\" AS \"empresa_nome\", \"c\".\"departamento\" AS \"departamento_nome\", \"c\".\"cargo\" AS \"cargo_nome\", \"c\".\"empresa_id\" FROM (\"public\".\"colaboradores\" \"c\" LEFT JOIN \"public\".\"empresas\" \"e\" ON ((\"c\".\"empresa_id\" = \"e\".\"id\"))) WHERE ((\"c\".\"status\")::\"text\" = 'ativo'::\"text\")",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
+    "body": "SELECT c.id, c.nome_completo, c.cpf, c.email_corporativo, c.data_admissao, c.status, e.nome_fantasia AS empresa_nome, c.departamento AS departamento_nome, c.cargo AS cargo_nome, c.empresa_id FROM public.colaboradores c LEFT JOIN public.empresas e ON c.empresa_id = e.id WHERE c.status::text = 'ativo'::text",
+    "src": "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql"
    },
    "vw_dashboard_time": {
     "body": "SELECT \"empresa_id\", \"count\"(*) AS \"total_colaboradores\", \"count\"(*) FILTER (WHERE (\"status\" = 'ativo'::\"public\".\"status_colaborador\")) AS \"ativos\", \"count\"(*) FILTER (WHERE (\"status\" = 'afastado'::\"public\".\"status_colaborador\")) AS \"afastados\" FROM \"public\".\"colaboradores\" GROUP BY \"empresa_id\"",
@@ -304152,6 +304204,7 @@
    "scripts/tests/asserts-gravacoes.sql",
    "scripts/tests/asserts-regras-por-empresa.sql",
    "scripts/tests/asserts-relogio-duas-sedes.sql",
+   "scripts/tests/asserts-situacao-de-acesso.sql",
    "scripts/tests/audit-edge-authz.test.mjs",
    "scripts/tests/ensaio-preparo.sql",
    "scripts/tests/fixtures-cadastro-bitrix.sql",
@@ -304655,6 +304708,8 @@
    "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql",
    "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.verify.sql",
    "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql",
+   "supabase/migrations/20261229130000_situacao_de_acesso.sql",
+   "supabase/migrations/20261229130000_situacao_de_acesso.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -304667,6 +304722,7 @@
    "supabase/rollback/20261022090000_ninebox_conclusao_feedback_autorizada_rollback.sql",
    "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
    "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql",
+   "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql",
    "supabase/tests/ferias_embed.test.ts",
    "supabase/tests/migration_consistency.test.ts",
    "supabase/tests/plano100/00_setup_stubs.sql",
@@ -321120,6 +321176,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "vw_colaboradores_completo",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229130000_situacao_de_acesso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate, references, trigger",
+    "object": "vw_colaboradores_completo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229130000_situacao_de_acesso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "vw_colaboradores_completo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229130000_situacao_de_acesso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -323196,6 +323276,30 @@
     "objkind": "function",
     "roles": "anon, authenticated, service_role",
     "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "vw_colaboradores_completo",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete, references, trigger, maintain",
+    "object": "vw_colaboradores_completo",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "vw_colaboradores_completo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql"
    },
    {
     "kind": "grant",
@@ -336836,6 +336940,12 @@
   "scripts/tests/asserts-relogio-duas-sedes.sql": {
    "path": "scripts/tests/asserts-relogio-duas-sedes.sql",
    "lines": 125,
+   "is_test": true,
+   "uses_service_role": true
+  },
+  "scripts/tests/asserts-situacao-de-acesso.sql": {
+   "path": "scripts/tests/asserts-situacao-de-acesso.sql",
+   "lines": 26,
    "is_test": true,
    "uses_service_role": true
   },
@@ -431137,6 +431247,16 @@
    "path": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.verify.sql",
    "lines": 17
   },
+  "supabase/migrations/20261229130000_situacao_de_acesso.sql": {
+   "path": "supabase/migrations/20261229130000_situacao_de_acesso.sql",
+   "lines": 23,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261229130000_situacao_de_acesso.verify.sql": {
+   "path": "supabase/migrations/20261229130000_situacao_de_acesso.verify.sql",
+   "lines": 14,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -431312,6 +431432,11 @@
   "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql": {
    "path": "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql",
    "lines": 17
+  },
+  "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql": {
+   "path": "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql",
+   "lines": 14,
+   "uses_service_role": true
   },
   "supabase/seeds/bancos_seed.sql": {
    "path": "supabase/seeds/bancos_seed.sql",
@@ -431643,10 +431768,24 @@
   }
  },
  "git": {
-  "sha": "72f7fbb480847af8f8cd6e64767197ef06a13381",
+  "sha": "50aca41fe0ec4eeef903597015817bc7b5940e8e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "50aca41",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(colaboradores): leitura entre sistemas diz quem saiu e quando (#2138)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "scripts/tests/asserts-situacao-de-acesso.sql",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261229130000_situacao_de_acesso.sql",
+     "supabase/migrations/20261229130000_situacao_de_acesso.verify.sql",
+     "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql"
+    ]
+   },
    {
     "sha": "72f7fbb",
     "date": "2026-12-29",
@@ -432886,125 +433025,13 @@
      "graphify-out/GRAPH_REPORT.md",
      "graphify-out/manifest.json"
     ]
-   },
-   {
-    "sha": "6f809ec",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ponto): ajusta permissões de gravação do ponto e funções que falhavam (#2105)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     ".github/workflows/ci.yml",
-     ".prettierignore",
-     "infra/github/ruleset-main.json",
-     "inventario/estado/rotas.json",
-     "package.json",
-     "scripts/audit-funcoes-gravacao.mjs",
-     "scripts/automation.config.json",
-     "scripts/tests/asserts-acesso-gestor.sql",
-     "scripts/tests/asserts-avisos-e-cargos.sql",
-     "scripts/tests/asserts-base-carga-unica.sql",
-     "scripts/tests/asserts-comissao-cargo-na-data.sql",
-     "scripts/tests/asserts-comissao-evento.sql",
-     "scripts/tests/asserts-gravacoes.sql",
-     "scripts/tests/asserts-relogio-duas-sedes.sql",
-     "scripts/tests/audit-funcoes-gravacao.test.mjs",
-     "scripts/tests/ensaio-estrutura-real.sh",
-     "scripts/tests/ensaio-preparo.sql",
-     "scripts/tests/ensaio-semente.sql",
-     "scripts/tests/migrations-p0-zz-acesso-por-papel.sh",
-     "scripts/tests/migrations-p0-zz-gravacoes-de-funcoes.sh",
-     "src/App.tsx",
-     "src/components/PermissionRoute.tsx",
-     "src/components/ProtectedRoute.tsx",
-     "src/components/__tests__/ComissaoConfigTab.test.tsx",
-     "src/components/__tests__/IPBlockingTab.test.tsx",
-     "src/components/__tests__/MobileBottomNav.test.tsx",
-     "src/components/__tests__/PermissionRoute.test.tsx",
-     "src/components/__tests__/ProtectedRoute.test.tsx",
-     "src/components/admin/BackupHealthSection.tsx",
-     "src/components/admin/__tests__/BackupHealthSection.test.tsx",
-     "src/components/comissoes/ComissaoRegrasCard.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/MobileBottomNav.tsx",
-     "src/components/layout/MobileQuickActions.tsx",
-     "src/components/layout/__tests__/AppSidebar.menu.test.ts",
-     "src/components/ponto/GestaoRegistrosPonto.tsx",
-     "src/components/ponto/PontoAdjustmentRequests.tsx",
-     "src/components/ponto/PontoClockRegister.tsx",
-     "src/components/settings/ComissaoConfigTab.tsx",
-     "src/components/settings/IPBlockingTab.tsx",
-     "src/hooks/__tests__/useNovasTabelas.test.ts",
-     "src/hooks/__tests__/usePontoMelhorado.test.ts",
-     "src/hooks/ferias/__tests__/useProgramacaoFerias.test.ts",
-     "src/hooks/ferias/useProgramacaoFerias.ts",
-     "src/hooks/useNovasTabelas.ts",
-     "src/hooks/usePontoMelhorado.ts",
-     "src/hooks/usePontoOffline.ts",
-     "src/hooks/useVeComissao.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/AdminEpisFichasPage.tsx",
-     "src/pages/ComissoesPage.tsx",
-     "src/pages/MovimentacoesPage.tsx",
-     "src/pages/PontoKioskPage.tsx",
-     "src/pages/SSTPage.tsx",
-     "src/pages/TreinamentosPage.tsx",
-     "src/pages/__tests__/ComissoesPage.test.tsx",
-     "src/schemas/tableColumns.ts",
-     "src/services/__tests__/batidasPontoService.test.ts",
-     "src/services/__tests__/pontoOfflineService.test.ts",
-     "src/services/__tests__/pontoService.test.ts",
-     "src/services/__tests__/pontosService.test.ts",
-     "src/services/avaliacaoService.ts",
-     "src/services/bancoHorasService.ts",
-     "src/services/batidasPontoService.ts",
-     "src/services/catalogoCursoService.ts",
-     "src/services/controleAcessoService.ts",
-     "src/services/despesaService.ts",
-     "src/services/edgeFunctionsService.ts",
-     "src/services/episService.ts",
-     "src/services/folhaPagamentoService.ts",
-     "src/services/horaExtraService.ts",
-     "src/services/lgpdService.ts",
-     "src/services/pontoOfflineService.ts",
-     "src/services/pontoService.ts",
-     "src/services/tabelas/pontoService.ts",
-     "src/services/tabelas/rhService.ts",
-     "src/services/turnoService.ts",
-     "supabase/functions/_shared/batidaQueConta.test.ts",
-     "supabase/functions/_shared/batidaQueConta.ts",
-     "supabase/functions/_shared/supabaseFalso.ts",
-     "supabase/functions/external-db-bridge/tableCatalog.ts",
-     "supabase/functions/external-db-bridge/validation.test.ts",
-     "supabase/functions/external-db-bridge/validation.ts",
-     "supabase/functions/gerar-aej/index.ts",
-     "supabase/functions/ingest-ponto-rep/index.ts",
-     "supabase/functions/ingest-ponto-rep/logica.test.ts",
-     "supabase/functions/ingest-ponto-rep/logica.ts",
-     "supabase/functions/processar-ponto-offline/index.ts",
-     "supabase/functions/processar-ponto-offline/papel.test.ts",
-     "supabase/functions/processar-ponto/index.ts",
-     "supabase/functions/validar-biometria/index.ts",
-     "supabase/migrations/20261225200000_acesso_por_papel_tabelas_abertas.sql",
-     "supabase/migrations/20261225200000_acesso_por_papel_tabelas_abertas.verify.sql",
-     "supabase/migrations/20261227090000_base_carga_unica_pessoas.sql",
-     "supabase/migrations/20261227090000_base_carga_unica_pessoas.verify.sql",
-     "supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.sql",
-     "supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.verify.sql",
-     "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
-     "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.verify.sql",
-     "supabase/migrations/20261227110000_comissao_percentual_definido_evento.sql",
-     "supabase/migrations/20261227110000_comissao_percentual_definido_evento.verify.sql",
-     "supabase/migrations/20261227140000_comissao_cargo_na_data.sql",
-     "supabase/migrations/20261227140000_comissao_cargo_na_data.verify.sql",
-     "supabase/migrations/20261227150000_avisos_exame_backup_ip_e_cargos.sql",
-     "supabase/migrations/20261227150000_avisos_exame_backup_ip_e_cargos.verify.sql",
-     "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
-     "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    ".github/workflows/canonical-migrations.yml",
+    6
+   ],
    [
     "src/components/beneficios/BeneficiosDashboard.tsx",
     6
@@ -433019,10 +433046,6 @@
    ],
    [
     "src/pages/ProvisoesPage.tsx",
-    6
-   ],
-   [
-    ".github/workflows/canonical-migrations.yml",
     6
    ],
    [
@@ -433050,23 +433073,11 @@
     5
    ],
    [
-    "package.json",
-    5
-   ],
-   [
-    "tailwind.config.js",
-    4
-   ],
-   [
-    "inventario/estado/rotas.json",
-    4
-   ],
-   [
     "src/integrations/supabase/types.ts",
     4
    ],
    [
-    "src/components/layout/MobileQuickActions.tsx",
+    "tailwind.config.js",
     4
    ],
    [
@@ -433084,6 +433095,18 @@
    [
     "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
     4
+   ],
+   [
+    "package-lock.json",
+    4
+   ],
+   [
+    "package.json",
+    4
+   ],
+   [
+    "src/pages/SegurancaPage.tsx",
+    3
    ]
   ]
  }
