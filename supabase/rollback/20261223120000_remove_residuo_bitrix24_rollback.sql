@@ -44,13 +44,26 @@ SELECT t.tgname, pg_get_triggerdef(t.oid) AS def, t.tgenabled
  WHERE t.tgrelid = 'public.colaboradores'::regclass AND NOT t.tgisinternal;
 
 -- Acessos da tabela que volta.
+-- Estado das opcoes de view e do RLS: o CREATE VIEW/ALTER TABLE recriado nasce
+-- sem eles e a comparacao acusa diferenca.
+CREATE TEMP TABLE _dp_opts ON COMMIT DROP AS
+SELECT c.relname, c.relkind, c.reloptions, c.relrowsecurity
+  FROM pg_class c
+ WHERE c.relnamespace = 'public'::regnamespace
+   AND c.relkind IN ('v', 'm')
+   AND (c.reloptions IS NOT NULL
+        OR c.oid IN (SELECT oid FROM _dp_fora));
+CREATE TEMP TABLE _dp_rls ON COMMIT DROP AS
+SELECT 'public.colaboradores'::regclass::text AS tabela, c.relrowsecurity
+  FROM pg_class c WHERE c.oid = 'public.colaboradores'::regclass;
+
 -- Constraints da propria tabela (CHECK e chaves) somem junto com ela.
 CREATE TEMP TABLE _dp_cons ON COMMIT DROP AS
 SELECT c.conname, pg_get_constraintdef(c.oid) AS def, c.contype
   FROM pg_constraint c
  WHERE c.conrelid = 'public.colaboradores'::regclass
-   AND c.contype NOT IN ('p', 't')
- ORDER BY c.contype = 'f', c.conname;
+   AND c.contype <> 't'
+ ORDER BY c.contype = 'f', c.contype = 'c', c.conname;
 
 -- Chaves estrangeiras das outras tabelas: o DROP TABLE CASCADE leva junto.
 CREATE TEMP TABLE _dp_fk ON COMMIT DROP AS
@@ -188,19 +201,23 @@ BEGIN
        AND a.attnum > 0 AND NOT a.attisdropped;
     DROP TABLE public.colaboradores CASCADE;
     EXECUTE 'CREATE TABLE public.colaboradores (' || v_cols || ')';
+    FOR v_dep IN SELECT conname, def FROM _dp_cons ORDER BY contype = 'f', contype = 'c', conname LOOP
+      IF NOT EXISTS (SELECT 1 FROM pg_constraint
+                      WHERE conrelid = 'public.colaboradores'::regclass AND conname = v_dep.conname) THEN
+        BEGIN
+          EXECUTE format('ALTER TABLE public.colaboradores ADD CONSTRAINT %I %s',
+                         v_dep.conname, v_dep.def);
+        EXCEPTION WHEN duplicate_table OR duplicate_object THEN
+          RAISE NOTICE 'constraint ja existe: %', v_dep.conname;
+        END;
+      END IF;
+    END LOOP;
     FOR v_dep IN SELECT indexdef FROM _dp_idx LOOP
       BEGIN
         EXECUTE v_dep.indexdef;
       EXCEPTION WHEN duplicate_table OR duplicate_object THEN
         RAISE NOTICE 'indice ja existe: %', v_dep.indexdef;
       END;
-    END LOOP;
-    FOR v_dep IN SELECT conname, def FROM _dp_cons LOOP
-      IF NOT EXISTS (SELECT 1 FROM pg_constraint
-                      WHERE conrelid = 'public.colaboradores'::regclass AND conname = v_dep.conname) THEN
-        EXECUTE format('ALTER TABLE public.colaboradores ADD CONSTRAINT %I %s',
-                       v_dep.conname, v_dep.def);
-      END IF;
     END LOOP;
     FOR v_dep IN SELECT a.grantee, a.privilege_type FROM _dp_acl_tab a LOOP
       EXECUTE format('GRANT %s ON public.colaboradores TO %I',
@@ -235,6 +252,22 @@ BEGIN
     END LOOP;
     FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'v' ORDER BY oid LOOP
       EXECUTE 'CREATE VIEW public.' || quote_ident(v_dep.nome) || ' AS ' || v_dep.def;
+    END LOOP;
+    -- Opcoes das views e materializadas (security_invoker, security_barrier):
+    -- o CREATE VIEW recriado nasce sem elas.
+    FOR v_dep IN SELECT * FROM _dp_opts WHERE reloptions IS NOT NULL LOOP
+      BEGIN
+        EXECUTE format('ALTER %s public.%I SET (%s)',
+                       CASE WHEN v_dep.relkind = 'm' THEN 'MATERIALIZED VIEW' ELSE 'VIEW' END,
+                       v_dep.relname,
+                       array_to_string(v_dep.reloptions, ', '));
+      EXCEPTION WHEN undefined_table THEN
+        RAISE NOTICE 'sem como ajustar opcoes de %', v_dep.relname;
+      END;
+    END LOOP;
+    -- O CREATE TABLE recriado nasce sem RLS.
+    FOR v_dep IN SELECT * FROM _dp_rls WHERE relrowsecurity LOOP
+      EXECUTE 'ALTER TABLE ' || v_dep.tabela || ' ENABLE ROW LEVEL SECURITY';
     END LOOP;
     FOR v_dep IN SELECT nome, eh_funcao, grantee, privilege_type FROM _dp_grants
                   ORDER BY eh_funcao DESC, nome, grantee, privilege_type LOOP

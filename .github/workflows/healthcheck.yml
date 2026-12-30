@@ -57,8 +57,6 @@ jobs:
           E2E_NON_ADMIN_EMAIL: ${{ secrets.E2E_NON_ADMIN_EMAIL }}
           E2E_NON_ADMIN_PASSWORD: ${{ secrets.E2E_NON_ADMIN_PASSWORD }}
           REQUIRE_LOGIN: '1'
-          # 'sim' enquanto o site estiver pausado de propósito (ver scripts/healthcheck.sh).
-          SITE_PAUSADO: ${{ vars.SITE_PAUSADO }}
         run: bash scripts/healthcheck.sh
 
       - name: Alarme de canario pos-deploy em silencio (E-272)
