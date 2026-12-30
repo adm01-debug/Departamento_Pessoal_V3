@@ -1,16 +1,17 @@
 -- Desfaz 20261228130000_calendario_por_unidade.sql: feriado e hora util voltam a ser da empresa
 -- inteira, sem separar por UF nem por cidade.
 --
--- O QUE PERDE: o dia que hoje e util numa unidade e feriado em outra passa a valer igual para
--- todas (o comportamento anterior). Feriado ja cadastrado como feriado NAO vira dia util: as
--- linhas de calendario_feriados ficam como estao, so deixam de ser lidas por unidade.
+-- O QUE PERDE: o dia que hoje e util numa unidade e feriado em outra volta a valer igual para todas
+-- (o comportamento anterior). Nenhum feriado cadastrado vira dia util.
 --
 -- O QUE NAO TOCA: nenhuma tabela e apagada e nenhuma linha de feriado e removida. As colunas de
--- UF/cidade de calendario_feriados ficam (nao se retira coluna); so deixam de ser usadas. Se o
--- desfazer rodar sem a 20261228110000, a tabela continua com o conteudo dela.
+-- UF/cidade de calendario_feriados FICAM (nao se retira coluna); so deixam de ser usadas.
 --
--- AS 6 FUNCOES VOLTAM AO CORPO ANTERIOR (20261207120000 e 20260722195951), byte a byte.
--- AS 3 FUNCOES NOVAS SAO REMOVIDAS: eram so destas funcoes, ninguem mais as chama.
+-- AS 6 FUNCOES VOLTAM AO CORPO DA MAIN, byte a byte (20261207120000 e 20260722195951). Os
+-- parametros p_uf/p_cidade com DEFAULT somem, como era: quem chamava por nome continua funcionando,
+-- porque so os chamadores da 20261228130000 os usavam.
+-- AS 3 FUNCOES NOVAS SAO REMOVIDAS: so estas funcoes as chamavam.
+-- ORDEM: rodar DEPOIS do desfazer da 20261228172000.
 CREATE OR REPLACE FUNCTION public.eh_dia_valido_inicio_ferias(
   p_empresa_id uuid,
   p_data date
@@ -266,5 +267,5 @@ BEGIN
 END;
 $$;
 DROP FUNCTION IF EXISTS public.local_do_colaborador(uuid);
-DROP FUNCTION IF EXISTS public.calendario_lugar(uuid);
-DROP FUNCTION IF EXISTS public.feriado_vale_em(uuid, date);
+DROP FUNCTION IF EXISTS public.calendario_lugar(uuid, text, text);
+DROP FUNCTION IF EXISTS public.feriado_vale_em(text, text, text, text);
