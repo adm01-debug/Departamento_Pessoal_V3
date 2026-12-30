@@ -102,7 +102,28 @@ GRANT UPDATE ON public.bitrix24_sync_logs TO authenticated;
 -- colaboradores_visiveis() devolve SETOF colaboradores, entao a lista de
 -- campos do record so resolve com a tabela ja completa.
 DROP VIEW IF EXISTS public.v_colaboradores_pii_projetada;
-CREATE VIEW public.v_colaboradores_pii_projetada
+DO $vv$
+DECLARE
+  v_campos text;
+BEGIN
+  -- A ordem de attnum e a unica verdade. Rodando sobre a producao as
+  -- colunas bitrix_* estao em 71-73; rodando depois da migration elas
+  -- voltam no fim. Montar a lista em tempo de execucao evita o record
+  -- de colaboradores_visiveis() desalinhar (boolean = uuid).
+  -- Ordem original da producao: as bitrix_* vem em 71-73, nao no fim.
+  -- Quando o rollback roda depois da migration as colunas voltam ao fim
+  -- da tabela; o record de colaboradores_visiveis() tem de respeitar a
+  -- ordem real, senao os tipos desalinham (boolean = uuid).
+  SELECT string_agg(quote_ident(attname), ', ' ORDER BY
+           CASE WHEN attname = 'bitrix_id' THEN 70.5
+                WHEN attname = 'bitrix_sync_status' THEN 70.6
+                WHEN attname = 'bitrix_ultima_sync' THEN 70.7
+                ELSE attnum END)
+    INTO v_campos
+    FROM pg_attribute
+   WHERE attrelid = 'public.colaboradores'::regclass
+     AND attnum > 0 AND NOT attisdropped;
+  EXECUTE replace($q$CREATE VIEW public.v_colaboradores_pii_projetada
   WITH (security_invoker = true, security_barrier = true)
   AS
  SELECT agencia,
@@ -269,7 +290,10 @@ CREATE VIEW public.v_colaboradores_pii_projetada
     user_id,
     version,
     whatsapp
-   FROM colaboradores_visiveis() c(id, created_at, updated_at, created_by, nome_completo, nome_social, cpf, rg, rg_orgao_emissor, rg_uf, rg_data_emissao, data_nascimento, sexo, estado_civil, nacionalidade, naturalidade_cidade, naturalidade_uf, nome_mae, nome_pai, pis_pasep, ctps_numero, ctps_serie, ctps_uf, ctps_data_emissao, titulo_eleitor, titulo_zona, titulo_secao, certificado_reservista, cnh_numero, cnh_categoria, cnh_validade, email, telefone, celular, cep, logradouro, numero, complemento, bairro, cidade, uf, banco_codigo, banco_nome, agencia, conta, tipo_conta, pix_tipo, pix_chave, matricula, data_admissao, data_desligamento, tipo_contrato, cargo, departamento, centro_custo, local_trabalho, cbo, salario_base, tipo_salario, jornada_semanal, horario_entrada, horario_saida, intervalo_minutos, escolaridade, formacao, cursos_certificacoes, status, observacoes, foto_url, empresa_id, bitrix_id, bitrix_sync_status, bitrix_ultima_sync, supervisor_id, time_id, etnia, identidade_genero, tipo_admissao, tipo_estabilidade, primeiro_emprego, cargo_confianca, aposentado, cipa, email_corporativo, inscricao_orgao_classe, conselho_profissional, seguro_desemprego, data_exame_admissional, tipo_pagamento, categoria_trabalhador, nacionalidade_id, centro_custo_id, tipo_pagamento_id, tipo_salario_id, categoria_trabalhador_id, genero_documento_id, pronomes, pais_nascimento, data_senioridade, gestor_ferias_id, local_trabalho_id, nome_nascimento, rg_data_validade, identificador_tipo, identificador_validade, tipo_sanguineo, email_pessoal, telefone_residencial, whatsapp, instagram, facebook, linkedin, tiktok, conjuge_nome, conjuge_cpf, conjuge_data_nascimento, conjuge_telefone, uniforme_camiseta, uniforme_calca, uniforme_calcado, tipo_salario_descricao, jornada_horas_mensais, experiencia_tipo, experiencia_fim_1, experiencia_fim_2, cnh_data_emissao, titulo_eleitor_uf, reservista, reservista_ra, reservista_serie, codigo_firebird, unidade, timeman_ultimo_status, timeman_ultima_sync, expatriado, moeda_base, pais_origem, moeda, pais_residencia_fiscal, data_chegada_pais, data_saida_pais, regime_fiscal_especial, version, foto_referencia_url, face_id, cpf_hash, cpf_last4, cargo_id, user_id, metadata, insalubridade_grau, periculosidade, cadastro_incompleto, jornada_id);
+   FROM colaboradores_visiveis() c(__DP_CAMPOS__);$q$,
+                  'c(__DP_CAMPOS__);', 'c(' || v_campos || ');');
+END
+$vv$;
 
 -- 7. Permissoes da view --------------------------------------------------
 GRANT SELECT ON public.v_colaboradores_pii_projetada TO authenticated;

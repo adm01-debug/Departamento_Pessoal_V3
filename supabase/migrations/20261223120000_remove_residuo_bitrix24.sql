@@ -115,10 +115,14 @@ BEGIN
                 AND column_name = 'bitrix_id') THEN
     DROP VIEW public.v_colaboradores_pii_projetada;
   END IF;
-  IF EXISTS (SELECT 1 FROM information_schema.columns
-              WHERE table_schema = 'public' AND table_name = 'colaboradores'
-                AND column_name = 'bitrix_id')
-     AND to_regclass('public.v_colaboradores_pii_projetada') IS NOT NULL THEN
+  -- Recria a view quando ela projeta as colunas bitrix_* ou quando ela nao
+  -- existe mais (CREATE OR REPLACE falhou na passada anterior por causa das
+  -- colunas removidas). A condicao olha a propria view, nao a tabela, para
+  -- cobrir a primeira e a segunda passada.
+  IF to_regclass('public.v_colaboradores_pii_projetada') IS NULL
+     OR EXISTS (SELECT 1 FROM pg_attribute a
+                 WHERE a.attrelid = 'public.v_colaboradores_pii_projetada'::regclass
+                   AND a.attname LIKE 'bitrix%') THEN
     -- CREATE OR REPLACE VIEW nao pode REMOVER coluna (erro 42P16
     -- "cannot drop columns from view"), entao dropa e recria. As permissoes
     -- da view sao regravadas logo abaixo com o mesmo GRANT da 20261203330000.
