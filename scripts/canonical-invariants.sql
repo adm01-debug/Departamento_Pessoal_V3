@@ -23,7 +23,7 @@ SELECT jsonb_build_object(
         -- retencao de logs) saiu daqui porque foi aplicado e esta no ledger
         -- (PR #909 mergeada).
     WHERE version IN (
-          '20261126163000'
+          '20261226220000'
     )
   ),
   'notificacoes_chk_wide', EXISTS (

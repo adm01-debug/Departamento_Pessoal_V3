@@ -21,8 +21,10 @@ import { BodySchema, toUpsertOptions } from "./request-schema.ts";
 import { extractTenantWriteScope, hasCompleteTenantWriteScope, preservesTenantOnUpdate } from './tenantScope.ts';
 import {
   requiresAuthenticatedBridgeSession,
+  informaEndereco,
   requiresCallerScopedExternalClient,
   resolveExternalPublicKey,
+  semEnderecoDaPagina,
 } from './access.ts';
 
 // -------------------- Headers --------------------
@@ -571,7 +573,9 @@ Deno.serve(async (req) => {
     : null;
   const externalDataClient = requiresCallerScopedExternalClient(action, rpcName)
     ? externalUserClient
-    : externalPublicClient;
+    : informaEndereco(action, rpcName, sameProject)
+      ? createClient(supabaseUrl, serviceKey, { global: { headers: { 'x-dp-ip': ip }, fetch: timeoutFetch } })
+      : externalPublicClient;
   if (!externalDataClient) {
     // This is defensive redundancy for the authentication gate above. Do not
     // ever fall back to EXTERNAL_DB_KEY for an authenticated generic action.
@@ -789,7 +793,7 @@ Deno.serve(async (req) => {
         return jsonError(403, "RPC_DENIED", `RPC '${rpcName}' is not in allowlist`);
       }
       const t0 = performance.now();
-      const { data: rpcData, error } = await externalDataClient.rpc(rpcName, (rpcArgs || {}) as Record<string, unknown>);
+      const { data: rpcData, error } = await externalDataClient.rpc(rpcName, semEnderecoDaPagina(rpcName, rpcArgs));
       const durationMs = Math.round(performance.now() - t0);
       emitTelemetry({
         operation: "rpc", rpcName, durationMs, status: classifySeverity(durationMs, !!error),
