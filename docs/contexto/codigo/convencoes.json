@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: troca documento interno de segurança por ponteiro (#2049)",
+   "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1863)",
    "chore: atualiza o grafo do Graphify [auto] (#2147)",
    "infra(banco): coluna empresas.cnae (#2056)",
-   "feat(colaboradores): leitura entre sistemas diz quem saiu e quando (#2138)",
-   "ci: guarda de configuração exige a trava de banco pelo nome (#2118)",
-   "fix(design): fecha a cauda de bordas fracas que sobrou do painel executivo (#2182)"
+   "feat(colaboradores): leitura entre sistemas diz quem saiu e quando (#2138)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

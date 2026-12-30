@@ -1341,6 +1341,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261225130000 | [carga_colaboradores_bitrix](migrations/20261225130000_carga_colaboradores_bitrix.sql) | 1 |
 | 20261225200000 | [acesso_por_papel_tabelas_abertas](migrations/20261225200000_acesso_por_papel_tabelas_abertas.sql) | 1 |
 | 20261226210000 | [pausa_rotinas_de_expurgo](migrations/20261226210000_pausa_rotinas_de_expurgo.sql) | 1 |
+| 20261226220000 | [empresas_cnae](migrations/20261226220000_empresas_cnae.sql) | 1 |
 | 20261227090000 | [base_carga_unica_pessoas](migrations/20261227090000_base_carga_unica_pessoas.sql) | 1 |
 | 20261227093000 | [relogio_pessoa_em_duas_sedes](migrations/20261227093000_relogio_pessoa_em_duas_sedes.sql) | 1 |
 | 20261227100000 | [gestor_ve_equipe_sem_dado_pessoal](migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql) | 1 |

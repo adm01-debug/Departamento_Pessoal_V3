@@ -49,6 +49,7 @@
 | 30 | `encerrada_em` | `timestamp with time zone` | sim |  |  | QA-154: carimbo do encerramento. Preenchido por public.qa154_encerrar_empresa; a empresa passa a ativa=false na mesma transacao. |
 | 31 | `encerrada_motivo` | `text` | sim |  |  | QA-154: motivo informado pelo administrador no encerramento. |
 | 32 | `encerrada_por` | `uuid` | sim |  |  | QA-154: usuario administrador que executou o encerramento. |
+| 33 | `cnae` | `text` | sim |  |  | CNAE principal (codigo do catalogo public.cnae) |
 
 
 ## Constraints

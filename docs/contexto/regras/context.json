@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "06ec1e60c8074c51bc157810848a9469be9a56e6",
+  "sha": "35dbd470e5efb5bf97e3b02136430b419c18d763",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-30 09:14 UTC",
+  "generated_at": "2026-12-30 10:17 UTC",
   "files_total": 5726,
   "code_files": 4970,
   "code_lines": 733632
@@ -431785,10 +431785,28 @@
   }
  },
  "git": {
-  "sha": "06ec1e60c8074c51bc157810848a9469be9a56e6",
+  "sha": "35dbd470e5efb5bf97e3b02136430b419c18d763",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "35dbd47",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore: troca documento interno de segurança por ponteiro (#2049)",
+    "files": [
+     "docs/auditoria/anexos-tecnica-2026-12-25/B-autenticacao-autorizacao-seguranca.md"
+    ]
+   },
+   {
+    "sha": "126abcb",
+    "date": "2026-12-30",
+    "author": "github-actions[bot]",
+    "subject": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1863)",
+    "files": [
+     "docs/auditoria/estado/WORKFLOWS_STATUS.md"
+    ]
+   },
    {
     "sha": "06ec1e6",
     "date": "2026-12-30",
@@ -433021,34 +433039,12 @@
      "tailwind.config.js",
      "vite.config.ts"
     ]
-   },
-   {
-    "sha": "8b73a5d",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(feriados): editar feriado volta a gravar (#2114)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "scripts/tests/asserts-editar-feriado.sql",
-     "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql",
-     "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.verify.sql"
-    ]
-   },
-   {
-    "sha": "b00c491",
-    "date": "2026-12-28",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the radix-ui group with 19 updates (#2131)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    7
+    6
    ],
    [
     "src/components/beneficios/BeneficiosDashboard.tsx",
@@ -433115,15 +433111,15 @@
     4
    ],
    [
-    "package-lock.json",
-    4
-   ],
-   [
-    "package.json",
-    4
-   ],
-   [
     "src/pages/SegurancaPage.tsx",
+    3
+   ],
+   [
+    "src/pages/ContabilidadePage.tsx",
+    3
+   ],
+   [
+    "src/pages/ContratacaoPage.tsx",
     3
    ]
   ]

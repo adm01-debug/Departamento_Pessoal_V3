@@ -141,7 +141,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dp_mcp_config](tables/public/dp_mcp_config.md) | table | sim | 1 | 5 | não | Configuracao e versoes do MCP e schema. Usar como fonte de verdade para CI/CD. Item 13: antes de cada deploy, verificar: SELECT config_val FROM dp_mcp_config WHERE config_key='schema_version' |
 | [public.dp_retention_policy](tables/public/dp_retention_policy.md) | table | sim | 1 | 12 | não | Politicas retencao LGPD. dry_run+disabled por padrao — ativar somente apos validar. |
 | [public.dp_user_roles](tables/public/dp_user_roles.md) | table | sim | 3 | 8 | não | Atribuicao de roles a usuarios. Gerenciado pelo role rh ou admin. Integracao: JWT claims devem incluir role via custom claim (Supabase Auth hook). Exemplo de hook SQL: SELECT role FROM dp_user_roles WHERE user_id = uid AND active = true LIMIT 1. |
-| [public.empresas](tables/public/empresas.md) | table | sim | 2 | 32 | não |  |
+| [public.empresas](tables/public/empresas.md) | table | sim | 2 | 33 | não |  |
 | [public.emprestimos_consignados](tables/public/emprestimos_consignados.md) | table | sim | 1 | 14 | não |  |
 | [public.epis](tables/public/epis.md) | table | sim | 8 | 15 | não |  |
 | [public.epis_entregas](tables/public/epis_entregas.md) | table | sim | 8 | 13 | não |  |

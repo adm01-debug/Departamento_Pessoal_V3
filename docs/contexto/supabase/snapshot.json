@@ -24290,6 +24290,19 @@
         "type": "uuid"
       },
       {
+        "comment": "CNAE principal (codigo do catalogo public.cnae)",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cnae",
+        "nullable": true,
+        "position": 33,
+        "schema": "public",
+        "table": "empresas",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -172673,6 +172686,12 @@
         "statements": 1,
         "statements_sha": "aaf800bceeb5b4e8",
         "version": "20261226210000"
+      },
+      {
+        "name": "empresas_cnae",
+        "statements": 1,
+        "statements_sha": "ffa2c9768565d129",
+        "version": "20261226220000"
       },
       {
         "name": "base_carga_unica_pessoas",

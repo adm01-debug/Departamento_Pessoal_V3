@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "06ec1e60c8074c51bc157810848a9469be9a56e6",
+  "commit": "35dbd470e5efb5bf97e3b02136430b419c18d763",
   "branch": "main",
-  "data_commit": "2026-12-30T06:12:47-03:00",
+  "data_commit": "2026-12-30T10:05:54Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "35dbd47",
+    "data": "2026-12-30",
+    "assunto": "chore: troca documento interno de segurança por ponteiro (#2049)"
+   },
+   {
+    "sha": "126abcb",
+    "data": "2026-12-30",
+    "assunto": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1863)"
+   },
    {
     "sha": "06ec1e6",
     "data": "2026-12-30",
@@ -121,16 +131,6 @@
     "sha": "f6a8a94",
     "data": "2026-12-29",
     "assunto": "chore(deps): bump do grupo react-ecosystem (3 atualizacoes) (#2149)"
-   },
-   {
-    "sha": "ba22eb9",
-    "data": "2026-12-29",
-    "assunto": "chore(deps): bump the minor-patch group across 1 directory with 16 updates (#2148)"
-   },
-   {
-    "sha": "9635954",
-    "data": "2026-12-29",
-    "assunto": "fix(sentry): mascara dado pessoal no envio de erro das funções (#2111)"
    }
   ],
   "arquivos_mudados_7d": 1387,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 282
+    "commits": 281
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 8
+    "commits": 9
    }
   ]
  },

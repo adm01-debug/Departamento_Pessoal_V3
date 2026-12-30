@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 10:18 UTC
+
+- **colunas** adicionado (1): `public.empresas.cnae`
+- **migrations** adicionado (1): `20261226220000_empresas_cnae`
+
 ## 2026-12-30 05:14 UTC
 
 - **colunas** adicionado (1): `public.vw_colaboradores_completo.data_desligamento`
