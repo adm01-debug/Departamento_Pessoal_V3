@@ -52,18 +52,10 @@ vi.mock('@/services', () => ({
   },
 }));
 
-vi.mock('react-router-dom', () => {
-  // E130: a aba mora em ?tab=; o dublê precisa guardar o parâmetro.
-  let busca = new URLSearchParams();
-  const setSearchParams = (proximo: URLSearchParams | ((atual: URLSearchParams) => URLSearchParams)) => {
-    busca = typeof proximo === 'function' ? proximo(busca) : proximo;
-  };
-  return {
-    useParams: () => ({ id: 'colab-1' }),
-    useNavigate: () => vi.fn(),
-    useSearchParams: () => [busca, setSearchParams],
-  };
-});
+vi.mock('react-router-dom', () => ({
+  useParams: () => ({ id: 'colab-1' }),
+  useNavigate: () => vi.fn(),
+}));
 
 vi.mock('@/hooks', () => ({ useEmpresas: () => ({ empresaAtual: { id: 'emp-1' } }) }));
 vi.mock('@/hooks/useDepartamentos', () => ({

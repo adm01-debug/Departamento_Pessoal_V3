@@ -29,6 +29,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { EntityPageContainer } from '@/components/layout/EntityPageContainer';
+import { CadastrosPendentesCard } from '@/components/colaboradores/CadastrosPendentesCard';
 import { ColaboradorKpiCards } from '@/components/colaboradores/ColaboradorKpiCards';
 import { ColaboradorDirectoryGrid } from '@/components/colaboradores/ColaboradorDirectoryGrid';
 import { ColaboradorTable, COLABORADOR_TABLE_COLUMNS } from '@/components/colaboradores/ColaboradorTable';
@@ -75,7 +76,7 @@ export default function ColaboradoresPage() {
 
   // Etapa 171: exclusão de cadastro só para admin — decisão explícita, porque
   // apagar registro é irreversível. RH/gestor continuam com o desligamento.
-  const { isAdmin } = useAuth();
+  const { isAdmin, hasRole } = useAuth();
   const [alvoExclusao, setAlvoExclusao] = useState<Colaborador | null>(null);
 
   // Histórico que bloqueia a exclusão, uma consulta por tabela para a página
@@ -183,8 +184,13 @@ export default function ColaboradoresPage() {
     // nao tinha como ser filtrado. Correcao resgatada da branch `muri`.
     { value: 'pendente', label: 'Pendentes' },
     { value: 'desligado', label: 'Desligados' },
-    { value: 'ferias', label: 'Em Férias' },
-    { value: 'afastado', label: 'Afastados' },
+    // Só o RH recebe a situação real de quem está fora; para os demais o banco devolve 'ausente'.
+    ...(isAdmin || hasRole('rh')
+      ? [
+          { value: 'ferias', label: 'Em Férias' },
+          { value: 'afastado', label: 'Afastados' },
+        ]
+      : [{ value: 'ausente', label: 'Ausentes' }]),
   ];
 
   // Chips de filtro ativo (vem da `muri`). A busca por texto NAO vira chip: o
@@ -313,7 +319,7 @@ export default function ColaboradoresPage() {
         onSearchChange={handleSearchChange}
         onRefetch={refetch}
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2">
             <ColaboradorViewSwitcher value={viewMode} onChange={setViewMode} />
 
             <SavedFiltersDropdown
@@ -344,7 +350,7 @@ export default function ColaboradoresPage() {
 
             <Button
               onClick={() => navigate('/colaboradores/novo')}
-              className="h-11 sm:h-9 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow transition-all"
+              className="h-11 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow transition-all"
             >
               <Users className="h-4 w-4" />
               Novo Colaborador
@@ -352,16 +358,21 @@ export default function ColaboradoresPage() {
           </div>
         }
         stats={
-          <ColaboradorKpiCards
-            statusOptions={statusOptions}
-            activeStatus={status}
-            /* Mesmo comportamento do bloco inline anterior: clicar no KPI já
+          <>
+            {empresaAtual?.id && (isAdmin || hasRole('rh')) && (
+              <CadastrosPendentesCard key={empresaAtual.id} empresaId={empresaAtual.id} />
+            )}
+            <ColaboradorKpiCards
+              statusOptions={statusOptions}
+              activeStatus={status}
+              /* Mesmo comportamento do bloco inline anterior: clicar no KPI já
              ativo volta o filtro para "all". A decisão fica aqui porque é a
              página que é dona do estado do filtro. */
-            onToggle={(statusKey) => setStatus(status === statusKey ? 'all' : statusKey)}
-            summary={summary as Record<string, number> | null | undefined}
-            isLoading={isLoading}
-          />
+              onToggle={(statusKey) => setStatus(status === statusKey ? 'all' : statusKey)}
+              summary={summary as Record<string, number> | null | undefined}
+              isLoading={isLoading}
+            />
+          </>
         }
         customFilters={
           <ColaboradorFilters

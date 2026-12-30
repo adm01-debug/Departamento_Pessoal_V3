@@ -29,8 +29,6 @@ import {
 import { GerarPgrButton } from '@/components/sst/GerarPgrButton';
 import { GerarLtcatOsButton } from '@/components/sst/GerarLtcatOsButton';
 import type { AsoComColaborador } from '@/types/entities';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 const RISCO_LEVELS = [
   { label: 'Trivial', value: 1 },
@@ -41,15 +39,6 @@ const RISCO_LEVELS = [
 ];
 
 export default function SSTPage() {
-  const [aba, setAba] = useAbaNaUrl('exames', [
-    'exames',
-    'epis',
-    'programas',
-    'riscos',
-    'nrs',
-    'documentos',
-    'incidentes',
-  ]);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresa();
   // PGR e OS/LTCAT passam a ser gravados só por RH/admin no servidor
@@ -96,12 +85,7 @@ export default function SSTPage() {
     onError: (e) => toast.error(safeErrorMessage(e, 'Falha ao registrar incidente.')),
   });
 
-  const {
-    data: asos = [],
-    isLoading: loadAsos,
-    isError: erroAsos,
-    refetch: refazerAsos,
-  } = useQuery({
+  const { data: asos = [], isLoading: loadAsos } = useQuery({
     queryKey: ['sst_asos', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -115,11 +99,7 @@ export default function SSTPage() {
     },
   });
 
-  const {
-    data: epis = [],
-    isError: erroEpis,
-    refetch: refazerEpis,
-  } = useQuery({
+  const { data: epis = [] } = useQuery({
     queryKey: ['sst_epis', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -172,14 +152,14 @@ export default function SSTPage() {
 
   return (
     <>
-      <PageTitle title="SST" description="Saúde e Segurança do Trabalho" />
+      <PageTitle title="Saúde e Segurança do Trabalho" description="Saúde e Segurança do Trabalho" />
       <PageLayout
-        title="SST"
+        title="Saúde e Segurança do Trabalho"
         description="Exames, EPIs, riscos, NRs, programas e incidentes"
         icon={<Shield className="h-5 w-5 text-primary-foreground" />}
         gradient="from-success to-info"
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex gap-2">
             {podeGerirSst && (
               <>
                 <GerarPgrButton />
@@ -188,14 +168,14 @@ export default function SSTPage() {
             )}
             <Dialog open={openIncidente} onOpenChange={setOpenIncidente}>
               <DialogTrigger asChild>
-                <Button className="rounded-xl font-body">
+                <Button className="rounded-xl bg-gradient-to-r from-destructive to-warning font-body">
                   <Plus className="mr-2 h-4 w-4" />
                   Registrar Incidente
                 </Button>
               </DialogTrigger>
               <DialogContent className="rounded-2xl">
                 <DialogHeader>
-                  <DialogTitle>Registrar Incidente / Quase Acidente</DialogTitle>
+                  <DialogTitle className="font-display">Registrar Incidente / Quase Acidente</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
@@ -262,7 +242,7 @@ export default function SSTPage() {
                     />
                   </div>
                   <Button
-                    className="w-full rounded-xl"
+                    className="w-full rounded-xl bg-gradient-to-r from-destructive to-warning"
                     disabled={registrarIncidente.isPending}
                     onClick={() => registrarIncidente.mutate()}
                   >
@@ -282,28 +262,27 @@ export default function SSTPage() {
           totalEntregas={entregas.length}
         />
 
-        <Tabs value={aba} onValueChange={setAba}>
-          {' '}
-          <TabsList className="mb-4">
-            <TabsTrigger value="exames" className="font-body">
+        <Tabs defaultValue="exames">
+          <TabsList className="rounded-xl mb-4">
+            <TabsTrigger value="exames" className="rounded-lg font-body">
               🩺 Exames
             </TabsTrigger>
-            <TabsTrigger value="epis" className="font-body">
+            <TabsTrigger value="epis" className="rounded-lg font-body">
               🦺 EPIs
             </TabsTrigger>
-            <TabsTrigger value="programas" className="font-body">
+            <TabsTrigger value="programas" className="rounded-lg font-body">
               📋 Programas
             </TabsTrigger>
-            <TabsTrigger value="riscos" className="font-body">
+            <TabsTrigger value="riscos" className="rounded-lg font-body">
               ⚠️ Riscos
             </TabsTrigger>
-            <TabsTrigger value="nrs" className="font-body">
+            <TabsTrigger value="nrs" className="rounded-lg font-body">
               📑 NRs
             </TabsTrigger>
-            <TabsTrigger value="documentos" className="font-body">
+            <TabsTrigger value="documentos" className="rounded-lg font-body">
               📄 OS e LTCAT
             </TabsTrigger>
-            <TabsTrigger value="incidentes" className="font-body">
+            <TabsTrigger value="incidentes" className="rounded-lg font-body">
               🚨 Incidentes
             </TabsTrigger>
           </TabsList>
@@ -313,19 +292,10 @@ export default function SSTPage() {
               porTipo={stats.porTipo}
               porDepartamento={stats.porDepartamento}
               isLoading={loadAsos}
-              isError={erroAsos}
-              onTentarNovamente={() => void refazerAsos()}
             />
           </TabsContent>
           <TabsContent value="epis">
-            {erroEpis ? (
-              <EstadoErroConsulta
-                titulo="Não foi possível carregar os EPIs"
-                onTentarNovamente={() => void refazerEpis()}
-              />
-            ) : (
-              <SSTEPIsTab epis={epis} entregas={entregas} />
-            )}
+            <SSTEPIsTab epis={epis} entregas={entregas} />
           </TabsContent>
           <TabsContent value="programas">
             <SSTProgramasTab />

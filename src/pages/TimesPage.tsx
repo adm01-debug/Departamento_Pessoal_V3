@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
@@ -19,7 +19,6 @@ import { Plus, Trash2, Edit2, MessageCircle } from 'lucide-react';
 import type { LooseRow } from '@/types/db';
 import { validateTablePayload } from '@/schemas/validate';
 import { whatsappService } from '@/services/whatsappService';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 export default function TimesPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -31,12 +30,7 @@ export default function TimesPage() {
   const [grupoTime, setGrupoTime] = useState<LooseRow<'times'> | null>(null);
   const [grupoTexto, setGrupoTexto] = useState('');
 
-  const {
-    data: times = [],
-    isLoading,
-    isError,
-    refetch,
-  } = useQuery({
+  const { data: times = [], isLoading } = useQuery({
     queryKey: ['times', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('times').select('*').order('nome');
@@ -101,13 +95,6 @@ export default function TimesPage() {
   });
 
   if (isLoading)
-    return (
-      <PageLayout title="Times">
-        <Spinner />
-      </PageLayout>
-    );
-
-  if (isError)
     return (
       <PageLayout title="Times">
         <Spinner />
@@ -241,7 +228,13 @@ export default function TimesPage() {
                     </TableCell>
                   </TableRow>
                 ))}
-                {times.length === 0 && <TableEmpty colSpan={4} titulo="Nenhum time cadastrado" />}
+                {times.length === 0 && (
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-center text-muted-foreground">
+                      Nenhum time cadastrado
+                    </TableCell>
+                  </TableRow>
+                )}
               </TableBody>
             </Table>
           </CardContent>

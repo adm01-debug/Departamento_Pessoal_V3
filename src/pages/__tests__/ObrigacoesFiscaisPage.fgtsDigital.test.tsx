@@ -40,22 +40,13 @@ vi.mock('@/integrations/supabase/client', () => ({
     from: (tabela: string) => {
       const chain: Record<string, unknown> = {};
       for (const m of ['select', 'eq', 'order', 'insert', 'update']) chain[m] = () => chain;
-      // thenable de verdade: devolve o valor de resolve, senão o await interno nunca resolve.
-      chain.then = (resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) => {
+      chain.then = (resolve: (v: unknown) => unknown) => {
         const byTable = (globalThis as { __rowsByTable?: Record<string, unknown[]> }).__rowsByTable;
         const rows = byTable?.[tabela] ?? (tabela === 'guias_fgts_digital' ? [guiaGfd] : []);
-        // A falha pedida pelo teste vale só para guias_fgts_digital: se as 6 leituras
-        // do topo falharem juntas a página mostra o erro geral e esconde as abas.
-        const falha = tabela === 'guias_fgts_digital' ? (globalThis as { __gfdError?: unknown }).__gfdError : null;
-        try {
-          return resolve({
-            data: (globalThis as { __gfdRows?: unknown[] }).__gfdRows ?? rows,
-            error: falha ?? null,
-          });
-        } catch (e) {
-          if (!reject) throw e;
-          return reject(e);
-        }
+        return resolve({
+          data: (globalThis as { __gfdRows?: unknown[] }).__gfdRows ?? rows,
+          error: (globalThis as { __gfdError?: unknown }).__gfdError ?? null,
+        });
       };
       return chain;
     },
@@ -64,18 +55,12 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 function renderPage() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  // Com erro o Radix não troca de aba no jsdom; esperar as consultas do topo
-  // terminarem garante que as abas já existem quando o teste interage.
-  const pendentes = () => waitFor(() => expect(qc.isFetching()).toBe(0));
-  return Object.assign(
-    render(
-      <QueryClientProvider client={qc}>
-        <MemoryRouter>
-          <ObrigacoesFiscaisPage />
-        </MemoryRouter>
-      </QueryClientProvider>
-    ),
-    { pendentes }
+  return render(
+    <QueryClientProvider client={qc}>
+      <MemoryRouter>
+        <ObrigacoesFiscaisPage />
+      </MemoryRouter>
+    </QueryClientProvider>
   );
 }
 
@@ -102,7 +87,7 @@ describe('ObrigacoesFiscaisPage — aba FGTS Digital (edge fgts-digital)', () =>
       const user = userEvent.setup();
       await user.click(await screen.findByRole('tab', { name: /FGTS Digital/i }));
       // O protocolo é renderizado truncado; a competência e o tipo identificam a linha.
-      await waitFor(() => expect(screen.getByText('11/2026')).toBeInTheDocument());
+      await waitFor(() => expect(screen.getByText('2026-11')).toBeInTheDocument());
       expect(screen.getByText('FGD-17637792')).toBeInTheDocument();
       // Etapa 089 do QA: `gerada` não é mais exibido como se a guia tivesse sido
       // transmitida — o rótulo diz que só foi calculada.
@@ -114,10 +99,9 @@ describe('ObrigacoesFiscaisPage — aba FGTS Digital (edge fgts-digital)', () =>
 
   it('mostra estado de erro em vez de lista vazia quando a leitura falha', async () => {
     (globalThis as { __gfdError?: unknown }).__gfdError = { message: 'permission denied' };
-    const { pendentes } = renderPage();
-    await pendentes();
+    renderPage();
     const user = userEvent.setup();
-    await user.click(screen.getByRole('tab', { name: /FGTS Digital/i }));
+    await user.click(await screen.findByRole('tab', { name: /FGTS Digital/i }));
     await waitFor(() => expect(screen.getByText(/Falha ao carregar as guias FGTS Digital/i)).toBeInTheDocument());
     // A mensagem de "nenhuma guia" mentiria sobre o estado real.
     expect(screen.queryByText(/Nenhuma guia FGTS Digital emitida/i)).not.toBeInTheDocument();
@@ -126,11 +110,9 @@ describe('ObrigacoesFiscaisPage — aba FGTS Digital (edge fgts-digital)', () =>
 
   it('recupera a lista ao clicar em "Tentar novamente" depois de uma falha', async () => {
     (globalThis as { __gfdError?: unknown }).__gfdError = { message: 'permission denied' };
-    const { pendentes } = renderPage();
-    await pendentes();
+    renderPage();
     const user = userEvent.setup();
-    console.log('ABAS:', screen.queryAllByRole('tab').length, document.body.textContent?.slice(0, 200));
-    await user.click(screen.getByRole('tab', { name: /FGTS Digital/i }));
+    await user.click(await screen.findByRole('tab', { name: /FGTS Digital/i }));
     await waitFor(() => expect(screen.getByText(/Falha ao carregar as guias FGTS Digital/i)).toBeInTheDocument());
 
     // A leitura volta a funcionar; o botão precisa refazer a query, não só limpar o erro.
@@ -176,7 +158,7 @@ describe('ObrigacoesFiscaisPage — aba FGTS Digital (edge fgts-digital)', () =>
       await user.keyboard('{Escape}');
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
       await user.click(screen.getAllByRole('combobox')[0]);
-      await user.click(await screen.findByRole('option', { name: '11/2026' }));
+      await user.click(await screen.findByText('11/2026'));
       await user.click(screen.getByRole('button', { name: /Registrar guia GFD/i }));
 
       await waitFor(() =>

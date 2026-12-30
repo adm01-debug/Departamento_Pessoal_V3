@@ -22,8 +22,6 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { formatDateTime } from '@/utils/format';
 import { usePiiMask } from '@/hooks/usePiiMask';
-import { PageLayout } from '@/components/layout';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type TipoDiv = 'ok' | 'sem_colaborador' | 'sem_batida' | 'duplicado';
 
@@ -33,6 +31,7 @@ interface Divergencia {
   empresa_id: string;
   colaborador_id: string | null;
   batida_id: string | null;
+  cpf: string | null;
   pis: string | null;
   data_hora_afdt: string | null;
   tipo: TipoDiv;
@@ -73,7 +72,6 @@ export default function AdminPontoDivergenciasPage() {
   const {
     data: divergencias = [],
     isLoading,
-    isError,
     refetch,
   } = useQuery({
     queryKey: ['afdt-divergencias', empresaId, tipoFiltro, statusFiltro],
@@ -126,7 +124,7 @@ export default function AdminPontoDivergenciasPage() {
           if (payload.eventType === 'INSERT') {
             const row = payload.new as Divergencia;
             if (row.tipo === 'sem_colaborador') {
-              toast.warning('Nova divergência crítica AFDT (PIS não cadastrado)');
+              toast.warning('Nova divergência crítica no arquivo do relógio (pessoa não cadastrada)');
             }
           }
         }
@@ -141,7 +139,11 @@ export default function AdminPontoDivergenciasPage() {
     if (!busca.trim()) return divergencias;
     const b = busca.toLowerCase().trim();
     return divergencias.filter(
-      (d) => d.pis?.toLowerCase().includes(b) || d.observacao?.toLowerCase().includes(b) || d.id.includes(b)
+      (d) =>
+        d.cpf?.includes(b) ||
+        d.pis?.toLowerCase().includes(b) ||
+        d.observacao?.toLowerCase().includes(b) ||
+        d.id.includes(b)
     );
   }, [divergencias, busca]);
 
@@ -234,16 +236,19 @@ export default function AdminPontoDivergenciasPage() {
   }
 
   return (
-    <PageLayout
-      title="Divergências de Ponto"
-      description="Conciliação entre arquivo legal de ponto e batidas registradas no sistema."
-      backTo="/ponto"
-      actions={
+    <div className="space-y-6 p-6">
+      <header className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Divergências AFDT</h1>
+          <p className="text-sm text-muted-foreground">
+            Conciliação entre arquivo legal de ponto e batidas registradas no sistema.
+          </p>
+        </div>
         <Button variant="outline" onClick={() => refetch()} className="gap-2">
           <RefreshCw className="h-4 w-4" /> Atualizar
         </Button>
-      }
-    >
+      </header>
+
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
           { label: 'Total', value: stats.total, icon: AlertTriangle, color: 'text-muted-foreground' },
@@ -293,7 +298,7 @@ export default function AdminPontoDivergenciasPage() {
           <div className="relative flex-1 min-w-[240px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Buscar por PIS ou observação..."
+              placeholder="Buscar por CPF, PIS ou observação..."
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               className="pl-9"
@@ -313,12 +318,6 @@ export default function AdminPontoDivergenciasPage() {
             <div className="p-12 text-center">
               <Loader2 className="h-6 w-6 animate-spin mx-auto text-muted-foreground" />
             </div>
-          ) : isError ? (
-            <EstadoErroConsulta
-              variante="compacto"
-              titulo="Não foi possível carregar as divergências"
-              onTentarNovamente={() => void refetch()}
-            />
           ) : divergenciasFiltradas.length === 0 ? (
             <div className="p-12 text-center text-muted-foreground">
               <CheckCircle2 className="h-12 w-12 mx-auto mb-3 text-success" />
@@ -330,7 +329,7 @@ export default function AdminPontoDivergenciasPage() {
                 <TableRow>
                   <TableHead className="w-8"></TableHead>
                   <TableHead>Tipo</TableHead>
-                  <TableHead>PIS</TableHead>
+                  <TableHead>CPF ou PIS</TableHead>
                   <TableHead>Data/Hora AFDT</TableHead>
                   <TableHead>Δ (seg)</TableHead>
                   <TableHead>Status</TableHead>
@@ -354,7 +353,9 @@ export default function AdminPontoDivergenciasPage() {
                     <TableCell>
                       <Badge variant={TIPO_LABEL[d.tipo].variant}>{TIPO_LABEL[d.tipo].label}</Badge>
                     </TableCell>
-                    <TableCell className="font-mono text-xs">{d.pis ? pii.pis(d.pis) : '—'}</TableCell>
+                    <TableCell className="font-mono text-xs">
+                      {d.cpf ? pii.cpf(d.cpf) : d.pis ? pii.pis(d.pis) : '—'}
+                    </TableCell>
                     <TableCell className="tabular-nums text-xs">
                       {d.data_hora_afdt ? formatDateTime(d.data_hora_afdt) : '—'}
                     </TableCell>
@@ -471,6 +472,6 @@ export default function AdminPontoDivergenciasPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </PageLayout>
+    </div>
   );
 }

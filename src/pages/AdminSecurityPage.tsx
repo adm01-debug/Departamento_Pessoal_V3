@@ -4,7 +4,6 @@ import { ptBR } from 'date-fns/locale';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client.base';
 import { PageTitle } from '@/components/PageTitle';
-import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -14,7 +13,6 @@ import { AlertTriangle, CheckCircle2, RefreshCw, ShieldAlert } from 'lucide-reac
 import { RegressoesRlsPanel } from '@/components/seguranca/RegressoesRlsPanel';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 interface SecurityAlert {
   id: string;
@@ -106,7 +104,6 @@ export default function AdminSecurityPage() {
   const {
     data: alerts = [],
     isLoading,
-    isError,
     refetch,
     isRefetching,
   } = useQuery<SecurityAlert[]>({
@@ -126,28 +123,32 @@ export default function AdminSecurityPage() {
   const criticalCount = alerts.filter((a) => !a.resolved && a.severity === 'critical').length;
 
   return (
-    <PageLayout
-      title="Segurança (Alertas)"
-      description="Alertas de anomalias detectadas automaticamente pelo sistema"
-      icon={<ShieldAlert className="h-5 w-5 text-primary-foreground" />}
-      backTo="/configuracoes"
-    >
+    <div className="container mx-auto space-y-6 p-6">
+      <PageTitle
+        title="Central de Segurança"
+        description="Alertas de anomalias detectadas automaticamente pelo sistema"
+      />
+      <div className="flex items-center gap-2">
+        <ShieldAlert className="h-6 w-6 text-primary" aria-hidden />
+        <h1 className="text-2xl font-bold">Central de Segurança</h1>
+      </div>
+
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-headingading">Alertas abertos</CardTitle>
+            <CardTitle className="text-sm">Alertas abertos</CardTitle>
           </CardHeader>
           <CardContent className="text-data">{openCount}</CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-heading">Críticos</CardTitle>
+            <CardTitle className="text-sm">Críticos</CardTitle>
           </CardHeader>
           <CardContent className="text-data text-destructive">{criticalCount}</CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardTitle className="text-heading">Total (últimos 200)</CardTitle>
+            <CardTitle className="text-sm">Total (últimos 200)</CardTitle>
           </CardHeader>
           <CardContent className="text-data">{alerts.length}</CardContent>
         </Card>
@@ -167,11 +168,6 @@ export default function AdminSecurityPage() {
 
       {isLoading ? (
         <p className="text-muted-foreground">Carregando alertas...</p>
-      ) : isError ? (
-        <EstadoErroConsulta
-          titulo="Não foi possível carregar os alertas de segurança"
-          onTentarNovamente={() => void refetch()}
-        />
       ) : alerts.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center gap-2 py-12 text-center">
@@ -212,6 +208,6 @@ export default function AdminSecurityPage() {
           ))}
         </div>
       )}
-    </PageLayout>
+    </div>
   );
 }

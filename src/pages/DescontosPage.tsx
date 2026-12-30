@@ -1,6 +1,5 @@
-import { formatCurrency } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
@@ -29,22 +28,11 @@ import { podeEditarEmprestimo } from '@/components/descontos/emprestimoEdicao';
 import { NewAdvanceDialog } from '@/components/descontos/NewAdvanceDialog';
 import { validateTablePayload } from '@/schemas/validate';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 export default function DescontosPage() {
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
-  const [activeTab, setActiveTab] = useAbaNaUrl('emprestimos', ['emprestimos', 'adiantamentos']);
-  const [abaNovo, setAbaNovo] = useState<'emprestimo' | 'adiantamento' | null>(null);
-
-  const abrirNovo = useCallback(
-    (aba: 'emprestimo' | 'adiantamento') => {
-      setActiveTab(aba === 'emprestimo' ? 'emprestimos' : 'adiantamentos');
-      setAbaNovo(aba);
-    },
-    [setActiveTab]
-  );
+  const [activeTab, setActiveTab] = useState('emprestimos');
   const [emprestimoEmEdicao, setEmprestimoEmEdicao] = useState<EmprestimoItem | null>(null);
 
   const { data: colaboradores = [] } = useQuery({
@@ -61,12 +49,7 @@ export default function DescontosPage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const {
-    data: emprestimos = [],
-    isLoading: loadEmp,
-    isError: erroEmp,
-    refetch: refazerEmp,
-  } = useQuery({
+  const { data: emprestimos = [], isLoading: loadEmp } = useQuery({
     queryKey: ['emprestimos-consignados', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -79,12 +62,7 @@ export default function DescontosPage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const {
-    data: adiantamentos = [],
-    isLoading: loadAdi,
-    isError: erroAdi,
-    refetch: refazerAdi,
-  } = useQuery({
+  const { data: adiantamentos = [], isLoading: loadAdi } = useQuery({
     queryKey: ['adiantamentos-salariais', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -176,35 +154,38 @@ export default function DescontosPage() {
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao atualizar empréstimo.')),
   });
 
-  const fmt = (v: number | null) => formatCurrency(v ?? 0);
+  const fmt = (v: number | null) =>
+    v ? `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : 'R$ 0,00';
 
   const cn = (...inputs: unknown[]) => inputs.filter(Boolean).join(' ');
 
   return (
     <>
       <PageTitle
-        title="Descontos & Consignados"
+        title="Saúde Financeira"
         description="Gestão de consignados, adiantamentos e bem-estar do colaborador"
       />
       <PageLayout
-        title="Descontos & Consignados"
+        title="Hub de Descontos Estratégicos"
         description="Controle de margem consignável e conformidade com a Lei 10.820"
         icon={<TrendingDown className="h-5 w-5 text-primary-foreground" />}
       >
         <div className="flex items-center gap-2 mb-6 p-3 bg-primary/5 rounded-xl border border-primary/10">
           <Sparkles className="h-4 w-4 text-primary animate-pulse" />
-          <span className="text-xs font-bold text-primary uppercase tracking-tighter">Bem-estar financeiro ativo</span>
+          <span className="text-xs font-bold text-primary uppercase tracking-tighter">
+            Financial Wellness Hub 10/10 Ativado
+          </span>
         </div>
 
         <FinancialSummaryCards emprestimos={emprestimos} adiantamentos={adiantamentos} fmt={fmt} />
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center justify-between">
             <TabsList className="bg-muted/50 p-1 rounded-xl">
               <TabsTrigger value="emprestimos" className="rounded-lg gap-2">
                 <Landmark className="h-4 w-4" /> Empréstimos
               </TabsTrigger>
-              <TabsTrigger value="adiantamentos" className="gap-2">
+              <TabsTrigger value="adiantamentos" className="rounded-lg gap-2">
                 <Wallet className="h-4 w-4" /> Adiantamentos
               </TabsTrigger>
             </TabsList>
@@ -215,16 +196,9 @@ export default function DescontosPage() {
                   colaboradores={colaboradores}
                   emprestimos={emprestimos}
                   onSave={(v) => criarEmprestimo.mutate(v)}
-                  abertoExterno={abaNovo === 'emprestimo'}
-                  onAbrirExternoConsumido={() => setAbaNovo(null)}
                 />
               ) : (
-                <NewAdvanceDialog
-                  colaboradores={colaboradores}
-                  onSave={(v) => criarAdiantamento.mutate(v)}
-                  abertoExterno={abaNovo === 'adiantamento'}
-                  onAbrirExternoConsumido={() => setAbaNovo(null)}
-                />
+                <NewAdvanceDialog colaboradores={colaboradores} onSave={(v) => criarAdiantamento.mutate(v)} />
               )}
             </div>
           </div>
@@ -236,12 +210,6 @@ export default function DescontosPage() {
                   <div className="p-12 flex justify-center">
                     <Spinner />
                   </div>
-                ) : erroEmp ? (
-                  <EstadoErroConsulta
-                    variante="compacto"
-                    titulo="Não foi possível carregar os empréstimos"
-                    onTentarNovamente={() => void refazerEmp()}
-                  />
                 ) : (
                   <EmprestimosTable
                     emprestimos={emprestimos}
@@ -249,7 +217,6 @@ export default function DescontosPage() {
                     onUpdate={(v) => atualizarEmprestimo.mutate(v)}
                     updating={atualizarEmprestimo.isPending}
                     onEditar={setEmprestimoEmEdicao}
-                    onCriar={() => abrirNovo('emprestimo')}
                   />
                 )}
               </CardContent>
@@ -263,19 +230,12 @@ export default function DescontosPage() {
                   <div className="p-12 flex justify-center">
                     <Spinner />
                   </div>
-                ) : erroAdi ? (
-                  <EstadoErroConsulta
-                    variante="compacto"
-                    titulo="Não foi possível carregar os adiantamentos"
-                    onTentarNovamente={() => void refazerAdi()}
-                  />
                 ) : (
                   <AdiantamentosTable
                     adiantamentos={adiantamentos}
                     fmt={fmt}
                     onUpdateStatus={(v) => atualizarStatusAdiantamento.mutate(v)}
                     cn={cn}
-                    onCriar={() => abrirNovo('adiantamento')}
                   />
                 )}
               </CardContent>

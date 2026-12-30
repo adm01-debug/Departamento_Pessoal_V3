@@ -9,14 +9,13 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Link, Trash2, Plus, Users, Gift, ArrowRight } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function VinculosPromoPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -49,12 +48,7 @@ export default function VinculosPromoPage() {
   });
 
   // Fetch links
-  const {
-    data: vinculos = [],
-    isLoading,
-    isError,
-    refetch,
-  } = useQuery({
+  const { data: vinculos = [], isLoading } = useQuery({
     queryKey: ['times_brindes'],
     queryFn: async () => {
       const { data, error } = await supabase.from('times_brindes').select(`
@@ -116,12 +110,6 @@ export default function VinculosPromoPage() {
     return (
       <PageLayout title="Vínculos Promo">
         <Spinner />
-      </PageLayout>
-    );
-  if (isError)
-    return (
-      <PageLayout title="Vínculos Promo">
-        <EstadoErroConsulta titulo="Não foi possível carregar os vínculos" onTentarNovamente={() => void refetch()} />
       </PageLayout>
     );
 
@@ -200,7 +188,7 @@ export default function VinculosPromoPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-heading">Relacionamentos Ativos</CardTitle>
+              <CardTitle className="text-lg">Relacionamentos Ativos</CardTitle>
             </CardHeader>
             <CardContent className="p-0">
               <Table>
@@ -249,11 +237,12 @@ export default function VinculosPromoPage() {
                     </TableRow>
                   ))}
                   {vinculos.length === 0 && (
-                    <TableEmpty
-                      colSpan={5}
-                      titulo="Nenhum vínculo encontrado"
-                      descricao="Vincule um brinde do catálogo Promo a este colaborador para começar."
-                    />
+                    <TableRow>
+                      <TableCell colSpan={5} className="text-center py-12 text-muted-foreground">
+                        <Link className="h-12 w-12 mx-auto mb-3 opacity-20" />
+                        <p>Nenhum vínculo encontrado.</p>
+                      </TableCell>
+                    </TableRow>
                   )}
                 </TableBody>
               </Table>

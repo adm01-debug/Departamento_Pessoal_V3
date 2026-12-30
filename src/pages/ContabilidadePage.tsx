@@ -1,5 +1,3 @@
-import { StatusBadge } from '@/components/ui/status-badge';
-import { rotulo } from '@/constants/rotulos';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -9,19 +7,17 @@ import { BookOpen, History, Download, Zap, RefreshCcw, Table as TableIcon, Loade
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { contabilidadeService, folhaService } from '@/services';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { StatusBadge } from '@/components/ui/status-badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { competenciaTexto, formatDate } from '@/utils/format';
+import { formatDate } from '@/utils/format';
 import { ProvisoesTab } from '@/components/contabilidade/ProvisoesTab';
 import { loggerService } from '@/services/loggerService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 export default function ContabilidadePage() {
-  const [aba, setAba] = useAbaNaUrl('lancamentos', ['lancamentos', 'plano', 'provisoes']);
   const { empresaAtual } = useEmpresas();
   /** Espelha `contabil_lancamentos` (campos opcionais = nem sempre projetados) */
   interface Lancamento {
@@ -91,14 +87,6 @@ export default function ContabilidadePage() {
   const planoContas = contabilQuery.data?.planoContas ?? EMPTY_PLA;
   const folhas = contabilQuery.data?.folhas ?? EMPTY_FLS;
   const loading = contabilQuery.isPending && !!empresaId;
-  const statusSped =
-    loading || contabilQuery.isError || !empresaId
-      ? '—'
-      : lancamentos.length === 0
-        ? 'Sem lançamentos'
-        : lancamentos.length === 1
-          ? '1 lançamento para exportar'
-          : `${lancamentos.length} lançamentos para exportar`;
 
   const loadData = () => {
     void contabilQuery.refetch();
@@ -154,21 +142,21 @@ export default function ContabilidadePage() {
         icon={<BookOpen className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
       >
-        <div className="grid grid-cols-1 gap-6">
-          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+        <div className="grid gap-6">
+          <div className="flex items-center justify-between">
             <div className="space-y-1">
               <h3 className="text-lg font-display font-semibold">Conciliação Automática</h3>
               <p className="text-sm text-muted-foreground">Converta sua folha em lançamentos contábeis</p>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-3">
               <Select value={selectedFolha} onValueChange={setSelectedFolha}>
-                <SelectTrigger className="w-full sm:w-[200px] rounded-xl border-border">
+                <SelectTrigger className="w-[200px] rounded-xl border-border">
                   <SelectValue placeholder="Selecionar Folha" />
                 </SelectTrigger>
                 <SelectContent>
                   {folhas.map((f) => (
                     <SelectItem key={f.id} value={f.id}>
-                      {competenciaTexto(f.competencia)}
+                      {f.competencia}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -176,7 +164,7 @@ export default function ContabilidadePage() {
               <Button
                 onClick={gerarLancamentos}
                 disabled={processing || !selectedFolha}
-                className="rounded-xl gap-2 font-body shadow-lg hover:opacity-90"
+                className="rounded-xl gap-2 bg-gradient-to-r from-primary to-primary-glow font-body shadow-lg hover:opacity-90"
               >
                 {processing ? (
                   <Loader2 className="h-4 w-4 animate-spin text-primary-foreground" />
@@ -224,14 +212,14 @@ export default function ContabilidadePage() {
                   <Zap className="h-6 w-6" />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground font-body">SPED</p>
-                  <p className="text-heading tabular-nums">{statusSped}</p>
+                  <p className="text-xs text-muted-foreground font-body">Status SPED</p>
+                  <p className="text-heading">Pronto para Envio</p>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          <Tabs value={aba} onValueChange={setAba} className="w-full">
+          <Tabs defaultValue="lancamentos" className="w-full">
             <TabsList className="grid w-full grid-cols-3 max-w-[560px] mb-4">
               <TabsTrigger value="lancamentos">Lançamentos</TabsTrigger>
               <TabsTrigger value="plano">Plano de Contas</TabsTrigger>
@@ -242,7 +230,7 @@ export default function ContabilidadePage() {
               <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader className="flex flex-row items-center justify-between">
                   <div>
-                    <CardTitle className="text-heading font-display flex items-center gap-2">
+                    <CardTitle className="text-sm font-display flex items-center gap-2">
                       <History className="h-4 w-4 text-primary" /> Diário de Lançamentos
                     </CardTitle>
                     <CardDescription>Visualização em tempo real das partidas dobradas</CardDescription>
@@ -259,71 +247,63 @@ export default function ContabilidadePage() {
                   </Button>
                 </CardHeader>
                 <CardContent>
-                  {contabilQuery.isError ? (
-                    <EstadoErroConsulta
-                      variante="compacto"
-                      titulo="Não foi possível carregar os lançamentos"
-                      onTentarNovamente={loadData}
-                    />
-                  ) : (
-                    <Table>
-                      <TableHeader>
-                        <TableRow className="bg-muted/30">
-                          <TableHead>Data</TableHead>
-                          <TableHead>Descrição</TableHead>
-                          <TableHead>Débito / Crédito</TableHead>
-                          <TableHead className="text-right">Valor</TableHead>
-                          <TableHead>Status</TableHead>
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-muted/30">
+                        <TableHead>Data</TableHead>
+                        <TableHead>Descrição</TableHead>
+                        <TableHead>Débito / Crédito</TableHead>
+                        <TableHead className="text-right">Valor</TableHead>
+                        <TableHead>Status</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {loading ? (
+                        <TableRow>
+                          <TableCell colSpan={5} className="text-center py-12">
+                            <Loader2 className="h-8 w-8 animate-spin mx-auto text-primary" />
+                          </TableCell>
                         </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {loading ? (
-                          <TableRow>
-                            <TableCell colSpan={5} className="text-center py-12">
-                              <Loader2 className="h-8 w-8 animate-spin mx-auto text-primary" />
+                      ) : lancamentos.length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={5} className="text-center py-12 text-muted-foreground">
+                            Nenhum lançamento contábil encontrado
+                          </TableCell>
+                        </TableRow>
+                      ) : (
+                        lancamentos.map((l) => (
+                          <TableRow key={l.id} className="hover:bg-accent/30 transition-colors">
+                            <TableCell className="font-body">{formatDate(l.data_lancamento)}</TableCell>
+                            <TableCell className="font-body max-w-[200px] truncate" title={l.descricao}>
+                              {l.descricao}
+                            </TableCell>
+                            <TableCell>
+                              <div className="flex flex-col gap-1">
+                                <div className="flex items-center gap-1.5 text-xs">
+                                  <span className="text-success font-bold uppercase w-4">D:</span>
+                                  <span className="text-muted-foreground">
+                                    {l.conta_debito?.codigo} - {l.conta_debito?.nome}
+                                  </span>
+                                </div>
+                                <div className="flex items-center gap-1.5 text-xs">
+                                  <span className="text-destructive font-bold uppercase w-4">C:</span>
+                                  <span className="text-muted-foreground">
+                                    {l.conta_credito?.codigo} - {l.conta_credito?.nome}
+                                  </span>
+                                </div>
+                              </div>
+                            </TableCell>
+                            <TableCell className="text-right font-display font-bold">
+                              {formatCurrency(l.valor ?? 0)}
+                            </TableCell>
+                            <TableCell>
+                              <StatusBadge status={l.status ?? 'desconhecido'} variant="success" />
                             </TableCell>
                           </TableRow>
-                        ) : lancamentos.length === 0 ? (
-                          <TableEmpty
-                            colSpan={5}
-                            titulo="Nenhum lançamento contábil encontrado"
-                            descricao="Os lançamentos são gerados a partir da folha e das guias."
-                          />
-                        ) : (
-                          lancamentos.map((l) => (
-                            <TableRow key={l.id} className="hover:bg-accent/30 transition-colors">
-                              <TableCell className="font-body">{formatDate(l.data_lancamento)}</TableCell>
-                              <TableCell className="font-body max-w-[200px] truncate" title={l.descricao}>
-                                {l.descricao}
-                              </TableCell>
-                              <TableCell>
-                                <div className="flex flex-col gap-1">
-                                  <div className="flex items-center gap-1.5 text-xs">
-                                    <span className="text-success font-bold uppercase w-4">D:</span>
-                                    <span className="text-muted-foreground">
-                                      {l.conta_debito?.codigo} - {l.conta_debito?.nome}
-                                    </span>
-                                  </div>
-                                  <div className="flex items-center gap-1.5 text-xs">
-                                    <span className="text-destructive font-bold uppercase w-4">C:</span>
-                                    <span className="text-muted-foreground">
-                                      {l.conta_credito?.codigo} - {l.conta_credito?.nome}
-                                    </span>
-                                  </div>
-                                </div>
-                              </TableCell>
-                              <TableCell className="text-right font-display font-bold">
-                                {formatCurrency(l.valor ?? 0)}
-                              </TableCell>
-                              <TableCell>
-                                <StatusBadge status={l.status ?? 'desconhecido'} />
-                              </TableCell>
-                            </TableRow>
-                          ))
-                        )}
-                      </TableBody>
-                    </Table>
-                  )}
+                        ))
+                      )}
+                    </TableBody>
+                  </Table>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -331,7 +311,7 @@ export default function ContabilidadePage() {
             <TabsContent value="plano">
               <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
-                  <CardTitle className="text-heading font-display flex items-center gap-2">
+                  <CardTitle className="text-sm font-display flex items-center gap-2">
                     <TableIcon className="h-4 w-4 text-primary" /> Estrutura do Plano de Contas
                   </CardTitle>
                   <CardDescription>Capa contábil integrada ao DP</CardDescription>
@@ -349,19 +329,12 @@ export default function ContabilidadePage() {
                     <TableBody>
                       {planoContas.map((p) => (
                         <TableRow key={p.id}>
-                          <TableCell className="font-mono font-semibold">{p.codigo}</TableCell>
+                          <TableCell className="font-mono font-bold">{p.codigo}</TableCell>
                           <TableCell className="font-body">{p.nome}</TableCell>
-                          <TableCell className="font-body text-xs">{rotulo(p.tipo)}</TableCell>
-                          <TableCell className="font-body text-xs">{rotulo(p.natureza)}</TableCell>
+                          <TableCell className="capitalize font-body text-xs">{p.tipo}</TableCell>
+                          <TableCell className="capitalize font-body text-xs">{p.natureza}</TableCell>
                         </TableRow>
                       ))}
-                      {planoContas.length === 0 && (
-                        <TableEmpty
-                          colSpan={4}
-                          titulo="Nenhuma conta cadastrada"
-                          descricao="Peça o plano de contas à contabilidade."
-                        />
-                      )}
                     </TableBody>
                   </Table>
                 </CardContent>
@@ -371,7 +344,7 @@ export default function ContabilidadePage() {
             <TabsContent value="provisoes">
               <Card className="border rounded-2xl overflow-hidden shadow-elevated">
                 <CardHeader>
-                  <CardTitle className="text-heading font-display flex items-center gap-2">
+                  <CardTitle className="text-sm font-display flex items-center gap-2">
                     Provisões de 13º e Férias
                   </CardTitle>
                   <CardDescription>

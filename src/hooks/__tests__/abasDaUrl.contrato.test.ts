@@ -59,7 +59,7 @@ function abasForaDaLista(fonte: string): { conferidas: number; fora: string[] } 
 
 describe('abas guardadas no endereço', () => {
   const paginas = readdirSync(PAGINAS)
-    .filter((nome) => nome.endsWith('.tsx'))
+    .filter((nome) => nome.endsWith('.tsx') && !nome.endsWith('.test.tsx'))
     .map((nome) => ({ nome, fonte: readFileSync(join(PAGINAS, nome), 'utf8') }))
     .filter(({ fonte }) => fonte.includes('useAbaNaUrl('));
 
