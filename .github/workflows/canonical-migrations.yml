@@ -530,6 +530,9 @@ jobs:
           # 15/12/2026: 20261215120000 e 20261215121000 aplicadas em lote isolado (run
           # 49592123917). As quatro que sairam da lista para isso estao de volta, ainda
           # NAO aplicadas: o proximo apply as inclui.
+          # LOTE CNAE: so empresas.cnae. As 4 pendentes da #2027 (20261225110000,
+          # ...120000, ...130000 e 20261226210000) saem so durante este apply e
+          # voltam na PR seguinte: aplica-las e decisao de quem as preparou.
           for migration in \
                       20260912141000_versiona_orfas_dp_tabelas_views.sql \
                       20261124090000_pagar_desligamento_etapa_concluido.sql \
@@ -727,6 +730,7 @@ jobs:
           20261229101000_quem_grava_cadastros_e_registros.sql \
           20261229102000_leitura_de_registro_de_pessoa.sql \
           20261229103000_paineis_e_funcoes_por_papel.sql \
+          20261226220000_empresas_cnae.sql \
           20261229130000_situacao_de_acesso.sql \
           20261223120000_remove_residuo_bitrix24.sql
           do
