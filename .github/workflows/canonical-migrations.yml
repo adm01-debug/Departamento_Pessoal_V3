@@ -727,7 +727,6 @@ jobs:
           20261229101000_quem_grava_cadastros_e_registros.sql \
           20261229102000_leitura_de_registro_de_pessoa.sql \
           20261229103000_paineis_e_funcoes_por_papel.sql \
-          20261227170000_editar_feriado_volta_a_gravar.sql \
           20261228170000_aviso_pagamento_ferias_sem_repetir.sql \
           20261229130000_situacao_de_acesso.sql
           do
