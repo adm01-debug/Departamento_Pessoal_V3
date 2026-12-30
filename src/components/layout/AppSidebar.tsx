@@ -1,6 +1,11 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+<<<<<<< HEAD
   ListChecks,
+||||||| 451674af61
+=======
+  ArchiveRestore,
+>>>>>>> origin/claude/feat-exclusao-logica-261226
   Database,
   Repeat,
   ServerCog,
@@ -295,6 +300,13 @@ export const menuGroups: MenuGroup[] = [
       { icon: PenTool, label: 'Assinaturas', path: '/assinaturas', color: 'text-primary' },
       { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success', permissao: 'folha.read' },
       { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', permissao: 'auditoria.read' },
+      {
+        icon: ArchiveRestore,
+        label: 'Registros excluídos',
+        path: '/registros-excluidos',
+        color: 'text-primary',
+        permissao: 'auditoria.read',
+      },
       { icon: ShieldCheck, label: 'LGPD', path: '/lgpd', color: 'text-primary', adminOnly: true },
       {
         icon: Database,
