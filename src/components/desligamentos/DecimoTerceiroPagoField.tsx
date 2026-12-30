@@ -4,6 +4,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import {
   pagoDaResposta,
+  registroDaFolha,
   respostaDaFolha,
   useDecimoTerceiroRegistrado,
   type Resposta13,
@@ -26,13 +27,14 @@ interface Props {
 export function DecimoTerceiroPagoField({ ano, empresaId, colaboradorId, resposta, onResposta }: Props) {
   const id = useId();
   const registro = useDecimoTerceiroRegistrado(colaboradorId, empresaId, ano);
+  const daFolha = registroDaFolha(registro.data);
   const atual = resposta ?? respostaDaFolha(registro.data);
   const pago = pagoDaResposta(atual);
   const diferente =
-    registro.data &&
-    !registro.data.aConferir &&
+    daFolha &&
+    !daFolha.aConferir &&
     pago &&
-    (pago.primeira !== registro.data.primeira || pago.segunda !== registro.data.segunda);
+    (pago.primeira !== daFolha.primeira || pago.segunda !== daFolha.segunda);
 
   const ajuda = () => {
     if (registro.isError) return 'Não foi possível ler a folha de 13º. Confira o valor e informe aqui.';
@@ -40,7 +42,10 @@ export function DecimoTerceiroPagoField({ ano, empresaId, colaboradorId, respost
     if (!registro.data) {
       return `Não há 13º de ${ano} pago registrado no sistema. Sem esta resposta, a rescisão não é calculada.`;
     }
-    const { origem, aConferir } = registro.data;
+    if (!daFolha) {
+      return `A folha de ${ano} tem registro de 13º que não pôde ser lido. Confira o valor e informe aqui.`;
+    }
+    const { origem, aConferir } = daFolha;
     if (aConferir) return `${[...origem, aConferir].join('; ')} Confira e informe aqui.`;
     if (diferente) return `Diferente do que a folha registrou: ${origem.join('; ')}. Confira antes de calcular.`;
     return `Lido da folha: ${origem.join('; ')}. Corrija se estiver diferente.`;

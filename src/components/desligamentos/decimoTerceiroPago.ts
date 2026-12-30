@@ -27,9 +27,18 @@ export function respostaDoPago(p: DecimoTerceiroPago | null | undefined): Respos
   return p.primeira > 0 ? { situacao: 'primeira', primeira: p.primeira } : { situacao: 'nada' };
 }
 
+/**
+ * O registro da folha só vale como leitura quando veio completo: a origem é o que
+ * a tela mostra e o que confere a resposta do RH. Registro sem origem não é leitura.
+ */
+export function registroDaFolha(r: DecimoTerceiroRegistrado | null | undefined): DecimoTerceiroRegistrado | null {
+  return r && Array.isArray(r.origem) ? r : null;
+}
+
 /** A folha responde pelo RH só quando o registro fecha sozinho. */
 export function respostaDaFolha(r: DecimoTerceiroRegistrado | null | undefined): Resposta13 {
-  return respostaDoPago(r?.aConferir ? null : r);
+  const registro = registroDaFolha(r);
+  return respostaDoPago(registro?.aConferir ? null : registro);
 }
 
 /** O que a folha registrou para esta pessoa, no ano da saída. */
