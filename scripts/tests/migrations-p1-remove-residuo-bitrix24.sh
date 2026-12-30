@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Prova, em PostgreSQL descartavel, que a migration 20261223120000 remove o
-# residuo do Bitrix24 sem quebrar quem depende das colunas:
+# Prova, em PostgreSQL descartavel, que a migration 20261223120000 ENCERRA o uso
+# do residuo do Bitrix24 sem apagar tabela nem coluna (regra do dono, 30/12):
 #   1. o estado ANTES e montado com as definicoes reais (tabelas, gatilhos,
 #      policies, sequence, config_retencao e a view de PII com bitrix_*);
 #   2. a migration roda;
 #   3. o sidecar .verify.sql imprime apenas 'ok' (contrato do gate);
-#   4. a view de PII continua servindo o que o front consome e nao expoe mais
-#      bitrix_*;
+#   4. os objetos seguem no banco marcados como mortos, a retencao para de
+#      varrer o log e a view de PII deixa de projetar bitrix_* sem perder o
+#      contrato do front;
 #   5. rodar a migration de novo nao muda nada (idempotencia).
 set -euo pipefail
 
@@ -293,23 +294,32 @@ checa "view mantem o contrato do front" "cpf_proj|empresa_id|nome_completo|pis_p
 checa "view nao expoe mais bitrix_*" "0" \
   "SELECT count(*) FROM information_schema.columns WHERE table_schema='public'
    AND table_name='v_colaboradores_pii_projetada' AND column_name LIKE 'bitrix%'"
-checa "colaboradores sem colunas bitrix_*" "0" \
+checa "colaboradores mantem as 3 colunas bitrix_* (nada apagado)" "3" \
   "SELECT count(*) FROM information_schema.columns WHERE table_schema='public'
    AND table_name='colaboradores' AND column_name LIKE 'bitrix%'"
-checa "tabelas bitrix24_* removidas" "0" \
+checa "tabelas bitrix24_* preservadas" "2" \
   "SELECT count(*) FROM information_schema.tables WHERE table_schema='public'
    AND table_name IN ('bitrix24_config','bitrix24_sync_logs')"
-checa "sequence removida" "0" \
+checa "sequence preservada" "1" \
   "SELECT count(*) FROM information_schema.sequences WHERE sequence_schema='public'
    AND sequence_name='bitrix24_config_id_seq'"
-checa "retencao do log apagada, a outra intacta" "audit_log" \
-  "SELECT string_agg(tabela, ',' ORDER BY tabela) FROM public.config_retencao"
+checa "tabelas bitrix24_* marcadas como residuo morto" "2" \
+  "SELECT count(*) FROM pg_description d JOIN pg_class c ON c.oid=d.objoid
+   JOIN pg_namespace n ON n.oid=c.relnamespace
+   WHERE n.nspname='public' AND d.objsubid=0
+     AND c.relname IN ('bitrix24_config','bitrix24_sync_logs')
+     AND d.description LIKE 'RESIDUO MORTO%'"
+checa "retencao do log parada e em legal_hold, a outra intacta" "audit_log|true|false|1825,bitrix24_sync_logs|false|true|365" \
+  "SELECT string_agg(tabela || '|' || ativo::text || '|' || legal_hold::text || '|' || dias::text, ',' ORDER BY tabela)
+   FROM public.config_retencao"
+checa "config_retencao preserva as 2 linhas" "2" "SELECT count(*) FROM public.config_retencao"
 checa "linhas de colaboradores preservadas" "2" "SELECT count(*) FROM public.colaboradores"
 checa "funcao do gatilho preservada" "1" \
   "SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
    WHERE n.nspname='public' AND p.proname='audit_log_append_only'"
-checa "nenhuma policy com bitrix no nome" "0" \
-  "SELECT count(*) FROM pg_policies WHERE schemaname='public' AND policyname ILIKE '%bitrix%'"
+checa "policies do residuo preservadas" "3" \
+  "SELECT count(*) FROM pg_policies WHERE schemaname='public'
+   AND tablename IN ('bitrix24_config','bitrix24_sync_logs')"
 
 # --- 5. Idempotencia -------------------------------------------------------
 run_psql -q -f /tmp/rm.sql >/dev/null

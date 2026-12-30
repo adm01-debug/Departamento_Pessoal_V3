@@ -21,13 +21,15 @@
 --   funcoes, cron e chamadores com `bitrix` -> 0
 --
 -- O QUE ESTA MIGRATION FAZ, NESTA ORDEM:
---   1. `config_retencao` deixa de varrer `bitrix24_sync_logs`: `ativo = false`,
---      `dias_retencao = NULL` e `observacao` explicando. A linha NAO e apagada.
---      O sidecar da 20261207105000 (assercao 5) exige que toda tabela citada
---      exista -- e ela continua existindo.
---   2. Comenta a tabela e a sequence do Bitrix24 marcando o objeto como morto
---      (quem abrir o banco em 2027 nao recria por engano nem "conserta" os
---      dados).
+--   1. `config_retencao` deixa de varrer `bitrix24_sync_logs`: `ativo = false`
+--      e `legal_hold = true` (nenhuma purga volta a tocar a tabela, nem se
+--      alguem reativar sem ler). A linha NAO e apagada: `dias` continua com o
+--      valor original e o CHECK `dias >= 1` segue valido. O sidecar da
+--      20261207105000 (assercao 5) exige que toda tabela citada exista -- e
+--      ela continua existindo.
+--   2. Comenta as tabelas, a sequence e as 3 colunas do Bitrix24 marcando o
+--      objeto como morto (quem abrir o banco em 2027 nao recria por engano nem
+--      "conserta" os dados).
 --   3. Recria `public.v_colaboradores_pii_projetada` SEM projetar as 3 colunas
 --      `bitrix_*` -- a view projeta coluna a coluna, entao basta a lista nova.
 --      As colunas continuam em `colaboradores`, apenas fora do contrato de
@@ -53,9 +55,7 @@ BEGIN
   IF to_regclass('public.config_retencao') IS NOT NULL THEN
     UPDATE public.config_retencao
        SET ativo = false,
-           dias_retencao = NULL,
-           observacao = 'Integracao Bitrix24 descontinuada (RB-206, 20261223120000): '
-                        'tabela preservada por regra do dono, sem novas gravacoes.'
+           legal_hold = true
      WHERE tabela = 'bitrix24_sync_logs';
   END IF;
 END

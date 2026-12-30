@@ -35,28 +35,29 @@ SELECT CASE WHEN count(*) = 2 THEN 'ok'
             ELSE 'falha: comentario de residuo morto ausente em ' || (2 - count(*))::text || ' tabela(s) bitrix24_*'
        END
 FROM pg_description d
-JOIN pg_class c ON c.oid = d.objclass
+JOIN pg_class c ON c.oid = d.objoid
 JOIN pg_namespace n ON n.oid = c.relnamespace
 WHERE n.nspname = 'public' AND d.objsubid = 0
   AND c.relname IN ('bitrix24_config', 'bitrix24_sync_logs')
   AND d.description LIKE 'RESIDUO MORTO%';
 
--- 5. Nada mais nasceu dependendo do Bitrix24: nenhuma policy, gatilho ou
---    funcao com bitrix no nome foi criada por esta migration.
-SELECT CASE WHEN count(*) = 0 THEN 'ok'
-            ELSE 'falha: policies restantes: ' || string_agg(policyname, ', ' ORDER BY policyname)
+-- 5. As policies do residuo continuam no lugar (nada foi derrubado) e todas
+--    continuam presas as tabelas bitrix24_*.
+SELECT CASE WHEN count(*) = 3 THEN 'ok'
+            ELSE 'falha: policies do residuo com contagem inesperada: '
+                 || count(*)::text || ' (' || coalesce(string_agg(policyname, ', ' ORDER BY policyname), '-') || ')'
        END
 FROM pg_policies
-WHERE schemaname = 'public' AND policyname ILIKE '%bitrix%';
+WHERE schemaname = 'public' AND tablename IN ('bitrix24_config', 'bitrix24_sync_logs');
 
--- 6. `config_retencao` nao varre mais a tabela do log: linha inativa e sem
---    prazo, nunca apagada.
+-- 6. `config_retencao` nao varre mais a tabela do log: linha inativa, em
+--    legal_hold e nunca apagada.
 SELECT CASE WHEN count(*) = 0 THEN 'ok'
             ELSE 'falha: config_retencao ainda varre bitrix24_sync_logs: '
-                 || string_agg(tabela || ' ativo=' || ativo::text, ', ')
+                 || string_agg(tabela || ' ativo=' || ativo::text || ' hold=' || legal_hold::text, ', ')
        END
 FROM public.config_retencao
-WHERE tabela = 'bitrix24_sync_logs' AND (ativo OR dias_retencao IS NOT NULL);
+WHERE tabela = 'bitrix24_sync_logs' AND (ativo OR NOT legal_hold);
 
 -- 7. A view de PII deixou de projetar bitrix_*, mas continua com as colunas
 --    que o front consome (Lista de colaboradores, ferias, desligamentos).
