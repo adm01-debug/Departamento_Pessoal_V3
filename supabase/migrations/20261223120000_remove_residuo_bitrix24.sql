@@ -79,15 +79,22 @@ $rm$;
 DO $rm$
 BEGIN
   -- 3. Configuracao do sincronismo (webhook_url, agenda, flags de sync).
+  -- Ordem importa. Com a tabela viva, a sequence tem nextval preso nela e o
+  -- DROP SEQUENCE morre ("default value ... depends on sequence"). Depois do
+  -- DROP TABLE a sequence normalmente ja saiu junto, mesmo quando o dono e
+  -- outro (em producao ela e do supabase_admin e o DDL roda como postgres).
+  -- Sobra so o caso em que ela existe solta; ai o DROP pode barrar em
+  -- "must be owner", que nao e defeito desta remocao e nao pode derrubar o
+  -- resto do script -- por isso o EXCEPTION so nesta limpeza.
   IF to_regclass('public.bitrix24_config') IS NOT NULL THEN
     DROP TABLE public.bitrix24_config;
   END IF;
-  -- Fora do IF da tabela de proposito: em producao a tabela ja tinha sido
-  -- dropada e a sequence ficou sobrando, com dono diferente da tabela
-  -- (supabase_admin x postgres). Amarrada ao IF da tabela ela nunca sairia e o
-  -- DDL parava com "must be owner of sequence".
   IF to_regclass('public.bitrix24_config_id_seq') IS NOT NULL THEN
-    EXECUTE 'DROP SEQUENCE public.bitrix24_config_id_seq';
+    BEGIN
+      EXECUTE 'DROP SEQUENCE public.bitrix24_config_id_seq';
+    EXCEPTION WHEN insufficient_privilege THEN
+      RAISE NOTICE 'bitrix24_config_id_seq e de outro dono; fica para o dono remover';
+    END;
   END IF;
 END
 $rm$;
