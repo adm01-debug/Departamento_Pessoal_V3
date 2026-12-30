@@ -393,7 +393,15 @@ ALTER TABLE public.afdt_importacoes
   DROP CONSTRAINT IF EXISTS afdt_importacoes_tipo_check,
   ADD CONSTRAINT afdt_importacoes_tipo_check CHECK (tipo IN ('AFD', 'AFDT', 'ACJEF', 'AEJ'));
 ALTER TABLE public.afdt_divergencias ADD COLUMN IF NOT EXISTS cpf text;
-COMMENT ON COLUMN public.afdt_divergencias.cpf IS 'CPF lido no arquivo: e o que o AFD da Portaria 671 traz. O antigo trazia PIS.';
+COMMENT ON COLUMN public.afdt_divergencias.cpf IS 'CPF lido no arquivo: e o que o AFD da Portaria 671 traz. O antigo trazia PIS. Dado pessoal: so admin e RH leem (ver grants de coluna abaixo).';
+
+-- O CPF e dado pessoal. Sem isto, o grant de tabela a authenticated mais a
+-- policy afdt_div_tenant_all deixariam qualquer pessoa logada da empresa ler o
+-- CPF de todos os colegas. O PIS ja estava fechado do mesmo jeito.
+REVOKE SELECT (cpf) ON public.afdt_divergencias FROM authenticated, anon;
+GRANT SELECT (id, importacao_id, empresa_id, registro_raw_id, colaborador_id, batida_id, pis, data_hora_afdt, tipo, delta_segundos, resolvido, observacao, created_at)
+  ON public.afdt_divergencias TO authenticated;
+GRANT SELECT (cpf) ON public.afdt_divergencias TO service_role;
 
 CREATE OR REPLACE FUNCTION public.reconciliar_afdt(_importacao_id uuid, _janela_seg integer DEFAULT 300)
 RETURNS TABLE(total integer, ok integer, sem_colaborador integer, sem_batida integer)
