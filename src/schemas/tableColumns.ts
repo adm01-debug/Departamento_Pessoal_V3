@@ -1710,6 +1710,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'bairro',
     'cep',
     'cidade',
+    'cnae',
     'cnpj',
     'complemento',
     'cor_identificacao',
