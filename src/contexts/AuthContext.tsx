@@ -10,6 +10,7 @@ import { enviarOuGuardarBatidas, limparArmazenamentoExcetoBatidas } from '@/lib/
 import { toast } from 'sonner';
 import { validatePasswordFull } from '@/utils/passwordPolicy';
 import { papeisDevOverride } from '@/lib/papeisDevOverride';
+import { marcarSaidaPedida } from '@/lib/saidaPedida';
 
 // Enum canônico do banco (migrations 20251220135248 + 20261112010000):
 // ('admin','gestor','rh','user','supervisor','coordenador').
@@ -194,6 +195,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } = supabase.auth.onAuthStateChange((event, newSession) => {
       if (!isMounted) return;
       loggerService.info('Auth state changed', { event, userId: newSession?.user?.id });
+      if (event === 'SIGNED_IN') marcarSaidaPedida(false);
       applySession(newSession);
     });
 
@@ -270,9 +272,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (code === 'ACCOUNT_LOCKED' || res.status === 429) {
           const msg = message ?? 'Conta temporariamente bloqueada por excesso de tentativas.';
           loggerService.warn('Login blocked - account locked or rate limited', { code });
-          throw new Error(msg);
+          throw Object.assign(new Error(msg), { code });
         }
-        throw new Error(message ?? 'Credenciais inválidas.');
+        throw Object.assign(new Error(message ?? 'Credenciais inválidas.'), { code });
       }
 
       // Hydrate the Supabase client session from the token returned by the edge function.
@@ -344,6 +346,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []); // queryClient e supabase são singletons de módulo — deps estáveis, excluídas de propósito
 
   const signOut = useCallback(async () => {
+    marcarSaidaPedida(true);
     // Primeiro de tudo: o envio das batidas pendentes precisa do token.
     const batidasGuardadas = await enviarOuGuardarBatidas();
     try {
@@ -354,6 +357,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
     } catch (e) {
+      // Saída que falhou não revogou nada: um 401 daqui em diante é expiração de verdade.
+      marcarSaidaPedida(false);
       loggerService.error('Sign out error', {}, e as Error);
     } finally {
       // removeQueries antes de clear(): clear() só descarta as entradas, os

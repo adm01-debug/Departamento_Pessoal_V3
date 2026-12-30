@@ -44,7 +44,13 @@ export default function ColaboradorFormPage() {
   const queryClient = useQueryClient();
   const { success } = useNotification();
   const { handleServerError } = useServerValidation<FormInput>();
-  const [activeTab, setActiveTab] = useAbaNaUrl('geral', ['geral']);
+  const [activeTab, setActiveTab] = useAbaNaUrl('geral', [
+    'geral',
+    'profissional',
+    'endereco',
+    'bancario',
+    'documentos',
+  ]);
   const isEditing = !!id;
 
   // pageSize 100 (teto do BaseService): os selects do formulario precisam da
@@ -208,7 +214,7 @@ export default function ColaboradorFormPage() {
               Cancelar
             </Button>
             <Button
-              className="h-11 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow transition-all"
+              className="h-11 sm:h-9 rounded-xl px-6 gap-2 bg-primary text-primary-foreground shadow-glow transition-all"
               onClick={handleSubmit((data) => mutation.mutate(data))}
               disabled={mutation.isPending || !empresaAtual?.id}
             >

@@ -588,7 +588,7 @@ export default function PontoPage() {
           <Tabs
             value={abaPrincipal}
             onValueChange={(valor) => setAbaPrincipal(valor as 'meu-ponto' | 'gestao')}
-            className="space-y-6"
+            className="flex flex-col gap-6"
           >
             {' '}
             <TabsList className="p-1">

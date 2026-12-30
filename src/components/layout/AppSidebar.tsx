@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+  ListChecks,
   Database,
   Repeat,
   ServerCog,
@@ -391,6 +392,13 @@ export const menuGroups: MenuGroup[] = [
         permissao: 'desligamentos.read',
       },
       { icon: Users, label: 'Importação', path: '/importacao', color: 'text-info', permissao: 'colaboradores.create' },
+      {
+        icon: ListChecks,
+        label: 'Conferência de Cadastro',
+        path: '/conferencia-cadastro',
+        color: 'text-info',
+        permissao: 'colaboradores.create',
+      },
       { icon: Megaphone, label: 'Comunicação Interna', path: '/comunicacao-interna', color: 'text-warning' },
       { icon: Shield, label: 'Usuários', path: '/usuarios', color: 'text-warning', adminOnly: true },
       {
