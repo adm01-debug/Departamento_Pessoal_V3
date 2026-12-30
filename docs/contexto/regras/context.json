@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "04d3897378fd3247ff5542e72c676c8c8b59a58e",
+  "sha": "72f7fbb480847af8f8cd6e64767197ef06a13381",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-29 23:39 UTC",
+  "generated_at": "2026-12-30 02:19 UTC",
   "files_total": 5719,
   "code_files": 4963,
   "code_lines": 733523
@@ -431643,10 +431643,17 @@
   }
  },
  "git": {
-  "sha": "04d3897378fd3247ff5542e72c676c8c8b59a58e",
+  "sha": "72f7fbb480847af8f8cd6e64767197ef06a13381",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "72f7fbb",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "ci: guarda de configuração exige a trava de banco pelo nome (#2118)",
+    "files": []
+   },
    {
     "sha": "04d3897",
     "date": "2026-12-29",
@@ -432994,16 +433001,6 @@
      "supabase/migrations/20261227150000_avisos_exame_backup_ip_e_cargos.verify.sql",
      "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
      "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql"
-    ]
-   },
-   {
-    "sha": "b3fea17",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ui): janela de dialogo nao passa mais da altura da tela (#2097)",
-    "files": [
-     "src/components/ui/__tests__/dialog.test.tsx",
-     "src/components/ui/dialog.tsx"
     ]
    }
   ],

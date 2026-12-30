@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "04d3897378fd3247ff5542e72c676c8c8b59a58e",
+  "commit": "72f7fbb480847af8f8cd6e64767197ef06a13381",
   "branch": "main",
-  "data_commit": "2026-12-29T20:38:24-03:00",
+  "data_commit": "2026-12-30T01:41:09Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "72f7fbb",
+    "data": "2026-12-30",
+    "assunto": "ci: guarda de configuração exige a trava de banco pelo nome (#2118)"
+   },
    {
     "sha": "04d3897",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "962d8e7",
     "data": "2026-12-29",
     "assunto": "feat(design): conclui os 150 eixos da auditoria de design, com os 57 PRs e o trabalho remoto integrados (#2033)"
-   },
-   {
-    "sha": "8b73a5d",
-    "data": "2026-12-28",
-    "assunto": "fix(feriados): editar feriado volta a gravar (#2114)"
    }
   ],
-  "arquivos_mudados_7d": 1385,
+  "arquivos_mudados_7d": 1382,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",

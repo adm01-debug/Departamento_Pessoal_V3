@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `04d3897378fd3247ff5542e72c676c8c8b59a58e` (2026-12-29T20:38:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `72f7fbb480847af8f8cd6e64767197ef06a13381` (2026-12-30T01:41:09Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -437,7 +437,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40135 nós · 89499 arestas · 3625 comunidades · grafo do commit `04d38973`
+- 40135 nós · 89499 arestas · 3625 comunidades · grafo do commit `72f7fbb4`
 - comunidades maiores: vitest (812), cn (742), react (522), client.ts (503), canonical_schema.sql (502), 20260831_corrected_public.sql (492), useEmpresas (456), card.tsx (426), ref_node_fs (396), App.tsx (356), createErrorResponse (344), PremiacoesPage.tsx (283)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatCurrency() (src/utils/format.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -723,6 +723,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-30 `72f7fbb` ci: guarda de configuração exige a trava de banco pelo nome (#2118)
 - 2026-12-29 `04d3897` fix(design): fecha a cauda de bordas fracas que sobrou do painel executivo (#2182)
 - 2026-12-29 `e765afc` fix(design): painel executivo, indicadores, provisoes e seguranca leem os mesmos tokens (era #2169) (#2181)
 - 2026-12-29 `ae05a7a` fix(design): conclui E027, E034, E040 e E049 do PLANO-150 (era #2175) (#2180)
@@ -737,7 +738,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `ef62908` feat(ponto,despesas): decisão por outra pessoa, login 503 e lote que se repete (DDL, não mergear sem o dono) (#2157)
 - 2026-12-29 `05cc2f6` docs: atualizar WORKFLOWS_STATUS.md (relatório automático) (#1863) (#2069)
 - 2026-12-29 `451674a` fix(telas): abas do cadastro de pessoa, da empresa e do eSocial voltam a abrir (#2153)
-- 2026-12-29 `5eb96d8` feat(folha): lote da folha de janeiro, abas que não abriam e guardas da main (DDL, não mergear sem o dono) (#2093)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
