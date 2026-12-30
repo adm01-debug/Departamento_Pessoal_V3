@@ -110,18 +110,12 @@ BEGIN
   -- Se as colunas JA sairam mas a view ficou (segunda passada), o DROP VIEW
   -- tem de acontecer mesmo assim: com a view de pe o ADD COLUMN IF NOT EXISTS
   -- de uma reaplicacao le `bitrix_id` como ambiguo.
-  IF to_regclass('public.v_colaboradores_pii_projetada') IS NOT NULL
-     AND NOT EXISTS (SELECT 1 FROM information_schema.columns
-              WHERE table_schema = 'public' AND table_name = 'colaboradores'
-                AND column_name = 'bitrix_id') THEN
-    DROP VIEW public.v_colaboradores_pii_projetada;
-  END IF;
   -- Recria a view quando ela projeta as colunas bitrix_* ou quando ela nao
   -- existe mais (CREATE OR REPLACE falhou na passada anterior por causa das
   -- colunas removidas). A condicao olha a propria view, nao a tabela, para
   -- cobrir a primeira e a segunda passada.
-  v_reconstruir := to_regclass('public.v_colaboradores_pii_projetada') IS NULL;
-  IF NOT v_reconstruir THEN
+  v_reconstruir := to_regclass('public.v_colaboradores_pii_projetada') IS NOT NULL;
+  IF v_reconstruir THEN
     SELECT EXISTS (SELECT 1 FROM pg_attribute a
                     WHERE a.attrelid = to_regclass('public.v_colaboradores_pii_projetada')
                       AND a.attname LIKE 'bitrix%') INTO v_reconstruir;

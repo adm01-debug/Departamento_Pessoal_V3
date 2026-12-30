@@ -14,8 +14,6 @@ DO $fix$
 DECLARE
   v_cols     text;
   v_dep      record;
-  v_def      text;
-  v_bk       text[];
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_attribute
                   WHERE attrelid = 'public.colaboradores'::regclass
@@ -33,37 +31,42 @@ BEGIN
       RAISE EXCEPTION 'desfazer: colaboradores tem linha e as colunas bitrix_* vieram no fim; reordenar perderia dado';
     END IF;
 
-    -- Guarda a definicao de toda view/materializada que le colaboradores.
-    SELECT array_agg(v.relname || '|' || v.relkind::text) INTO v_bk
-      FROM (SELECT DISTINCT w.relname, w.relkind
-              FROM pg_depend d
-              JOIN pg_rewrite r ON r.oid = d.objid
-              JOIN pg_class w ON w.oid = r.ev_class
-              JOIN pg_class s ON s.oid = d.refobjid
-             WHERE s.relname = 'colaboradores'
-               AND s.relnamespace = 'public'::regnamespace
-               AND w.relname <> 'colaboradores') v;
+    -- O DROP TABLE CASCADE leva junto view, materializada E funcao que cita a
+    -- tabela (colaboradores_visiveis() usa NULL::public.colaboradores). Guarda
+    -- a definicao de tudo que depende de colaboradores e recria no fim.
+    CREATE TEMP TABLE _dp_dep (tipo text, nome text, oid oid, def text, idx text) ON COMMIT DROP;
 
-    CREATE TEMP TABLE _dp_salvo (nome text, kind "char", definicao text,
-                                 materializado boolean, indices text) ON COMMIT DROP;
-    FOR v_dep IN
-      SELECT c.relname, c.relkind, c.oid
-        FROM pg_class c
-       WHERE c.relnamespace = 'public'::regnamespace
-         AND c.relname = ANY (SELECT split_part(x, '|', 1) FROM unnest(v_bk) x)
-         AND c.relkind IN ('v','m')
-    LOOP
-      IF v_dep.relkind = 'v' THEN
-        v_def := pg_get_viewdef(v_dep.oid, true);
-      ELSE
-        v_def := pg_get_viewdef(v_dep.oid, true);
-      END IF;
-      INSERT INTO _dp_salvo
-      SELECT v_dep.relname, v_dep.relkind, v_def, v_dep.relkind = 'm',
-             (SELECT string_agg(pg_get_indexdef(i.indexrelid), E';
-')
-                FROM pg_index i WHERE i.indrelid = v_dep.oid);
-    END LOOP;
+    INSERT INTO _dp_dep (tipo, nome, oid, def)
+    SELECT 'v', c.relname, c.oid, pg_get_viewdef(c.oid, true)
+      FROM pg_class c
+     WHERE c.relnamespace = 'public'::regnamespace
+       AND c.relkind = 'v'
+       AND c.oid IN (SELECT d.refobjid FROM pg_depend d
+                       JOIN pg_rewrite r ON r.oid = d.objid
+                      WHERE r.ev_class = c.oid AND d.refobjid = 'public.colaboradores'::regclass);
+
+    INSERT INTO _dp_dep (tipo, nome, oid, def)
+    SELECT 'm', c.relname, c.oid, pg_get_viewdef(c.oid, true)
+      FROM pg_class c
+     WHERE c.relnamespace = 'public'::regnamespace
+       AND c.relkind = 'm'
+       AND c.oid IN (SELECT d.refobjid FROM pg_depend d
+                       JOIN pg_rewrite r ON r.oid = d.objid
+                      WHERE r.ev_class = c.oid AND d.refobjid = 'public.colaboradores'::regclass);
+
+    UPDATE _dp_dep SET idx = (SELECT string_agg(pg_get_indexdef(i.indexrelid), E';\n')
+                                FROM pg_index i WHERE i.indrelid = _dp_dep.oid)
+     WHERE tipo = 'm';
+
+    INSERT INTO _dp_dep (tipo, nome, oid, def)
+    SELECT 'f', p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')', p.oid,
+           pg_get_functiondef(p.oid)
+      FROM pg_proc p
+     WHERE p.pronamespace = 'public'::regnamespace
+       AND p.prokind IN ('f','p')
+       AND p.oid IN (SELECT d.objid FROM pg_depend d
+                      WHERE d.refobjid = 'public.colaboradores'::regclass
+                        AND d.classid = 'pg_proc'::regclass);
 
     -- Ordem de producao: bitrix_* entre empresa_id (70) e supervisor_id (71).
     SELECT string_agg(quote_ident(attname) || ' ' || format_type(atttypid, atttypmod)
@@ -83,15 +86,17 @@ BEGIN
     DROP TABLE public.colaboradores CASCADE;
     EXECUTE 'CREATE TABLE public.colaboradores (' || v_cols || ')';
 
-    FOR v_dep IN SELECT * FROM _dp_salvo ORDER BY materializado, nome LOOP
-      IF v_dep.materializado THEN
-        EXECUTE 'CREATE MATERIALIZED VIEW public.' || quote_ident(v_dep.nome)
-             || ' AS ' || v_dep.definicao;
-        IF v_dep.indices IS NOT NULL THEN EXECUTE v_dep.indices; END IF;
-      ELSE
-        EXECUTE 'CREATE VIEW public.' || quote_ident(v_dep.nome)
-             || ' AS ' || v_dep.definicao;
-      END IF;
+    -- Funcoes primeiro: as views dependem delas.
+    FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'f' ORDER BY oid LOOP
+      EXECUTE v_dep.def;
+    END LOOP;
+    FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'v' ORDER BY oid LOOP
+      EXECUTE 'CREATE VIEW public.' || quote_ident(v_dep.nome) || ' AS ' || v_dep.def;
+    END LOOP;
+    FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'm' ORDER BY oid LOOP
+      EXECUTE 'CREATE MATERIALIZED VIEW public.' || quote_ident(v_dep.nome)
+           || ' AS ' || v_dep.def;
+      IF v_dep.idx IS NOT NULL THEN EXECUTE v_dep.idx; END IF;
     END LOOP;
   END IF;
 END
