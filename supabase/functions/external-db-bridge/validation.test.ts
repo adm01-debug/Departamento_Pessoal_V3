@@ -392,8 +392,11 @@ Deno.test("listas: sanidade e disjunção", () => {
   // 153 -> 154: definir_divisor_hora (20261228092000), administrador ou RH de
   // todas as empresas, conferido por dentro, com motivo e trilha. 152 -> 153
   // foi cancelar_despesa_propria (20261227182000), só a própria despesa e só
-  // enquanto pendente.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 154, "rpc allowlist com tamanho esperado");
+  // enquanto pendente. 154 -> 156: as 2 RPCs da exclusao logica com trilha
+  // (20261226230000_exclusao_logica_com_trilha.sql): listar_registros_excluidos
+  // (aba /registros-excluidos, exige auditoria.read) e restaurar_registro_excluido
+  // (desfaz a exclusao e grava a trilha). As duas conferem o papel por dentro.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 156, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });
