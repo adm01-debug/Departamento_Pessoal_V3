@@ -31,10 +31,7 @@ export function DecimoTerceiroPagoField({ ano, empresaId, colaboradorId, respost
   const atual = resposta ?? respostaDaFolha(registro.data);
   const pago = pagoDaResposta(atual);
   const diferente =
-    daFolha &&
-    !daFolha.aConferir &&
-    pago &&
-    (pago.primeira !== daFolha.primeira || pago.segunda !== daFolha.segunda);
+    daFolha && !daFolha.aConferir && pago && (pago.primeira !== daFolha.primeira || pago.segunda !== daFolha.segunda);
 
   const ajuda = () => {
     if (registro.isError) return 'Não foi possível ler a folha de 13º. Confira o valor e informe aqui.';
