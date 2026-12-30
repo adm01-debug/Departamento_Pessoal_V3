@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 15:12 UTC
+
+- **functions** alterado (3): `public.definir_jornada_padrao(p_a_partir_de date, p_horas numeric, p_motivo text)`, `public.folha_liquidos_negativos(p_folha_id uuid)`, `public.registrar_liquido_negativo(p_folha_id uuid, p_colaborador_id uuid, p_decisao text)`
+
 ## 2026-12-30 12:20 UTC
 
 - **functions** alterado (1): `public.definir_divisor_hora(p_a_partir_de date, p_horas numeric, p_motivo text)`

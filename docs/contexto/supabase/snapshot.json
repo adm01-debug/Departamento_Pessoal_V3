@@ -105812,11 +105812,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/services/folha/parametrosFolhaService.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261228140000_jornada_padrao_por_data.verify.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -112338,6 +112342,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/services/folha/liquidoNegativoService.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql",
               "hits": 1
             },
@@ -112346,7 +112354,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.registrar_liquido_negativo"
@@ -121739,11 +121747,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/services/folha/liquidoNegativoService.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.verify.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
