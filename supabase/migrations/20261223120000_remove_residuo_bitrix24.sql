@@ -106,6 +106,15 @@ $rm$;
 DO $rm$
 BEGIN
   -- 4. A view precisa ser recriada sem as 3 colunas antes do DROP COLUMN.
+  -- Se as colunas JA sairam mas a view ficou (segunda passada), o DROP VIEW
+  -- tem de acontecer mesmo assim: com a view de pe o ADD COLUMN IF NOT EXISTS
+  -- de uma reaplicacao le `bitrix_id` como ambiguo.
+  IF to_regclass('public.v_colaboradores_pii_projetada') IS NOT NULL
+     AND NOT EXISTS (SELECT 1 FROM information_schema.columns
+              WHERE table_schema = 'public' AND table_name = 'colaboradores'
+                AND column_name = 'bitrix_id') THEN
+    DROP VIEW public.v_colaboradores_pii_projetada;
+  END IF;
   IF EXISTS (SELECT 1 FROM information_schema.columns
               WHERE table_schema = 'public' AND table_name = 'colaboradores'
                 AND column_name = 'bitrix_id')
