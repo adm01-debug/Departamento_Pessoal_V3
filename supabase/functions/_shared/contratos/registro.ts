@@ -139,12 +139,18 @@ export const CONTRATOS: Record<string, Contrato> = {
   'calcular-folha': schema({ empresa_id: E, competencia: COMP }, ['empresa_id', 'competencia']),
   'calcular-provisoes': schema({ empresa_id: E, competencia: COMP }, ['empresa_id', 'competencia']),
   'calcular-rescisao': schema(
-    { salario_base: 3000, data_admissao: '2024-01-10', data_desligamento: '2026-05-10' },
-    ['salario_base', 'data_admissao', 'data_desligamento'],
+    {
+      salario_base: 3000, data_admissao: '2024-01-10', data_desligamento: '2026-05-10',
+      decimo_terceiro_pago: { primeira: 0, segunda: 0 },
+    },
+    ['salario_base', 'data_admissao', 'data_desligamento', 'decimo_terceiro_pago'],
     {
       invalidos: [[
         'desligamento antes da admissão',
-        { salario_base: 3000, data_admissao: '2026-05-10', data_desligamento: '2024-01-10' },
+        {
+          salario_base: 3000, data_admissao: '2026-05-10', data_desligamento: '2024-01-10',
+          decimo_terceiro_pago: { primeira: 0, segunda: 0 },
+        },
         'data_desligamento',
       ]],
     },
