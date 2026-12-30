@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(design): centro das colunas Identificacao e Posicao na lista de colaboradores (E014) (#2195)",
    "feat(folha): tabelas legais por competência, férias na folha do mês e divisor 210 (substitui a #2095) (#2183)",
    "feat(empresas): campo CNAE principal no cadastro de empresa (#2191)",
    "chore(ci): para de publicar prévia da Vercel em ramo de agente (#2073)",
-   "chore: troca documento interno de segurança por ponteiro (#2049)",
-   "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1863)"
+   "chore: troca documento interno de segurança por ponteiro (#2049)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

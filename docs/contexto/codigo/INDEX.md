@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ce2e49cc3d2bf107d1776a190c17c04f7e1a496a` (2026-12-30T08:36:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b5756b24786972966a3d9d675e1714f297afac0c` (2026-12-30T10:33:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -438,7 +438,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40319 nós · 90216 arestas · 3589 comunidades · grafo do commit `ce2e49cc`
+- 40319 nós · 90216 arestas · 3589 comunidades · grafo do commit `b5756b24`
 - comunidades maiores: vitest (727), cn (517), canonical_schema.sql (502), @tanstack/react-query (501), useEmpresas (498), 20260831_corrected_public.sql (492), ref_node_fs (437), createErrorResponse (426), services/index.ts (348), tabelasLegais.ts (289), useAuth (287), button.tsx (276)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatCurrency() (src/utils/format.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -724,6 +724,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-30 `b5756b2` fix(design): centro das colunas Identificacao e Posicao na lista de colaboradores (E014) (#2195)
 - 2026-12-30 `ce2e49c` feat(folha): tabelas legais por competência, férias na folha do mês e divisor 210 (substitui a #2095) (#2183)
 - 2026-12-30 `57b2066` feat(empresas): campo CNAE principal no cadastro de empresa (#2191)
 - 2026-12-30 `fc1d585` chore(ci): para de publicar prévia da Vercel em ramo de agente (#2073)
@@ -738,7 +739,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `ae05a7a` fix(design): conclui E027, E034, E040 e E049 do PLANO-150 (era #2175) (#2180)
 - 2026-12-29 `e7cd874` fix(design): registro de ponto no topo e grade dos gráficos no token (PLANO-150 E091, E096) (#2164)
 - 2026-12-29 `c7e2ae0` feat(colaboradores): tela de conferencia das diferencas e do cadastro incompleto (E231) (#2176)
-- 2026-12-29 `6ec85c9` fix(contrato): leitura e assinatura por link usam a mesma conferência (DDL, não mergear sem o dono) (#2170)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

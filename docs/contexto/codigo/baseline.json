@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ce2e49cc3d2bf107d1776a190c17c04f7e1a496a",
+  "commit": "b5756b24786972966a3d9d675e1714f297afac0c",
   "branch": "main",
-  "data_commit": "2026-12-30T08:36:39-03:00",
+  "data_commit": "2026-12-30T10:33:26-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b5756b2",
+    "data": "2026-12-30",
+    "assunto": "fix(design): centro das colunas Identificacao e Posicao na lista de colaboradores (E014) (#2195)"
+   },
    {
     "sha": "ce2e49c",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "5eb96d8",
     "data": "2026-12-29",
     "assunto": "feat(folha): lote da folha de janeiro, abas que não abriam e guardas da main (DDL, não mergear sem o dono) (#2093)"
-   },
-   {
-    "sha": "f206094",
-    "data": "2026-12-29",
-    "assunto": "feat(acesso): regras por empresa e papel em cadastros, registros e funções (DDL, não mergear sem o dono) (#2134)"
    }
   ],
-  "arquivos_mudados_7d": 1445,
+  "arquivos_mudados_7d": 1444,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 151
+    "mudancas": 150
    },
    {
     "pasta": "src/components/treinamentos",

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ce2e49cc3d2bf107d1776a190c17c04f7e1a496a",
+  "sha": "b5756b24786972966a3d9d675e1714f297afac0c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-30 11:49 UTC",
+  "generated_at": "2026-12-30 13:34 UTC",
   "files_total": 5751,
   "code_files": 4994,
   "code_lines": 736200
@@ -432709,10 +432709,19 @@
   }
  },
  "git": {
-  "sha": "ce2e49cc3d2bf107d1776a190c17c04f7e1a496a",
+  "sha": "b5756b24786972966a3d9d675e1714f297afac0c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b5756b2",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(design): centro das colunas Identificacao e Posicao na lista de colaboradores (E014) (#2195)",
+    "files": [
+     "src/components/colaboradores/ColaboradorTable.tsx"
+    ]
+   },
    {
     "sha": "ce2e49c",
     "date": "2026-12-30",
@@ -433383,19 +433392,6 @@
     "files": [
      "package-lock.json",
      "package.json"
-    ]
-   },
-   {
-    "sha": "9635954",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(sentry): mascara dado pessoal no envio de erro das funções (#2111)",
-    "files": [
-     ".gitleaksignore",
-     "scripts/audit-security-config.mjs",
-     "supabase/functions/_shared/sentry-mascara.test.ts",
-     "supabase/functions/_shared/sentry-mascara.ts",
-     "supabase/functions/_shared/sentry.ts"
     ]
    }
   ],
