@@ -727,8 +727,7 @@ jobs:
           20261229101000_quem_grava_cadastros_e_registros.sql \
           20261229102000_leitura_de_registro_de_pessoa.sql \
           20261229103000_paineis_e_funcoes_por_papel.sql \
-          20261229130000_situacao_de_acesso.sql \
-          20261223120000_remove_residuo_bitrix24.sql
+          20261229130000_situacao_de_acesso.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
