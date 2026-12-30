@@ -31751,7 +31751,7 @@
     "valor_total": "number",
     "vender_abono": "boolean | null"
    },
-   "usada_no_front": 12,
+   "usada_no_front": 13,
    "usada_em_edges": [
     "calcular-ferias",
     "calcular-folha",
@@ -35199,7 +35199,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 15,
+   "usada_no_front": 16,
    "usada_em_edges": [
     "calcular-folha",
     "distribuir-holerites",
@@ -38287,7 +38287,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "_shared",
     "calcular-folha",

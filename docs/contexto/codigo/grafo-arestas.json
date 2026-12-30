@@ -1387,10 +1387,12 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/tabs.tsx",
    "src/lib/utils.ts",
-   "src/utils/rescisaoCalc.ts"
+   "src/utils/rescisaoCalc.ts",
+   "src/utils/rescisaoVerbas.ts"
   ],
   "src/components/calculadoraRescisao/rescisaoView.ts": [
-   "src/utils/rescisaoCalc.ts"
+   "src/utils/rescisaoCalc.ts",
+   "src/utils/rescisaoVerbas.ts"
   ],
   "src/components/clinicas/ClinicaServicosHorariosDialog.tsx": [
    "src/components/ui/badge.tsx",
@@ -2596,6 +2598,12 @@
    "src/services/rescisaoService.ts",
    "src/utils/safeError.ts"
   ],
+  "src/components/desligamentos/DecimoTerceiroPagoField.tsx": [
+   "src/components/desligamentos/decimoTerceiroPago.ts",
+   "src/components/ui/currency-input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx"
+  ],
   "src/components/desligamentos/DesligamentoAtencaoBanner.tsx": [
    "src/components/dashboard/MetricCard.tsx",
    "src/components/desligamentos/desligamentosDerivacoes.ts",
@@ -2611,8 +2619,10 @@
   ],
   "src/components/desligamentos/DesligamentoDetailSheet.tsx": [
    "src/components/desligamentos/AssinaturaRescisao.tsx",
+   "src/components/desligamentos/DecimoTerceiroPagoField.tsx",
    "src/components/desligamentos/DesligamentoChecklist.tsx",
    "src/components/desligamentos/DesligamentoStatusBadge.tsx",
+   "src/components/desligamentos/decimoTerceiroPago.ts",
    "src/components/desligamentos/desligamentosComum.ts",
    "src/components/desligamentos/desligamentosDerivacoes.ts",
    "src/components/desligamentos/entradaCards.tsx",
@@ -2632,6 +2642,7 @@
    "src/utils/format.ts",
    "src/utils/rescisaoCalc.ts",
    "src/utils/rescisaoPDF.ts",
+   "src/utils/rescisaoVerbas.ts",
    "src/utils/safeError.ts"
   ],
   "src/components/desligamentos/DesligamentoFilters.tsx": [
@@ -2720,6 +2731,10 @@
    "src/components/ui/select.tsx",
    "src/components/ui/tooltipGrafico.tsx",
    "src/lib/motionMode.ts"
+  ],
+  "src/components/desligamentos/decimoTerceiroPago.ts": [
+   "src/services/decimoTerceiroPagoService.ts",
+   "supabase/functions/_shared/decimoTerceiroRescisao.ts"
   ],
   "src/components/desligamentos/desligamentosDerivacoes.ts": [
    "src/components/desligamentos/desligamentosComum.ts",
@@ -7921,6 +7936,8 @@
    "src/components/PageTitle.tsx",
    "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
    "src/components/calculadoraRescisao/rescisaoView.ts",
+   "src/components/desligamentos/DecimoTerceiroPagoField.tsx",
+   "src/components/desligamentos/decimoTerceiroPago.ts",
    "src/components/layout/index.ts",
    "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
@@ -10280,6 +10297,10 @@
    "src/integrations/supabase/database.types.ts",
    "src/schemas/validate.ts"
   ],
+  "src/services/decimoTerceiroPagoService.ts": [
+   "src/integrations/supabase/client.ts",
+   "supabase/functions/_shared/decimoTerceiroRescisao.ts"
+  ],
   "src/services/departamentoService.ts": [
    "src/integrations/supabase/client.ts",
    "src/schemas/departamento.ts",
@@ -10915,6 +10936,7 @@
    "src/calculators/tabelas.ts",
    "src/lib/money.ts",
    "supabase/functions/_shared/avos.ts",
+   "supabase/functions/_shared/decimoTerceiroRescisao.ts",
    "supabase/functions/_shared/seguroDesemprego.ts"
   ],
   "src/utils/rescisaoPDF.ts": [
@@ -10922,7 +10944,8 @@
    "src/lib/masks.ts",
    "src/services/auditoriaService.ts",
    "src/utils/dateLocal.ts",
-   "src/utils/rescisaoCalc.ts"
+   "src/utils/rescisaoCalc.ts",
+   "src/utils/rescisaoVerbas.ts"
   ],
   "src/utils/rescisaoVerbas.ts": [
    "src/utils/rescisaoCalc.ts"
@@ -10972,6 +10995,10 @@
    "supabase/functions/_shared/inss.ts",
    "supabase/functions/_shared/irrf.ts",
    "supabase/functions/_shared/tabelasLegais.ts"
+  ],
+  "supabase/functions/_shared/decimoTerceiroRescisao.ts": [
+   "supabase/functions/_shared/avos.ts",
+   "supabase/functions/_shared/money.ts"
   ],
   "supabase/functions/_shared/feriasNaFolha.ts": [
    "supabase/functions/_shared/money.ts"
@@ -11306,6 +11333,7 @@
   ],
   "supabase/functions/calcular-rescisao/motor.ts": [
    "supabase/functions/_shared/avos.ts",
+   "supabase/functions/_shared/decimoTerceiroRescisao.ts",
    "supabase/functions/_shared/inss.ts",
    "supabase/functions/_shared/irrf.ts",
    "supabase/functions/_shared/money.ts",

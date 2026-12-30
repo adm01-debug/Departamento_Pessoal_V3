@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37248b6dac` · branch `main` · 2026-12-30 14:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ff41aab90a` · branch `main` · 2026-12-30 15:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -404,6 +404,9 @@
 | status | valor `banco` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/portal/PortalDocumentosTab.tsx` |
 | status | valor `banco-sem-arquivo` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/portal/PortalDocumentosTab.tsx` |
 | status | valor `outras` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/recrutamento/PipelineBoard.tsx`<br>`compara:src/components/recrutamento/vagasComum.ts` |
+| status | valor `primeira` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/desligamentos/DecimoTerceiroPagoField.tsx`<br>`compara:src/components/desligamentos/decimoTerceiroPago.ts`<br>`escreve:src/components/desligamentos/decimoTerceiroPago.ts` |
+| status | valor `duas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/desligamentos/DecimoTerceiroPagoField.tsx`<br>`compara:src/components/desligamentos/decimoTerceiroPago.ts`<br>`escreve:src/components/desligamentos/decimoTerceiroPago.ts` |
+| status | valor `nada` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/desligamentos/decimoTerceiroPago.ts`<br>`escreve:src/components/desligamentos/decimoTerceiroPago.ts` |
 | status | valor `animando` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/desligamentos/TurnoverChart.tsx`<br>`escreve:src/components/avaliacao/PerformanceAuditTimeline.tsx` |
 | status | valor `recolhendo` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/PerformanceAuditTimeline.tsx` |
 | status | valor `blocked` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useNavigationGuard.tsx` |
@@ -644,10 +647,7 @@
 | segurança | função `user_empresa_id` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `validar_contrato_clt` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `validate_ponto_compliance` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `verificar_espelho_ponto` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `create_entity_version` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20240101000000_crud_improvements.sql` |
-| segurança | função `get_default_filter` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20240101000000_crud_improvements.sql` |
-| … +29 linhas — lista completa em `context.json` | | |
+| … +32 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

@@ -7,23 +7,23 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (656)",
+   "src/components (657)",
    "src/pages (120)",
    "src/contexts (3)"
   ],
   "hooks": [
    "src/hooks (140)",
-   "src/components (11)",
+   "src/components (12)",
    "src/contexts (4)"
   ],
   "servicos_logica": [
-   "src/services (123)",
+   "src/services (124)",
    "src/utils (51)",
    "src/lib (32)"
   ],
   "testes": [
-   "co-localizado (__tests__) (1018)",
-   "co-localizado (*.test) (189)",
+   "co-localizado (__tests__) (1020)",
+   "co-localizado (*.test) (190)",
    "e2e/ (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 26,
  "extensao_componentes": [
-  ".tsx (784)"
+  ".tsx (785)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(rescisao): 13º do ano já pago, avo do ano seguinte e base do FGTS (#2197)",
    "feat(jornadas): tela da jornada semanal por data, ligada de ponta a ponta (#2194)",
    "fix(design): centro das colunas Identificacao e Posicao na lista de colaboradores (E014) (#2195)",
    "feat(folha): tabelas legais por competência, férias na folha do mês e divisor 210 (substitui a #2095) (#2183)",
-   "feat(empresas): campo CNAE principal no cadastro de empresa (#2191)",
-   "chore(ci): para de publicar prévia da Vercel em ramo de agente (#2073)"
+   "feat(empresas): campo CNAE principal no cadastro de empresa (#2191)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

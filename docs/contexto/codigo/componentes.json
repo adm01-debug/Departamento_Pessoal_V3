@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 784,
+ "total": 785,
  "orfaos": 6,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -1686,7 +1686,7 @@
     "ResultadoRescisaoProps"
    ],
    "export_default": null,
-   "linhas": 648,
+   "linhas": 654,
    "dominio": "components/calculadoraRescisao",
    "hooks_locais": [],
    "tabelas": [],
@@ -3598,6 +3598,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/desligamentos/DecimoTerceiroPagoField.tsx",
+   "exports": [
+    "DecimoTerceiroPagoField"
+   ],
+   "export_default": null,
+   "linhas": 99,
+   "dominio": "components/desligamentos",
+   "hooks_locais": [
+    "useDecimoTerceiroRegistrado"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/desligamentos/DesligamentoAtencaoBanner.tsx",
    "exports": [
     "DesligamentoAtencaoBanner"
@@ -3631,9 +3647,11 @@
     "DesligamentoDetailSheet"
    ],
    "export_default": null,
-   "linhas": 1309,
+   "linhas": 1347,
    "dominio": "components/desligamentos",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDecimoTerceiroRegistrado"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -9682,7 +9700,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -9898,7 +9916,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 203,
+   "usado_por": 204,
    "orfao": false
   },
   {
@@ -10078,7 +10096,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 168,
+   "usado_por": 169,
    "orfao": false
   },
   {
@@ -11068,11 +11086,12 @@
     "CalculadoraRescisaoPage"
    ],
    "export_default": "CalculadoraRescisaoPage",
-   "linhas": 943,
+   "linhas": 982,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
     "useDataAccessLog",
+    "useDecimoTerceiroRegistrado",
     "useEmpresas"
    ],
    "tabelas": [

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37248b6dac` · branch `main` · 2026-12-30 14:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ff41aab90a` · branch `main` · 2026-12-30 15:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1519,7 +1519,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `year` | compara | `supabase/functions/processar-agendamentos/folhaAutomatica.ts` |
 | `tipo` | `12x36` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `13` | escreve | `src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `13_primeira` | filtra | `src/services/decimoTerceiroPagoService.ts` |
 | `tipo` | `13_salario` | escreve | `supabase/functions/calcular-provisoes/index.ts` |
+| `tipo` | `13_segunda` | compara | `src/services/decimoTerceiroPagoService.ts` |
 | `tipo` | `4x2` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `5x2` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `6x1` | escreve | `src/mocks/layoutMock/dados.ts` |
@@ -1733,9 +1735,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `reiniciar` | compara, escreve | `src/components/premiacoes/PagamentosTab.tsx`<br>`src/components/premiacoes/PagamentosTabela.tsx`<br>`src/components/premiacoes/pagamentosComum.ts` |
 | `tipo` | `rejeitar` | compara | `src/components/premiacoes/PagamentosTab.tsx` |
 | `tipo` | `relatorio` | escreve | `supabase/functions/processar-agendamentos/tentativasEntrega.ts` |
-| `tipo` | `remarcar` | compara, escreve | `src/pages/AdminAgendamentoExamesPage.tsx` |
-| `tipo` | `remoto` | compara | `src/components/recrutamento/CandidatoTimeline.tsx` |
-| … +334 linhas — lista completa em `context.json` | | | |
+| … +339 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -4729,6 +4729,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const avos = BigInt(Math.min(12, Math.max(0, Math.trunc(e.avos)))); const integral = dividirHalfUp((cents(e.salarioBase) + cents(e.mediaVariaveis ?? 0)) * avos, 12n); const metade = dividirHalfUp(integral, 2n); const pensao = cents(e.pensao ?? 0); let adiantamento = 0n; let valorParcela = integral; let inss = 0n; let irrf = 0n; if (e.parcela === '1') { valorParcela = metade; } else { if (e.parcela === '2') { adiantamento = e.primeiraParcelaPaga === undefined ? metade : cents(e.primeiraParcelaPag …
   ```
+- **valor(avos: number)** — `supabase/functions/_shared/decimoTerceiroRescisao.ts`
+  ```
+  roundCents((e.salario / 12) * avos * e.parte);
+  ```
 - **validarCNPJ(cnpj: string | null | undefined)** — `supabase/functions/_shared/documentos.ts`
   ```
   const limpo = somenteDigitos(cnpj); if (limpo.length !== 14 || /^(\d)\1{13}$/.test(limpo)) return false; const digitoVerificador = (base: string): number => { let soma = 0; let peso = 2; for (let i = base.length - 1; i >= 0; i--) { soma += parseInt(base[i], 10) * peso; peso = peso === 9 ? 2 : peso + 1; } const resto = soma % 11; return resto < 2 ? 0 : 11 - resto; }; if (digitoVerificador(limpo.slice(0, 12)) !== parseInt(limpo[12], 10)) return false; return digitoVerificador(limpo.slice(0, 13)) = …
@@ -6256,6 +6260,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Informe o nome do departamento | `src/components/departamentos/NovoDepartamentoDialog.tsx` |
 | Não é possível inativar  | `src/components/departamentos/NovoDepartamentoDialog.tsx` |
 | A assinatura não foi registrada pelo servidor. | `src/components/desligamentos/AssinaturaRescisao.tsx` |
+|  className= | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
+| Informe quanto do 13º de ${anoSaida} já foi pago antes de calcular | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
 | Salário base e data de desligamento são obrigatórios para o cálculo | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
 | Selecione o colaborador e a data de desligamento | `src/components/desligamentos/NovoDesligamentoDialog.tsx` |
 | Não foi possível copiar os dados do evento. | `src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx` |
@@ -6292,9 +6298,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Não foi possível gerar o link. | `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx` |
 | ; import { Badge } from  | `src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx` |
 | ; import { Badge } from  | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
-| ; import { Badge } from  | `src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx` |
-| Transição inválida: ${origem} → ${alvo} | `src/components/medidas-disciplinares/MedidasKanban.tsx` |
-| … +956 linhas — lista completa em `context.json` | |
+| … +960 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6387,7 +6391,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `admin` | `supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql` |
 
-## K. Testes como especificação (13612 testes em 1224 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13645 testes em 1227 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6463,12 +6467,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/treinamentos/__tests__/treinamentosDerivacoes.test.ts` | 30 | texto, datas e horas · normaliza acentos e caixa · formata YYYY-MM-DD sem recuo de fuso · devolve — para data ausente ou inválida … |
 | `src/schemas/__tests__/manutencaoObservabilidade.test.ts` | 30 | catálogo de rotinas de manutenção · não oferece rotina que apaga histórico · toda rotina traz o texto de confirmação dizendo o que vai acontecer · não reconhece rotina fora do catálogo … |
 | `src/services/__tests__/comunicacaoService.test.ts` | 30 | comunicacaoService.listarComunicados · returns all comunicados without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
+| `src/services/__tests__/rescisaoService.test.ts` | 30 | rescisaoService · validarTransicao · should block jumping more than one stage · bloqueia a homologação quando a etapa anterior não foi concluída … |
 | `src/utils/__tests__/folhaCalc.test.ts` | 30 | Motor de Cálculo de Folha (folhaCalc) · deve processar uma folha simples corretamente · deve incluir horas extras e DSR no cálculo · deve calcular 13º salário quando solicitado … |
 | `supabase/functions/_shared/promo-tarefas/horasUteis.test.ts` | 30 | somarDiasUteis / subtrairDiasUteis: fim de semana não conta: sexta + 1 = segunda; sábado + 1 = segunda · somarDiasUteis / subtrairDiasUteis: feriado no meio da semana é pulado · somarDiasUteis / subtrairDiasUteis: feriado na sexta + na segunda: quinta + 1 = terça · somarDiasUteis / subtrairDiasUteis: virada de ano: 31/12 + 1 = 02/01 com 01/01 feriado … |
 | `src/components/__tests__/GestaoCandidatos.test.tsx` | 29 | GestaoCandidatos · renderiza os quatro KPIs sem mini gráfico lateral · abre na visão de TABELA (padrão) com o cabeçalho completo · lista os candidatos com nome, cargo e o selo de etapa … |
 | `src/services/__tests__/pesquisaService.test.ts` | 29 | pesquisaService.listar · returns pesquisas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/pushNotificationService.test.ts` | 29 | pushNotificationService.isSupported · returns false when serviceWorker is absent · returns false when PushManager is absent · pushNotificationService.getSubscription … |
-| `src/services/__tests__/rescisaoService.test.ts` | 29 | rescisaoService · validarTransicao · should block jumping more than one stage · bloqueia a homologação quando a etapa anterior não foi concluída … |
 | `src/utils/__tests__/format.test.ts` | 29 | format — resiliência a entradas inválidas · formatDate(%p) → fallback · formatCurrency(%p) → fallback · respeita fallback customizado … |
 | `src/components/__tests__/PontoGeoEstrutura.test.ts` | 27 | Geofencing · mapa · desenha o perímetro com o raio REAL da unidade e borda tracejada · mantém as três visualizações reais (mapa, satélite e calor) · não usa o renderer de canvas do Leaflet (intercepta o ponteiro) … |
 | `src/hooks/__tests__/useBackupRunbook.test.tsx` | 27 | fases do runbook · a dezena do step_number define a fase · passo em faixa desconhecida cai na fase de captura, sem desaparecer da tela · agrupa em ordem de execução e esconde fase vazia … |
@@ -6478,6 +6482,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/episService.test.ts` | 27 | episService.listar · returns EPIs without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/pontoOfflineService.test.ts` | 27 | pontoOfflineService.generateIntegrityHash · returns a non-empty string · is deterministic for the same input · differs for different inputs … |
 | `src/services/__tests__/securityService.test.ts` | 27 | securityService.getBlockedIps · returns blocked IPs ordered by created_at desc · returns empty array when data is null · throws and logs error on DB failure … |
+| `supabase/functions/calcular-rescisao/motor.test.ts` | 27 | sem justa causa: multa FGTS fora do líquido (GRRF) · aviso proporcional Lei 12.506: 6 anos → 48 dias · termino_contrato empregador → indenização art. 479 (50% dos dias restantes) · termino_contrato empregado → indenização art. 480 nos descontos, sem multa … |
 | `src/components/__tests__/FeedbackCanonico.test.ts` | 26 | campo — ausente ≠ não aplicável ≠ preenchido · distingue os três estados · texto de exibição usa o rótulo padronizado, sem inventar conteúdo · statusCanonico — nomenclaturas históricas … |
 | `src/components/__tests__/MetasOKRsDerivacoes.test.tsx` | 26 | metasComum — situação derivada (nunca uma coluna do banco) · status encerrado → concluída · prazo vencido e não concluída → atrasada (mesma regra do módulo) · progresso abaixo do ritmo decorrido → em risco … |
 | `src/components/__tests__/NineBox360.test.tsx` | 26 | fase E · consolidação 360 dos feedbacks persistidos · agrupa por categoria e aplica os pesos aprovados (4,26) · mapeia os tipos para as quatro categorias (inclui variações) · sem gestor não classifica, mesmo com as demais categorias presentes … |
@@ -6523,6 +6528,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/safeUrl.test.ts` | 22 | isAllowedUrl · allows known supabase host · blocks non-canonical Supabase hosts · allows lovable.app subdomain … |
 | `src/utils/__tests__/uploadValidation.test.ts` | 22 | validateUploadFile · accepts a valid PDF file · accepts a valid JPEG image · throws when file exceeds size limit … |
 | `scripts/autofix/regras/dados.test.mjs` | 21 | tokenizador: comentário de bloco aninhado e dollar-quote aninhado · tokenizador: em E · CREATE POLICY  · DO que só VERIFICA (cita pg_class e  … |
+| `src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx` | 21 | DesligamentoDetailSheet — parâmetros do cálculo da rescisão · a tela oferece os parâmetros que o motor aceita · manda ao motor os parâmetros escolhidos na tela, não defaults fixos · não calcula quando %s sobre o 13º já pago … |
 | `src/components/__tests__/FeriasForm.test.tsx` | 21 | FeriasForm · mostra a estimativa do c\u00e1lculo em tempo real com o mesmo motor do envio · sem sal\u00e1rio base cadastrado n\u00e3o exibe estimativa · não renderiza quando fechado … |
 | `src/components/integracoes/__tests__/ConfigPanels.test.tsx` | 21 | CnabConfigPanel · Salvar Configurações grava os dados editados e invalida a configuração · não salva sem os campos obrigatórios · Salvar Configurações fica desabilitado enquanto a config carrega … |
 | `src/components/recrutamento/__tests__/desempenhoVagasModal.test.tsx` | 21 | filtros da tabela de desempenho · busca por vaga, departamento e situação, sem acento e sem caixa · recorta por situação e ordena pelas quatro opções · só considera filtro ativo o que sai do padrão … |
@@ -6534,10 +6540,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/desligamentoService.test.ts` | 21 | desligamentoService · listar · should call select with colaborador join · should order and read by page … |
 | `src/services/__tests__/notificacoesService.test.ts` | 21 | criarNotificacao · calls supabase.auth.getUser to get current user · inserts notification with provided fields · uses current user id when payload.user_id is not provided … |
 | `src/services/__tests__/onboardingJornadaService.test.ts` | 21 | listarKits · filtra por empresa_id e por ativo quando não inclui inativos · mantém o recorte de empresa e dispensa o filtro de ativo no modo gerenciador · normaliza  … |
-| `supabase/functions/calcular-rescisao/motor.test.ts` | 21 | sem justa causa: multa FGTS fora do líquido (GRRF) · aviso proporcional Lei 12.506: 6 anos → 48 dias · termino_contrato empregador → indenização art. 479 (50% dos dias restantes) · termino_contrato empregado → indenização art. 480 nos descontos, sem multa … |
 | `scripts/tests/inventario-banco.test.mjs` | 20 | banco.sql tem as secoes esperadas e cada uma devolve a coluna j · banco.sql so le: nenhum comando de escrita e nada do command do cron · banco.sql: nome de tabela entra escapado na regex de citada_no_banco · banco.sql: count(*) exato so sem RLS no caminho (tabela sem RLS ou papel que ignora RLS) … |
 | `src/calculators/__tests__/impostos.test.ts` | 20 | calcularINSS · returns 0 for salary of 0 · returns 0 for negative salary · returns 0 for NaN … |
-| `src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx` | 20 | DesligamentoDetailSheet — parâmetros do cálculo da rescisão · a tela oferece os parâmetros que o motor aceita · manda ao motor os parâmetros escolhidos na tela, não defaults fixos · o payload carrega TODOS os campos do motor, inclusive os das modalidades … |
 | `src/components/__tests__/GestaoRegistrosPonto.test.tsx` | 20 | GestaoRegistrosPonto · renders Controle de Ponto title · renders Filtros Avançados button · renders search input … |
 | `src/components/__tests__/MFASetup.test.tsx` | 20 | MFASetup · shows loading spinner when loading · renders 2FA title · shows Desativado badge when no factors … |
 | `src/components/__tests__/MetricCard.test.tsx` | 20 | MetricCard · renders title · renders string value directly · renders AnimatedNumber when rawValue is provided … |
@@ -6633,6 +6637,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/lib/__tests__/documentos.test.ts` | 15 | validarCPF (Etapa 139) · aceita CPF com dígitos verificadores corretos, com e sem máscara · rejeita CPF com todos os dígitos iguais · rejeita CPF com dígito verificador errado e com tamanho diferente de 11 … |
 | `src/lib/__tests__/queryClient.test.ts` | 15 | queryClient · is a QueryClient instance · has staleTime of 5 minutes · has gcTime of 30 minutes … |
 | `src/lib/__tests__/zappWeb.test.ts` | 15 | zappBaseUrl · cai no endereço de produção sem VITE_ZAPP_URL · normalizarTelefoneZapp · celular de 11 dígitos ganha o 55 … |
+| `src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx` | 15 | CalculadoraRescisaoPage — importar colaborador · o seletor é um combobox com busca, não uma lista de rolagem · a busca filtra a lista pelo nome digitado · a busca aceita a matrícula e separa homônimos … |
 | `src/services/__tests__/consignadoService.test.ts` | 15 | consignadoService · lista os consignados da empresa com o nome do colaborador · colaborador sem nome não esconde o contrato · propaga erro de leitura em vez de devolver lista vazia … |
 | `src/services/__tests__/documentosTecnicosService.test.ts` | 15 | documentosTecnicosService · lista OS da empresa, mais recentes primeiro · lista LTCAT da empresa · propaga erro de leitura em vez de devolver lista vazia … |
 | `src/utils/__tests__/sanitizeHtml.test.ts` | 15 | sanitizeHtml — baseline hardened profile · strips <script> entirely · preserves safe anchors (http, mailto, tel, hash) · forces rel= … |
@@ -6662,7 +6667,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useLocalStorage.test.ts` | 14 | useLocalStorage · acumula setters funcionais disparados no mesmo tick · grava valor direto e persiste · devolve o valor inicial quando a chave não existe … |
 | `src/lib/__tests__/circuitBreaker.test.ts` | 14 | CircuitBreaker · starts in CLOSED state · executes fn and returns its result when CLOSED · propagates errors thrown by fn when CLOSED … |
 | `src/lib/__tests__/retry.test.ts` | 14 | retryWithIdempotency · retorna na primeira tentativa sem retry · repassa idempotencyKey no resultado · faz retry em erro 5xx e devolve o sucesso seguinte … |
-| `src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx` | 14 | CalculadoraRescisaoPage — importar colaborador · o seletor é um combobox com busca, não uma lista de rolagem · a busca filtra a lista pelo nome digitado · a busca aceita a matrícula e separa homônimos … |
 | `src/services/__tests__/documentoService.test.ts` | 14 | documentoService.listarDocumentos · returns documents without filters · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/timelineService.test.ts` | 14 | listarHistoricoCargoTimeline · queries historico_cargo by colaborador_id only, ordered by data_alteracao · propaga o erro do PostgREST em vez de devolver lista vazia · devolve [] quando data vem nulo … |
 | `src/services/__tests__/trilhaAcessoPiiService.test.ts` | 14 | trilhaAcessoPiiService · lê a trilha pela RPC dedicada, com empresa e teto de linhas · traduz o período para o intervalo fechado do dia · aplica ação, tabela e operador quando informados … |
@@ -6691,7 +6695,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx` | 13 | resumirSelos · soma selados e divergentes de todas as tabelas · devolve zeros para lista vazia · ordenarSelos … |
 | `src/components/treinamentos/__tests__/AgendaSemanal.test.tsx` | 13 | AgendaSemanal — minicards · renderiza o evento da semana como minicard com horário e local · mostra os dias sem turma com texto discreto e não cria navegação fictícia · abre o calendário no mês correspondente ao evento da semana exibida … |
 | `src/hooks/__tests__/useProximosEventos.test.ts` | 13 | useProximosEventos · returns an empty list when nothing is upcoming · includes a future ASO expiration and a future document expiration, sorted by date · ignores expired/past dates … |
-| … +924 linhas — lista completa em `context.json` | | |
+| … +927 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7066,4 +7070,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * As faixas intermediárias apenas repetem o mesmo acabamento (par | `src/components/avaliacao/desempenhoComum.ts` |
 | * Regra do módulo: TODOS os controles executam a ação que prometem, nos DOIS | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | arquivos de mock — as fixtures continuam intocadas e são apenas a BASE. | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1593 linhas — lista completa em `context.json` | |
+| … +1595 linhas — lista completa em `context.json` | |

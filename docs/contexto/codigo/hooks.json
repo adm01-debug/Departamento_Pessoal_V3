@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 162,
+ "total": 163,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -203,6 +203,28 @@
     "src/components/descontos/EmprestimosTable.tsx",
     "src/components/descontos/NewLoanDialog.tsx",
     "src/pages/DescontosPage.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/components/desligamentos/decimoTerceiroPago.ts",
+   "hooks_exportados": [
+    "useDecimoTerceiroRegistrado"
+   ],
+   "linhas": 52,
+   "dominio": "components/desligamentos",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/desligamentos/DecimoTerceiroPagoField.tsx",
+    "src/components/desligamentos/DesligamentoDetailSheet.tsx",
+    "src/pages/CalculadoraRescisaoPage.tsx"
    ],
    "coberto_por_testes": 1
   },

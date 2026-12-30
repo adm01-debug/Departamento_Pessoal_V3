@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "37248b6dac8d9309ac9272184c9f8b73bbb04975",
+  "commit": "ff41aab90ade585cfffc388a06fe314b639b026a",
   "branch": "main",
-  "data_commit": "2026-12-30T11:47:33-03:00",
+  "data_commit": "2026-12-30T15:52:48Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "ff41aab",
+    "data": "2026-12-30",
+    "assunto": "feat(rescisao): 13º do ano já pago, avo do ano seguinte e base do FGTS (#2197)"
+   },
    {
     "sha": "37248b6",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "05cc2f6",
     "data": "2026-12-29",
     "assunto": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático) (#1863) (#2069)"
-   },
-   {
-    "sha": "451674a",
-    "data": "2026-12-29",
-    "assunto": "fix(telas): abas do cadastro de pessoa, da empresa e do eSocial voltam a abrir (#2153)"
    }
   ],
-  "arquivos_mudados_7d": 1462,
+  "arquivos_mudados_7d": 1474,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 491
+    "mudancas": 493
    },
    {
     "pasta": "src/components/ponto",
@@ -152,11 +152,11 @@
     "mudancas": 185
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 167
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 170
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "src/hooks/__tests__",
     "mudancas": 167
    },
    {
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 151
+    "mudancas": 153
    },
    {
     "pasta": "src/components/treinamentos",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 112
+    "mudancas": 113
    },
    {
     "pasta": "src/components/dashboard",
@@ -262,6 +262,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
     "mudancas": 9
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/IndicadoresPessoalPage.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/ProvisoesPage.tsx",
-    "mudancas": 9
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5751,
-  "arquivos_codigo": 3212,
-  "linhas_codigo": 610613,
+  "arquivos_total": 5758,
+  "arquivos_codigo": 3219,
+  "linhas_codigo": 611668,
   "rotas": 127,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 112,
   "modulos": 103,
-  "componentes": 784,
-  "hooks": 162,
+  "componentes": 785,
+  "hooks": 163,
   "edge_functions": 80,
   "tabelas": 462,
   "migrations": 1690,
   "cron_jobs": 46,
-  "testes": 1275,
+  "testes": 1278,
   "workflows": 24,
   "scripts": 310,
   "docs_md": 472
@@ -1335,8 +1335,8 @@
    "linhas": 3525
   },
   "src/components": {
-   "arquivos": 1368,
-   "linhas": 261817
+   "arquivos": 1371,
+   "linhas": 262110
   },
   "src/constants": {
    "arquivos": 15,
@@ -1372,7 +1372,7 @@
   },
   "src/pages": {
    "arquivos": 199,
-   "linhas": 68471
+   "linhas": 68539
   },
   "src/providers": {
    "arquivos": 6,
@@ -1383,8 +1383,8 @@
    "linhas": 10792
   },
   "src/services": {
-   "arquivos": 258,
-   "linhas": 53354
+   "arquivos": 260,
+   "linhas": 53607
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1404,15 +1404,15 @@
   },
   "src/utils": {
    "arquivos": 101,
-   "linhas": 12477
+   "linhas": 12638
   },
   "stylelint.config.js": {
    "arquivos": 1,
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 401,
-   "linhas": 50367
+   "arquivos": 403,
+   "linhas": 50647
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1501,16 +1501,16 @@
    "linhas": 1387
   },
   {
+   "arquivo": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
+   "linhas": 1347
+  },
+  {
    "arquivo": "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx",
    "linhas": 1334
   },
   {
    "arquivo": "src/components/recrutamento/NovaVagaDialog.tsx",
    "linhas": 1325
-  },
-  {
-   "arquivo": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
-   "linhas": 1309
   },
   {
    "arquivo": "src/components/admissoes/AuditoriaAdmissoesContent.tsx",

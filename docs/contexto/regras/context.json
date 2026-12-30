@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "37248b6dac8d9309ac9272184c9f8b73bbb04975",
+  "sha": "ff41aab90ade585cfffc388a06fe314b639b026a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-30 14:52 UTC",
-  "files_total": 5769,
-  "code_files": 5012,
-  "code_lines": 737291
+  "generated_at": "2026-12-30 15:53 UTC",
+  "files_total": 5776,
+  "code_files": 5019,
+  "code_lines": 738346
  },
  "version": "1.3.2",
- "facts_hash": "b96abdce44de8224",
+ "facts_hash": "517e01678fab422a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,8 +422,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1802,
-   ".ts": 1517,
-   ".tsx": 1363,
+   ".ts": 1522,
+   ".tsx": 1365,
    ".mjs": 297,
    ".js": 15,
    ".cjs": 12,
@@ -107733,7 +107733,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 100
+    "deps_count": 102
    },
    {
     "path": "",
@@ -107856,7 +107856,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -109324,6 +109324,8 @@
     "tables_transitive": [
      "empresas",
      "ferias",
+     "folhas_pagamento",
+     "holerites",
      "notificacoes",
      "periodos_aquisitivos",
      "permissions",
@@ -109349,7 +109351,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 131
+    "deps_count": 137
    },
    {
     "path": "",
@@ -110875,7 +110877,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 228
+    "deps_count": 229
    },
    {
     "path": "",
@@ -111532,7 +111534,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 250
+    "deps_count": 251
    },
    {
     "path": "",
@@ -111614,7 +111616,7 @@
      "registrar_auditoria",
      "set_own_default_empresa"
     ],
-    "deps_count": 125
+    "deps_count": 127
    },
    {
     "path": "",
@@ -111843,7 +111845,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 257
+    "deps_count": 259
    },
    {
     "path": "",
@@ -111863,6 +111865,8 @@
      "desligamentos",
      "empresas",
      "ferias",
+     "folhas_pagamento",
+     "holerites",
      "homologacoes_rescisao",
      "notificacoes",
      "periodos_aquisitivos",
@@ -111893,7 +111897,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 174
+    "deps_count": 179
    },
    {
     "path": "",
@@ -112240,7 +112244,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 195
+    "deps_count": 197
    },
    {
     "path": "",
@@ -113451,7 +113455,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 251
+    "deps_count": 253
    },
    {
     "path": "",
@@ -113490,7 +113494,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 126
+    "deps_count": 127
    },
    {
     "path": "",
@@ -113752,7 +113756,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 233
+    "deps_count": 234
    },
    {
     "path": "",
@@ -114465,7 +114469,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 264
+    "deps_count": 265
    },
    {
     "path": "",
@@ -115396,7 +115400,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 257
+    "deps_count": 259
    },
    {
     "path": "",
@@ -116431,7 +116435,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 359
+    "deps_count": 361
    },
    {
     "path": "",
@@ -117366,7 +117370,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 129
+    "deps_count": 131
    },
    {
     "path": "",
@@ -118674,7 +118678,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 114
+    "deps_count": 116
    },
    {
     "path": "",
@@ -119110,7 +119114,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 254
+    "deps_count": 255
    },
    {
     "path": "/assinar-contrato/:token",
@@ -122666,7 +122670,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1368,
+  "components_count": 1371,
   "hooks": [
    {
     "name": "useContacts",
@@ -122691,6 +122695,10 @@
    {
     "name": "useMargemConsignavel",
     "file": "src/components/descontos/emprestimoEdicao.tsx"
+   },
+   {
+    "name": "useDecimoTerceiroRegistrado",
+    "file": "src/components/desligamentos/decimoTerceiroPago.ts"
    },
    {
     "name": "useEntradaKanbanColuna",
@@ -124619,8 +124627,8 @@
   },
   {
    "module": "src/components",
-   "files": 1368,
-   "lines": 261817,
+   "files": 1371,
+   "lines": 262110,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -124779,7 +124787,8 @@
     "src/services",
     "src/test",
     "src/types",
-    "src/utils"
+    "src/utils",
+    "supabase/functions"
    ],
    "file_list": [
     "src/components/AdminRoute.tsx",
@@ -125449,7 +125458,7 @@
   {
    "module": "src/pages",
    "files": 199,
-   "lines": 68471,
+   "lines": 68539,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -125846,8 +125855,8 @@
   },
   {
    "module": "src/services",
-   "files": 258,
-   "lines": 53354,
+   "files": 260,
+   "lines": 53607,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -126118,14 +126127,14 @@
     "contratoService.ts: contratoService",
     "contratoTemplateService.ts: TipoContrato, TIPO_CONTRATO_LABELS, LIMITE_DIAS_CONTRATO, duracaoDiasContrato, motivoProrrogacaoInvalida, ContratoTemplate",
     "controleAcessoService.ts: ControleAcessoComColaborador, controleAcessoService",
+    "decimoTerceiroPagoService.ts: DecimoTerceiroRegistrado, lerDecimoTerceiroPago",
     "departamentoService.ts: departamentoService",
     "desligamentoService.ts: DesligamentoComColaborador, desligamentoService",
     "despesaService.ts: DespesaStatus, DespesaTipo, DespesaComColaborador, STATUS_FOLHA_ACEITA_DESPESA, StatusFolhaAceita, despesaService",
     "documentUploadService.ts: UploadedFileMeta, uploadDocumentFile, removeDocumentFile, getDocumentSignedUrl, resolveDocumentUrl",
     "documentoService.ts: DocumentoListItem, documentoService",
     "dominioAlterdataService.ts: DominioConfig, AlterdataConfig, SyncResult, SyncError, dominioService, alterdataService",
-    "dominioService.ts: DomainType, CBORow, CNAERow, IRRFTable, INSSTable, FeriadoRow",
-    "edgeFunctionsService.ts: EdgeFunctionErrorField, EdgeFunctionInvokeError, lerCamposDoErro, isDefinitiveIdempotencyFailure, ItemCnabRemessa, CnabRemessaResult"
+    "dominioService.ts: DomainType, CBORow, CNAERow, IRRFTable, INSSTable, FeriadoRow"
    ],
    "docs": [
     "assistenteIAService.ts: P5-081: Assistente IA — service layer Simulação de cenários: 1. Edge function timeout (30s) → AbortController + friendly error 2. Request em andamento → cancela anterior (same-key cancellation) 3. 401 Unauthorized → refresh token + retry 4. Resposta malformada → fallback com mensagem CLT 5. Offline …",
@@ -126198,6 +126207,7 @@
     "src/services/contratoService.ts",
     "src/services/contratoTemplateService.ts",
     "src/services/controleAcessoService.ts",
+    "src/services/decimoTerceiroPagoService.ts",
     "src/services/departamentoService.ts",
     "src/services/desligamentoService.ts",
     "src/services/despesaService.ts",
@@ -126244,8 +126254,7 @@
     "src/services/provisaoService.ts",
     "src/services/pushNotificationService.ts",
     "src/services/reciboFeriasService.ts",
-    "src/services/recrutamentoService.ts",
-    "src/services/rescisaoService.ts"
+    "src/services/recrutamentoService.ts"
    ]
   },
   {
@@ -126363,7 +126372,7 @@
   {
    "module": "src/utils",
    "files": 101,
-   "lines": 12477,
+   "lines": 12638,
    "tables": [
     "asos",
     "colaboradores",
@@ -126406,7 +126415,7 @@
     "regrasSolicitacaoFerias.ts: DIAS_AVISO_FERIAS, FeriasLancada, UsoPeriodo, USO_VAZIO, resumirUsoPorPeriodo, validarSaldoFerias",
     "rescisaoCalc.ts: calcularAvos, normalizarTipoRescisao, SeguroDesempregoInfo, RescisaoResult, LinhaBaseCalculo, aliquotaEfetiva",
     "rescisaoPDF.ts: AuditoriaPdf, OrigemCalculoRescisao, LABEL_ORIGEM_CALCULO, formatarMomentoCalculo, mapearResultadoDeDesligamento, gerarPDFRescisao",
-    "rescisaoVerbas.ts: TipoVerbaRescisoria, VerbaRescisoria, somarVerbas, itemizarVerbasRescisorias",
+    "rescisaoVerbas.ts: TipoVerbaRescisoria, referencia13, avisoPagoAMais, VerbaRescisoria, somarVerbas, itemizarVerbasRescisorias",
     "safeError.ts: safeErrorMessage",
     "safeUrl.ts: isAllowedUrl, assertAllowedUrl, safeHref",
     "sanitizeHtml.ts: SanitizeOptions, sanitizeHtml, sanitizeContractHtml, sanitizePlainText",
@@ -126567,8 +126576,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 401,
-   "lines": 50367,
+   "files": 403,
+   "lines": 50647,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -126708,6 +126717,7 @@
     "dataBr.ts: dataBr",
     "db-write.ts: WriteResult, mustWrite, tryWrite",
     "decimoTerceiro.ts: Entrada13, Resultado13, calcular13, mediaVariaveis13",
+    "decimoTerceiroRescisao.ts: DecimoTerceiroPago, DecimoTerceiroRescisao, encargoDo13, decimoTerceiroNaRescisao",
     "documentos.ts: somenteDigitos, validarCNPJ",
     "duplicidade.ts: UNIQUE_VIOLATION, ehViolacaoDeUnicidade",
     "escape.ts: escapeHtml, escapeCsvField",
@@ -126727,8 +126737,7 @@
     "pgInterval.ts: parsePgIntervalToHours",
     "rateLimit.ts: RateLimitOptions, RateLimitResult, RateLimitRpcClient, checkRateLimit, exigirBancoDePie, rateLimitResponse",
     "registroIa.ts: EnvioIa, provedorIa, registrarEnvioIa",
-    "resendDelivery.ts: resendDeliveryId",
-    "respostaTabelaAusente.ts: respostaTabelaAusente"
+    "resendDelivery.ts: resendDeliveryId"
    ],
    "docs": [
     "index.ts: Remediação de auditoria (achado E3 / CRÍTICO): • JWT obrigatório (antes: sem autenticação alguma, service_role exposto) • Bucket restrito a uma allowlist de documentos (antes: qualquer bucket) • `fileUrl` NÃO foi removido: continua aceito, mas restrito por allowlist ao host do projeto Supabase + `/s …",
@@ -126785,6 +126794,8 @@
     "supabase/functions/_shared/db-write.test.ts",
     "supabase/functions/_shared/db-write.ts",
     "supabase/functions/_shared/decimoTerceiro.ts",
+    "supabase/functions/_shared/decimoTerceiroRescisao.test.ts",
+    "supabase/functions/_shared/decimoTerceiroRescisao.ts",
     "supabase/functions/_shared/documentos.ts",
     "supabase/functions/_shared/duplicidade.test.ts",
     "supabase/functions/_shared/duplicidade.ts",
@@ -126827,9 +126838,7 @@
     "supabase/functions/_shared/sanitize.test.ts",
     "supabase/functions/_shared/sanitize.ts",
     "supabase/functions/_shared/seguroDesemprego.ts",
-    "supabase/functions/_shared/sentry-mascara.test.ts",
-    "supabase/functions/_shared/sentry-mascara.ts",
-    "supabase/functions/_shared/sentry.ts"
+    "supabase/functions/_shared/sentry-mascara.test.ts"
    ]
   },
   {
@@ -128647,6 +128656,7 @@
      "src/pages/PortalPage.tsx",
      "src/pages/RelatoriosPage.tsx",
      "src/services/colaboradorDetalhesService.ts",
+     "src/services/decimoTerceiroPagoService.ts",
      "src/services/folha/recalculoProvisorio.ts",
      "supabase/functions/calcular-folha/index.ts",
      "supabase/functions/enviar-relatorio/index.ts",
@@ -128802,6 +128812,7 @@
      "src/pages/RelatoriosPage.tsx",
      "src/services/cnabService.ts",
      "src/services/contabilidadeService.ts",
+     "src/services/decimoTerceiroPagoService.ts",
      "src/services/despesaService.ts",
      "src/services/folha/calculoLoteService.ts",
      "src/services/folha/recalculoProvisorio.ts",
@@ -128953,6 +128964,7 @@
     "select": [
      "src/components/folha/DescontosDisciplinaresPendentesCard.tsx",
      "src/pages/PortalPage.tsx",
+     "src/services/decimoTerceiroPagoService.ts",
      "src/services/folhaPagamentoService.ts",
      "supabase/functions/_shared/folhaIntegrity.ts",
      "supabase/functions/calcular-folha/index.ts",
@@ -131672,7 +131684,9 @@
     "dias_gozo",
     "empresa_id",
     "id",
+    "pagamento_confirmado_em",
     "status",
+    "valor_adiantamento_13",
     "valor_ferias",
     "valor_terco"
    ],
@@ -140731,6 +140745,14 @@
    },
    {
     "file": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
+    "msg": "Informe quanto do 13º de ${anoSaida} já foi pago antes de calcular"
+   },
+   {
+    "file": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
     "msg": "Salário base e data de desligamento são obrigatórios para o cálculo"
    },
    {
@@ -141932,6 +141954,10 @@
    {
     "file": "src/pages/CalculadoraRescisaoPage.tsx",
     "msg": "Informe a data prevista de fim do contrato (arts. 479/480)"
+   },
+   {
+    "file": "src/pages/CalculadoraRescisaoPage.tsx",
+    "msg": "Informe quanto do 13º de ${anoSaida} já foi pago"
    },
    {
     "file": "src/pages/CalculadoraRescisaoPage.tsx",
@@ -143496,6 +143522,10 @@
    {
     "file": "src/services/rescisaoService.ts",
     "msg": "ID do desligamento é obrigatório"
+   },
+   {
+    "file": "src/services/rescisaoService.ts",
+    "msg": "Informe quanto do 13º deste ano já foi pago antes de calcular."
    },
    {
     "file": "src/services/rescisaoService.ts",
@@ -149974,6 +150004,10 @@
     "text": "* Prorroga UMA vez o contrato com prazo: estende `data_fim` e marca"
    },
    {
+    "file": "src/services/decimoTerceiroPagoService.ts",
+    "text": "A 2ª parcela pode vir só com o que faltava ou com o 13º cheio e a 1ª em desconto."
+   },
+   {
     "file": "src/services/despesaService.ts",
     "text": "* Status de folha que ainda aceitam lançamento de reembolso. */"
    },
@@ -150892,6 +150926,10 @@
    {
     "file": "supabase/functions/_shared/decimoTerceiro.ts",
     "text": "- 1ª parcela: metade, SEM desconto. O INSS só sai na última parcela"
+   },
+   {
+    "file": "supabase/functions/_shared/decimoTerceiroRescisao.ts",
+    "text": "desconto. O que passar do devido compensa com o resto da rescisão, até um"
    },
    {
     "file": "supabase/functions/_shared/feriasNaFolha.ts",
@@ -184533,6 +184571,24 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/desligamentos/DecimoTerceiroPagoField.tsx",
+    "field": "situacao",
+    "value": "primeira",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/desligamentos/DecimoTerceiroPagoField.tsx",
+    "field": "situacao",
+    "value": "duas",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/desligamentos/DecimoTerceiroPagoField.tsx",
+    "field": "situacao",
+    "value": "duas",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
     "field": "tipo",
     "value": "provento",
@@ -184752,6 +184808,42 @@
     "file": "src/components/desligamentos/TurnoverChart.tsx",
     "field": "tipo",
     "value": "total",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/desligamentos/decimoTerceiroPago.ts",
+    "field": "situacao",
+    "value": "duas",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/desligamentos/decimoTerceiroPago.ts",
+    "field": "situacao",
+    "value": "primeira",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/desligamentos/decimoTerceiroPago.ts",
+    "field": "situacao",
+    "value": "nada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/desligamentos/decimoTerceiroPago.ts",
+    "field": "situacao",
+    "value": "nada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/desligamentos/decimoTerceiroPago.ts",
+    "field": "situacao",
+    "value": "primeira",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/desligamentos/decimoTerceiroPago.ts",
+    "field": "situacao",
+    "value": "duas",
     "kind": "compara"
    },
    {
@@ -194499,6 +194591,24 @@
     "kind": "escreve"
    },
    {
+    "file": "src/services/decimoTerceiroPagoService.ts",
+    "field": "tipo",
+    "value": "13_segunda",
+    "kind": "compara"
+   },
+   {
+    "file": "src/services/decimoTerceiroPagoService.ts",
+    "field": "status",
+    "value": "paga",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/services/decimoTerceiroPagoService.ts",
+    "field": "tipo",
+    "value": "13_primeira",
+    "kind": "filtra"
+   },
+   {
     "file": "src/services/departamentoService.ts",
     "field": "status",
     "value": "desligado",
@@ -195371,12 +195481,6 @@
    {
     "file": "src/utils/rescisaoCalc.ts",
     "field": "tipo",
-    "value": "culpa_reciproca",
-    "kind": "compara"
-   },
-   {
-    "file": "src/utils/rescisaoCalc.ts",
-    "field": "tipo",
     "value": "termino_contrato",
     "kind": "compara"
    },
@@ -195504,6 +195608,12 @@
     "file": "src/utils/rescisaoVerbas.ts",
     "field": "tipo",
     "value": "provento",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/utils/rescisaoVerbas.ts",
+    "field": "tipo",
+    "value": "desconto",
     "kind": "escreve"
    },
    {
@@ -196650,12 +196760,6 @@
     "file": "supabase/functions/calcular-rescisao/motor.ts",
     "field": "tipo",
     "value": "justa_causa",
-    "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/calcular-rescisao/motor.ts",
-    "field": "tipo",
-    "value": "culpa_reciproca",
     "kind": "compara"
    },
    {
@@ -200771,6 +200875,12 @@
     "body": "const avos = BigInt(Math.min(12, Math.max(0, Math.trunc(e.avos)))); const integral = dividirHalfUp((cents(e.salarioBase) + cents(e.mediaVariaveis ?? 0)) * avos, 12n); const metade = dividirHalfUp(integral, 2n); const pensao = cents(e.pensao ?? 0); let adiantamento = 0n; let valorParcela = integral; let inss = 0n; let irrf = 0n; if (e.parcela === '1') { valorParcela = metade; } else { if (e.parcela === '2') { adiantamento = e.primeiraParcelaPaga === undefined ? metade : cents(e.primeiraParcelaPag …"
    },
    {
+    "file": "supabase/functions/_shared/decimoTerceiroRescisao.ts",
+    "name": "valor",
+    "params": "avos: number",
+    "body": "roundCents((e.salario / 12) * avos * e.parte);"
+   },
+   {
     "file": "supabase/functions/_shared/documentos.ts",
     "name": "validarCNPJ",
     "params": "cnpj: string | null | undefined",
@@ -203968,7 +204078,7 @@
    },
    {
     "file": "src/utils/rescisaoCalc.ts",
-    "line": "const fgtsRescisao = trunc2((saldoSalario + avisoIndenizado + decimoTerceiro) * 0.08);"
+    "line": "const fgtsRescisao = trunc2(baseFgtsRescisao * 0.08);"
    },
    {
     "file": "src/utils/rescisaoCalc.ts",
@@ -204128,7 +204238,7 @@
    },
    {
     "file": "supabase/functions/calcular-rescisao/motor.ts",
-    "line": "const fgtsRescisao = trunc2((saldoSalario + avisoIndenizado + decimoTerceiro) * 0.08);"
+    "line": "const fgtsRescisao = trunc2(Math.max(0, saldoSalario + avisoIndenizado + decimo.baseFgts) * 0.08);"
    },
    {
     "file": "supabase/functions/calcular-rescisao/motor.ts",
@@ -211635,6 +211745,10 @@
    {
     "file": "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
     "name": "manda ao motor os parâmetros escolhidos na tela, não defaults fixos"
+   },
+   {
+    "file": "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
+    "name": "não calcula quando %s sobre o 13º já pago"
    },
    {
     "file": "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
@@ -225301,6 +225415,34 @@
     "name": "trava o botão de quem já assinou"
    },
    {
+    "file": "src/components/desligamentos/__tests__/DecimoTerceiroPagoField.test.tsx",
+    "name": "13º já pago"
+   },
+   {
+    "file": "src/components/desligamentos/__tests__/DecimoTerceiroPagoField.test.tsx",
+    "name": "sem registro na folha, pede a resposta e avisa que não calcula sem ela"
+   },
+   {
+    "file": "src/components/desligamentos/__tests__/DecimoTerceiroPagoField.test.tsx",
+    "name": "com registro, já vem respondido e diz de onde leu"
+   },
+   {
+    "file": "src/components/desligamentos/__tests__/DecimoTerceiroPagoField.test.tsx",
+    "name": "registro que não fecha sozinho não responde pelo RH"
+   },
+   {
+    "file": "src/components/desligamentos/__tests__/DecimoTerceiroPagoField.test.tsx",
+    "name": "erro de leitura aparece, e não vira "
+   },
+   {
+    "file": "src/components/desligamentos/__tests__/DecimoTerceiroPagoField.test.tsx",
+    "name": "resposta diferente da folha avisa, em vez de ficar calada"
+   },
+   {
+    "file": "src/components/desligamentos/__tests__/DecimoTerceiroPagoField.test.tsx",
+    "name": "só resposta completa vai para o cálculo"
+   },
+   {
     "file": "src/components/empresa/__tests__/EmpresaSelector.test.tsx",
     "name": "seletor de empresa sem vínculo (Etapa 105)"
    },
@@ -238482,6 +238624,10 @@
    },
    {
     "file": "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
+    "name": "sem 13º registrado na folha, não calcula antes de o RH responder"
+   },
+   {
+    "file": "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
     "name": "import que falha não troca a pessoa do desligamento"
    },
    {
@@ -245161,6 +245307,42 @@
     "name": "throws on DB error"
    },
    {
+    "file": "src/services/__tests__/decimoTerceiroPagoService.test.ts",
+    "name": "lerDecimoTerceiroPago"
+   },
+   {
+    "file": "src/services/__tests__/decimoTerceiroPagoService.test.ts",
+    "name": "sem registro devolve nulo, e não zero"
+   },
+   {
+    "file": "src/services/__tests__/decimoTerceiroPagoService.test.ts",
+    "name": "folha de 13º paga sem holerite da pessoa também é "
+   },
+   {
+    "file": "src/services/__tests__/decimoTerceiroPagoService.test.ts",
+    "name": "2ª parcela só com o que faltava: soma as duas pelo bruto, mesmo com pensão descontada"
+   },
+   {
+    "file": "src/services/__tests__/decimoTerceiroPagoService.test.ts",
+    "name": "adiantamento pago com as férias é 1ª parcela; o de férias canceladas não conta"
+   },
+   {
+    "file": "src/services/__tests__/decimoTerceiroPagoService.test.ts",
+    "name": "adiantamento sem pagamento confirmado não entra na conta e pede conferência"
+   },
+   {
+    "file": "src/services/__tests__/decimoTerceiroPagoService.test.ts",
+    "name": "2ª parcela com o 13º cheio e a 1ª em desconto: vale o cheio, sem somar duas vezes"
+   },
+   {
+    "file": "src/services/__tests__/decimoTerceiroPagoService.test.ts",
+    "name": "13º inteiro pago em novembro é adiantamento, mesmo na folha da 2ª parcela"
+   },
+   {
+    "file": "src/services/__tests__/decimoTerceiroPagoService.test.ts",
+    "name": "erro de leitura não vira "
+   },
+   {
     "file": "src/services/__tests__/departamentoService.strict.test.ts",
     "name": "departamentoService (mock strict)"
    },
@@ -249327,6 +249509,10 @@
    {
     "file": "src/services/__tests__/rescisaoService.test.ts",
     "name": "calcularESalvar"
+   },
+   {
+    "file": "src/services/__tests__/rescisaoService.test.ts",
+    "name": "recusa o cálculo sem saber o que já foi pago de 13º"
    },
    {
     "file": "src/services/__tests__/rescisaoService.test.ts",
@@ -255569,6 +255755,38 @@
     "name": "tryWrite devolve ok:true quando passa"
    },
    {
+    "file": "supabase/functions/_shared/decimoTerceiroRescisao.test.ts",
+    "name": "13º do ano já quitado: entra só o avo que o aviso gera no ano seguinte"
+   },
+   {
+    "file": "supabase/functions/_shared/decimoTerceiroRescisao.test.ts",
+    "name": "só a 1ª parcela paga: 13º cheio nos proventos e a parcela nos descontos"
+   },
+   {
+    "file": "supabase/functions/_shared/decimoTerceiroRescisao.test.ts",
+    "name": "avo do ano seguinte: 14 de janeiro não gera, 15 gera, 14 e 15 de fevereiro também"
+   },
+   {
+    "file": "supabase/functions/_shared/decimoTerceiroRescisao.test.ts",
+    "name": "quem entrou no fim do ano não perde nem ganha avo na virada"
+   },
+   {
+    "file": "supabase/functions/_shared/decimoTerceiroRescisao.test.ts",
+    "name": "quitado por menos que o devido: entra a diferença; por mais, não desconta"
+   },
+   {
+    "file": "supabase/functions/_shared/decimoTerceiroRescisao.test.ts",
+    "name": "1ª parcela maior que o devido compensa com o resto, até um salário"
+   },
+   {
+    "file": "supabase/functions/_shared/decimoTerceiroRescisao.test.ts",
+    "name": "FGTS: a 1ª parcela já foi depositada, a 2ª não, e o pago a mais fica à vista"
+   },
+   {
+    "file": "supabase/functions/_shared/decimoTerceiroRescisao.test.ts",
+    "name": "justa causa não dá 13º, e culpa recíproca dá metade, nos dois anos"
+   },
+   {
     "file": "supabase/functions/_shared/duplicidade.test.ts",
     "name": "23505 é reconhecido como violação de unicidade"
    },
@@ -257218,11 +257436,35 @@
    },
    {
     "file": "supabase/functions/calcular-rescisao/motor.test.ts",
+    "name": "rescisão de exemplo em 08/2026: R$ 4.500, 3 anos e meio, sem justa causa"
+   },
+   {
+    "file": "supabase/functions/calcular-rescisao/motor.test.ts",
     "name": "na opção de recusar, rescisão sem tabela de INSS publicada não é calculada"
    },
    {
     "file": "supabase/functions/calcular-rescisao/motor.test.ts",
     "name": "rescisão provisória sai marcada, e o seguro fica a confirmar"
+   },
+   {
+    "file": "supabase/functions/calcular-rescisao/motor.test.ts",
+    "name": "saída em 29/12 com o 13º já pago: não paga de novo, e conta janeiro pelo aviso"
+   },
+   {
+    "file": "supabase/functions/calcular-rescisao/motor.test.ts",
+    "name": "saída em 29/12 só com a 1ª parcela paga: desconta os 1.800 e calcula o INSS sobre o 13º cheio"
+   },
+   {
+    "file": "supabase/functions/calcular-rescisao/motor.test.ts",
+    "name": "receber a 2ª parcela antes ou na rescisão dá o mesmo INSS e o mesmo IRRF no total"
+   },
+   {
+    "file": "supabase/functions/calcular-rescisao/motor.test.ts",
+    "name": "somando o que já foi pago, a pessoa recebe o mesmo nas três situações"
+   },
+   {
+    "file": "supabase/functions/calcular-rescisao/motor.test.ts",
+    "name": "sem a resposta sobre o 13º pago, o resultado diz que ninguém informou"
    },
    {
     "file": "supabase/functions/calendario-api/logica.test.ts",
@@ -295156,6 +295398,12 @@
      "whatsapp": [
       "escreve:src/services/contratacaoService.ts"
      ],
+     "13_segunda": [
+      "compara:src/services/decimoTerceiroPagoService.ts"
+     ],
+     "13_primeira": [
+      "filtra:src/services/decimoTerceiroPagoService.ts"
+     ],
      "dominio": [
       "escreve:src/services/dominioAlterdataService.ts"
      ],
@@ -296006,7 +296254,8 @@
       "compara:supabase/functions/gerar-guias/baseDarf.ts",
       "compara:supabase/migrations/20260724002800_fix_guias_fgts_inss_missing_competencia.sql",
       "escreve:src/pages/ObrigacoesFiscaisPage.tsx",
-      "escreve:supabase/migrations/20261122041500_guias_fgts_digital_rls_por_empresa.sql"
+      "escreve:supabase/migrations/20261122041500_guias_fgts_digital_rls_por_empresa.sql",
+      "filtra:src/services/decimoTerceiroPagoService.ts"
      ],
      "pending": [
       "compara:supabase/functions/_shared/trainingImages/estadoCapa.ts",
@@ -296713,6 +296962,20 @@
       "compara:src/components/comissoes/ComissaoRegrasCard.tsx",
       "escreve:src/components/comissoes/tipos.ts",
       "escreve:src/components/premiacoes/premiacoesComum.ts"
+     ],
+     "primeira": [
+      "compara:src/components/desligamentos/DecimoTerceiroPagoField.tsx",
+      "compara:src/components/desligamentos/decimoTerceiroPago.ts",
+      "escreve:src/components/desligamentos/decimoTerceiroPago.ts"
+     ],
+     "duas": [
+      "compara:src/components/desligamentos/DecimoTerceiroPagoField.tsx",
+      "compara:src/components/desligamentos/decimoTerceiroPago.ts",
+      "escreve:src/components/desligamentos/decimoTerceiroPago.ts"
+     ],
+     "nada": [
+      "compara:src/components/desligamentos/decimoTerceiroPago.ts",
+      "escreve:src/components/desligamentos/decimoTerceiroPago.ts"
      ],
      "revogado": [
       "compara:src/components/ponto/EspelhosAssinadosPanel.tsx"
@@ -328427,6 +328690,32 @@
    },
    {
     "kind": "status",
+    "msg": "valor `primeira` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/desligamentos/DecimoTerceiroPagoField.tsx",
+     "compara:src/components/desligamentos/decimoTerceiroPago.ts",
+     "escreve:src/components/desligamentos/decimoTerceiroPago.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `duas` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/desligamentos/DecimoTerceiroPagoField.tsx",
+     "compara:src/components/desligamentos/decimoTerceiroPago.ts",
+     "escreve:src/components/desligamentos/decimoTerceiroPago.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `nada` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/desligamentos/decimoTerceiroPago.ts",
+     "escreve:src/components/desligamentos/decimoTerceiroPago.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `animando` para `fase` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/desligamentos/TurnoverChart.tsx",
@@ -342736,7 +343025,7 @@
   },
   "src/components/__tests__/DesligamentoDetailSheet.test.tsx": {
    "path": "src/components/__tests__/DesligamentoDetailSheet.test.tsx",
-   "lines": 143,
+   "lines": 146,
    "is_test": true,
    "tests": [
     "DesligamentoDetailSheet",
@@ -342752,7 +343041,7 @@
   },
   "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx": {
    "path": "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
-   "lines": 377,
+   "lines": 398,
    "is_test": true,
    "rule_comments": [
     "nenhum desconto de aviso não cumprido (art. 487 §2º), nenhuma indenização dos",
@@ -342764,6 +343053,7 @@
     "DesligamentoDetailSheet — parâmetros do cálculo da rescisão",
     "a tela oferece os parâmetros que o motor aceita",
     "manda ao motor os parâmetros escolhidos na tela, não defaults fixos",
+    "não calcula quando %s sobre o 13º já pago",
     "o payload carrega TODOS os campos do motor, inclusive os das modalidades",
     "pedido de demissão sem aviso trabalhado pede os dias não cumpridos (art. 487 §2º)",
     "cadastro já pago não oferece recálculo (o valor está quitado)",
@@ -353818,7 +354108,7 @@
   },
   "src/components/calculadoraRescisao/ResultadoRescisao.tsx": {
    "path": "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
-   "lines": 648,
+   "lines": 654,
    "exports": [
     "interface ResultadoRescisaoProps",
     "function ResultadoRescisao"
@@ -353842,7 +354132,7 @@
   },
   "src/components/calculadoraRescisao/rescisaoView.ts": {
    "path": "src/components/calculadoraRescisao/rescisaoView.ts",
-   "lines": 243,
+   "lines": 250,
    "exports": [
     "interface RescisaoFormState",
     "type MecanismoCalculo",
@@ -357007,6 +357297,30 @@
     "A assinatura não foi registrada pelo servidor."
    ]
   },
+  "src/components/desligamentos/DecimoTerceiroPagoField.tsx": {
+   "path": "src/components/desligamentos/DecimoTerceiroPagoField.tsx",
+   "lines": 99,
+   "exports": [
+    "function DecimoTerceiroPagoField"
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "primeira",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "duas",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "duas",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/desligamentos/DesligamentoAtencaoBanner.tsx": {
    "path": "src/components/desligamentos/DesligamentoAtencaoBanner.tsx",
    "lines": 112,
@@ -357026,7 +357340,7 @@
   },
   "src/components/desligamentos/DesligamentoDetailSheet.tsx": {
    "path": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
-   "lines": 1309,
+   "lines": 1347,
    "exports": [
     "function DesligamentoDetailSheet"
    ],
@@ -357034,6 +357348,8 @@
     "/calculadora-rescisao"
    ],
    "errors": [
+    " className=",
+    "Informe quanto do 13º de ${anoSaida} já foi pago antes de calcular",
     "Salário base e data de desligamento são obrigatórios para o cálculo"
    ],
    "html_constraints": [
@@ -357448,6 +357764,54 @@
    ],
    "rule_comments": [
     "Geometria capturada UMA vez e reutilizada; re-descoberta apenas se algum nó"
+   ]
+  },
+  "src/components/desligamentos/decimoTerceiroPago.ts": {
+   "path": "src/components/desligamentos/decimoTerceiroPago.ts",
+   "lines": 52,
+   "exports": [
+    "type Situacao13",
+    "interface Resposta13",
+    "function pagoDaResposta",
+    "function respostaDoPago",
+    "function registroDaFolha",
+    "function respostaDaFolha",
+    "function useDecimoTerceiroRegistrado"
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "duas",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "primeira",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "nada",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "nada",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "primeira",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "duas",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useDecimoTerceiroRegistrado"
    ]
   },
   "src/components/desligamentos/desligamentosComum.ts": {
@@ -357881,6 +358245,20 @@
     "AssinaturaRescisao (rescisao-d-0003)",
     "assina pela empresa e pelo colaborador com o desligamento e a empresa certos",
     "trava o botão de quem já assinou"
+   ]
+  },
+  "src/components/desligamentos/__tests__/DecimoTerceiroPagoField.test.tsx": {
+   "path": "src/components/desligamentos/__tests__/DecimoTerceiroPagoField.test.tsx",
+   "lines": 67,
+   "is_test": true,
+   "tests": [
+    "13º já pago",
+    "sem registro na folha, pede a resposta e avisa que não calcula sem ela",
+    "com registro, já vem respondido e diz de onde leu",
+    "registro que não fecha sozinho não responde pelo RH",
+    "erro de leitura aparece, e não vira ",
+    "resposta diferente da folha avisa, em vez de ficar calada",
+    "só resposta completa vai para o cálculo"
    ]
   },
   "src/components/despesas/EnviarParaFolhaDialog.tsx": {
@@ -386822,7 +387200,7 @@
   },
   "src/pages/CalculadoraRescisaoPage.tsx": {
    "path": "src/pages/CalculadoraRescisaoPage.tsx",
-   "lines": 943,
+   "lines": 982,
    "exports": [
     "function CalculadoraRescisaoPage"
    ],
@@ -386866,6 +387244,7 @@
    "errors": [
     "Erro ao buscar colaborador",
     "Informe a data prevista de fim do contrato (arts. 479/480)",
+    "Informe quanto do 13º de ${anoSaida} já foi pago",
     "Preencha salário, data de admissão e desligamento",
     "Servidor não retornou um resultado válido"
    ],
@@ -391843,7 +392222,7 @@
   },
   "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx": {
    "path": "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
-   "lines": 354,
+   "lines": 383,
    "is_test": true,
    "tests": [
     "CalculadoraRescisaoPage — importar colaborador",
@@ -391852,6 +392231,7 @@
     "a busca aceita a matrícula e separa homônimos",
     "a busca aceita os 4 últimos dígitos do CPF",
     "o desligamento é gravado no homônimo ESCOLHIDO, não no primeiro da lista",
+    "sem 13º registrado na folha, não calcula antes de o RH responder",
     "import que falha não troca a pessoa do desligamento",
     "a matrícula aparece na linha, o CPF completo nunca é carregado",
     "não oferece o botão de remover antes de importar alguém",
@@ -397621,6 +398001,73 @@
     "empresa_id obrigatório para isolamento de tenant"
    ]
   },
+  "src/services/decimoTerceiroPagoService.ts": {
+   "path": "src/services/decimoTerceiroPagoService.ts",
+   "lines": 93,
+   "exports": [
+    "interface DecimoTerceiroRegistrado",
+    "function lerDecimoTerceiroPago"
+   ],
+   "tables": [
+    {
+     "table": "folhas_pagamento",
+     "op": "select"
+    },
+    {
+     "table": "ferias",
+     "op": "select"
+    },
+    {
+     "table": "holerites",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "folhas_pagamento": [
+     "competencia",
+     "empresa_id",
+     "id",
+     "status",
+     "tipo"
+    ],
+    "ferias": [
+     "cancelado",
+     "colaborador_id",
+     "data_inicio",
+     "empresa_id",
+     "pagamento_confirmado_em",
+     "valor_adiantamento_13"
+    ],
+    "holerites": [
+     "colaborador_id",
+     "folha_id",
+     "liquido",
+     "total_proventos",
+     "valor_inss",
+     "valor_irrf"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "13_segunda",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "paga",
+     "kind": "filtra"
+    },
+    {
+     "field": "tipo",
+     "value": "13_primeira",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "A 2ª parcela pode vir só com o que faltava ou com o 13º cheio e a 1ª em desconto."
+   ]
+  },
   "src/services/departamentoService.ts": {
    "path": "src/services/departamentoService.ts",
    "lines": 32,
@@ -397953,7 +398400,7 @@
   },
   "src/services/edgeFunctionsService.ts": {
    "path": "src/services/edgeFunctionsService.ts",
-   "lines": 881,
+   "lines": 883,
    "exports": [
     "interface EdgeFunctionErrorField",
     "class EdgeFunctionInvokeError",
@@ -400243,7 +400690,7 @@
   },
   "src/services/rescisaoService.ts": {
    "path": "src/services/rescisaoService.ts",
-   "lines": 522,
+   "lines": 533,
    "exports": [
     "const SEQUENCIA_HOMOLOGACAO",
     "type EtapaHomologacao",
@@ -400354,6 +400801,7 @@
     "Erro ao buscar dados do desligamento",
     "Etapa ",
     "ID do desligamento é obrigatório",
+    "Informe quanto do 13º deste ano já foi pago antes de calcular.",
     "Pagamento bloqueado: homologação não foi concluída.",
     "Pagamento bloqueado: rescisão deve ser assinada pela empresa e pelo colaborador antes do pagamento.",
     "Pagamento não confirmado pelo servidor",
@@ -402579,6 +403027,22 @@
     "throws on DB error"
    ]
   },
+  "src/services/__tests__/decimoTerceiroPagoService.test.ts": {
+   "path": "src/services/__tests__/decimoTerceiroPagoService.test.ts",
+   "lines": 127,
+   "is_test": true,
+   "tests": [
+    "lerDecimoTerceiroPago",
+    "sem registro devolve nulo, e não zero",
+    "folha de 13º paga sem holerite da pessoa também é ",
+    "2ª parcela só com o que faltava: soma as duas pelo bruto, mesmo com pensão descontada",
+    "adiantamento pago com as férias é 1ª parcela; o de férias canceladas não conta",
+    "adiantamento sem pagamento confirmado não entra na conta e pede conferência",
+    "2ª parcela com o 13º cheio e a 1ª em desconto: vale o cheio, sem somar duas vezes",
+    "13º inteiro pago em novembro é adiantamento, mesmo na folha da 2ª parcela",
+    "erro de leitura não vira "
+   ]
+  },
   "src/services/__tests__/departamentoService.strict.test.ts": {
    "path": "src/services/__tests__/departamentoService.strict.test.ts",
    "lines": 81,
@@ -404193,7 +404657,7 @@
   },
   "src/services/__tests__/rescisaoService.test.ts": {
    "path": "src/services/__tests__/rescisaoService.test.ts",
-   "lines": 465,
+   "lines": 485,
    "is_test": true,
    "params": [
     {
@@ -404215,6 +404679,7 @@
     "should block jumping more than one stage",
     "bloqueia a homologação quando a etapa anterior não foi concluída",
     "calcularESalvar",
+    "recusa o cálculo sem saber o que já foi pago de 13º",
     "busca dependentes reais via para_irrf e persiste apenas colunas existentes",
     "assinarDigitalmente",
     "should call assinar_desligamento RPC with the correct part",
@@ -408460,7 +408925,7 @@
   },
   "src/utils/rescisaoCalc.ts": {
    "path": "src/utils/rescisaoCalc.ts",
-   "lines": 470,
+   "lines": 489,
    "exports": [
     "const calcularAvos",
     "function normalizarTipoRescisao",
@@ -408524,11 +408989,6 @@
     {
      "field": "tipo",
      "value": "justa_causa",
-     "kind": "compara"
-    },
-    {
-     "field": "tipo",
-     "value": "culpa_reciproca",
      "kind": "compara"
     },
     {
@@ -408652,14 +409112,14 @@
     "// Apenas o período efetivamente indenizado projeta: 100% em sem_justa_causa,",
     "// apuradas, teto = valor do art. 479 (50% dos dias restantes).",
     "// encerrado antes do fim previsto: 50% dos dias restantes do contrato.",
-    "const fgtsRescisao = trunc2((saldoSalario + avisoIndenizado + decimoTerceiro) * 0.08);",
+    "const fgtsRescisao = trunc2(baseFgtsRescisao * 0.08);",
     "const valor = trunc2((salario / 30) * diasRestantes * 0.5);",
     "multaFGTS = trunc2((saldoFGTS + fgtsRescisao) * 0.2);"
    ]
   },
   "src/utils/rescisaoPDF.ts": {
    "path": "src/utils/rescisaoPDF.ts",
-   "lines": 298,
+   "lines": 311,
    "exports": [
     "type AuditoriaPdf",
     "type OrigemCalculoRescisao",
@@ -408688,9 +409148,11 @@
   },
   "src/utils/rescisaoVerbas.ts": {
    "path": "src/utils/rescisaoVerbas.ts",
-   "lines": 201,
+   "lines": 226,
    "exports": [
     "type TipoVerbaRescisoria",
+    "function referencia13",
+    "function avisoPagoAMais",
     "interface VerbaRescisoria",
     "function somarVerbas",
     "function itemizarVerbasRescisorias"
@@ -408740,6 +409202,11 @@
     {
      "field": "tipo",
      "value": "provento",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
      "kind": "escreve"
     },
     {
@@ -409513,7 +409980,7 @@
   },
   "src/utils/__tests__/rescisaoCalc.test.ts": {
    "path": "src/utils/__tests__/rescisaoCalc.test.ts",
-   "lines": 942,
+   "lines": 1046,
    "is_test": true,
    "params": [
     {
@@ -411171,6 +411638,42 @@
     }
    ]
   },
+  "supabase/functions/_shared/decimoTerceiroRescisao.test.ts": {
+   "path": "supabase/functions/_shared/decimoTerceiroRescisao.test.ts",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "13º do ano já quitado: entra só o avo que o aviso gera no ano seguinte",
+    "só a 1ª parcela paga: 13º cheio nos proventos e a parcela nos descontos",
+    "avo do ano seguinte: 14 de janeiro não gera, 15 gera, 14 e 15 de fevereiro também",
+    "quem entrou no fim do ano não perde nem ganha avo na virada",
+    "quitado por menos que o devido: entra a diferença; por mais, não desconta",
+    "1ª parcela maior que o devido compensa com o resto, até um salário",
+    "FGTS: a 1ª parcela já foi depositada, a 2ª não, e o pago a mais fica à vista",
+    "justa causa não dá 13º, e culpa recíproca dá metade, nos dois anos"
+   ]
+  },
+  "supabase/functions/_shared/decimoTerceiroRescisao.ts": {
+   "path": "supabase/functions/_shared/decimoTerceiroRescisao.ts",
+   "lines": 103,
+   "exports": [
+    "interface DecimoTerceiroPago",
+    "interface DecimoTerceiroRescisao",
+    "function encargoDo13",
+    "function decimoTerceiroNaRescisao"
+   ],
+   "rule_comments": [
+    "desconto. O que passar do devido compensa com o resto da rescisão, até um"
+   ],
+   "doc": "13º na rescisão. Tela (`src/utils/rescisaoCalc.ts`) e Edge (`calcular-rescisao`) usam esta conta. - Ano da saída: 1/12 por mês com 15 dias ou mais, contando o aviso indenizado (Lei nº 4.090/1962, art. 1º, §2º; TST, OJ 82 da SDI-1). - Ano seguinte: o aviso que passa de 15 de janeiro gera avo novo. An …",
+   "calc_fns": [
+    {
+     "name": "valor",
+     "params": "avos: number",
+     "body": "roundCents((e.salario / 12) * avos * e.parte);"
+    }
+   ]
+  },
   "supabase/functions/_shared/documentos.ts": {
    "path": "supabase/functions/_shared/documentos.ts",
    "lines": 39,
@@ -412636,7 +413139,7 @@
   },
   "supabase/functions/_shared/contratos/registro.ts": {
    "path": "supabase/functions/_shared/contratos/registro.ts",
-   "lines": 352,
+   "lines": 358,
    "exports": [
     "interface ContratoComSchema",
     "type Contrato",
@@ -416708,7 +417211,7 @@
   },
   "supabase/functions/calcular-rescisao/index.ts": {
    "path": "supabase/functions/calcular-rescisao/index.ts",
-   "lines": 200,
+   "lines": 206,
    "tables": [
     {
      "table": "colaboradores",
@@ -416762,7 +417265,7 @@
   },
   "supabase/functions/calcular-rescisao/motor.test.ts": {
    "path": "supabase/functions/calcular-rescisao/motor.test.ts",
-   "lines": 245,
+   "lines": 341,
    "is_test": true,
    "rule_comments": [
     "mesma entrada nos dois motores deve produzir a mesma saída (motor único).",
@@ -416796,13 +417299,19 @@
     "validações: salário e datas inválidas lançam erro",
     "seguro-desemprego: piso do salário mínimo é o do ano do desligamento",
     "seguro-desemprego 2026: valores à mão nas três faixas",
+    "rescisão de exemplo em 08/2026: R$ 4.500, 3 anos e meio, sem justa causa",
     "na opção de recusar, rescisão sem tabela de INSS publicada não é calculada",
-    "rescisão provisória sai marcada, e o seguro fica a confirmar"
+    "rescisão provisória sai marcada, e o seguro fica a confirmar",
+    "saída em 29/12 com o 13º já pago: não paga de novo, e conta janeiro pelo aviso",
+    "saída em 29/12 só com a 1ª parcela paga: desconta os 1.800 e calcula o INSS sobre o 13º cheio",
+    "receber a 2ª parcela antes ou na rescisão dá o mesmo INSS e o mesmo IRRF no total",
+    "somando o que já foi pago, a pessoa recebe o mesmo nas três situações",
+    "sem a resposta sobre o 13º pago, o resultado diz que ninguém informou"
    ]
   },
   "supabase/functions/calcular-rescisao/motor.ts": {
    "path": "supabase/functions/calcular-rescisao/motor.ts",
-   "lines": 263,
+   "lines": 271,
    "exports": [
     "const round2",
     "const trunc2",
@@ -416862,11 +417371,6 @@
     {
      "field": "tipo",
      "value": "justa_causa",
-     "kind": "compara"
-    },
-    {
-     "field": "tipo",
-     "value": "culpa_reciproca",
      "kind": "compara"
     },
     {
@@ -416972,7 +417476,7 @@
     "// A multa de 40% só existe em dispensa sem justa causa: o término no prazo",
     "// Projeção do aviso INDENIZADO nos avos (OJ 82 SDI-I TST): 100% em",
     "// sem_justa_causa, 50% no acordo (484-A) e na culpa recíproca (Súm. 14 TST).",
-    "const fgtsRescisao = trunc2((saldoSalario + avisoIndenizado + decimoTerceiro) * 0.08);",
+    "const fgtsRescisao = trunc2(Math.max(0, saldoSalario + avisoIndenizado + decimo.baseFgts) * 0.08);",
     "const valor = trunc2((salarioBase / 30) * diasRestantes * 0.5);",
     "multaFGTS = trunc2((p.saldoFGTS + fgtsRescisao) * 0.20);",
     "multaFGTS = trunc2((p.saldoFGTS + fgtsRescisao) * 0.40);"
@@ -433176,10 +433680,44 @@
   }
  },
  "git": {
-  "sha": "37248b6dac8d9309ac9272184c9f8b73bbb04975",
+  "sha": "ff41aab90ade585cfffc388a06fe314b639b026a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "ff41aab",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(rescisao): 13º do ano já pago, avo do ano seguinte e base do FGTS (#2197)",
+    "files": [
+     "src/components/__tests__/DesligamentoDetailSheet.test.tsx",
+     "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
+     "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
+     "src/components/calculadoraRescisao/rescisaoView.ts",
+     "src/components/desligamentos/DecimoTerceiroPagoField.tsx",
+     "src/components/desligamentos/DesligamentoDetailSheet.tsx",
+     "src/components/desligamentos/TurnoverChart.tsx",
+     "src/components/desligamentos/__tests__/DecimoTerceiroPagoField.test.tsx",
+     "src/components/desligamentos/decimoTerceiroPago.ts",
+     "src/pages/CalculadoraRescisaoPage.tsx",
+     "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
+     "src/services/__tests__/decimoTerceiroPagoService.test.ts",
+     "src/services/__tests__/rescisaoService.test.ts",
+     "src/services/decimoTerceiroPagoService.ts",
+     "src/services/edgeFunctionsService.ts",
+     "src/services/rescisaoService.ts",
+     "src/utils/__tests__/rescisaoCalc.test.ts",
+     "src/utils/rescisaoCalc.ts",
+     "src/utils/rescisaoPDF.ts",
+     "src/utils/rescisaoVerbas.ts",
+     "supabase/functions/_shared/contratos/registro.ts",
+     "supabase/functions/_shared/decimoTerceiroRescisao.test.ts",
+     "supabase/functions/_shared/decimoTerceiroRescisao.ts",
+     "supabase/functions/calcular-rescisao/index.ts",
+     "supabase/functions/calcular-rescisao/motor.test.ts",
+     "supabase/functions/calcular-rescisao/motor.ts"
+    ]
+   },
    {
     "sha": "37248b6",
     "date": "2026-12-30",
@@ -433873,16 +434411,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "f6a8a94",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(deps): bump do grupo react-ecosystem (3 atualizacoes) (#2149)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -433939,6 +434467,10 @@
     4
    ],
    [
+    "src/components/desligamentos/TurnoverChart.tsx",
+    3
+   ],
+   [
     "supabase/functions/external-db-bridge/validation.ts",
     3
    ],
@@ -433960,10 +434492,6 @@
    ],
    [
     "src/components/workflows/WorkflowDesigner.tsx",
-    3
-   ],
-   [
-    "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
     3
    ]
   ]

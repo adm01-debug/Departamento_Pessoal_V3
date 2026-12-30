@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 1275,
+ "total": 1278,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1225
+  "unit": 1228
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 1018
+   "arquivos": 1020
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 189
+   "arquivos": 190
   },
   {
    "padrao": "e2e/",
@@ -2007,7 +2007,7 @@
   {
    "arquivo": "src/components/__tests__/DesligamentoDetailSheet.test.tsx",
    "tipo": "unit",
-   "linhas": 143,
+   "linhas": 146,
    "testa": [
     "src/components/desligamentos/DesligamentoDetailSheet.tsx",
     "src/services/desligamentoService.ts"
@@ -2017,11 +2017,11 @@
   {
    "arquivo": "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
    "tipo": "unit",
-   "linhas": 377,
+   "linhas": 398,
    "testa": [
     "src/components/desligamentos/DesligamentoDetailSheet.tsx"
    ],
-   "casos": 15
+   "casos": 16
   },
   {
    "arquivo": "src/components/__tests__/desligamentoEtapasBanco.test.ts",
@@ -4942,6 +4942,16 @@
     "src/components/desligamentos/AssinaturaRescisao.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/desligamentos/__tests__/DecimoTerceiroPagoField.test.tsx",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "src/components/desligamentos/DecimoTerceiroPagoField.tsx",
+    "src/components/desligamentos/decimoTerceiroPago.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/components/empresa/__tests__/EmpresaSelector.test.tsx",
@@ -8027,11 +8037,11 @@
   {
    "arquivo": "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
    "tipo": "unit",
-   "linhas": 354,
+   "linhas": 383,
    "testa": [
     "src/pages/CalculadoraRescisaoPage.tsx"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "src/pages/__tests__/CanalEticaPage.test.tsx",
@@ -9119,6 +9129,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/services/__tests__/decimoTerceiroPagoService.test.ts",
+   "tipo": "unit",
+   "linhas": 127,
+   "testa": [
+    "src/services/decimoTerceiroPagoService.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/services/__tests__/departamentoService.strict.test.ts",
    "tipo": "unit",
    "linhas": 81,
@@ -9699,13 +9718,13 @@
   {
    "arquivo": "src/services/__tests__/rescisaoService.test.ts",
    "tipo": "unit",
-   "linhas": 465,
+   "linhas": 485,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/rescisaoService.ts",
     "src/services/vinculoService.ts"
    ],
-   "casos": 23
+   "casos": 24
   },
   {
    "arquivo": "src/services/__tests__/securityService.test.ts",
@@ -10407,12 +10426,13 @@
   {
    "arquivo": "src/utils/__tests__/rescisaoCalc.test.ts",
    "tipo": "unit",
-   "linhas": 942,
+   "linhas": 1046,
    "testa": [
     "src/calculators/impostos.ts",
-    "src/utils/rescisaoCalc.ts"
+    "src/utils/rescisaoCalc.ts",
+    "src/utils/rescisaoVerbas.ts"
    ],
-   "casos": 97
+   "casos": 102
   },
   {
    "arquivo": "src/utils/__tests__/rescisaoPDF.test.ts",
@@ -10689,6 +10709,15 @@
     "supabase/functions/_shared/db-write.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/decimoTerceiroRescisao.test.ts",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [
+    "supabase/functions/_shared/decimoTerceiroRescisao.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/_shared/duplicidade.test.ts",
@@ -11168,13 +11197,15 @@
   {
    "arquivo": "supabase/functions/calcular-rescisao/motor.test.ts",
    "tipo": "unit",
-   "linhas": 245,
+   "linhas": 341,
    "testa": [
+    "supabase/functions/_shared/inss.ts",
+    "supabase/functions/_shared/irrf.ts",
     "supabase/functions/_shared/seguroDesemprego.ts",
     "supabase/functions/_shared/tabelasLegais.ts",
     "supabase/functions/calcular-rescisao/motor.ts"
    ],
-   "casos": 21
+   "casos": 27
   },
   {
    "arquivo": "supabase/functions/calendario-api/logica.test.ts",
@@ -12113,6 +12144,7 @@
   "src/components/descontos/adiantamentoEdicao.ts": 1,
   "src/components/descontos/emprestimoEdicao.tsx": 1,
   "src/components/desligamentos/AssinaturaRescisao.tsx": 1,
+  "src/components/desligamentos/DecimoTerceiroPagoField.tsx": 1,
   "src/components/desligamentos/DesligamentoChecklist.tsx": 1,
   "src/components/desligamentos/DesligamentoDetailSheet.tsx": 2,
   "src/components/desligamentos/DesligamentoFilters.tsx": 1,
@@ -12123,6 +12155,7 @@
   "src/components/desligamentos/ProximaAcaoCell.tsx": 1,
   "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx": 1,
   "src/components/desligamentos/TurnoverChart.tsx": 1,
+  "src/components/desligamentos/decimoTerceiroPago.ts": 1,
   "src/components/desligamentos/desligamentosComum.ts": 1,
   "src/components/desligamentos/desligamentosDerivacoes.ts": 5,
   "src/components/desligamentos/trilhaComum.ts": 1,
@@ -12770,6 +12803,7 @@
   "src/services/contratoService.ts": 1,
   "src/services/contratoTemplateService.ts": 1,
   "src/services/controleAcessoService.ts": 1,
+  "src/services/decimoTerceiroPagoService.ts": 1,
   "src/services/departamentoService.ts": 4,
   "src/services/desligamentoService.ts": 4,
   "src/services/despesaService.ts": 1,
@@ -12890,7 +12924,7 @@
   "src/utils/regrasSolicitacaoFerias.ts": 1,
   "src/utils/rescisaoCalc.ts": 6,
   "src/utils/rescisaoPDF.ts": 1,
-  "src/utils/rescisaoVerbas.ts": 1,
+  "src/utils/rescisaoVerbas.ts": 2,
   "src/utils/safeError.ts": 1,
   "src/utils/safeUrl.ts": 1,
   "src/utils/sanitizeHtml.ts": 1,
@@ -12916,14 +12950,15 @@
   "supabase/functions/_shared/dataBr.ts": 1,
   "supabase/functions/_shared/db-write.ts": 3,
   "supabase/functions/_shared/decimoTerceiro.ts": 1,
+  "supabase/functions/_shared/decimoTerceiroRescisao.ts": 1,
   "supabase/functions/_shared/documentos.ts": 1,
   "supabase/functions/_shared/duplicidade.ts": 1,
   "supabase/functions/_shared/escape.ts": 1,
   "supabase/functions/_shared/feriasNaFolha.ts": 1,
   "supabase/functions/_shared/idempotency.ts": 1,
-  "supabase/functions/_shared/inss.ts": 2,
+  "supabase/functions/_shared/inss.ts": 3,
   "supabase/functions/_shared/integrityHash.ts": 3,
-  "supabase/functions/_shared/irrf.ts": 3,
+  "supabase/functions/_shared/irrf.ts": 4,
   "supabase/functions/_shared/janelaPontoOffline.ts": 1,
   "supabase/functions/_shared/money.ts": 1,
   "supabase/functions/_shared/ocr.ts": 1,
