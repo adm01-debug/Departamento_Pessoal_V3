@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2839)",
+   "TypeScript (2862)",
    "SQL (1802)",
-   "Markdown (471)",
+   "Markdown (472)",
    "JavaScript (324)",
    "Shell (77)",
    "JSON (64)",
@@ -1250,7 +1250,7 @@
   {
    "arquivo": "docs/CALCULO_FOLHA.md",
    "titulo": "Cálculo de Folha de Pagamento",
-   "linhas": 38
+   "linhas": 39
   },
   {
    "arquivo": "docs/CALCULO_RESCISAO.md",
@@ -1752,7 +1752,7 @@
   },
   {
    "pasta": "docs/agentes",
-   "arquivos_md": 12
+   "arquivos_md": 13
   },
   {
    "pasta": "docs/ADR",
@@ -2118,7 +2118,7 @@
   "hosts_externos": [
    {
     "host": "departamento-pessoal-v3.vercel.app",
-    "arquivos": 15
+    "arquivos": 16
    },
    {
     "host": "example.test",
@@ -2165,6 +2165,10 @@
     "arquivos": 3
    },
    {
+    "host": "supabase.teste",
+    "arquivos": 3
+   },
+   {
     "host": "tile.openstreetmap.org",
     "arquivos": 3
    },
@@ -2205,10 +2209,6 @@
     "arquivos": 2
    },
    {
-    "host": "supabase.teste",
-    "arquivos": 2
-   },
-   {
     "host": "viacep.com.br",
     "arquivos": 2
    },
@@ -2222,6 +2222,10 @@
    },
    {
     "host": "abc.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "agenciagov.ebc.com.br",
     "arquivos": 1
    },
    {
@@ -2453,6 +2457,18 @@
     "arquivos": 1
    },
    {
+    "host": "www.gov.br",
+    "arquivos": 1
+   },
+   {
+    "host": "www.normaslegais.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "www.planalto.gov.br",
+    "arquivos": 1
+   },
+   {
     "host": "www.promogifts.com.br",
     "arquivos": 1
    },
@@ -2549,11 +2565,11 @@
    },
    {
     "papel": "rh",
-    "ocorrencias": 49
+    "ocorrencias": 50
    },
    {
     "papel": "alert",
-    "ocorrencias": 36
+    "ocorrencias": 38
    },
    {
     "papel": "tablist",
@@ -2561,7 +2577,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 32
+    "ocorrencias": 33
    },
    {
     "papel": "status",

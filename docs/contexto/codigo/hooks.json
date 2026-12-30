@@ -460,7 +460,7 @@
    "hooks_exportados": [
     "useSolicitarAdiantamento13"
    ],
-   "linhas": 45,
+   "linhas": 48,
    "dominio": "hooks/ferias",
    "tabelas": [],
    "rpcs": [
@@ -1212,7 +1212,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "usado_por_arquivos": [
     "src/components/AdminRoute.tsx",
     "src/components/MfaGate.tsx",
@@ -1228,6 +1228,7 @@
     "src/components/ponto/relogio/RelogiosPanel.tsx",
     "src/components/recrutamento/RegistrarEventoHistorico.tsx",
     "src/components/settings/ComissaoConfigTab.tsx",
+    "src/components/settings/DivisorHoraCard.tsx",
     "src/components/turnos/TurnosConteudo.tsx",
     "src/hooks/index.ts",
     "src/hooks/useAcessoBancarioAuditoria.ts",
@@ -1242,8 +1243,7 @@
     "src/hooks/useObservabilidadeDp.ts",
     "src/hooks/usePcs.ts",
     "src/hooks/usePermissions.ts",
-    "src/hooks/useSavedFilters.ts",
-    "src/hooks/useTrilhaAuditoriaUnificada.ts"
+    "src/hooks/useSavedFilters.ts"
    ],
    "coberto_por_testes": 2
   },
@@ -1394,7 +1394,7 @@
    "hooks_exportados": [
     "useCalcular13Salario"
    ],
-   "linhas": 72,
+   "linhas": 124,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1416,7 +1416,7 @@
    "hooks_exportados": [
     "useCalculoFeriasPreview"
    ],
-   "linhas": 39,
+   "linhas": 40,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1436,7 +1436,7 @@
    "hooks_exportados": [
     "useCalculoFolha"
    ],
-   "linhas": 170,
+   "linhas": 174,
    "dominio": "hooks",
    "tabelas": [
     "folha_auditoria",

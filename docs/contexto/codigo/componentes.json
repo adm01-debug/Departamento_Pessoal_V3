@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 774,
+ "total": 777,
  "orfaos": 0,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -1686,7 +1686,7 @@
     "ResultadoRescisaoProps"
    ],
    "export_default": null,
-   "linhas": 642,
+   "linhas": 648,
    "dominio": "components/calculadoraRescisao",
    "hooks_locais": [],
    "tabelas": [],
@@ -2321,7 +2321,7 @@
     "ResumoRemuneracaoCard"
    ],
    "export_default": null,
-   "linhas": 576,
+   "linhas": 578,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useBeneficiosColaborador",
@@ -2577,7 +2577,7 @@
     "HoleritesTab"
    ],
    "export_default": null,
-   "linhas": 77,
+   "linhas": 84,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useHoleritesColaborador"
@@ -4334,7 +4334,7 @@
     "FeriasForm"
    ],
    "export_default": null,
-   "linhas": 409,
+   "linhas": 416,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useCalculoFeriasPreview",
@@ -4692,7 +4692,7 @@
     "FolhaComposicao"
    ],
    "export_default": null,
-   "linhas": 144,
+   "linhas": 143,
    "dominio": "components/folha",
    "hooks_locais": [],
    "tabelas": [],
@@ -4766,10 +4766,26 @@
     "FolhaValidationAlerts"
    ],
    "export_default": null,
-   "linhas": 168,
+   "linhas": 194,
    "dominio": "components/folha",
    "hooks_locais": [],
    "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/folha/ForaDaFolhaAviso.tsx",
+   "exports": [
+    "ForaDaFolhaAviso"
+   ],
+   "export_default": null,
+   "linhas": 54,
+   "dominio": "components/folha",
+   "hooks_locais": [],
+   "tabelas": [
+    "colaboradores"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -4855,6 +4871,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/folha/RecalculoProvisorioCard.tsx",
+   "exports": [
+    "RecalculoProvisorioCard"
+   ],
+   "export_default": null,
+   "linhas": 54,
+   "dominio": "components/folha",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/folha/RelatorioContabilDialog.tsx",
    "exports": [
     "RelatorioContabilDialog"
@@ -4897,7 +4927,7 @@
     "Simulador13Dialog"
    ],
    "export_default": null,
-   "linhas": 143,
+   "linhas": 188,
    "dominio": "components/folha",
    "hooks_locais": [
     "useCalcular13Salario"
@@ -7949,6 +7979,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/settings/DivisorHoraCard.tsx",
+   "exports": [
+    "DivisorHoraCard"
+   ],
+   "export_default": null,
+   "linhas": 147,
+   "dominio": "components/settings",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/settings/EmpresaSettingsTab.tsx",
    "exports": [
     "EmpresaSettingsTab"
@@ -9215,7 +9261,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -9294,7 +9340,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 265,
+   "usado_por": 267,
    "orfao": false
   },
   {
@@ -9309,7 +9355,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 458,
+   "usado_por": 459,
    "orfao": false
   },
   {
@@ -9344,7 +9390,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 341,
+   "usado_por": 342,
    "orfao": false
   },
   {
@@ -9732,7 +9778,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 217,
+   "usado_por": 218,
    "orfao": false
   },
   {
@@ -9746,7 +9792,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 198,
+   "usado_por": 199,
    "orfao": false
   },
   {
@@ -10053,7 +10099,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 150,
+   "usado_por": 151,
    "orfao": false
   },
   {
@@ -10165,7 +10211,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 67,
+   "usado_por": 68,
    "orfao": false
   },
   {
@@ -10916,7 +10962,7 @@
     "CalculadoraRescisaoPage"
    ],
    "export_default": "CalculadoraRescisaoPage",
-   "linhas": 946,
+   "linhas": 943,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -11573,7 +11619,7 @@
     "FeriasPage"
    ],
    "export_default": "FeriasPage",
-   "linhas": 608,
+   "linhas": 609,
    "dominio": "pages",
    "hooks_locais": [
     "useAbaNaUrl",
@@ -11648,7 +11694,7 @@
     "FolhaPagamentoPage"
    ],
    "export_default": "FolhaPagamentoPage",
-   "linhas": 386,
+   "linhas": 396,
    "dominio": "pages",
    "hooks_locais": [
     "useDataAccessLog",
@@ -11724,7 +11770,7 @@
     "HoleritesPage"
    ],
    "export_default": "HoleritesPage",
-   "linhas": 301,
+   "linhas": 311,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

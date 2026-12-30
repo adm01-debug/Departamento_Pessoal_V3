@@ -232,14 +232,19 @@
    "src/calculators/impostos.ts",
    "src/calculators/tabelas.ts",
    "src/calculators/trabalhista-base.ts",
-   "src/lib/money.ts"
+   "src/lib/money.ts",
+   "supabase/functions/_shared/decimoTerceiro.ts"
   ],
   "src/calculators/folhaCompleta.ts": [
    "src/calculators/beneficios.ts",
-   "src/calculators/impostos.ts"
+   "src/calculators/impostos.ts",
+   "src/calculators/tabelas.ts"
   ],
   "src/calculators/impostos.ts": [
-   "src/calculators/tabelas.ts"
+   "src/calculators/tabelas.ts",
+   "supabase/functions/_shared/inss.ts",
+   "supabase/functions/_shared/irrf.ts",
+   "supabase/functions/_shared/tabelasLegais.ts"
   ],
   "src/calculators/index.ts": [
    "src/calculators/adicionalNoturno.ts",
@@ -248,13 +253,19 @@
   ],
   "src/calculators/passivoTrabalhista.ts": [
    "src/utils/dateLocal.ts",
-   "src/utils/rescisaoCalc.ts"
+   "src/utils/rescisaoCalc.ts",
+   "supabase/functions/_shared/avos.ts"
   ],
   "src/calculators/rescisao.ts": [
    "src/calculators/impostos.ts",
    "src/calculators/tabelas.ts",
    "src/lib/money.ts",
-   "src/utils/rescisaoCalc.ts"
+   "src/utils/rescisaoCalc.ts",
+   "supabase/functions/_shared/irrf.ts",
+   "supabase/functions/_shared/seguroDesemprego.ts"
+  ],
+  "src/calculators/tabelas.ts": [
+   "supabase/functions/_shared/tabelasLegais.ts"
   ],
   "src/calculators/trabalhista-base.ts": [
    "src/lib/money.ts"
@@ -1365,6 +1376,7 @@
    "src/utils/format.ts"
   ],
   "src/components/calculadoraRescisao/ResultadoRescisao.tsx": [
+   "src/calculators/tabelas.ts",
    "src/components/calculadoraRescisao/rescisaoView.ts",
    "src/components/dashboard/AnimatedNumber.tsx",
    "src/components/ui/animated-tabs.tsx",
@@ -3047,6 +3059,8 @@
    "src/services/colaboradorService.ts",
    "src/services/feriasService.ts",
    "src/utils/calculoFerias.ts",
+   "src/utils/dateLocal.ts",
+   "src/utils/folha/folhaProvisoria.ts",
    "src/utils/format.ts",
    "src/utils/regrasSolicitacaoFerias.ts"
   ],
@@ -3306,10 +3320,15 @@
    "src/lib/utils.ts"
   ],
   "src/components/folha/FolhaValidationAlerts.tsx": [
+   "src/calculators/tabelas.ts",
    "src/components/folha/alertaCalculoFolha.ts",
    "src/components/folha/variacaoProventos.ts",
    "src/components/ui/card.tsx",
    "src/lib/utils.ts"
+  ],
+  "src/components/folha/ForaDaFolhaAviso.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/folha/HistoricoSimulacoesDialog.tsx": [
    "src/components/obrigacoes/simulacaoResumo.ts",
@@ -3358,6 +3377,12 @@
    "src/services/folhaPagamentoService.ts",
    "src/utils/safeError.ts"
   ],
+  "src/components/folha/RecalculoProvisorioCard.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/services/folha/recalculoProvisorio.ts",
+   "src/utils/format.ts"
+  ],
   "src/components/folha/RelatorioContabilDialog.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -3389,6 +3414,7 @@
    "src/utils/safeError.ts"
   ],
   "src/components/folha/Simulador13Dialog.tsx": [
+   "src/calculators/tabelas.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
@@ -3426,6 +3452,7 @@
    "src/components/folha/FolhaPipeline.tsx",
    "src/components/folha/FolhaValidationAlerts.tsx",
    "src/components/folha/PagamentoBancarioWizard.tsx",
+   "src/components/folha/RecalculoProvisorioCard.tsx",
    "src/components/folha/RelatorioContabilDialog.tsx",
    "src/components/folha/RubricasDialog.tsx",
    "src/components/folha/Simulador13Dialog.tsx",
@@ -5272,6 +5299,19 @@
    "src/services/folha/parametrosFolhaService.ts",
    "src/utils/safeError.ts"
   ],
+  "src/components/settings/DivisorHoraCard.tsx": [
+   "src/calculators/tabelas.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useAuth.ts",
+   "src/services/folha/parametrosFolhaService.ts",
+   "src/utils/folha/divisorHora.ts",
+   "src/utils/safeError.ts"
+  ],
   "src/components/settings/EmpresaSettingsTab.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -6611,15 +6651,18 @@
    "src/utils/safeError.ts"
   ],
   "src/hooks/useCalculoFeriasPreview.ts": [
-   "src/utils/calculoFerias.ts"
+   "src/utils/calculoFerias.ts",
+   "src/utils/dateLocal.ts"
   ],
   "src/hooks/useCalculoFolha.ts": [
+   "src/calculators/tabelas.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/schemas/validate.ts",
    "src/services/folha/calculoLoteService.ts",
    "src/services/folha/parametrosFolhaService.ts",
    "src/services/loggerService.ts",
+   "src/utils/folha/folhaProvisoria.ts",
    "src/utils/folhaCalc.ts",
    "src/utils/safeError.ts"
   ],
@@ -7236,6 +7279,7 @@
    "src/utils/dateLocal.ts"
   ],
   "src/mocks/gestaoMock/dados.ts": [
+   "src/calculators/tabelas.ts",
    "src/mocks/colaboradoresMock.ts",
    "src/mocks/gestaoMock/esquema.ts",
    "src/mocks/layoutMock/dados.ts",
@@ -8612,7 +8656,8 @@
    "src/services/loggerService.ts",
    "src/types/entities.ts",
    "src/types/uiRecord.ts",
-   "src/utils/calculoFerias.ts"
+   "src/utils/calculoFerias.ts",
+   "src/utils/dateLocal.ts"
   ],
   "src/pages/FeriasProgramacaoPage.tsx": [
    "src/components/ferias/programacao/KanbanMes.tsx",
@@ -8669,11 +8714,13 @@
   "src/pages/FolhaPagamentoPage.tsx": [
    "src/components/MfaStepUpDialog.tsx",
    "src/components/PageTitle.tsx",
+   "src/components/folha/ForaDaFolhaAviso.tsx",
    "src/components/folha/LancamentosDialog.tsx",
    "src/components/folha/ReabrirFolhaDialog.tsx",
    "src/components/folha/index.ts",
    "src/components/folha/variacaoProventos.ts",
    "src/components/layout/index.ts",
+   "src/components/settings/DivisorHoraCard.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8768,6 +8815,7 @@
    "src/components/folha/DescontosDisciplinaresPendentesCard.tsx",
    "src/components/folha/DistribuirHoleritesButton.tsx",
    "src/components/layout/index.ts",
+   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/estado-erro-consulta.tsx",
@@ -8783,6 +8831,7 @@
    "src/lib/utils.ts",
    "src/services/piiAccessLogService.ts",
    "src/utils/dateLocal.ts",
+   "src/utils/folha/folhaProvisoria.ts",
    "src/utils/holeritePDF.ts"
   ],
   "src/pages/HorasExtrasPage.tsx": [
@@ -9804,8 +9853,11 @@
    "src/lib/documentos.ts"
   ],
   "src/pages/folhaResumo.ts": [
+   "src/calculators/tabelas.ts",
    "src/components/folha/alertaCalculoFolha.ts",
-   "src/lib/encargosPatronais.ts"
+   "src/lib/encargosPatronais.ts",
+   "src/utils/folha/divisorHora.ts",
+   "src/utils/folha/folhaProvisoria.ts"
   ],
   "src/pages/index.ts": [
    "src/pages/AdminTelemetriaPage.tsx",
@@ -10109,7 +10161,8 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/schemas/colaboradorDetalhes.ts",
-   "src/schemas/validate.ts"
+   "src/schemas/validate.ts",
+   "src/utils/folha/folhaProvisoria.ts"
   ],
   "src/services/colaboradorLotacaoService.ts": [
    "src/integrations/supabase/client.ts",
@@ -10240,11 +10293,10 @@
    "src/utils/toError.ts"
   ],
   "src/services/faixasTributariasService.ts": [
-   "src/calculators/impostos.ts",
-   "src/calculators/tabelas.ts",
    "src/integrations/supabase/client.ts",
    "src/services/dominioService.ts",
-   "src/services/loggerService.ts"
+   "src/services/loggerService.ts",
+   "supabase/functions/_shared/tabelasLegais.ts"
   ],
   "src/services/faltasService.ts": [
    "src/integrations/supabase/client.ts",
@@ -10280,20 +10332,32 @@
    "src/services/horasExtrasFolha.ts",
    "src/services/loggerService.ts",
    "src/utils/dateLocal.ts",
+   "src/utils/folha/folhaProvisoria.ts",
    "src/utils/folha/pontoIntegracaoUtils.ts",
    "src/utils/folhaCalc.ts",
-   "src/utils/safeError.ts"
+   "src/utils/safeError.ts",
+   "supabase/functions/_shared/contratosNaFolha.ts",
+   "supabase/functions/_shared/feriasNaFolha.ts"
   ],
   "src/services/folha/parametrosFolhaService.ts": [
+   "src/calculators/tabelas.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/services/folha/provisoesService.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/services/folha/recalculoProvisorio.ts": [
+   "src/calculators/impostos.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/money.ts",
+   "src/utils/folha/folhaProvisoria.ts"
+  ],
   "src/services/folhaPagamentoService.ts": [
+   "src/calculators/tabelas.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/schemas/validate.ts",
+   "src/utils/folha/folhaProvisoria.ts",
    "src/utils/folha/validadorFolha.ts",
    "src/utils/folhaCalc.ts"
   ],
@@ -10711,7 +10775,8 @@
    "src/utils/dateLocal.ts"
   ],
   "src/utils/calculoFerias.ts": [
-   "src/calculators/beneficios.ts"
+   "src/calculators/beneficios.ts",
+   "src/calculators/tabelas.ts"
   ],
   "src/utils/cofreLocal.ts": [
    "src/utils/hashSeguro.ts",
@@ -10741,6 +10806,13 @@
    "src/types/entities.ts",
    "src/utils/dateLocal.ts"
   ],
+  "src/utils/folha/divisorHora.ts": [
+   "src/calculators/tabelas.ts",
+   "src/utils/format.ts"
+  ],
+  "src/utils/folha/folhaProvisoria.ts": [
+   "src/calculators/tabelas.ts"
+  ],
   "src/utils/folha/validadorFolha.ts": [
    "src/calculators/tabelas.ts",
    "src/integrations/supabase/client.ts"
@@ -10748,6 +10820,12 @@
   "src/utils/folhaCalc.ts": [
    "src/calculators/impostos.ts",
    "src/calculators/index.ts",
+   "src/calculators/tabelas.ts",
+   "supabase/functions/_shared/decimoTerceiro.ts",
+   "supabase/functions/_shared/feriasNaFolha.ts",
+   "supabase/functions/_shared/salarioFamilia.ts"
+  ],
+  "src/utils/holeritePDF.ts": [
    "src/calculators/tabelas.ts"
   ],
   "src/utils/importacao/parser.ts": [
@@ -10772,9 +10850,12 @@
    "src/calculators/auditHelper.ts",
    "src/calculators/impostos.ts",
    "src/calculators/tabelas.ts",
-   "src/lib/money.ts"
+   "src/lib/money.ts",
+   "supabase/functions/_shared/avos.ts",
+   "supabase/functions/_shared/seguroDesemprego.ts"
   ],
   "src/utils/rescisaoPDF.ts": [
+   "src/calculators/tabelas.ts",
    "src/lib/masks.ts",
    "src/services/auditoriaService.ts",
    "src/utils/dateLocal.ts",
@@ -10803,7 +10884,8 @@
    "supabase/functions/_shared/contract.ts"
   ],
   "supabase/functions/_shared/adicionaisRisco.ts": [
-   "supabase/functions/_shared/money.ts"
+   "supabase/functions/_shared/money.ts",
+   "supabase/functions/_shared/tabelasLegais.ts"
   ],
   "supabase/functions/_shared/arquivoPeriodo.ts": [
    "supabase/functions/_shared/timestamp.ts"
@@ -10822,11 +10904,24 @@
   "supabase/functions/_shared/csrf.ts": [
    "supabase/functions/_shared/contract.ts"
   ],
+  "supabase/functions/_shared/decimoTerceiro.ts": [
+   "supabase/functions/_shared/bigint-arredondamento.ts",
+   "supabase/functions/_shared/inss.ts",
+   "supabase/functions/_shared/irrf.ts",
+   "supabase/functions/_shared/tabelasLegais.ts"
+  ],
+  "supabase/functions/_shared/feriasNaFolha.ts": [
+   "supabase/functions/_shared/money.ts"
+  ],
   "supabase/functions/_shared/idempotency.ts": [
    "supabase/functions/_shared/contract.ts"
   ],
+  "supabase/functions/_shared/inss.ts": [
+   "supabase/functions/_shared/tabelasLegais.ts"
+  ],
   "supabase/functions/_shared/irrf.ts": [
-   "supabase/functions/_shared/inss.ts"
+   "supabase/functions/_shared/inss.ts",
+   "supabase/functions/_shared/tabelasLegais.ts"
   ],
   "supabase/functions/_shared/monitor.ts": [
    "supabase/functions/_shared/contract.ts"
@@ -10879,11 +10974,22 @@
   "supabase/functions/_shared/registroIa.ts": [
    "supabase/functions/_shared/aiProvider.ts"
   ],
+  "supabase/functions/_shared/respostaTabelaAusente.ts": [
+   "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/tabelasLegais.ts"
+  ],
   "supabase/functions/_shared/safe-fetch.ts": [
    "supabase/functions/_shared/ssrf-guard.ts"
   ],
+  "supabase/functions/_shared/salarioFamilia.ts": [
+   "supabase/functions/_shared/money.ts",
+   "supabase/functions/_shared/tabelasLegais.ts"
+  ],
   "supabase/functions/_shared/schemas/common.ts": [
    "supabase/functions/_shared/documentos.ts"
+  ],
+  "supabase/functions/_shared/seguroDesemprego.ts": [
+   "supabase/functions/_shared/tabelasLegais.ts"
   ],
   "supabase/functions/_shared/sentry.ts": [
    "supabase/functions/_shared/safe-fetch.ts",
@@ -11005,7 +11111,11 @@
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/safe-fetch.ts",
    "supabase/functions/_shared/sentry.ts",
-   "supabase/functions/assistente-ia/schema.ts"
+   "supabase/functions/assistente-ia/schema.ts",
+   "supabase/functions/assistente-ia/tabelasParaPrompt.ts"
+  ],
+  "supabase/functions/assistente-ia/tabelasParaPrompt.ts": [
+   "supabase/functions/_shared/tabelasLegais.ts"
   ],
   "supabase/functions/auditoria/index.ts": [
    "supabase/functions/_shared/authz.ts",
@@ -11063,13 +11173,14 @@
   ],
   "supabase/functions/calcular-13-salario/index.ts": [
    "supabase/functions/_shared/authz.ts",
-   "supabase/functions/_shared/bigint-arredondamento.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
-   "supabase/functions/_shared/inss.ts",
-   "supabase/functions/_shared/irrf.ts",
+   "supabase/functions/_shared/decimoTerceiro.ts",
+   "supabase/functions/_shared/money.ts",
    "supabase/functions/_shared/rateLimit.ts",
+   "supabase/functions/_shared/respostaTabelaAusente.ts",
    "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/_shared/tabelasLegais.ts",
    "supabase/functions/calcular-13-salario/avos.ts"
   ],
   "supabase/functions/calcular-ferias/index.ts": [
@@ -11081,7 +11192,9 @@
    "supabase/functions/_shared/irrf.ts",
    "supabase/functions/_shared/money.ts",
    "supabase/functions/_shared/rateLimit.ts",
-   "supabase/functions/_shared/sentry.ts"
+   "supabase/functions/_shared/respostaTabelaAusente.ts",
+   "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/_shared/tabelasLegais.ts"
   ],
   "supabase/functions/calcular-folha/index.ts": [
    "src/integrations/supabase/types.ts",
@@ -11089,15 +11202,20 @@
    "supabase/functions/_shared/adicionaisRisco.ts",
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/contratosNaFolha.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/feriasNaFolha.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/inss.ts",
    "supabase/functions/_shared/integrityHash.ts",
    "supabase/functions/_shared/irrf.ts",
    "supabase/functions/_shared/money.ts",
    "supabase/functions/_shared/rateLimit.ts",
+   "supabase/functions/_shared/respostaTabelaAusente.ts",
+   "supabase/functions/_shared/salarioFamilia.ts",
    "supabase/functions/_shared/schemas/common.ts",
-   "supabase/functions/_shared/sentry.ts"
+   "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/_shared/tabelasLegais.ts"
   ],
   "supabase/functions/calcular-provisoes/fecharLog.ts": [
    "supabase/functions/_shared/db-write.ts",
@@ -11119,13 +11237,17 @@
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/db-write.ts",
    "supabase/functions/_shared/rateLimit.ts",
+   "supabase/functions/_shared/respostaTabelaAusente.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/calcular-rescisao/motor.ts"
   ],
   "supabase/functions/calcular-rescisao/motor.ts": [
+   "supabase/functions/_shared/avos.ts",
    "supabase/functions/_shared/inss.ts",
    "supabase/functions/_shared/irrf.ts",
-   "supabase/functions/_shared/money.ts"
+   "supabase/functions/_shared/money.ts",
+   "supabase/functions/_shared/seguroDesemprego.ts",
+   "supabase/functions/_shared/tabelasLegais.ts"
   ],
   "supabase/functions/calendario-api/index.ts": [
    "supabase/functions/_shared/clientIp.ts",
@@ -11370,7 +11492,9 @@
    "supabase/functions/_shared/inss.ts",
    "supabase/functions/_shared/irrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
+   "supabase/functions/_shared/respostaTabelaAusente.ts",
    "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/_shared/tabelasLegais.ts",
    "supabase/functions/gerar-guias/aliquotasPatronais.ts",
    "supabase/functions/gerar-guias/arrecadacao.ts",
    "supabase/functions/gerar-guias/baseDarf.ts"
@@ -11382,6 +11506,7 @@
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/schemas/common.ts",
    "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/_shared/tabelasLegais.ts",
    "supabase/functions/gerar-holerite/diasTrabalhados.ts",
    "supabase/functions/gerar-holerite/montar.ts"
   ],

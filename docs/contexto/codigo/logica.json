@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 244,
+ "total": 247,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -9,8 +9,8 @@
   "providers": 1,
   "python": 5,
   "schemas": 30,
-  "services": 120,
-  "utils": 48
+  "services": 121,
+  "utils": 50
  },
  "arquivos": [
   {
@@ -354,7 +354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 306,
+   "usado_por": 308,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -514,7 +514,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 27873,
+   "linhas": 27877,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -985,7 +985,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "calculators",
     "components/obrigacoes",
@@ -3264,7 +3264,7 @@
     "salvarValorCampoCustomizado"
    ],
    "export_default": null,
-   "linhas": 658,
+   "linhas": 663,
    "tabelas": [
     "anotacoes_colaborador",
     "asos",
@@ -4122,12 +4122,13 @@
    "arquivo": "src/services/faixasTributariasService.ts",
    "camada": "services",
    "exports": [
-    "carregarFaixasDoBanco",
-    "instalarFaixasTributarias",
-    "resetarFaixasTributarias"
+    "assinaturaDaFonte",
+    "assinaturaDoBanco",
+    "conferirFaixasDoBanco",
+    "instalarFaixasTributarias"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 90,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4236,12 +4237,13 @@
     "calculoLoteService"
    ],
    "export_default": null,
-   "linhas": 712,
+   "linhas": 731,
    "tabelas": [
     "adiantamentos_salariais",
     "beneficios_colaborador",
     "emprestimos_consignados",
     "eventos_variaveis",
+    "ferias",
     "folha_auditoria",
     "folha_itens",
     "folhas_pagamento",
@@ -4274,22 +4276,26 @@
    "exports": [
     "CHAVE_PERCENTUAL_NOTURNO",
     "PERCENTUAL_NOTURNO_PADRAO",
+    "TIPO_DIVISOR_HORA",
     "normalizarPercentualNoturno",
     "parametrosFolhaService"
    ],
    "export_default": null,
-   "linhas": 32,
+   "linhas": 61,
    "tabelas": [
-    "configuracoes"
+    "configuracoes",
+    "parametros_fiscais"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "definir_divisor_hora"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/settings",
     "hooks",
@@ -4331,6 +4337,36 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/folha/recalculoProvisorio.ts",
+   "camada": "services",
+   "exports": [
+    "ItemRecalcular",
+    "PRIMEIRA_COMPETENCIA",
+    "inssDasFeriasDiverge",
+    "listarParaRecalcular"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "tabelas": [
+    "desligamentos",
+    "ferias",
+    "folhas_pagamento"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/folha"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/folhaPagamentoService.ts",
    "camada": "services",
    "exports": [
@@ -4339,7 +4375,7 @@
     "folhaPagamentoService"
    ],
    "export_default": null,
-   "linhas": 394,
+   "linhas": 400,
    "tabelas": [
     "empresas",
     "folha_itens",
@@ -6748,7 +6784,7 @@
     "toFeriasCalcView"
    ],
    "export_default": null,
-   "linhas": 74,
+   "linhas": 75,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6896,7 +6932,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 134,
+   "usado_por": 137,
    "usado_por_modulos": [
     "calculators",
     "components/admin",
@@ -6934,7 +6970,7 @@
     "utils",
     "utils/importacao"
    ],
-   "coberto_por_testes": 13,
+   "coberto_por_testes": 14,
    "orfao": false
   },
   {
@@ -7128,6 +7164,60 @@
    "orfao": false
   },
   {
+   "arquivo": "src/utils/folha/divisorHora.ts",
+   "camada": "utils",
+   "exports": [
+    "descreverDivisor",
+    "divisoresUsados"
+   ],
+   "export_default": null,
+   "linhas": 19,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/settings",
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/folha/folhaProvisoria.ts",
+   "camada": "utils",
+   "exports": [
+    "comMarcaProvisoria",
+    "tabelaPublicada",
+    "tabelasProvisoriasDe"
+   ],
+   "export_default": null,
+   "linhas": 31,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 8,
+   "usado_por_modulos": [
+    "components/ferias",
+    "hooks",
+    "pages",
+    "services",
+    "services/folha"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/utils/folha/mensagensFechamento.ts",
    "camada": "utils",
    "exports": [
@@ -7136,7 +7226,7 @@
     "mensagemFechamento"
    ],
    "export_default": null,
-   "linhas": 64,
+   "linhas": 74,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7172,7 +7262,7 @@
    "usado_por_modulos": [
     "services/folha"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -7183,7 +7273,7 @@
     "validadorFolha"
    ],
    "export_default": null,
-   "linhas": 174,
+   "linhas": 179,
    "tabelas": [
     "folha_itens",
     "rubricas_folha"
@@ -7212,7 +7302,7 @@
     "folhaCalc"
    ],
    "export_default": null,
-   "linhas": 272,
+   "linhas": 324,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7230,7 +7320,7 @@
     "services",
     "services/folha"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -7260,7 +7350,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 96,
+   "usado_por": 98,
    "usado_por_modulos": [
     "components/admissoes",
     "components/afastamentos",
@@ -7284,7 +7374,8 @@
     "components/recrutamento",
     "components/seguranca",
     "components/usuarios",
-    "pages"
+    "pages",
+    "utils/folha"
    ],
    "coberto_por_testes": 3,
    "orfao": false
@@ -7327,7 +7418,7 @@
     "gerarPDFHolerite"
    ],
    "export_default": null,
-   "linhas": 162,
+   "linhas": 174,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7821,7 +7912,7 @@
     "normalizarTipoRescisao"
    ],
    "export_default": null,
-   "linhas": 500,
+   "linhas": 470,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7839,7 +7930,7 @@
     "services",
     "utils"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 6,
    "orfao": false
   },
   {
@@ -7854,7 +7945,7 @@
     "mapearResultadoDeDesligamento"
    ],
    "export_default": null,
-   "linhas": 290,
+   "linhas": 298,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7917,7 +8008,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 190,
+   "usado_por": 191,
    "usado_por_modulos": [
     "components/admissoes",
     "components/avaliacao",

@@ -29,6 +29,7 @@
   "supabase/functions/_shared/arquivoPeriodo.ts",
   "supabase/functions/_shared/authz.test.ts",
   "supabase/functions/_shared/authz.ts",
+  "supabase/functions/_shared/avos.ts",
   "supabase/functions/_shared/batidaQueConta.test.ts",
   "supabase/functions/_shared/batidaQueConta.ts",
   "supabase/functions/_shared/bigint-arredondamento.test.ts",
@@ -45,17 +46,20 @@
   "supabase/functions/_shared/contratos/arnes.ts",
   "supabase/functions/_shared/contratos/contratos.test.ts",
   "supabase/functions/_shared/contratos/registro.ts",
+  "supabase/functions/_shared/contratosNaFolha.ts",
   "supabase/functions/_shared/csrf.ts",
   "supabase/functions/_shared/dataBr.test.ts",
   "supabase/functions/_shared/dataBr.ts",
   "supabase/functions/_shared/db-write.test.ts",
   "supabase/functions/_shared/db-write.ts",
+  "supabase/functions/_shared/decimoTerceiro.ts",
   "supabase/functions/_shared/documentos.ts",
   "supabase/functions/_shared/duplicidade.test.ts",
   "supabase/functions/_shared/duplicidade.ts",
   "supabase/functions/_shared/escape.test.ts",
   "supabase/functions/_shared/escape.ts",
   "supabase/functions/_shared/eventosInbox.contrato.test.ts",
+  "supabase/functions/_shared/feriasNaFolha.ts",
   "supabase/functions/_shared/folhaIntegrity.ts",
   "supabase/functions/_shared/idempotency.test.ts",
   "supabase/functions/_shared/idempotency.ts",
@@ -106,18 +110,22 @@
   "supabase/functions/_shared/registroIa.ts",
   "supabase/functions/_shared/resendDelivery.test.ts",
   "supabase/functions/_shared/resendDelivery.ts",
+  "supabase/functions/_shared/respostaTabelaAusente.ts",
   "supabase/functions/_shared/rpc-error-logging.ts",
   "supabase/functions/_shared/safe-fetch.ts",
+  "supabase/functions/_shared/salarioFamilia.ts",
   "supabase/functions/_shared/sanitize.test.ts",
   "supabase/functions/_shared/sanitize.ts",
   "supabase/functions/_shared/schemas/colaborador.ts",
   "supabase/functions/_shared/schemas/common.ts",
+  "supabase/functions/_shared/seguroDesemprego.ts",
   "supabase/functions/_shared/sentry-mascara.test.ts",
   "supabase/functions/_shared/sentry-mascara.ts",
   "supabase/functions/_shared/sentry.ts",
   "supabase/functions/_shared/ssrf-guard.test.ts",
   "supabase/functions/_shared/ssrf-guard.ts",
   "supabase/functions/_shared/supabaseFalso.ts",
+  "supabase/functions/_shared/tabelasLegais.ts",
   "supabase/functions/_shared/timestamp.test.ts",
   "supabase/functions/_shared/timestamp.ts",
   "supabase/functions/_shared/trace.ts",
@@ -479,8 +487,8 @@
   {
    "nome": "assistente-ia",
    "entrada": "supabase/functions/assistente-ia/index.ts",
-   "arquivos": 2,
-   "linhas": 187,
+   "arquivos": 3,
+   "linhas": 229,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -502,13 +510,14 @@
     "csrf.ts",
     "rateLimit.ts",
     "safe-fetch.ts",
-    "sentry.ts"
+    "sentry.ts",
+    "tabelasLegais.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "auditoria",
@@ -743,7 +752,7 @@
    "nome": "calcular-13-salario",
    "entrada": "supabase/functions/calcular-13-salario/index.ts",
    "arquivos": 4,
-   "linhas": 393,
+   "linhas": 377,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -763,13 +772,14 @@
    "hosts_externos": [],
    "usa_shared": [
     "authz.ts",
-    "bigint-arredondamento.ts",
     "contract.ts",
     "csrf.ts",
-    "inss.ts",
-    "irrf.ts",
+    "decimoTerceiro.ts",
+    "money.ts",
     "rateLimit.ts",
-    "sentry.ts"
+    "respostaTabelaAusente.ts",
+    "sentry.ts",
+    "tabelasLegais.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useCalcular13Salario.ts"
@@ -783,7 +793,7 @@
    "nome": "calcular-ferias",
    "entrada": "supabase/functions/calcular-ferias/index.ts",
    "arquivos": 2,
-   "linhas": 287,
+   "linhas": 302,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -792,6 +802,7 @@
     "audit_log",
     "colaboradores",
     "ferias",
+    "parametros_fiscais",
     "periodos_aquisitivos",
     "registros_ponto"
    ],
@@ -813,7 +824,9 @@
     "irrf.ts",
     "money.ts",
     "rateLimit.ts",
-    "sentry.ts"
+    "respostaTabelaAusente.ts",
+    "sentry.ts",
+    "tabelasLegais.ts"
    ],
    "chamada_pelo_front": [
     "src/services/edgeFunctionsService.ts"
@@ -827,7 +840,7 @@
    "nome": "calcular-folha",
    "entrada": "supabase/functions/calcular-folha/index.ts",
    "arquivos": 2,
-   "linhas": 982,
+   "linhas": 1039,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -842,10 +855,12 @@
     "emprestimos_consignados",
     "eventos_variaveis",
     "feriados",
+    "ferias",
     "folha_itens",
     "folha_lock_conflicts",
     "folhas_pagamento",
     "holerites",
+    "parametros_fiscais",
     "pensoes",
     "registros_ponto",
     "vales_alimentacao",
@@ -870,14 +885,19 @@
     "authz.ts",
     "common.ts",
     "contract.ts",
+    "contratosNaFolha.ts",
     "csrf.ts",
+    "feriasNaFolha.ts",
     "idempotency.ts",
     "inss.ts",
     "integrityHash.ts",
     "irrf.ts",
     "money.ts",
     "rateLimit.ts",
-    "sentry.ts"
+    "respostaTabelaAusente.ts",
+    "salarioFamilia.ts",
+    "sentry.ts",
+    "tabelasLegais.ts"
    ],
    "chamada_pelo_front": [
     "src/services/edgeFunctionsService.ts"
@@ -885,7 +905,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 4
+   "testes": 6
   },
   {
    "nome": "calcular-provisoes",
@@ -934,7 +954,7 @@
    "nome": "calcular-rescisao",
    "entrada": "supabase/functions/calcular-rescisao/index.ts",
    "arquivos": 3,
-   "linhas": 530,
+   "linhas": 480,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -952,6 +972,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "authz.ts",
+    "avos.ts",
     "contract.ts",
     "csrf.ts",
     "db-write.ts",
@@ -959,7 +980,10 @@
     "irrf.ts",
     "money.ts",
     "rateLimit.ts",
-    "sentry.ts"
+    "respostaTabelaAusente.ts",
+    "seguroDesemprego.ts",
+    "sentry.ts",
+    "tabelasLegais.ts"
    ],
    "chamada_pelo_front": [
     "src/services/edgeFunctionsService.ts"
@@ -1642,13 +1666,14 @@
    "nome": "fechar-folha",
    "entrada": "supabase/functions/fechar-folha/index.ts",
    "arquivos": 1,
-   "linhas": 296,
+   "linhas": 312,
    "verify_jwt": true,
    "metodos": [
     "POST"
    ],
    "tabelas": [
     "audit_log",
+    "folha_itens",
     "folhas_pagamento",
     "provisoes_mensais"
    ],
@@ -1899,7 +1924,7 @@
    "nome": "gerar-guias",
    "entrada": "supabase/functions/gerar-guias/index.ts",
    "arquivos": 5,
-   "linhas": 625,
+   "linhas": 634,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1930,7 +1955,9 @@
     "inss.ts",
     "irrf.ts",
     "rateLimit.ts",
-    "sentry.ts"
+    "respostaTabelaAusente.ts",
+    "sentry.ts",
+    "tabelasLegais.ts"
    ],
    "chamada_pelo_front": [
     "src/services/edgeFunctionsService.ts"
@@ -1944,7 +1971,7 @@
    "nome": "gerar-holerite",
    "entrada": "supabase/functions/gerar-holerite/index.ts",
    "arquivos": 5,
-   "linhas": 360,
+   "linhas": 363,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1971,7 +1998,8 @@
     "csrf.ts",
     "inss.ts",
     "rateLimit.ts",
-    "sentry.ts"
+    "sentry.ts",
+    "tabelasLegais.ts"
    ],
    "chamada_pelo_front": [
     "src/services/edgeFunctionsService.ts"

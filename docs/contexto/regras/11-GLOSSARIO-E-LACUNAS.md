@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57b2066b52` · branch `main` · 2026-12-30 11:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce2e49cc3d` · branch `main` · 2026-12-30 11:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `migration_naming_audit` | [P1-023] Auditoria do padrão de naming YYYYMMDDHHMMSS_description. | 4 colunas | migration |
 | `motivos_afastamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `mv_refresh_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| … +562 linhas — lista completa em `context.json` | | | |
+| … +563 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

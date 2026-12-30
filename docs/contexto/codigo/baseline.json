@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "57b2066b52c4cf42a8762a49cc6020a34531d03d",
+  "commit": "ce2e49cc3d2bf107d1776a190c17c04f7e1a496a",
   "branch": "main",
-  "data_commit": "2026-12-30T10:50:46Z",
+  "data_commit": "2026-12-30T08:36:39-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "ce2e49c",
+    "data": "2026-12-30",
+    "assunto": "feat(folha): tabelas legais por competência, férias na folha do mês e divisor 210 (substitui a #2095) (#2183)"
+   },
    {
     "sha": "57b2066",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "f206094",
     "data": "2026-12-29",
     "assunto": "feat(acesso): regras por empresa e papel em cadastros, registros e funções (DDL, não mergear sem o dono) (#2134)"
-   },
-   {
-    "sha": "b504789",
-    "data": "2026-12-29",
-    "assunto": "feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019) (#2144)"
    }
   ],
-  "arquivos_mudados_7d": 1390,
+  "arquivos_mudados_7d": 1445,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 489
+    "mudancas": 491
    },
    {
     "pasta": "src/components/ponto",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 189
+    "mudancas": 192
    },
    {
     "pasta": "src/components/ui",
@@ -153,19 +153,19 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 163
+    "mudancas": 167
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 166
    },
    {
     "pasta": "src/components/avaliacao",
     "mudancas": 155
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 152
-   },
-   {
     "pasta": "src/services/__tests__",
-    "mudancas": 150
+    "mudancas": 151
    },
    {
     "pasta": "src/components/treinamentos",
@@ -185,11 +185,11 @@
    },
    {
     "pasta": "src/components/folha",
-    "mudancas": 91
+    "mudancas": 99
    },
    {
     "pasta": "src/components/ferias",
-    "mudancas": 85
+    "mudancas": 86
    },
    {
     "pasta": "src/components/turnos",
@@ -214,11 +214,11 @@
     "mudancas": 17
    },
    {
-    "arquivo": "docs/auditoria-design/PLANO-150.md",
-    "mudancas": 16
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 17
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "docs/auditoria-design/PLANO-150.md",
     "mudancas": 16
    },
    {
@@ -238,15 +238,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
     "mudancas": 11
    },
    {
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5709,
-  "arquivos_codigo": 3171,
-  "linhas_codigo": 606983,
+  "arquivos_total": 5733,
+  "arquivos_codigo": 3194,
+  "linhas_codigo": 609522,
   "rotas": 127,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 112,
   "modulos": 103,
-  "componentes": 774,
+  "componentes": 777,
   "hooks": 161,
   "edge_functions": 80,
   "tabelas": 462,
   "migrations": 1690,
   "cron_jobs": 46,
-  "testes": 1262,
+  "testes": 1270,
   "workflows": 24,
   "scripts": 310,
-  "docs_md": 471
+  "docs_md": 472
  },
  "por_pasta": {
   "capacitor.config.ts": {
@@ -1331,16 +1331,16 @@
    "linhas": 3
   },
   "src/calculators": {
-   "arquivos": 33,
-   "linhas": 3379
+   "arquivos": 34,
+   "linhas": 3523
   },
   "src/components": {
-   "arquivos": 1352,
-   "linhas": 260437
+   "arquivos": 1357,
+   "linhas": 260966
   },
   "src/constants": {
    "arquivos": 13,
-   "linhas": 1365
+   "linhas": 1386
   },
   "src/contexts": {
    "arquivos": 7,
@@ -1352,11 +1352,11 @@
   },
   "src/hooks": {
    "arquivos": 274,
-   "linhas": 33849
+   "linhas": 33944
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 29391
+   "linhas": 29395
   },
   "src/lib": {
    "arquivos": 55,
@@ -1364,15 +1364,15 @@
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 348
+   "linhas": 347
   },
   "src/mocks": {
    "arquivos": 22,
-   "linhas": 10297
+   "linhas": 10301
   },
   "src/pages": {
    "arquivos": 199,
-   "linhas": 68429
+   "linhas": 68465
   },
   "src/providers": {
    "arquivos": 6,
@@ -1383,8 +1383,8 @@
    "linhas": 10792
   },
   "src/services": {
-   "arquivos": 253,
-   "linhas": 52882
+   "arquivos": 255,
+   "linhas": 53218
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1403,16 +1403,16 @@
    "linhas": 1103
   },
   "src/utils": {
-   "arquivos": 97,
-   "linhas": 12189
+   "arquivos": 100,
+   "linhas": 12466
   },
   "stylelint.config.js": {
    "arquivos": 1,
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 389,
-   "linhas": 49228
+   "arquivos": 401,
+   "linhas": 50322
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1446,7 +1446,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 27873
+   "linhas": 27877
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
@@ -1458,7 +1458,7 @@
   },
   {
    "arquivo": "src/mocks/gestaoMock/dados.ts",
-   "linhas": 2082
+   "linhas": 2086
   },
   {
    "arquivo": "src/mocks/colaboradoresMock.ts",
@@ -1541,8 +1541,8 @@
    "linhas": 1036
   },
   {
-   "arquivo": "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
-   "linhas": 1013
+   "arquivo": "supabase/functions/calcular-folha/index.ts",
+   "linhas": 1022
   }
  ],
  "qualidade": {
@@ -1551,7 +1551,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 33,
-  "arquivos_acima_500_linhas": 168
+  "arquivos_acima_500_linhas": 169
  },
  "todos": [
   {

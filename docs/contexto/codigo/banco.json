@@ -16654,7 +16654,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 11,
+   "usada_no_front": 12,
    "usada_em_edges": [
     "adiantamento-salarial",
     "alertas-dp",
@@ -23488,7 +23488,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 6,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "alertas-preditivos",
     "pagar-desligamento"
@@ -31751,9 +31751,10 @@
     "valor_total": "number",
     "vender_abono": "boolean | null"
    },
-   "usada_no_front": 9,
+   "usada_no_front": 11,
    "usada_em_edges": [
     "calcular-ferias",
+    "calcular-folha",
     "enviar-relatorio"
    ],
    "triggers": [
@@ -34266,6 +34267,7 @@
    "usada_em_edges": [
     "_shared",
     "calcular-folha",
+    "fechar-folha",
     "gerar-guias",
     "gerar-holerite",
     "reabrir-folha"
@@ -35197,7 +35199,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 14,
+   "usada_no_front": 15,
    "usada_em_edges": [
     "calcular-folha",
     "distribuir-holerites",
@@ -45190,13 +45192,16 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "calcular-ferias",
+    "calcular-folha"
+   ],
    "triggers": [
     "audit_parametros_fiscais"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "parametros_sistema": {
    "colunas": {
@@ -69168,6 +69173,11 @@
   },
   {
    "nome": "decidir_aprovacao_gestor",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "definir_divisor_hora",
    "definida": true,
    "usada_em": 1
   },

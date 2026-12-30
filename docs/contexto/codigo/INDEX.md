@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `57b2066b52c4cf42a8762a49cc6020a34531d03d` (2026-12-30T10:50:46Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ce2e49cc3d2bf107d1776a190c17c04f7e1a496a` (2026-12-30T08:36:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2839), SQL (1802), Markdown (471), JavaScript (324), Shell (77), JSON (64), YAML (59), Python (9)
+- linguagens: TypeScript (2862), SQL (1802), Markdown (472), JavaScript (324), Shell (77), JSON (64), YAML (59), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5709 |
-| arquivos_codigo | 3171 |
-| linhas_codigo | 606983 |
+| arquivos_total | 5733 |
+| arquivos_codigo | 3194 |
+| linhas_codigo | 609522 |
 | rotas | 127 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
 | itens_menu | 112 |
 | modulos | 103 |
-| componentes | 774 |
+| componentes | 777 |
 | hooks | 161 |
 | edge_functions | 80 |
 | tabelas | 462 |
 | migrations | 1690 |
 | cron_jobs | 46 |
-| testes | 1262 |
+| testes | 1270 |
 | workflows | 24 |
 | scripts | 310 |
-| docs_md | 471 |
+| docs_md | 472 |
 
 ## Onde ficam as coisas
 - telas: src/pages (120), src/components (1)
-- componentes: src/components (646), src/pages (120), src/contexts (3)
+- componentes: src/components (649), src/pages (120), src/contexts (3)
 - hooks: src/hooks (139), src/components (11), src/contexts (4)
-- servicos_logica: src/services (120), src/utils (48), src/lib (32)
-- testes: co-localizado (__tests__) (1008), co-localizado (*.test) (186), e2e/ (38)
+- servicos_logica: src/services (121), src/utils (50), src/lib (32)
+- testes: co-localizado (__tests__) (1013), co-localizado (*.test) (189), e2e/ (38)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (12)
@@ -85,7 +85,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/esocial | 0 | 0 | 22 | 6 | 4 | 10 |
 | components/exames | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/ferias | 0 | 0 | 23 | 22 | 36 | 97 |
-| components/folha | 0 | 0 | 27 | 151 | 46 | 152 |
+| components/folha | 0 | 0 | 29 | 151 | 46 | 154 |
 | components/forms | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/horas-extras | 0 | 0 | 10 | 2 | 0 | 0 |
 | components/layout | 0 | 1 | 14 | 19 | 33 | 8 |
@@ -100,19 +100,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/premiacoes | 0 | 0 | 24 | 149 | 42 | 143 |
 | components/recrutamento | 0 | 0 | 42 | 6 | 2 | 9 |
 | components/seguranca | 0 | 0 | 6 | 0 | 1 | 2 |
-| components/settings | 0 | 0 | 13 | 151 | 42 | 149 |
+| components/settings | 0 | 0 | 14 | 151 | 42 | 150 |
 | components/sst | 0 | 0 | 13 | 10 | 4 | 15 |
 | components/treinamentos | 0 | 0 | 47 | 2 | 35 | 89 |
 | components/turnos | 0 | 0 | 22 | 153 | 42 | 139 |
 | components/ui | 0 | 0 | 81 | 20 | 35 | 9 |
 | components/workflows | 0 | 0 | 5 | 0 | 0 | 0 |
 | constants | 0 | 0 | 7 | 0 | 0 | 0 |
-| hooks | 0 | 0 | 133 | 254 | 46 | 189 |
+| hooks | 0 | 0 | 133 | 254 | 46 | 190 |
 | hooks/ferias | 0 | 0 | 8 | 13 | 33 | 10 |
 | integrations/supabase | 0 | 0 | 6 | 0 | 1 | 0 |
 | lib | 0 | 0 | 32 | 4 | 2 | 3 |
 | mocks | 0 | 0 | 16 | 0 | 0 | 0 |
-| pages | 111 | 125 | 126 | 274 | 58 | 312 |
+| pages | 111 | 125 | 126 | 274 | 58 | 313 |
 | schemas | 0 | 0 | 24 | 0 | 1 | 0 |
 | schemas/esocial | 0 | 0 | 6 | 0 | 0 | 0 |
 | services | 0 | 0 | 91 | 0 | 47 | 207 |
@@ -121,6 +121,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | services/trainingImages | 0 | 0 | 10 | 0 | 1 | 1 |
 | types | 0 | 0 | 13 | 0 | 0 | 0 |
 | utils | 0 | 0 | 39 | 0 | 3 | 10 |
+| utils/folha | 0 | 0 | 5 | 0 | 1 | 2 |
 | utils/importacao | 0 | 0 | 6 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -294,8 +295,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `backup-automatico` — tabelas: audit_log; chamada por 1 arquivo(s) do front
 - `cache` — tabelas: -; chamada por 1 arquivo(s) do front
 - `calcular-13-salario` — tabelas: audit_log; chamada por 1 arquivo(s) do front
-- `calcular-ferias` — tabelas: audit_log, colaboradores, ferias, periodos_aquisitivos, registros_ponto; chamada por 1 arquivo(s) do front
-- `calcular-folha` — tabelas: adiantamentos_salariais, audit_log, beneficios_colaborador, colaboradores, configuracoes, dependentes, emprestimos_consignados, eventos_variaveis, feriados, folha_itens, folha_lock_conflicts, folhas_pagamento, holerites, pensoes, registros_ponto, vales_alimentacao, vales_transporte; chamada por 1 arquivo(s) do front
+- `calcular-ferias` — tabelas: audit_log, colaboradores, ferias, parametros_fiscais, periodos_aquisitivos, registros_ponto; chamada por 1 arquivo(s) do front
+- `calcular-folha` — tabelas: adiantamentos_salariais, audit_log, beneficios_colaborador, colaboradores, configuracoes, dependentes, emprestimos_consignados, eventos_variaveis, feriados, ferias, folha_itens, folha_lock_conflicts, folhas_pagamento, holerites, parametros_fiscais, pensoes, registros_ponto, vales_alimentacao, vales_transporte; chamada por 1 arquivo(s) do front
 - `calcular-provisoes` — tabelas: colaboradores, empresas, provisao_logs, provisoes_competencia_tributaria; chamada por 1 arquivo(s) do front
 - `calcular-rescisao` — tabelas: audit_log, colaboradores; chamada por 1 arquivo(s) do front
 - `calendario-api` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
@@ -315,7 +316,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `exportacao` — tabelas: audit_log, colaboradores, folhas_pagamento; chamada por 2 arquivo(s) do front
 - `external-db-bridge` — tabelas: query_telemetry; chamada por 1 arquivo(s) do front
-- `fechar-folha` — tabelas: audit_log, folhas_pagamento, provisoes_mensais; chamada por 1 arquivo(s) do front
+- `fechar-folha` — tabelas: audit_log, folha_itens, folhas_pagamento, provisoes_mensais; chamada por 1 arquivo(s) do front
 - `fgts-digital` — tabelas: auditoria, fgts_digital_logs, guias_fgts_digital; chamada por 1 arquivo(s) do front
 - `folha-metrics` — tabelas: audit_log, idempotency_keys; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `gerar-aej` — tabelas: aej_geracoes, batidas_ponto, colaboradores, empresas, pii_access_logs, registros_ponto; chamada por 1 arquivo(s) do front
@@ -409,12 +410,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Sentry, Supabase, react-query, zod
-- hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, test.supabase.co, lovable.app, api.resend.com, frjbfeamybqsejlvmqbl.supabase.co, unified-harmony-hub.lovable.app, api.openai.com, contrato-teste.supabase.co, example.invalid, hello-v3.vercel.app, hooks.test, tile.openstreetmap.org, api.deepseek.com, app.zappweb.app.br
+- hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, test.supabase.co, lovable.app, api.resend.com, frjbfeamybqsejlvmqbl.supabase.co, unified-harmony-hub.lovable.app, api.openai.com, contrato-teste.supabase.co, example.invalid, hello-v3.vercel.app, hooks.test, supabase.teste, tile.openstreetmap.org, api.deepseek.com
 - webhooks recebidos: admissao-publica, auth-gov-br, auth-login, calendario-api, colaboradores-api, disparo-webhooks, eventos-despachante, eventos-inbox, healthcheck, ingest-ponto-rep, metrics, webhook, webpush-key
 - env de integração (só nomes): AI_GATEWAY_API_KEY, CALENDARIO_API_SECRETS, CRON_SECRET, DEEPSEEK_API_KEY, DP_COLABORADORES_API_SECRETS, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, METABASE_SECRET_KEY, OPENAI_API_KEY, POINT_COLLECTOR_SECRET, PONTO_HASH_SECRET, PROMO_EVENTOS_CRON_SECRET, PROMO_EVENTOS_WEBHOOK_SECRETS, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_METABASE_SECRET_KEY, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET, WEBHOOK_V1_SUNSET, ZAPP_MENSAGENS_SECRET
 
 ## Permissões / papéis
-- papéis no código: dialog (69), rh (49), alert (36), tablist (36), admin (32), status (32), gestor (23), user (22), combobox (16), group (16), progressbar (10), tab (10), alertdialog (9), row (8), option (7), rowgroup (7), menuitem (6), switch (5), table (5), auditoria (4), comum (4), dpo (4), list (4), service_role (4), tabpanel (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), assistant (2), authenticated (2), button (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), banner (1), ci_auditor (1), closer (1), colaborador (1), coordenador (1), heading (1), listbox (1), main (1), padrao (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), supervisor (1)
+- papéis no código: dialog (69), rh (50), alert (38), tablist (36), admin (33), status (32), gestor (23), user (22), combobox (16), group (16), progressbar (10), tab (10), alertdialog (9), row (8), option (7), rowgroup (7), menuitem (6), switch (5), table (5), auditoria (4), comum (4), dpo (4), list (4), service_role (4), tabpanel (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), assistant (2), authenticated (2), button (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), banner (1), ci_auditor (1), closer (1), colaborador (1), coordenador (1), heading (1), listbox (1), main (1), padrao (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), supervisor (1)
 - enums de papel: app_role: admin|moderator|user|supervisor|coordenador; dp_user_role: colaborador|gestor|rh|auditoria|admin|dpo
 - guards: src/components/ProtectedRoute.tsx, src/components/RouteErrorBoundary.tsx · rotas protegidas: 118 · públicas: /assinar-contrato/:token, /ciencia-medida/:token, /contratacao, /login, /redefinir-senha, /verificar-ciencia, /verificar-ciencia/:hash, /verificar-contrato, /verificar-contrato/:hash
 - feature flags: FEATURE_X, nova-tela, novo-inbox
@@ -437,8 +438,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40186 nós · 89576 arestas · 3605 comunidades · grafo do commit `57b2066b`
-- comunidades maiores: @tanstack/react-query (676), useEmpresas (531), lucide-react (515), canonical_schema.sql (502), 20260831_corrected_public.sql (492), App.tsx (488), ref_node_fs (401), cn (382), react (362), vitest (347), createErrorResponse (336), DashboardPage.tsx (200)
+- 40319 nós · 90216 arestas · 3589 comunidades · grafo do commit `ce2e49cc`
+- comunidades maiores: vitest (727), cn (517), canonical_schema.sql (502), @tanstack/react-query (501), useEmpresas (498), 20260831_corrected_public.sql (492), ref_node_fs (437), createErrorResponse (426), services/index.ts (348), tabelasLegais.ts (289), useAuth (287), button.tsx (276)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatCurrency() (src/utils/format.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -447,15 +448,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/05-PROGRESSO.md (28)
 - package.json (20)
 - package-lock.json (17)
+- src/integrations/supabase/types.ts (17)
 - docs/auditoria-design/PLANO-150.md (16)
-- src/integrations/supabase/types.ts (16)
 - scripts/automation.config.json (15)
 - .github/workflows/ci.yml (13)
 - inventario/estado/rotas.json (13)
 - src/schemas/tableColumns.ts (13)
+- supabase/functions/external-db-bridge/validation.test.ts (12)
+- supabase/functions/external-db-bridge/validation.ts (12)
 - src/components/metabase/MetabaseEmbed.tsx (11)
-- supabase/functions/external-db-bridge/validation.test.ts (11)
-- supabase/functions/external-db-bridge/validation.ts (11)
 - src/components/ponto/GestaoPontoAnalytics.tsx (10)
 - src/components/ponto/PontoClockRegister.tsx (10)
 
@@ -622,7 +623,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDIT_REPORT_V7.md` — 🔍 RELATÓRIO DE AUDITORIA COMPLETA V7 (179 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Departamento_Pessoal_V3 (224 linhas)
 - `docs/BACKUP.md` — 💾 BACKUP.md - Estratégia de Backup (23 linhas)
-- `docs/CALCULO_FOLHA.md` — Cálculo de Folha de Pagamento (38 linhas)
+- `docs/CALCULO_FOLHA.md` — Cálculo de Folha de Pagamento (39 linhas)
 - `docs/CALCULO_RESCISAO.md` — Cálculo de Rescisão Trabalhista (44 linhas)
 - `docs/CHANGELOG.md` — Changelog (24 linhas)
 - `docs/CHANGELOG_QA_V8.1.md` — CHANGELOG - Análise QA V8.1 (157 linhas)
@@ -719,10 +720,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/treinamentos-imagens-fase3b-prep.md` — Fase 3B — preparação final (relatório) (133 linhas)
 - `docs/treinamentos-imagens-homologacao.md` — Homologação isolada — Hub de imagens (alternativa ao Docker) (233 linhas)
 - `docs/treinamentos-imagens.md` — Imagens do Hub de Treinamentos — Fase 2 (auditoria) + preparação da Fase 3 (426 linhas)
-- subpastas de docs/: docs/auditoria (113), docs/_archive (41), docs/api (37), docs/guides (33), docs/agentes (12), docs/ADR (7), docs/adr (7), docs/qa (7), docs/auditoria-design (5), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/plano-execucao-2026-12-25 (2), docs/bitrix24 (1), docs/contratos (1), docs/protegido (1), docs/resgate-bd-docker (1), docs/seguranca (1)
+- subpastas de docs/: docs/auditoria (113), docs/_archive (41), docs/api (37), docs/guides (33), docs/agentes (13), docs/ADR (7), docs/adr (7), docs/qa (7), docs/auditoria-design (5), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/plano-execucao-2026-12-25 (2), docs/bitrix24 (1), docs/contratos (1), docs/protegido (1), docs/resgate-bd-docker (1), docs/seguranca (1)
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-30 `ce2e49c` feat(folha): tabelas legais por competência, férias na folha do mês e divisor 210 (substitui a #2095) (#2183)
 - 2026-12-30 `57b2066` feat(empresas): campo CNAE principal no cadastro de empresa (#2191)
 - 2026-12-30 `fc1d585` chore(ci): para de publicar prévia da Vercel em ramo de agente (#2073)
 - 2026-12-30 `35dbd47` chore: troca documento interno de segurança por ponteiro (#2049)
@@ -737,7 +739,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `e7cd874` fix(design): registro de ponto no topo e grade dos gráficos no token (PLANO-150 E091, E096) (#2164)
 - 2026-12-29 `c7e2ae0` feat(colaboradores): tela de conferencia das diferencas e do cadastro incompleto (E231) (#2176)
 - 2026-12-29 `6ec85c9` fix(contrato): leitura e assinatura por link usam a mesma conferência (DDL, não mergear sem o dono) (#2170)
-- 2026-12-29 `33cca2e` fix(design): 13 etapas do PLANO-150 — avisos, selects, rodapés mobile, tipografia duplicada e camadas z-index (#2162)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

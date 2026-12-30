@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `57b2066b52` · branch `main` · 2026-12-30 11:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce2e49cc3d` · branch `main` · 2026-12-30 11:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 556 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 557 arquivo(s)
 
 - `docs/auditoria/sql-preservado/20260820000000_p0_fix_auditoria_rpc.sql`
 - `docs/auditoria/sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql`
@@ -417,6 +417,7 @@
 - `supabase/functions/calcular-13-salario/index.ts`
 - `supabase/functions/calcular-ferias/index.ts`
 - `supabase/functions/calcular-folha/index.ts`
+- `supabase/functions/calcular-folha/tabelaLegal.test.ts`
 - `supabase/functions/calcular-provisoes/fecharLog.ts`
 - `supabase/functions/calcular-provisoes/index.ts`
 - `supabase/functions/calcular-rescisao/index.ts`
@@ -471,8 +472,7 @@
 - `supabase/functions/processar-ponto-offline/index.ts`
 - `supabase/functions/processar-ponto/index.ts`
 - `supabase/functions/rateLimit/index.ts`
-- `supabase/functions/reabrir-folha/index.ts`
-- … +406 (lista completa em `context.json`)
+- … +407 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

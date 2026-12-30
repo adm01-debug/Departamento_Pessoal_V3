@@ -34,8 +34,8 @@
   {
    "modulo": "calculators",
    "arquivos": 11,
-   "testes": 22,
-   "linhas": 1270,
+   "testes": 23,
+   "linhas": 1017,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -70,6 +70,11 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/calculadoraRescisao",
+    "components/folha",
+    "components/settings",
+    "hooks",
+    "mocks",
     "pages",
     "schemas",
     "services",
@@ -1406,7 +1411,7 @@
    "modulo": "components/calculadoraRescisao",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 885,
+   "linhas": 891,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1438,6 +1443,7 @@
    ],
    "flags": [],
    "papeis": [
+    "alert",
     "tab",
     "tablist",
     "tabpanel"
@@ -1451,6 +1457,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "calculators",
     "components/dashboard",
     "components/ui",
     "lib",
@@ -1528,7 +1535,7 @@
    "modulo": "components/colaborador-detalhes",
    "arquivos": 63,
    "testes": 10,
-   "linhas": 11851,
+   "linhas": 11860,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3368,7 +3375,7 @@
    "modulo": "components/ferias",
    "arquivos": 23,
    "testes": 1,
-   "linhas": 3952,
+   "linhas": 3959,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3636,7 +3643,8 @@
     "schemas",
     "services",
     "types",
-    "utils"
+    "utils",
+    "utils/folha"
    ],
    "pacotes_externos": [
     "@dnd-kit/core",
@@ -3719,13 +3727,13 @@
   },
   {
    "modulo": "components/folha",
-   "arquivos": 27,
-   "testes": 5,
-   "linhas": 5143,
+   "arquivos": 29,
+   "testes": 6,
+   "linhas": 5322,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 22,
+   "componentes": 24,
    "hooks_locais": [
     "useASOs",
     "useAdmissaoWorkflow",
@@ -3971,6 +3979,7 @@
     "deficiencias",
     "dependentes",
     "dependentes_beneficios",
+    "desligamentos",
     "despesas",
     "despesas_aprovacoes_log",
     "documentos",
@@ -4030,6 +4039,7 @@
     "onboarding_tarefas",
     "onboarding_template_tarefas",
     "onboarding_templates",
+    "parametros_fiscais",
     "pdi_plano_desenvolvimento",
     "pensoes",
     "periodos_aquisitivos",
@@ -4093,6 +4103,7 @@
     "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
+    "definir_divisor_hora",
     "editar_feedback_seguro",
     "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
@@ -4151,6 +4162,7 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "alertdialog",
     "dialog",
     "rh",
@@ -4161,6 +4173,7 @@
      "distribuir-holerites"
     ],
     "tabelas": [
+     "colaboradores",
      "folha_auditoria",
      "folha_itens",
      "folhas_pagamento",
@@ -4181,6 +4194,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "calculators",
     "components/dashboard",
     "components/obrigacoes",
     "components/ui",
@@ -4191,6 +4205,7 @@
     "schemas",
     "schemas/esocial",
     "services",
+    "services/folha",
     "services/tabelas",
     "types",
     "utils"
@@ -7325,13 +7340,13 @@
   },
   {
    "modulo": "components/settings",
-   "arquivos": 13,
-   "testes": 1,
-   "linhas": 4183,
+   "arquivos": 14,
+   "testes": 2,
+   "linhas": 4330,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 13,
+   "componentes": 14,
    "hooks_locais": [
     "useASOs",
     "useAdmissaoWorkflow",
@@ -7630,6 +7645,7 @@
     "onboarding_tarefas",
     "onboarding_template_tarefas",
     "onboarding_templates",
+    "parametros_fiscais",
     "parametros_sistema",
     "pdi_plano_desenvolvimento",
     "periodos_aquisitivos",
@@ -7696,6 +7712,7 @@
     "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
+    "definir_divisor_hora",
     "editar_feedback_seguro",
     "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
@@ -7797,6 +7814,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "calculators",
     "components/forms",
     "components/ui",
     "constants",
@@ -7808,7 +7826,8 @@
     "schemas",
     "services",
     "services/folha",
-    "utils"
+    "utils",
+    "utils/folha"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
@@ -9002,7 +9021,7 @@
    "modulo": "constants",
    "arquivos": 7,
    "testes": 6,
-   "linhas": 964,
+   "linhas": 983,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9218,7 +9237,7 @@
    "modulo": "hooks",
    "arquivos": 133,
    "testes": 0,
-   "linhas": 14134,
+   "linhas": 14194,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10079,6 +10098,7 @@
     "onboarding_tarefas",
     "onboarding_template_tarefas",
     "onboarding_templates",
+    "parametros_fiscais",
     "pcs_avaliacoes_cargo",
     "pcs_fatores",
     "pcs_grades",
@@ -10169,6 +10189,7 @@
     "corrigir_batida_ponto",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
+    "definir_divisor_hora",
     "editar_feedback_seguro",
     "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
@@ -10362,6 +10383,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "calculators",
     "components/admin",
     "components/admissoes",
     "components/avaliacao",
@@ -10380,6 +10402,7 @@
     "services/trainingImages",
     "types",
     "utils",
+    "utils/folha",
     "utils/importacao"
    ],
    "pacotes_externos": [
@@ -10426,7 +10449,7 @@
    "modulo": "hooks/ferias",
    "arquivos": 8,
    "testes": 8,
-   "linhas": 765,
+   "linhas": 768,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10627,7 +10650,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 6,
    "testes": 5,
-   "linhas": 28642,
+   "linhas": 28646,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10884,7 +10907,7 @@
    "modulo": "mocks",
    "arquivos": 16,
    "testes": 6,
-   "linhas": 9903,
+   "linhas": 9907,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10927,6 +10950,7 @@
     "services"
    ],
    "depende_de_modulos": [
+    "calculators",
     "components/avaliacao",
     "components/ponto",
     "types",
@@ -10940,7 +10964,7 @@
    "modulo": "pages",
    "arquivos": 126,
    "testes": 0,
-   "linhas": 57168,
+   "linhas": 57204,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11694,6 +11718,7 @@
     "onboarding_tarefas",
     "onboarding_template_tarefas",
     "onboarding_templates",
+    "parametros_fiscais",
     "parametros_sistema",
     "pcs_avaliacoes_cargo",
     "pcs_fatores",
@@ -11879,6 +11904,7 @@
     "criar_batida_da_divergencia_afdt",
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
+    "definir_divisor_hora",
     "definir_tipo_dia_justificativa_relogio",
     "desvincular_funcionario_relogio",
     "dp_telemetria_listar",
@@ -12524,7 +12550,7 @@
    "modulo": "services",
    "arquivos": 91,
    "testes": 0,
-   "linhas": 19154,
+   "linhas": 19123,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13249,9 +13275,9 @@
   },
   {
    "modulo": "services/folha",
-   "arquivos": 3,
-   "testes": 4,
-   "linhas": 904,
+   "arquivos": 4,
+   "testes": 5,
+   "linhas": 1063,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13265,12 +13291,15 @@
     "adiantamentos_salariais",
     "beneficios_colaborador",
     "configuracoes",
+    "desligamentos",
     "emprestimos_consignados",
     "eventos_variaveis",
     "feriados",
+    "ferias",
     "folha_auditoria",
     "folha_itens",
     "folhas_pagamento",
+    "parametros_fiscais",
     "pensoes",
     "provisoes_folha",
     "registros_ponto",
@@ -13280,6 +13309,7 @@
     "vales_transporte"
    ],
    "rpcs": [
+    "definir_divisor_hora",
     "log_frontend_error",
     "registrar_auditoria",
     "rpc_colaboradores_rh"
@@ -13304,11 +13334,14 @@
      "adiantamentos_salariais",
      "beneficios_colaborador",
      "configuracoes",
+     "desligamentos",
      "emprestimos_consignados",
      "eventos_variaveis",
+     "ferias",
      "folha_auditoria",
      "folha_itens",
      "folhas_pagamento",
+     "parametros_fiscais",
      "pensoes",
      "provisoes_folha",
      "registros_ponto",
@@ -13318,11 +13351,13 @@
      "vales_transporte"
     ],
     "rpcs": [
+     "definir_divisor_hora",
      "rpc_colaboradores_rh"
     ]
    },
    "importado_por_outros_modulos": [
     "components/contabilidade",
+    "components/folha",
     "components/settings",
     "hooks"
    ],
@@ -13981,7 +14016,7 @@
    "modulo": "utils",
    "arquivos": 39,
    "testes": 0,
-   "linhas": 5376,
+   "linhas": 5419,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14101,6 +14136,7 @@
     "services/relogio",
     "services/seguranca",
     "services/tabelas",
+    "utils/folha",
     "utils/importacao"
    ],
    "depende_de_modulos": [
@@ -14125,7 +14161,7 @@
   {
    "modulo": "utils/__tests__",
    "arquivos": 0,
-   "testes": 41,
+   "testes": 42,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -14152,9 +14188,9 @@
   },
   {
    "modulo": "utils/folha",
-   "arquivos": 3,
+   "arquivos": 5,
    "testes": 2,
-   "linhas": 273,
+   "linhas": 338,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14194,13 +14230,17 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/ferias",
+    "components/settings",
+    "hooks",
     "pages",
     "services",
     "services/folha"
    ],
    "depende_de_modulos": [
     "calculators",
-    "integrations/supabase"
+    "integrations/supabase",
+    "utils"
    ],
    "pacotes_externos": []
   },

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1911,
- "arestas": 8958,
+ "nos": 1926,
+ "arestas": 9053,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 459
+   "importado_por": 460
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,23 +14,23 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 343
+   "importado_por": 345
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 341
+   "importado_por": 342
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 265
+   "importado_por": 267
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 217
+   "importado_por": 218
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 198
+   "importado_por": 199
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/utils/safeError.ts",
-   "importado_por": 191
+   "importado_por": 192
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -50,15 +50,15 @@
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 150
+   "importado_por": 151
+  },
+  {
+   "arquivo": "src/utils/dateLocal.ts",
+   "importado_por": 151
   },
   {
    "arquivo": "src/components/ui/table.tsx",
    "importado_por": 148
-  },
-  {
-   "arquivo": "src/utils/dateLocal.ts",
-   "importado_por": 147
   },
   {
    "arquivo": "src/schemas/validate.ts",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/utils/format.ts",
-   "importado_por": 99
+   "importado_por": 101
   },
   {
    "arquivo": "src/integrations/supabase/database.types.ts",
@@ -90,7 +90,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 86
+   "importado_por": 87
   },
   {
    "arquivo": "src/components/ui/confirm-dialog.tsx",
@@ -106,7 +106,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 67
+   "importado_por": 68
   },
   {
    "arquivo": "src/hooks/index.ts",
@@ -262,7 +262,7 @@
   {
    "modulo": "utils",
    "depende_de": 7,
-   "importado_por": 59
+   "importado_por": 60
   },
   {
    "modulo": "services",
@@ -271,7 +271,7 @@
   },
   {
    "modulo": "hooks",
-   "depende_de": 19,
+   "depende_de": 21,
    "importado_por": 38
   },
   {
@@ -310,6 +310,11 @@
    "importado_por": 9
   },
   {
+   "modulo": "components/folha",
+   "depende_de": 15,
+   "importado_por": 1
+  },
+  {
    "modulo": "components/ponto",
    "depende_de": 13,
    "importado_por": 3
@@ -325,29 +330,24 @@
    "importado_por": 3
   },
   {
+   "modulo": "components/settings",
+   "depende_de": 14,
+   "importado_por": 1
+  },
+  {
    "modulo": "components/admissoes",
    "depende_de": 11,
    "importado_por": 3
   },
   {
-   "modulo": "components/folha",
-   "depende_de": 13,
-   "importado_por": 1
-  },
-  {
-   "modulo": "components/settings",
-   "depende_de": 12,
-   "importado_por": 1
+   "modulo": "calculators",
+   "depende_de": 2,
+   "importado_por": 11
   },
   {
    "modulo": "constants",
    "depende_de": 1,
    "importado_por": 12
-  },
-  {
-   "modulo": "mocks",
-   "depende_de": 4,
-   "importado_por": 8
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"
