@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f4d37723fb4a85541de5269ad08559bb51674c69` (2026-12-30T01:40:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `06ec1e60c8074c51bc157810848a9469be9a56e6` (2026-12-30T06:12:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -437,7 +437,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40152 nós · 89507 arestas · 3745 comunidades · grafo do commit `f4d37723`
+- 40152 nós · 89507 arestas · 3745 comunidades · grafo do commit `06ec1e60`
 - comunidades maiores: lucide-react (630), sonner (521), canonical_schema.sql (502), 20260831_corrected_public.sql (492), useEmpresas (489), cn (449), @tanstack/react-query (444), ref_node_fs (385), vitest (367), createErrorResponse (349), react (304), button.tsx (280)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatCurrency() (src/utils/format.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -723,6 +723,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-30 `06ec1e6` chore: atualiza o grafo do Graphify [auto] (#2147)
 - 2026-12-30 `f4d3772` infra(banco): coluna empresas.cnae (#2056)
 - 2026-12-30 `50aca41` feat(colaboradores): leitura entre sistemas diz quem saiu e quando (#2138)
 - 2026-12-30 `72f7fbb` ci: guarda de configuração exige a trava de banco pelo nome (#2118)
@@ -737,7 +738,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `4717d78` fix(design): altura dos botões em 32, 36 ou 40 px (E075 do PLANO-150) (#2166)
 - 2026-12-29 `2ac1af5` fix(design): concluir E005 e E048 e marcar as etapas ja implementadas (#2173)
 - 2026-12-29 `796d70b` fix(banco,login): lote de migrations volta a rodar, e Sair não mostra sessão expirada (#2167)
-- 2026-12-29 `ef62908` feat(ponto,despesas): decisão por outra pessoa, login 503 e lote que se repete (DDL, não mergear sem o dono) (#2157)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

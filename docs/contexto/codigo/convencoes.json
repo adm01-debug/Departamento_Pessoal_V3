@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: atualiza o grafo do Graphify [auto] (#2147)",
    "infra(banco): coluna empresas.cnae (#2056)",
    "feat(colaboradores): leitura entre sistemas diz quem saiu e quando (#2138)",
    "ci: guarda de configuração exige a trava de banco pelo nome (#2118)",
-   "fix(design): fecha a cauda de bordas fracas que sobrou do painel executivo (#2182)",
-   "fix(design): painel executivo, indicadores, provisoes e seguranca leem os mesmos tokens (era #2169) (#2181)"
+   "fix(design): fecha a cauda de bordas fracas que sobrou do painel executivo (#2182)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
