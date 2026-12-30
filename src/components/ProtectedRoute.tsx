@@ -218,7 +218,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 p-12 text-center min-h-screen bg-background">
         <ShieldCheck className="h-16 w-16 text-warning" />
-        <h2 className="text-h3 font-display text-foreground">Não foi possível verificar o segundo fator</h2>
+        <h2 className="text-h2 font-display text-foreground">Não foi possível verificar o segundo fator</h2>
         <p className="text-body text-muted-foreground max-w-md">
           Sua conta usa autenticação em dois fatores e a verificação falhou. Confira a conexão e tente novamente.
         </p>

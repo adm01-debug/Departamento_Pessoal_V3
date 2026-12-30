@@ -46,6 +46,7 @@ function candidatura(overrides: Partial<CandidaturaComRelacoes> = {}): Candidatu
       cpf: null,
       curriculo_url: null,
       observacoes: null,
+      resumo_para_gestor: null,
       created_at: '2026-08-02T12:00:00Z',
       updated_at: '2026-08-02T12:00:00Z',
     },

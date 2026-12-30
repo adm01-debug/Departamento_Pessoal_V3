@@ -29,7 +29,6 @@ vi.mock('@/services', () => ({
     enviarRespostas: vi.fn(async (linhas: unknown[]) => {
       if (estado.erroEnvio) throw estado.erroEnvio;
       enviadas.push(linhas);
-      return linhas;
     }),
   },
 }));

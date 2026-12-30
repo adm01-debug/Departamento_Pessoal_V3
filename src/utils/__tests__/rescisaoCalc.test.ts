@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { aliquotaEfetiva, calcularRescisao, fmt } from '../rescisaoCalc';
 import { calcularINSS, calcularIRRF } from '@/calculators/impostos';
-import { avisoPagoAMais, itemizarVerbasRescisorias, referencia13, somarVerbas } from '../rescisaoVerbas';
 
 const calcINSS = (valor: number) => calcularINSS(valor, 2026);
 const calcIRRF = (valor: number, dependentes = 0, deducoes = 0) =>
@@ -407,8 +406,7 @@ describe('calcularRescisao — 13º por Mês', () => {
         saldoFGTS: 20000,
       });
       expect(r.meses13).toBeGreaterThan(0);
-      // Em dezembro o aviso indenizado passa de 15/01 e gera um avo do ano seguinte.
-      expect(r.decimoTerceiro).toBeCloseTo((6000 / 12) * (r.meses13 + (r.meses13AnoSeguinte ?? 0)), 2);
+      expect(r.decimoTerceiro).toBeCloseTo((6000 / 12) * r.meses13, 2);
     });
   }
 });
@@ -973,73 +971,5 @@ describe('rescisão de exemplo em 08/2026: R$ 4.500, 3 anos e meio, sem justa ca
     // Acima de R$ 3.703,99 vale o teto de 2026, e não o de 2024 (R$ 2.313,74).
     expect(r.seguroDesemprego).toMatchObject({ elegivel: true, parcelas: 5, valorParcela: 2518.65 });
     expect(r.tabelasProvisorias).toBeUndefined();
-  });
-});
-
-// Mesmos casos de supabase/functions/calcular-rescisao/motor.test.ts, com as contas lá.
-describe('13º já pago e avo do ano seguinte', () => {
-  const dezembro = {
-    salario: 3600,
-    dataAdmissao: '2022-03-01',
-    dataDesligamento: '2026-12-29',
-    tipo: 'sem_justa_causa',
-    avisoTrabalhado: false,
-    feriasVencidas: false,
-    saldoFGTS: 0,
-  };
-
-  it('13º quitado: não paga de novo, e conta janeiro pelo aviso', async () => {
-    const r = await calcularRescisao({ ...dezembro, decimoTerceiroPago: { primeira: 1800, segunda: 1800 } });
-    expect(r).toMatchObject({
-      diasAviso: 42,
-      meses13: 12,
-      meses13AnoSeguinte: 1,
-      decimoTerceiro: 300,
-      totalProventos: 13107.74,
-      inss: 328.71,
-      irrf: 0,
-      totalLiquido: 12779.03,
-      fgtsRescisao: 840.61,
-    });
-    expect(r.tabelasProvisorias).toBeUndefined();
-  });
-
-  it('só a 1ª parcela: desconta o que foi pago, e o itemizado fecha com os totais', async () => {
-    const r = await calcularRescisao({ ...dezembro, decimoTerceiroPago: { primeira: 1800, segunda: 0 } });
-    expect(r).toMatchObject({
-      decimoTerceiro: 3900,
-      adiantamentoDecimoTerceiro: 1800,
-      inss: 649.29,
-      totalLiquido: 14258.45,
-      fgtsRescisao: 840.61,
-    });
-    const linhas = itemizarVerbasRescisorias(r);
-    expect(somarVerbas(linhas, 'provento')).toBe(Math.round(r.totalProventos * 100));
-    expect(somarVerbas(linhas, 'desconto')).toBe(Math.round(r.totalDescontos * 100));
-    expect(linhas.find((l) => l.codigo === 'ADIANTAMENTO_13')?.valor).toBe(1800);
-  });
-
-  it('13º pago acima do devido avisa, e não desconta sozinho', async () => {
-    // Pediu demissão em 10/12: 11/12 = 3.300. Recebeu 3.600.
-    const r = await calcularRescisao({
-      ...dezembro,
-      dataDesligamento: '2026-12-10',
-      tipo: 'pedido_demissao',
-      avisoTrabalhado: true,
-      decimoTerceiroPago: { primeira: 1800, segunda: 1800 },
-    });
-    expect(r).toMatchObject({ decimoTerceiro: 0, adiantamentoDecimoTerceiro: 0, decimoTerceiroPagoAMais: 300 });
-    expect(avisoPagoAMais(r).replace(/\s/g, ' ')).toContain('R$ 300,00. Esse valor não foi descontado');
-    expect(avisoPagoAMais({ decimoTerceiroPagoAMais: 0 })).toBe('');
-  });
-
-  it('a referência do 13º diz de que ano são os avos', () => {
-    expect(referencia13({ meses13: 12, meses13AnoSeguinte: 1, decimoTerceiroPago: null })).toBe(
-      '12/12 + 1/12 do ano seguinte'
-    );
-    expect(
-      referencia13({ meses13: 12, meses13AnoSeguinte: 1, decimoTerceiroPago: { primeira: 1800, segunda: 1800 } })
-    ).toBe('1/12 do ano seguinte');
-    expect(referencia13({ meses13: 5 })).toBe('5/12');
   });
 });

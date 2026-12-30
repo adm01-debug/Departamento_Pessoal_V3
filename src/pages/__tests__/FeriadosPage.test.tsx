@@ -112,6 +112,22 @@ describe('FeriadosPage (QA 182)', () => {
     await waitFor(() => expect(mockToastSuccess).toHaveBeenCalledWith('Feriado cadastrado!'));
   });
 
+  it('municipal só salva com estado e cidade, e a lista diz onde vale', async () => {
+    setup([
+      FERIADO_DA_EMPRESA,
+      { ...FERIADO_DA_EMPRESA, id: 'f-3', descricao: 'Padroeiro', uf: 'GO', cidade: 'Rio Verde' },
+      FERIADO_NACIONAL,
+    ]);
+    expect(await screen.findByText('Rio Verde - GO')).toBeInTheDocument();
+    expect(screen.getAllByText('Todas as unidades')).toHaveLength(2);
+    const [semLugar, comLugar] = screen.getAllByRole('button', { name: 'Editar' });
+    fireEvent.click(semLugar);
+    expect(screen.getByRole('button', { name: 'Salvar' })).toBeDisabled();
+    fireEvent.click(comLugar);
+    expect(screen.getByLabelText('Cidade')).toHaveValue('Rio Verde');
+    expect(screen.getByRole('button', { name: 'Salvar' })).toBeEnabled();
+  });
+
   it('exclui feriado da empresa filtrando por empresa_id', async () => {
     setup([FERIADO_DA_EMPRESA]);
     const btn = await screen.findByRole('button', { name: 'Excluir' });

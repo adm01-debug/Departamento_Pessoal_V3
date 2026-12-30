@@ -7,7 +7,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { PageLayout } from '@/components/layout';
 import { FormField } from '@/components/forms';
 import { CNPJInput } from '@/components/ui/cnpj-input';
-import { CatalogoCombobox } from '@/components/ui/catalogo-combobox';
 import { CEPInput, type Address } from '@/components/ui/cep-input';
 import { PhoneInput } from '@/components/ui/phone-input';
 import { Button } from '@/components/ui/button';
@@ -76,7 +75,6 @@ export default function EmpresaFormPage() {
         nome_fantasia: empresa.nome_fantasia || '',
         cnpj: empresa.cnpj || '',
         inscricao_estadual: empresa.inscricao_estadual || '',
-        cnae: empresa.cnae || '',
         email: empresa.email || '',
         telefone: empresa.telefone || '',
         cep: empresa.cep || '',
@@ -251,19 +249,6 @@ export default function EmpresaFormPage() {
                       {...register('inscricao_estadual')}
                       placeholder="Apenas números"
                     />
-                    <div className="space-y-2">
-                      <Label className="text-sm font-medium" htmlFor={`empresa-cnae-${uid}`}>
-                        CNAE principal
-                      </Label>
-                      <CatalogoCombobox
-                        id={`empresa-cnae-${uid}`}
-                        tabela="cnae"
-                        rotulo="atividade"
-                        placeholder="Ex.: 4929-9/01 ou transporte"
-                        value={watch('cnae') || ''}
-                        onChange={(cnae) => setValue('cnae', cnae, { shouldDirty: true })}
-                      />
-                    </div>
                     <div className="flex items-center justify-between p-4 bg-muted/20 rounded-xl border border-border">
                       <div className="space-y-0.5">
                         <Label className="font-display font-semibold" htmlFor={`empresa-ativa-label-${uid}`}>

@@ -1,3 +1,4 @@
+import { VINCULOS } from '@/constants/vinculos';
 import { z } from 'zod';
 import { uuidPg } from './common';
 import { validarCPF, validarPIS } from '@/lib/documentos';
@@ -10,7 +11,7 @@ import { ESTADOS_CIVIS_VALORES } from '@/constants/estadosCivis';
  * podem ficar abaixo do minimo por hora/mes. Para os demais, o piso e o
  * salario minimo nacional.
  */
-const TIPOS_COM_PISO_PROPRIO = new Set(['aprendiz', 'intermitente', 'estagiario']);
+const TIPOS_COM_PISO_PROPRIO = new Set(['aprendiz', 'intermitente', 'estagiario', 'representante']);
 
 /**
  * Mínimo do ano corrente ou, se a admissão for em ano futuro, o do ano dela.
@@ -67,7 +68,7 @@ export const colaboradorSchema = z
     departamento: z.string().min(1, 'Departamento obrigatório'),
     data_admissao: z.string().min(1, 'Data de admissão obrigatória'),
     salario_base: z.number().min(0, 'Salário deve ser positivo'),
-    tipo_contrato: z.enum(['clt', 'pj', 'estagiario', 'temporario', 'intermitente', 'aprendiz']),
+    tipo_contrato: z.enum(VINCULOS),
     /** Contrato com jornada reduzida (CLT art. 58-A) aceita piso proporcional. */
     jornada_reduzida: z.boolean().optional(),
     /** Etapa 136 do QA: grau de insalubridade (NR-15) e periculosidade (CLT art. 193). */

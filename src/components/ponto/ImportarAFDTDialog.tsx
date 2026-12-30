@@ -19,7 +19,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { formatDate } from '@/utils/format';
 
-type Tipo = 'AFDT' | 'ACJEF' | 'AEJ';
+type Tipo = 'AFD' | 'AFDT' | 'ACJEF' | 'AEJ';
 
 interface Resultado {
   importacao_id?: string;
@@ -36,7 +36,7 @@ export function ImportarAFDTDialog() {
   const idArquivo = useId();
   const { empresaAtual } = useEmpresas();
   const [open, setOpen] = useState(false);
-  const [tipo, setTipo] = useState<Tipo>('AFDT');
+  const [tipo, setTipo] = useState<Tipo>('AFD');
   const [loading, setLoading] = useState(false);
   const [reconciliando, setReconciliando] = useState(false);
   const [reconc, setReconc] = useState<{
@@ -144,14 +144,15 @@ export function ImportarAFDTDialog() {
       <DialogTrigger asChild>
         <Button variant="outline" size="sm" className={ACAO_IMPORTAR_AFDT}>
           <FileUp className="h-4 w-4" />
-          Importar AFDT/ACJEF
+          Importar AFD/AFDT
         </Button>
       </DialogTrigger>
       <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Importar arquivo legal de ponto</DialogTitle>
           <DialogDescription>
-            Portaria MTP 671/2021 (ex-1510/2009). Arquivos AFDT, ACJEF ou AEJ até 3 MB.
+            O AFD é o arquivo que o relógio emite. Aceita o formato atual (Portaria MTP 671) e o antigo (1510), até 3
+            MB.
           </DialogDescription>
         </DialogHeader>
 
@@ -165,6 +166,7 @@ export function ImportarAFDTDialog() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value="AFD">AFD — Arquivo do relógio</SelectItem>
                 <SelectItem value="AFDT">AFDT — Detalhado de Marcações</SelectItem>
                 <SelectItem value="ACJEF">ACJEF — Controle de Jornada e Eventos</SelectItem>
                 <SelectItem value="AEJ">AEJ — Arquivo Eletrônico de Jornada</SelectItem>

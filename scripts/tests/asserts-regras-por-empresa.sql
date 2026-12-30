@@ -119,9 +119,9 @@ SELECT 'ok: contrato responde como inexistente, sem conferir CPF';
 
 SET LOCAL request.jwt.claims = '{"sub":"00000000-0000-4000-8000-000000000003","role":"authenticated"}';
 SELECT 'papel: gestor';
-SELECT pg_temp.espera((SELECT count(*) = 1 FROM periodos_aquisitivos) AND pg_temp.linhas('UPDATE periodos_aquisitivos SET dias_direito = 20') = 0 AND pg_temp.linhas('DELETE FROM periodos_aquisitivos') = 0, 'periodo de ferias da equipe: le e nao altera');
-SELECT pg_temp.espera((SELECT count(*) = 2 FROM epis_fichas) AND (SELECT count(*) = 2 FROM epis_fichas_itens) AND NOT EXISTS (SELECT 1 FROM epis_fichas_assinaturas), 'ficha de EPI da equipe, sem a assinatura');
-SELECT pg_temp.espera((SELECT array_agg(id ORDER BY id) = ARRAY[pg_temp.u('eb'), pg_temp.u('ec')] FROM workflows_execucoes) AND (SELECT count(*) = 1 FROM pendencias), 'processos da equipe, menos admissao; e pendencias');
+SELECT pg_temp.espera((SELECT count(*) = 0 FROM periodos_aquisitivos) AND pg_temp.linhas('UPDATE periodos_aquisitivos SET dias_direito = 20') = 0 AND pg_temp.linhas('DELETE FROM periodos_aquisitivos') = 0, 'periodo de ferias: so o gestor direto le, pela porta da equipe, e ninguem da equipe altera');
+SELECT pg_temp.espera(NOT EXISTS (SELECT 1 FROM epis_fichas) AND NOT EXISTS (SELECT 1 FROM epis_fichas_itens) AND NOT EXISTS (SELECT 1 FROM epis_fichas_assinaturas), 'ficha de EPI de quem nao e da equipe dele: nao le');
+SELECT pg_temp.espera(NOT EXISTS (SELECT 1 FROM workflows_execucoes) AND NOT EXISTS (SELECT 1 FROM pendencias), 'processos e pendencias de quem nao e da equipe dele: nao le');
 SELECT pg_temp.espera(NOT EXISTS (SELECT 1 FROM ferias_aprovacoes_log) AND NOT EXISTS (SELECT 1 FROM automacao_logs) AND NOT EXISTS (SELECT 1 FROM logs_sincronizacao) AND NOT EXISTS (SELECT 1 FROM medidas_disciplinares_anexos), 'historico de ferias, automacao, integracao e anexo de medida: nao le');
 SELECT pg_temp.espera(pg_temp.linhas($$INSERT INTO competencias_config(empresa_id,nome) VALUES (pg_temp.u('a1'),'y')$$) = 1 AND pg_temp.linhas('UPDATE competencias_config SET nome = ''z''') = 1, 'cadastra competencia');
 SELECT pg_temp.recusa(c, c) FROM unnest(ARRAY[$$SELECT admin_list_pii_access(pg_temp.u('a1'))$$, $$SELECT admin_list_pii_alerts(pg_temp.u('a1'))$$, $$SELECT sugerir_proxima_medida(pg_temp.u('c9'),pg_temp.u('a1'))$$]) c;

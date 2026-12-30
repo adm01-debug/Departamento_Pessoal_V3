@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { ImportarAFDTDialog } from '@/components/ponto/ImportarAFDTDialog';
 import { GerarAEJDialog } from '@/components/ponto/GerarAEJDialog';
-import { GerarAFDDialog } from '@/components/ponto/GerarAFDDialog';
+import { ComoTirarAFDDialog } from '@/components/ponto/ComoTirarAFDDialog';
 import { AssinarEspelhoDialog } from '@/components/ponto/AssinarEspelhoDialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -62,6 +62,8 @@ import { PontoWeekSummary } from '@/components/ponto/PontoWeekSummary';
 import { PontoAdjustmentRequests } from '@/components/ponto/PontoAdjustmentRequests';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { PedidosDaEquipe } from '@/components/equipe/PedidosDaEquipe';
+import { useSoGestor } from '@/hooks/usePedidosDaEquipe';
 import { AuditoriaPonto } from '@/components/ponto/AuditoriaPonto';
 import { GestaoPontoAnalytics } from '@/components/ponto/GestaoPontoAnalytics';
 import { PontoGeofencingPainel } from '@/components/ponto/PontoGeofencingPainel';
@@ -304,6 +306,7 @@ export default function PontoPage() {
   };
 
   const podeGerirPonto = usePodeGerirPonto();
+  const soGestor = useSoGestor();
 
   // Resumos do dashboard (Situação da Equipe, Pendências e Fechamento): fonte
   // única por empresa em `usePontoDashboard`, então os três cards mostram
@@ -523,7 +526,7 @@ export default function PontoPage() {
                 <DropdownMenuLabel className="text-overline text-muted-foreground font-body">
                   Operação
                 </DropdownMenuLabel>
-                {podeGerirPonto && <GerarAFDDialog />}
+                {podeGerirPonto && <ComoTirarAFDDialog />}
                 <DropdownMenuItem
                   onClick={processarPontoServidor}
                   disabled={processando}
@@ -588,7 +591,7 @@ export default function PontoPage() {
           <Tabs
             value={abaPrincipal}
             onValueChange={(valor) => setAbaPrincipal(valor as 'meu-ponto' | 'gestao')}
-            className="flex flex-col gap-6"
+            className="space-y-6"
           >
             {' '}
             <TabsList className="p-1">
@@ -682,125 +685,135 @@ export default function PontoPage() {
               <PontoCharts colaboradorId={colaboradorId} />
             </TabsContent>
             <TabsContent value="gestao" className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                <Card className="bg-primary/5 border-primary/20">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <div className="p-2 bg-primary/20 rounded-lg text-primary">
-                      <Zap className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-overline text-muted-foreground">Assiduidade</p>
-                      <p className="text-lg font-bold">{kpisGestao ? `${kpisGestao.assiduidade.toFixed(1)}%` : '—'}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="bg-warning/5 border-warning/20">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <div className="p-2 bg-warning/20 rounded-lg text-warning">
-                      <AlertCircle className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-overline text-muted-foreground">Inconsistências</p>
-                      <p className="text-lg font-bold">{kpisGestao ? kpisGestao.inconsistencias : '—'}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="bg-info/5 border-info/20">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <div className="p-2 bg-info/20 rounded-lg text-info">
-                      <BrainCircuit className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-overline text-muted-foreground">Horas Extras (7 dias)</p>
-                      <p className="text-lg font-bold">{kpisGestao ? kpisGestao.horasExtras : '—'}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="bg-success/5 border-success/20">
-                  <CardContent className="p-4 flex items-center gap-3">
-                    <div className="p-2 bg-success/20 rounded-lg text-success">
-                      <ShieldCheck className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-overline text-muted-foreground">Compliance</p>
-                      <p className="text-lg font-bold">{kpisGestao ? `${kpisGestao.compliance.toFixed(1)}%` : '—'}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
+              {soGestor ? (
+                <PedidosDaEquipe tipos={['ajuste_ponto', 'hora_extra']} titulo="Pedidos da equipe para você decidir" />
+              ) : (
+                <>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <Card className="bg-primary/5 border-primary/20">
+                      <CardContent className="p-4 flex items-center gap-3">
+                        <div className="p-2 bg-primary/20 rounded-lg text-primary">
+                          <Zap className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <p className="text-overline text-muted-foreground">Assiduidade</p>
+                          <p className="text-lg font-bold">
+                            {kpisGestao ? `${kpisGestao.assiduidade.toFixed(1)}%` : '—'}
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-warning/5 border-warning/20">
+                      <CardContent className="p-4 flex items-center gap-3">
+                        <div className="p-2 bg-warning/20 rounded-lg text-warning">
+                          <AlertCircle className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <p className="text-overline text-muted-foreground">Inconsistências</p>
+                          <p className="text-lg font-bold">{kpisGestao ? kpisGestao.inconsistencias : '—'}</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-info/5 border-info/20">
+                      <CardContent className="p-4 flex items-center gap-3">
+                        <div className="p-2 bg-info/20 rounded-lg text-info">
+                          <BrainCircuit className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <p className="text-overline text-muted-foreground">Horas Extras (7 dias)</p>
+                          <p className="text-lg font-bold">{kpisGestao ? kpisGestao.horasExtras : '—'}</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-success/5 border-success/20">
+                      <CardContent className="p-4 flex items-center gap-3">
+                        <div className="p-2 bg-success/20 rounded-lg text-success">
+                          <ShieldCheck className="h-5 w-5" />
+                        </div>
+                        <div>
+                          <p className="text-overline text-muted-foreground">Compliance</p>
+                          <p className="text-lg font-bold">
+                            {kpisGestao ? `${kpisGestao.compliance.toFixed(1)}%` : '—'}
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
 
-              <Tabs value={abaAtiva} onValueChange={setAbaAtiva} className="w-full">
-                <TabsList className="p-1 mb-6">
-                  <TabsTrigger value="overview" className="gap-1.5 px-2">
-                    <BarChart3 className="h-4 w-4" /> Visão Geral
-                  </TabsTrigger>
-                  <TabsTrigger value="geofencing" className="gap-1.5 px-2">
-                    <MapIcon className="h-4 w-4" /> Geofencing
-                  </TabsTrigger>
-                  <TabsTrigger value="registros" className="gap-1.5 px-2">
-                    <ClipboardList className="h-4 w-4" /> Registros
-                  </TabsTrigger>
-                  <TabsTrigger value="ajustes" className="gap-1.5 px-2">
-                    <Settings className="h-4 w-4" /> Ajustes
-                  </TabsTrigger>
-                  <TabsTrigger value="auditoria" className="gap-1.5 px-2">
-                    <ShieldCheck className="h-4 w-4" /> Auditoria
-                  </TabsTrigger>
-                  <TabsTrigger value="espelhos-papel" className="gap-1.5 px-2">
-                    <FileSignature className="h-4 w-4" /> Espelhos em papel
-                  </TabsTrigger>
-                  <TabsTrigger value="espelhos-assinados" className="gap-1.5 px-2">
-                    <ShieldCheck className="h-4 w-4" /> Espelhos assinados
-                  </TabsTrigger>
-                  <TabsTrigger value="arquivos-fiscais" className="gap-1.5 px-2">
-                    <FileDigit className="h-4 w-4" /> Arquivos fiscais
-                  </TabsTrigger>
-                </TabsList>
+                  <Tabs value={abaAtiva} onValueChange={setAbaAtiva} className="w-full">
+                    <TabsList className="p-1 mb-6">
+                      <TabsTrigger value="overview" className="gap-1.5 px-2">
+                        <BarChart3 className="h-4 w-4" /> Visão Geral
+                      </TabsTrigger>
+                      <TabsTrigger value="geofencing" className="gap-1.5 px-2">
+                        <MapIcon className="h-4 w-4" /> Geofencing
+                      </TabsTrigger>
+                      <TabsTrigger value="registros" className="gap-1.5 px-2">
+                        <ClipboardList className="h-4 w-4" /> Registros
+                      </TabsTrigger>
+                      <TabsTrigger value="ajustes" className="gap-1.5 px-2">
+                        <Settings className="h-4 w-4" /> Ajustes
+                      </TabsTrigger>
+                      <TabsTrigger value="auditoria" className="gap-1.5 px-2">
+                        <ShieldCheck className="h-4 w-4" /> Auditoria
+                      </TabsTrigger>
+                      <TabsTrigger value="espelhos-papel" className="gap-1.5 px-2">
+                        <FileSignature className="h-4 w-4" /> Espelhos em papel
+                      </TabsTrigger>
+                      <TabsTrigger value="espelhos-assinados" className="gap-1.5 px-2">
+                        <ShieldCheck className="h-4 w-4" /> Espelhos assinados
+                      </TabsTrigger>
+                      <TabsTrigger value="arquivos-fiscais" className="gap-1.5 px-2">
+                        <FileDigit className="h-4 w-4" /> Arquivos fiscais
+                      </TabsTrigger>
+                    </TabsList>
 
-                <TabsContent value="overview">
-                  <GestaoPontoAnalytics registros={registrosSemana} />
-                </TabsContent>
+                    <TabsContent value="overview">
+                      <GestaoPontoAnalytics registros={registrosSemana} />
+                    </TabsContent>
 
-                <TabsContent value="geofencing">
-                  <PontoGeofencingPainel empresaId={empresaAtual?.id} />
-                </TabsContent>
+                    <TabsContent value="geofencing">
+                      <PontoGeofencingPainel empresaId={empresaAtual?.id} />
+                    </TabsContent>
 
-                <TabsContent value="registros" className="space-y-6">
-                  <GestaoRegistrosPonto />
-                </TabsContent>
+                    <TabsContent value="registros" className="space-y-6">
+                      <GestaoRegistrosPonto />
+                    </TabsContent>
 
-                <TabsContent value="ajustes" className="space-y-4">
-                  <PontoAdjustmentRequests />
-                </TabsContent>
+                    <TabsContent value="ajustes" className="space-y-4">
+                      <PontoAdjustmentRequests />
+                    </TabsContent>
 
-                <TabsContent value="auditoria">
-                  <AuditoriaPonto />
-                </TabsContent>
+                    <TabsContent value="auditoria">
+                      <AuditoriaPonto />
+                    </TabsContent>
 
-                <TabsContent value="espelhos-papel">
-                  {empresaAtual ? (
-                    <EspelhosPapelPanel empresaId={empresaAtual.id} />
-                  ) : (
-                    <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
-                  )}
-                </TabsContent>
+                    <TabsContent value="espelhos-papel">
+                      {empresaAtual ? (
+                        <EspelhosPapelPanel empresaId={empresaAtual.id} />
+                      ) : (
+                        <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
+                      )}
+                    </TabsContent>
 
-                <TabsContent value="espelhos-assinados">
-                  {empresaAtual ? (
-                    <EspelhosAssinadosPanel empresaId={empresaAtual.id} />
-                  ) : (
-                    <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
-                  )}
-                </TabsContent>
+                    <TabsContent value="espelhos-assinados">
+                      {empresaAtual ? (
+                        <EspelhosAssinadosPanel empresaId={empresaAtual.id} />
+                      ) : (
+                        <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
+                      )}
+                    </TabsContent>
 
-                <TabsContent value="arquivos-fiscais">
-                  {empresaAtual ? (
-                    <ArquivosFiscaisPanel empresaId={empresaAtual.id} />
-                  ) : (
-                    <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
-                  )}
-                </TabsContent>
-              </Tabs>
+                    <TabsContent value="arquivos-fiscais">
+                      {empresaAtual ? (
+                        <ArquivosFiscaisPanel empresaId={empresaAtual.id} />
+                      ) : (
+                        <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
+                      )}
+                    </TabsContent>
+                  </Tabs>
+                </>
+              )}
             </TabsContent>
           </Tabs>
         )}

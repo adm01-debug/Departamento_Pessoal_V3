@@ -330,7 +330,7 @@ function DetalheEventoDialog({
 
                   {evento.evento_esocial && (
                     <motion.div variants={cascadeItemVariants}>
-                      <div className="mt-1 rounded-xl border border-border bg-muted/30 p-3">
+                      <div className="mt-1 rounded-xl border border-border/40 bg-muted/30 p-3">
                         <p className="text-overline text-muted-foreground">eSocial</p>
                         <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-foreground">
                           <span className="inline-flex items-center gap-1.5 font-medium">
@@ -1208,7 +1208,7 @@ export default function AuditoriaAdmissoesContent() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
+                className="h-7 gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
                 onClick={() => navigate(ROTA_LOGS_GLOBAIS)}
               >
                 <ExternalLink className="h-3 w-3" /> Ver logs globais

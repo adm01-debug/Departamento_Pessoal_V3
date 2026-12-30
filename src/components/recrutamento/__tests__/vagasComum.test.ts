@@ -31,6 +31,7 @@ const BASE: VagaRow = {
   data_encerramento: null,
   beneficios_oferecidos: null,
   responsavel_id: null,
+  solicitada_por: null,
   created_at: '2026-09-01T12:00:00Z',
   updated_at: '2026-09-01T12:00:00Z',
 };
@@ -60,6 +61,7 @@ function candidatura(
     motivo_rejeicao: null,
     feedback_ia: null,
     historico_etapas: null,
+    solicitada_por: null,
     created_at: createdAt,
     updated_at: createdAt,
     candidato: null,

@@ -411,7 +411,7 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
           <Button
             variant="outline"
             size="sm"
-            className="gap-1.5 rounded-lg px-2.5 text-[11px]"
+            className="h-7 gap-1.5 rounded-lg px-2.5 text-[11px]"
             onClick={() => acoes.onVerOnboarding(colaborador)}
           >
             <Zap className="h-3.5 w-3.5" /> Ver onboarding

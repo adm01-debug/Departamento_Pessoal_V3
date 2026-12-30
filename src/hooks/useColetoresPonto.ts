@@ -38,3 +38,11 @@ export function useRevogarColetor(empresaId: string) {
     onSuccess: () => qc.invalidateQueries({ queryKey: coletoresKeys.coletores(empresaId) }),
   });
 }
+
+export function useDefinirNumeroRelogio(empresaId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, numero }: { id: string; numero: string }) => coletoresService.definirNumero(id, numero),
+    onSuccess: () => qc.invalidateQueries({ queryKey: coletoresKeys.coletores(empresaId) }),
+  });
+}

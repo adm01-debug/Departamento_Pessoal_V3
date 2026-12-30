@@ -16,6 +16,8 @@ import { loggerService } from '../loggerService';
 import { folhaSchema } from '@/schemas/folha';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { feriadoService } from '@/services/feriadoService';
+import { descansoDoMes } from '../../../supabase/functions/_shared/descansoRemunerado';
+import { lugarPorDepartamento } from '../../../supabase/functions/_shared/feriadoDoLocal';
 import { parametrosFolhaService } from '@/services/folha/parametrosFolhaService';
 import { comMarcaProvisoria } from '@/utils/folha/folhaProvisoria';
 import { CONTRATOS_NA_FOLHA } from '../../../supabase/functions/_shared/contratosNaFolha';
@@ -61,6 +63,8 @@ interface ColaboradorFolha {
   salario_base: number | null;
   jornada_horas_mensais?: string | null;
   tipo_contrato?: string | null;
+  /** Diz a cidade em que a pessoa trabalha: os feriados dela. */
+  departamento?: string | null;
   /** NR-15: '10' | '20' | '40' (colaboradores_insalubridade_grau_check). */
   insalubridade_grau?: string | null;
   /** CLT art. 193. */
@@ -255,20 +259,16 @@ export const calculoLoteService = {
       if (eventosError) throw eventosError;
       const eventosPorColaborador = new Map<string, EventoFolha[]>();
 
-      // DSR real da competência: domingos + feriados (empresa ou nacionais)
-      // dentro do mês — antes era a constante 26/4 para qualquer mês.
-      // Sem .or(): o bridge não aceita — filtra empresa/global no cliente.
-      // ponto-jorn-0023: mesma regra da tela de feriados, agora num serviço só.
-      const feriadosMes = await feriadoService.listarNoPeriodo(empresaId, dataInicio, dataFim);
-      const diasNoMes = Number(dataFim.slice(8, 10));
-      // Set único de datas DSR — feriado em domingo conta uma vez só.
-      const dsrDatas = new Set<string>(feriadosMes);
-      for (let d = 1; d <= diasNoMes; d++) {
-        const dt = new Date(Number(ano), Number(mes) - 1, d);
-        if (dt.getDay() === 0) dsrDatas.add(formatDateLocalISO(dt));
-      }
-      const domingosFeriados = dsrDatas.size;
-      const diasUteis = Math.max(0, diasNoMes - domingosFeriados);
+      // Descanso remunerado: domingos + feriados de onde cada pessoa trabalha.
+      // Mesma conta da edge `calcular-folha` (_shared/descansoRemunerado).
+      const [feriadosMes, departamentosRes, empresaRes] = await Promise.all([
+        feriadoService.listarNoPeriodo(empresaId, dataInicio, dataFim),
+        supabase.from('departamentos').select('nome, uf, cidade').eq('empresa_id', empresaId).eq('ativo', true),
+        supabase.from('empresas').select('uf, cidade').eq('id', empresaId).maybeSingle(),
+      ]);
+      if (departamentosRes.error) throw departamentosRes.error;
+      if (empresaRes.error) throw empresaRes.error;
+      const lugarDe = lugarPorDepartamento(departamentosRes.data ?? [], empresaRes.data);
       for (const ev of (eventosData ?? []) as unknown as EventoVariavelRow[]) {
         const tipo = ev.rubrica?.tipo;
         if (!ev.rubrica || (tipo !== 'provento' && tipo !== 'desconto')) continue;
@@ -300,10 +300,13 @@ export const calculoLoteService = {
         lista.push(p);
         pensoesPorColaborador.set(p.colaborador_id, lista);
       }
-      const { data: consignadosRows } = await (supabase.from('emprestimos_consignados') as unknown as QueryBuilderType)
+      const { data: consignadosRows, error: consignadosError } = await (
+        supabase.from('emprestimos_consignados') as unknown as QueryBuilderType
+      )
         .select('colaborador_id, valor_parcela, numero_parcelas, parcelas_pagas, instituicao_financeira')
         .eq('empresa_id', empresaId)
         .eq('status', 'ativo');
+      if (consignadosError) throw consignadosError;
       const consignadosPorColaborador = new Map<string, ConsignadoRow[]>();
       for (const e of (consignadosRows ?? []) as unknown as ConsignadoRow[]) {
         if ((e.parcelas_pagas ?? 0) >= (e.numero_parcelas ?? 0)) continue;
@@ -311,13 +314,14 @@ export const calculoLoteService = {
         lista.push(e);
         consignadosPorColaborador.set(e.colaborador_id, lista);
       }
-      const { data: adiantamentosRows } = await (
+      const { data: adiantamentosRows, error: adiantamentosError } = await (
         supabase.from('adiantamentos_salariais') as unknown as QueryBuilderType
       )
         .select('colaborador_id, valor_solicitado')
         .eq('empresa_id', empresaId)
         .eq('status', 'aprovado')
         .eq('competencia_desconto', competencia);
+      if (adiantamentosError) throw adiantamentosError;
       const adiantamentosPorColaborador = new Map<string, AdiantamentoRow[]>();
       for (const a of (adiantamentosRows ?? []) as unknown as AdiantamentoRow[]) {
         const lista = adiantamentosPorColaborador.get(a.colaborador_id) ?? [];
@@ -328,7 +332,7 @@ export const calculoLoteService = {
       const idsColaboradores = colaboradores.map((c) => c.id);
       // folha-paga-0328: uma única query de ponto para a competência inteira.
       // Antes era uma query por colaborador dentro do laço (N+1).
-      const { data: pontoRows } = await supabase
+      const { data: pontoRows, error: pontoError } = await supabase
         .from('registros_ponto')
         .select(
           'colaborador_id, data, horas_extras, horas_extras_50, horas_extras_100, horas_noturnas, he_banco_horas, horas_falta'
@@ -337,16 +341,18 @@ export const calculoLoteService = {
         .eq('aprovado', true)
         .gte('data', dataInicio)
         .lte('data', dataFim);
+      if (pontoError) throw pontoError;
 
       // ponto-jorn-0021: HE aprovada pelo gestor que o espelho do dia nao
       // registrava. Mesma competencia, uma query para o lote inteiro.
-      const { data: heAprovadaRows } = await supabase
+      const { data: heAprovadaRows, error: heAprovadaError } = await supabase
         .from('solicitacoes_hora_extra')
         .select('colaborador_id, data, horas_solicitadas')
         .in('colaborador_id', idsColaboradores)
         .eq('status', 'aprovada')
         .gte('data', dataInicio)
         .lte('data', dataFim);
+      if (heAprovadaError) throw heAprovadaError;
 
       const pontoPorColaborador = new Map<string, RegistroPontoFolha[]>();
       for (const r of (pontoRows ?? []) as unknown as RegistroPontoFolha[]) {
@@ -382,7 +388,9 @@ export const calculoLoteService = {
       }
 
       // 4. Processar cada colaborador
+      const naoCalculados: string[] = [];
       for (const colab of colaboradores) {
+        const { diasUteis, domingosFeriados } = descansoDoMes(competencia, feriadosMes, lugarDe(colab.departamento));
         try {
           const dependentesCount = colab.dependentes?.filter((d) => d.para_irrf === true).length || 0;
           const eventosVariaveis = eventosPorColaborador.get(colab.id) ?? [];
@@ -445,7 +453,7 @@ export const calculoLoteService = {
 
           // 3.2 Buscar Benefícios Ativos (Vale Transporte / Vale Alimentação / Refeição)
           // Tenta na tabela unificada 'beneficios_colaborador'
-          const { data: beneficiosVinculosData } = await supabase
+          const { data: beneficiosVinculosData, error: beneficiosError } = await supabase
             .from('beneficios_colaborador')
             .select(
               `
@@ -456,6 +464,7 @@ export const calculoLoteService = {
             .eq('colaborador_id', colab.id)
             .eq('ativo', true);
 
+          if (beneficiosError) throw beneficiosError;
           const beneficiosVinculos = (beneficiosVinculosData ?? []) as unknown as BeneficioVinculo[];
           const beneficiosEventos: EventoFolha[] = [];
           if (beneficiosVinculos && beneficiosVinculos.length > 0) {
@@ -486,12 +495,13 @@ export const calculoLoteService = {
             });
           } else {
             // Fallback para tabelas individuais legacy
-            const { data: vtLegacy } = await supabase
+            const { data: vtLegacy, error: vtError } = await supabase
               .from('vales_transporte')
               .select('*')
               .eq('colaborador_id', colab.id)
               .eq('optante', true)
               .maybeSingle();
+            if (vtError) throw vtError;
 
             if (vtLegacy) {
               const custoVT = Number(vtLegacy.valor_mensal || 0);
@@ -507,11 +517,12 @@ export const calculoLoteService = {
               }
             }
 
-            const { data: vaLegacy } = await supabase
+            const { data: vaLegacy, error: vaError } = await supabase
               .from('vales_alimentacao')
               .select('*')
               .eq('colaborador_id', colab.id)
               .eq('ativo', true);
+            if (vaError) throw vaError;
 
             if (vaLegacy) {
               vaLegacy.forEach((v) => {
@@ -667,10 +678,20 @@ export const calculoLoteService = {
             err instanceof Error ? err : new Error(String(err))
           );
           progress.errors++;
+          naoCalculados.push(colab.nome_completo);
           onProgress?.({ ...progress });
         }
 
         progress.current++;
+      }
+
+      // Sem alguém, a folha fecharia e a pessoa ficaria sem receber: os totais não são
+      // gravados. Os nomes vão só para a tela, fora do erro que segue para o registro.
+      if (naoCalculados.length > 0) {
+        toast.error(`Não calculados: ${naoCalculados.join(', ')}.`, { duration: 20000 });
+        throw new Error(
+          `O cálculo falhou para ${naoCalculados.length} pessoa(s) e a folha não foi atualizada. Tente calcular de novo.`
+        );
       }
 
       // 4. Totais do cabeçalho = soma dos itens (o fechamento exige que batam)

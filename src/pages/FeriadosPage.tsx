@@ -15,7 +15,9 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { CalendarDays, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useEmpresa } from '@/contexts';
-import { feriadoService } from '@/services/feriadoService';
+import { feriadoService, type Feriado } from '@/services/feriadoService';
+import { FormSelect } from '@/components/forms/FormSelect';
+import { UFS } from '@/constants/ufs';
 import { motion } from 'framer-motion';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -33,6 +35,8 @@ export default function FeriadosPage() {
   const [nome, setNome] = useState('');
   const [data, setData] = useState('');
   const [tipo, setTipo] = useState('nacional');
+  const [uf, setUf] = useState('');
+  const [cidade, setCidade] = useState('');
   const [editandoId, setEditandoId] = useState<string | null>(null);
 
   const {
@@ -46,9 +50,24 @@ export default function FeriadosPage() {
     enabled: !!empresaAtual?.id,
   });
 
+  const limpar = () => {
+    setEditandoId(null);
+    setNome('');
+    setData('');
+    setTipo('nacional');
+    setUf('');
+    setCidade('');
+  };
+
   const criarFeriado = useMutation({
     mutationFn: async () => {
-      const dados: Omit<TablesInsert<'feriados'>, 'empresa_id'> = { descricao: nome, data, tipo };
+      const dados: Omit<TablesInsert<'feriados'>, 'empresa_id'> = {
+        descricao: nome,
+        data,
+        tipo,
+        uf: tipo === 'nacional' ? null : uf || null,
+        cidade: tipo === 'municipal' || tipo === 'facultativo' ? cidade.trim() || null : null,
+      };
       const empresaId = empresaAtual?.id ?? '';
       if (editandoId) await feriadoService.atualizar(editandoId, dados, empresaId);
       else await feriadoService.criar(dados, empresaId);
@@ -57,10 +76,7 @@ export default function FeriadosPage() {
       queryClient.invalidateQueries({ queryKey: ['feriados'] });
       toast.success(editandoId ? 'Feriado atualizado!' : 'Feriado cadastrado!');
       setOpen(false);
-      setEditandoId(null);
-      setNome('');
-      setData('');
-      setTipo('nacional');
+      limpar();
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar feriado.')),
   });
@@ -76,23 +92,26 @@ export default function FeriadosPage() {
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir feriado.')),
   });
 
-  const abrirEdicao = (f: { id: string; descricao: string; data: string; tipo: string | null }) => {
+  const abrirEdicao = (f: Feriado) => {
     setEditandoId(f.id);
     setNome(f.descricao);
     setData(f.data);
     setTipo(f.tipo ?? 'nacional');
+    setUf(f.uf ?? '');
+    setCidade(f.cidade ?? '');
     setOpen(true);
   };
 
   const onOpenChange = (v: boolean) => {
     setOpen(v);
-    if (!v && editandoId) {
-      setEditandoId(null);
-      setNome('');
-      setData('');
-      setTipo('nacional');
-    }
+    if (!v && editandoId) limpar();
   };
+
+  // Sem o lugar, o feriado de uma cidade pararia a outra unidade.
+  const faltaLugar =
+    (tipo === 'estadual' && !uf) ||
+    (tipo === 'municipal' && (!uf || !cidade.trim())) ||
+    (tipo === 'facultativo' && Boolean(cidade.trim()) && !uf);
 
   const tipoColor: Record<string, string> = {
     nacional: 'bg-primary/10 text-primary',
@@ -161,9 +180,41 @@ export default function FeriadosPage() {
                     </SelectContent>
                   </Select>
                 </div>
+                {tipo !== 'nacional' && (
+                  <div className="grid grid-cols-[120px_1fr] gap-4">
+                    <FormSelect
+                      label="Estado"
+                      value={uf || 'todos'}
+                      onChange={(v) => setUf(v === 'todos' ? '' : v)}
+                      options={[
+                        { value: 'todos', label: tipo === 'facultativo' ? 'Todos' : 'Escolha' },
+                        ...UFS.map((sigla) => ({ value: sigla, label: sigla })),
+                      ]}
+                    />
+                    {tipo !== 'estadual' && (
+                      <div className="space-y-2">
+                        <Label className="font-body" htmlFor={`cidade-label-${uid}`}>
+                          Cidade
+                        </Label>
+                        <Input
+                          value={cidade}
+                          onChange={(e) => setCidade(e.target.value)}
+                          className="rounded-xl"
+                          id={`cidade-label-${uid}`}
+                          placeholder="Igual à do departamento"
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
+                <p className="text-xs text-muted-foreground">
+                  {tipo === 'facultativo'
+                    ? 'Cadastre só se a empresa fecha neste dia. Sem estado, vale para todas as unidades.'
+                    : 'Só conta como parado para quem trabalha no lugar do feriado.'}
+                </p>
                 <Button
                   onClick={() => criarFeriado.mutate()}
-                  disabled={!nome || !data || criarFeriado.isPending}
+                  disabled={!nome || !data || faltaLugar || criarFeriado.isPending}
                   className="w-full rounded-xl font-body"
                 >
                   Salvar
@@ -193,6 +244,7 @@ export default function FeriadosPage() {
                   <TableHead className="font-display font-semibold">Data</TableHead>
                   <TableHead className="font-display font-semibold">Nome</TableHead>
                   <TableHead className="font-display font-semibold">Tipo</TableHead>
+                  <TableHead className="font-display font-semibold">Onde vale</TableHead>
                   <TableHead className="w-24 text-right font-display font-semibold">Ações</TableHead>
                 </TableRow>
               </TableHeader>
@@ -207,6 +259,9 @@ export default function FeriadosPage() {
                       <Badge variant="outline" className={tipoColor[f.tipo ?? ''] || ''}>
                         {rotulo(f.tipo)}
                       </Badge>
+                    </TableCell>
+                    <TableCell className="font-body text-sm">
+                      {[f.cidade, f.uf].filter(Boolean).join(' - ') || 'Todas as unidades'}
                     </TableCell>
                     <TableCell className="text-right">
                       {f.empresa_id && f.empresa_id === empresaAtual?.id && (

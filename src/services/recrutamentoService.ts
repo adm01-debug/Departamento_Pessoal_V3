@@ -6,6 +6,22 @@ import { vagaSchema, candidatoSchema, candidaturaSchema } from '@/schemas/recrut
 
 type Tables = Database['public']['Tables'];
 
+/** O gestor não lê o cadastro do candidato: o banco devolve a ele só o nome e o resumo escrito pelo RH. */
+const CADASTRO_RESTRITO: Omit<CandidatoRow, 'id' | 'nome' | 'resumo_para_gestor' | 'empresa_id'> = {
+  cpf: null,
+  created_at: '',
+  curriculo_url: null,
+  email: null,
+  experiencia_anos: null,
+  formacao: null,
+  linkedin: null,
+  observacoes: null,
+  origem: null,
+  pretensao_salarial: null,
+  telefone: null,
+  updated_at: '',
+};
+
 export const recrutamentoService = {
   // ===== VAGAS =====
   async listarVagas(empresaId: string): Promise<VagaRow[]> {
@@ -108,7 +124,24 @@ export const recrutamentoService = {
     if (vagaId) q = q.eq('vaga_id', vagaId);
     const { data, error } = await q;
     if (error) throw error;
-    return (data || []) as unknown as CandidaturaComRelacoes[];
+    const linhas = (data || []) as unknown as CandidaturaComRelacoes[];
+    if (linhas.every((linha) => linha.candidato)) return linhas;
+
+    const restrito = await supabase.rpc('candidatos_das_minhas_vagas', { _empresa_id: empresaId });
+    if (restrito.error) throw restrito.error;
+    const porId = new Map((restrito.data ?? []).map((c) => [c.candidato_id, c]));
+    return linhas.map((linha) => {
+      const c = linha.candidato ? undefined : porId.get(linha.candidato_id);
+      if (!c) return linha;
+      const candidato: CandidatoRow = {
+        ...CADASTRO_RESTRITO,
+        id: c.candidato_id,
+        nome: c.nome,
+        resumo_para_gestor: c.resumo,
+        empresa_id: empresaId,
+      };
+      return { ...linha, candidato };
+    });
   },
 
   async criarCandidatura(d: Record<string, unknown>): Promise<CandidaturaRow> {

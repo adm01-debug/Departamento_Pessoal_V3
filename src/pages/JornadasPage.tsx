@@ -162,7 +162,7 @@ export default function JornadasPage() {
       setForm({
         nome: '',
         tipo: 'padrao',
-        carga_horaria_semanal: '44',
+        carga_horaria_semanal: cargaPadrao,
         horario_entrada: '08:00',
         horario_saida: '17:00',
         intervalo_minutos: '60',

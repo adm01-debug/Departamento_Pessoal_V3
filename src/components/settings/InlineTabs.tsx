@@ -84,7 +84,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
             </div>
           </div>
           <Button
-            className="h-11 sm:h-9 rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8"
+            className="h-11 rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8  h-9"
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending}
           >
@@ -207,7 +207,7 @@ export function FolhaConfigTab() {
           <Button
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending || !empresaAtual?.id}
-            className="h-11 sm:h-9 rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8"
+            className="h-11 rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8  h-9"
           >
             {salvar.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Salvar Configurações
@@ -277,22 +277,6 @@ export function PontoConfigTab() {
     onError: (error: Error) => toast.error(safeErrorMessage(error, 'Erro ao salvar regras.')),
   });
 
-  const definirExigirPin = useMutation({
-    mutationFn: async (exigir: boolean) => {
-      if (!empresaAtual?.id) throw new Error('Nenhuma empresa selecionada');
-      const { error } = await supabase
-        .from('empresas')
-        .update(validateTablePayload('empresas', { exigir_pin_quiosque: exigir }, 'InlineTabs:empresas'))
-        .eq('id', empresaAtual.id);
-      if (error) throw error;
-    },
-    onSuccess: (_data, exigir) => {
-      qc.invalidateQueries({ queryKey: ['todas-empresas'] });
-      toast.success(exigir ? 'PIN do quiosque agora é obrigatório.' : 'PIN do quiosque desativado.');
-    },
-    onError: (error: Error) => toast.error(safeErrorMessage(error, 'Erro ao atualizar configuração.')),
-  });
-
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
       <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
@@ -332,13 +316,11 @@ export function PontoConfigTab() {
               />
             </div>
             <div className="p-4 rounded-2xl bg-warning/5 border border-warning/20">
-              <FormSwitch
-                label="Exigir PIN no quiosque"
-                description="Matrícula sozinha não basta mais para bater ponto — cadastre o PIN de cada colaborador antes de ativar (tela de edição do colaborador)."
-                checked={empresaAtual?.exigir_pin_quiosque ?? false}
-                onCheckedChange={(v) => definirExigirPin.mutate(v)}
-                disabled={definirExigirPin.isPending || !empresaAtual?.id}
-              />
+              <p className="text-sm font-medium text-foreground">PIN no quiosque</p>
+              <p className="text-xs text-muted-foreground">
+                O quiosque sempre pede o PIN da pessoa: a matrícula sozinha não bate o ponto. Cadastre o PIN na tela de
+                edição do colaborador.
+              </p>
             </div>
           </div>
           {!podeAlterar && (
@@ -349,7 +331,7 @@ export function PontoConfigTab() {
           <Button
             onClick={() => salvarConfig.mutate()}
             disabled={salvarConfig.isPending || !empresaAtual?.id || !podeAlterar}
-            className="h-11 sm:h-9 rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8"
+            className="h-11 rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8  h-9"
           >
             {salvarConfig.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Atualizar Regras

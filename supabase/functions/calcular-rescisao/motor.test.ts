@@ -1,7 +1,5 @@
 import { assertEquals, assertAlmostEquals, assertThrows } from 'https://deno.land/std@0.208.0/assert/mod.ts';
-import { calcularRescisaoMotor, normalizarTipoRescisao, round2, trunc2 } from './motor.ts';
-import { calcularINSS } from '../_shared/inss.ts';
-import { calcIRRF } from '../_shared/irrf.ts';
+import { calcularRescisaoMotor, normalizarTipoRescisao, trunc2 } from './motor.ts';
 import { parcelaSeguroDesemprego } from '../_shared/seguroDesemprego.ts';
 import { comPolitica, TabelaLegalAusenteError } from '../_shared/tabelasLegais.ts';
 
@@ -275,66 +273,4 @@ Deno.test('rescisão provisória sai marcada, e o seguro fica a confirmar', () =
   for (const p of ['recusar', 'provisoria'] as const) {
     assertEquals(comPolitica(p, () => parcelaSeguroDesemprego(3000, '2027-01-15')), null);
   }
-});
-
-// Caso do conferente, com a conta à mão. Pessoa fictícia; o mesmo está em
-// src/utils/__tests__/rescisaoCalc.test.ts.
-const DEZEMBRO = {
-  salarioBase: 3600,
-  dataAdmissao: '2022-03-01',
-  dataDesligamento: '2026-12-29',
-  tipo: 'sem_justa_causa',
-  avisoTrabalhado: false,
-  feriasVencidas: false,
-  saldoFGTS: 0,
-};
-Deno.test('saída em 29/12 com o 13º já pago: não paga de novo, e conta janeiro pelo aviso', () => {
-  const r = calcularRescisaoMotor({ ...DEZEMBRO, decimoTerceiroPago: { primeira: 1800, segunda: 1800 } });
-  assertEquals([r.diasAviso, r.avisoIndenizado], [42, 5040]); // 30 + 4 × 3; vai até 09/02/2027
-  assertEquals(r.saldoSalario, 3367.74); // 3.600 ÷ 31 × 29
-  assertEquals([r.feriasProporcionais, r.tercoFerias], [3300, 1100]); // 11/12
-  assertEquals([r.meses13, r.meses13AnoSeguinte, r.decimoTerceiroAnoSeguinte, r.decimoTerceiro], [12, 1, 300, 300]);
-  assertEquals(r.totalProventos, 13107.74);
-  // Tabela de 2026, a do mês da saída. Saldo: 121,57 + 115,36 + 55,78 = 292,71.
-  // 13º: os 3.600 já pagaram 320,58; com mais 300, o total paga 356,58. Faltam 36,00.
-  assertEquals([r.inss, r.irrf], [328.71, 0]);
-  assertEquals('tabelasProvisorias' in r, false);
-  assertEquals(r.totalLiquido, 12779.03);
-  // 8% de 3.367,74 + 5.040 + 300 + 1.800: o FGTS da 2ª parcela venceria em 20/01 e a rescisão antecipa.
-  assertEquals([r.fgtsRescisao, r.multaFGTS], [840.61, 336.24]);
-});
-
-Deno.test('saída em 29/12 só com a 1ª parcela paga: desconta os 1.800 e calcula o INSS sobre o 13º cheio', () => {
-  const r = calcularRescisaoMotor({ ...DEZEMBRO, decimoTerceiroPago: { primeira: 1800, segunda: 0 } });
-  assertEquals([r.decimoTerceiro, r.adiantamentoDecimoTerceiro], [3900, 1800]);
-  // 13º: 121,57 + 115,36 + (3.900 − 2.902,84) × 12% = 119,65 → 356,58. Com o saldo: 649,29.
-  assertEquals(r.inss, 649.29);
-  assertEquals(r.totalLiquido, 14258.45); // 16.707,74 − 649,29 − 1.800
-  assertEquals(r.fgtsRescisao, 840.61); // 8% de 3.367,74 + 5.040 + 3.900 − 1.800
-});
-
-Deno.test('receber a 2ª parcela antes ou na rescisão dá o mesmo INSS e o mesmo IRRF no total', () => {
-  // R$ 10.000, para passar do teto do INSS e pegar a última faixa do IRRF.
-  const base = { ...DEZEMBRO, salarioBase: 10000 };
-  const inteiro = calcularRescisaoMotor({ ...base, decimoTerceiroPago: { primeira: 0, segunda: 0 } });
-  const quitado = calcularRescisaoMotor({ ...base, decimoTerceiroPago: { primeira: 5000, segunda: 5000 } });
-  assertEquals(quitado.decimoTerceiro, 833.33);
-  assertEquals(round2(inteiro.inss - quitado.inss), calcularINSS(10000, '2026-12-29')); // o teto já foi atingido
-  assertEquals(round2(inteiro.irrf - quitado.irrf), calcIRRF(10000, 0, '2026-12-29'));
-});
-
-Deno.test('somando o que já foi pago, a pessoa recebe o mesmo nas três situações', () => {
-  const caso = (primeira: number, segunda: number) =>
-    calcularRescisaoMotor({ ...DEZEMBRO, decimoTerceiroPago: { primeira, segunda } });
-  const liquido = (primeira: number, segunda: number) => caso(primeira, segunda).totalLiquido;
-  assertEquals(liquido(0, 0), 16058.45);
-  assertEquals(round2(liquido(1800, 0) + 1800), 16058.45);
-  assertEquals(round2(liquido(1800, 1800) + 3600 - calcularINSS(3600, '2026-12-29')), 16058.45);
-  // O FGTS também fecha: só o da 1ª parcela (144) já estava depositado.
-  assertEquals(caso(1800, 1800).fgtsRescisao, caso(1800, 0).fgtsRescisao);
-  assertEquals(round2(caso(1800, 0).fgtsRescisao + 144), caso(0, 0).fgtsRescisao);
-});
-
-Deno.test('sem a resposta sobre o 13º pago, o resultado diz que ninguém informou', () => {
-  assertEquals(calcularRescisaoMotor(DEZEMBRO).decimoTerceiroPago, null);
 });

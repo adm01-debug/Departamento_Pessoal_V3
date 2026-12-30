@@ -46,18 +46,9 @@ import { gerarPDFRescisao, mapearResultadoDeDesligamento } from '@/utils/rescisa
 import { safeErrorMessage } from '@/utils/safeError';
 import { normalizarTipoRescisao } from '@/utils/rescisaoCalc';
 import { cn } from '@/lib/utils';
-import { avisoPagoAMais } from '@/utils/rescisaoVerbas';
 import { motion } from 'framer-motion';
 import { entradaCard, EntradaPresenca } from './entradaCards';
 import { AssinaturaRescisao } from './AssinaturaRescisao';
-import { DecimoTerceiroPagoField } from './DecimoTerceiroPagoField';
-import {
-  pagoDaResposta,
-  respostaDaFolha,
-  respostaDoPago,
-  useDecimoTerceiroRegistrado,
-  type Resposta13,
-} from './decimoTerceiroPago';
 
 /**
  * ============================================================================
@@ -89,7 +80,6 @@ interface ParametrosCalculo {
   data_fim_contrato?: string;
   termino_iniciativa?: 'empregador' | 'empregado' | 'natural';
   indenizacao_art_480_prejuizo?: number;
-  decimo_terceiro_pago?: { primeira: number; segunda: number; ano?: number };
 }
 
 type Icone = ComponentType<{ className?: string }>;
@@ -168,23 +158,16 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
     (desligamento?.detalhes_calculo as { _parametros?: ParametrosCalculo } | null | undefined)?._parametros ?? {}
   );
   const [paramsLoaded, setParamsLoaded] = useState('');
-  // Nulo = o RH ainda não respondeu: vale o que a folha de 13º registrou.
-  const [resposta13, setResposta13] = useState<Resposta13 | null>(null);
   const [calculating, setCalculating] = useState(false);
   const [homologating, setHomologating] = useState(false);
   const [pagando, setPagando] = useState(false);
   const [comprovanteUrl, setComprovanteUrl] = useState('');
   const [mostrarBaseCalculo, setMostrarBaseCalculo] = useState(false);
   const d = desligamento;
-  const anoSaida = d?.data_desligamento ? Number(d.data_desligamento.slice(0, 4)) : undefined;
   if (d && paramsLoaded !== d.id) {
     setParamsLoaded(d.id);
-    const salvos = (d.detalhes_calculo as { _parametros?: ParametrosCalculo } | null | undefined)?._parametros ?? {};
-    setParams(salvos);
-    const pago = salvos.decimo_terceiro_pago;
-    setResposta13(pago && pago.ano === anoSaida ? respostaDoPago(pago) : null);
+    setParams((d.detalhes_calculo as { _parametros?: ParametrosCalculo } | null | undefined)?._parametros ?? {});
   }
-  const registro13 = useDecimoTerceiroRegistrado(d?.colaborador_id ?? undefined, d?.empresa_id ?? undefined, anoSaida);
 
   // Itemizado das verbas: o cálculo passa a gravar a rescisão linha a linha em
   // `verbas_rescisorias` (rescisaoService.calcularESalvar). Registros calculados
@@ -348,11 +331,6 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
       toast.error('Salário base e data de desligamento são obrigatórios para o cálculo');
       return;
     }
-    const decimo13 = pagoDaResposta(resposta13 ?? respostaDaFolha(registro13.data));
-    if (!decimo13) {
-      toast.error(`Informe quanto do 13º de ${anoSaida} já foi pago antes de calcular`);
-      return;
-    }
     setCalculating(true);
     try {
       await rescisaoService.calcularESalvar(
@@ -369,7 +347,6 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
           data_fim_contrato: params.data_fim_contrato,
           termino_iniciativa: params.termino_iniciativa,
           indenizacao_art_480_prejuizo: params.indenizacao_art_480_prejuizo,
-          decimo_terceiro_pago: decimo13,
           // Com data_pagamento registrada, o motor aplica a multa do
           // art. 477 §8º quando a quitação passou de 10 dias corridos.
           data_pagamento: d.data_pagamento ?? undefined,
@@ -609,15 +586,6 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                         placeholder="0,00"
                       />
                     </div>
-                    {anoSaida && (
-                      <DecimoTerceiroPagoField
-                        ano={anoSaida}
-                        empresaId={d.empresa_id ?? undefined}
-                        colaboradorId={d.colaborador_id ?? undefined}
-                        resposta={resposta13}
-                        onResposta={setResposta13}
-                      />
-                    )}
                     {tipoNormalizado === 'pedido_demissao' && !params.aviso_trabalhado && (
                       <div>
                         <Label htmlFor="dias-aviso" className="text-xs">
@@ -759,12 +727,6 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                   </div>
                 )}
               </SecaoCard>
-
-              {avisoPagoAMais(d.detalhes_calculo) ? (
-                <p role="alert" className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm text-warning">
-                  {avisoPagoAMais(d.detalhes_calculo)}
-                </p>
-              ) : null}
 
               <div className="grid grid-cols-3 gap-2">
                 <KpiCard
