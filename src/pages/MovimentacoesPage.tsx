@@ -1,3 +1,4 @@
+import { formatCurrency, formatDate } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -10,7 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { colaboradorService } from '@/services';
@@ -32,6 +33,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 type TransferenciaComJoins = Tables<'transferencias'> & {
   colaborador: { nome_completo: string; empresa_id: string | null } | null;
@@ -63,6 +66,7 @@ const initialFormPromo = {
 };
 
 export default function MovimentacoesPage() {
+  const [aba, setAba] = useAbaNaUrl('transferencias', ['transferencias', 'promocoes']);
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
@@ -120,7 +124,12 @@ export default function MovimentacoesPage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const { data: transferencias = [], isLoading: loadTransf } = useQuery<TransferenciaComJoins[]>({
+  const {
+    data: transferencias = [],
+    isLoading: loadTransf,
+    isError: erroTransf,
+    refetch: recarregarTransf,
+  } = useQuery<TransferenciaComJoins[]>({
     queryKey: ['transferencias', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -136,7 +145,12 @@ export default function MovimentacoesPage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const { data: promocoes = [], isLoading: loadPromo } = useQuery<PromocaoComJoins[]>({
+  const {
+    data: promocoes = [],
+    isLoading: loadPromo,
+    isError: erroPromo,
+    refetch: recarregarPromo,
+  } = useQuery<PromocaoComJoins[]>({
     queryKey: ['promocoes', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -460,12 +474,24 @@ export default function MovimentacoesPage() {
         <Spinner />
       </PageLayout>
     );
+  if (erroTransf || erroPromo)
+    return (
+      <PageLayout title="Movimentações">
+        <EstadoErroConsulta
+          titulo="Não foi possível carregar as movimentações"
+          onTentarNovamente={() => {
+            void recarregarTransf();
+            void recarregarPromo();
+          }}
+        />
+      </PageLayout>
+    );
 
   return (
     <>
       <PageTitle title="Movimentações" description="Histórico de movimentações" />
       <PageLayout title="Movimentações de Pessoal" description="Transferências, promoções e lotações">
-        <Tabs defaultValue="transferencias">
+        <Tabs value={aba} onValueChange={setAba}>
           <TabsList>
             <TabsTrigger value="transferencias">
               <ArrowRightLeft className="h-4 w-4 mr-1" />
@@ -601,7 +627,29 @@ export default function MovimentacoesPage() {
                         <TableCell className="py-2">{t.departamento_anterior?.nome || '—'}</TableCell>
                         <TableCell className="py-2">{t.departamento_novo?.nome || '—'}</TableCell>
                         <TableCell className="py-2">{t.data_vigencia}</TableCell>
-                        <TableCell className="py-2 text-right">
+                        <TableCell className="text-right py-2">
+                          <div className="flex justify-end gap-1">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8"
+                              aria-label="Editar transferência"
+                              onClick={() => editarTransf(t)}
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8"
+                              aria-label="Excluir transferência"
+                              onClick={() => setExcluirAlvo({ tabela: 'transferencias', id: t.id })}
+                            >
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                          </div>{' '}
+                        </TableCell>
+                        <TableCell className="text-right py-2">
                           <div className="flex justify-end gap-1">
                             <Button
                               variant="ghost"
@@ -625,13 +673,7 @@ export default function MovimentacoesPage() {
                         </TableCell>
                       </TableRow>
                     ))}
-                    {transferencias.length === 0 && (
-                      <TableRow>
-                        <TableCell colSpan={5} className="text-center text-muted-foreground">
-                          Nenhuma transferência
-                        </TableCell>
-                      </TableRow>
-                    )}
+                    {transferencias.length === 0 && <TableEmpty colSpan={5} titulo="Nenhuma transferência" />}
                   </TableBody>
                 </Table>
               </CardContent>
@@ -781,12 +823,10 @@ export default function MovimentacoesPage() {
                       <TableRow key={p.id}>
                         <TableCell className="py-2">{p.colaborador?.nome_completo || '—'}</TableCell>
                         <TableCell className="py-2">{p.cargo_anterior?.nome || '—'}</TableCell>
-                        <TableCell className="py-2 font-medium">{p.cargo_novo?.nome || '—'}</TableCell>
-                        <TableCell className="py-2">
-                          {p.salario_novo ? `R$ ${Number(p.salario_novo).toLocaleString('pt-BR')}` : '—'}
-                        </TableCell>
+                        <TableCell className="font-medium py-2">{p.cargo_novo?.nome || '—'}</TableCell>
+                        <TableCell className="py-2">{formatCurrency(p.salario_novo)}</TableCell>
                         <TableCell className="py-2">{p.data_vigencia}</TableCell>
-                        <TableCell className="py-2 text-right">
+                        <TableCell className="text-right py-2">
                           <div className="flex justify-end gap-1">
                             <Button
                               variant="ghost"
@@ -810,13 +850,7 @@ export default function MovimentacoesPage() {
                         </TableCell>
                       </TableRow>
                     ))}
-                    {promocoes.length === 0 && (
-                      <TableRow>
-                        <TableCell colSpan={6} className="text-center text-muted-foreground">
-                          Nenhuma promoção
-                        </TableCell>
-                      </TableRow>
-                    )}
+                    {promocoes.length === 0 && <TableEmpty colSpan={6} titulo="Nenhuma promoção" />}
                   </TableBody>
                 </Table>
               </CardContent>

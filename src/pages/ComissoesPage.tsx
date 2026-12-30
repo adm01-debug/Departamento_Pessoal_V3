@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query';
 import { Percent } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { useAuth } from '@/contexts';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Spinner } from '@/components/ui/spinner';
@@ -11,13 +10,11 @@ import { SyncErrorState } from '@/components/ui/sync-error-state';
 import { AcessoRestrito, MfaGate } from '@/components/MfaGate';
 import { ComissaoConfigTab } from '@/components/settings/ComissaoConfigTab';
 import { ComissaoRegrasCard } from '@/components/comissoes/ComissaoRegrasCard';
-import { ComissaoDestinosCard } from '@/components/comissoes/ComissaoDestinosCard';
 import { ComissaoPorColaboradorCard } from '@/components/comissoes/ComissaoPorColaboradorCard';
 
 function ComissoesConteudo() {
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id;
-  const { isAdmin, hasRole } = useAuth();
   // Quem decide é o banco: admin, autorizado e RH veem; o RH não ajusta.
   const acesso = useQuery({
     queryKey: ['comissao-pode-ver', empresaId],
@@ -44,7 +41,6 @@ function ComissoesConteudo() {
     <div className="space-y-6">
       <ComissaoConfigTab />
       <ComissaoRegrasCard key={empresaId} empresaId={empresaId} podeAjustar={acesso.data.ajustar} />
-      {(isAdmin || hasRole('rh')) && <ComissaoDestinosCard key={`destinos-${empresaId}`} empresaId={empresaId} />}
       <ComissaoPorColaboradorCard empresaId={empresaId} />
     </div>
   );

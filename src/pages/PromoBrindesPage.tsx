@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -10,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { DataTablePagination } from '@/components/ui/data-table-pagination';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
@@ -20,6 +21,7 @@ import { Plus, Gift, Trash2, Edit2, Search, Package } from 'lucide-react';
 import type { Tables } from '@/integrations/supabase/types';
 import { validateTablePayload } from '@/schemas/validate';
 import { useDebounce } from '@/hooks';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 const PAGE_SIZE = 25;
 
 export default function PromoBrindesPage() {
@@ -39,7 +41,12 @@ export default function PromoBrindesPage() {
 
   // Etapa 250: catálogo global (sem empresa_id) com recorte e contagem no
   // servidor; a busca deixou de varrer a lista inteira no cliente.
-  const { data: pagina, isLoading } = useQuery({
+  const {
+    data: pagina,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['promo_brindes', page, busca],
     queryFn: async () => {
       let consulta = supabase
@@ -125,6 +132,13 @@ export default function PromoBrindesPage() {
       </PageLayout>
     );
 
+  if (isError)
+    return (
+      <PageLayout title="Promo Brindes">
+        <Spinner />
+      </PageLayout>
+    );
+
   return (
     <>
       <PageTitle title="Promo Brindes" description="Gestão de itens promocionais e brindes" />
@@ -159,7 +173,7 @@ export default function PromoBrindesPage() {
                   Novo Brinde
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[500px]">
+              <DialogContent size="md">
                 <DialogHeader>
                   <DialogTitle>{editingItem ? 'Editar Brinde' : 'Novo Brinde'}</DialogTitle>
                 </DialogHeader>
@@ -252,7 +266,7 @@ export default function PromoBrindesPage() {
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell>{item.categoria || 'Geral'}</TableCell>
+                      <TableCell>{rotulo(item.categoria, 'Geral')}</TableCell>
                       <TableCell className="text-right font-mono">
                         {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(item.preco || 0)}
                       </TableCell>
@@ -289,12 +303,12 @@ export default function PromoBrindesPage() {
                     </TableRow>
                   ))}
                   {brindes.length === 0 && (
-                    <TableRow>
-                      <TableCell colSpan={5} className="text-center py-12 text-muted-foreground">
-                        <Gift className="h-12 w-12 mx-auto mb-3 opacity-20" />
-                        <p>Nenhum brinde encontrado.</p>
-                      </TableCell>
-                    </TableRow>
+                    <TableEmpty
+                      colSpan={5}
+                      titulo="Nenhum brinde encontrado"
+                      filtrado={Boolean(busca)}
+                      onLimpar={() => setSearchTerm('')}
+                    />
                   )}
                 </TableBody>
               </Table>

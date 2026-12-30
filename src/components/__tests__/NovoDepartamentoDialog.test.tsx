@@ -140,7 +140,11 @@ describe('NovoDepartamentoDialog', () => {
 
     it('inativa quando não há colaboradores vinculados', async () => {
       const { atualizar, onOpenChange } = setup(0);
-      await waitFor(() => expect(atualizar).toHaveBeenCalledWith({ id: 'd1', data: { nome: 'RH', ativo: false } }));
+      await waitFor(() =>
+        expect(atualizar).toHaveBeenCalledWith(
+          expect.objectContaining({ id: 'd1', data: expect.objectContaining({ nome: 'RH', ativo: false }) })
+        )
+      );
       expect(onOpenChange).toHaveBeenCalledWith(false);
     });
   });

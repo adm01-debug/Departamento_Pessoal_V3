@@ -1,9 +1,10 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useCallback, useId, useState } from 'react';
+import { useCallback, useId, useMemo, useState } from 'react';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { CPFInput } from '@/components/ui/cpf-input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
@@ -29,6 +30,14 @@ import { useDataAccessLog } from '@/hooks/useDataAccessLog';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import type { Json, Database } from '@/integrations/supabase/types';
 import { validateTablePayload } from '@/schemas/validate';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { DecimoTerceiroPagoField } from '@/components/desligamentos/DecimoTerceiroPagoField';
+import {
+  pagoDaResposta,
+  respostaDaFolha,
+  useDecimoTerceiroRegistrado,
+  type Resposta13,
+} from '@/components/desligamentos/decimoTerceiroPago';
 
 // O enum `tipo_desligamento` do banco usa nomes distintos dos tipos do motor
 // (e não cobre culpa_reciproca — esse tipo fica só no histórico).
@@ -144,6 +153,8 @@ export default function CalculadoraRescisaoPage() {
     observacoes: '',
   });
   const [result, setResult] = useState<RescisaoResult | null>(null);
+  // Nulo = ninguém respondeu: vale o que a folha registrou para a pessoa importada.
+  const [resposta13, setResposta13] = useState<Resposta13 | null>(null);
   const [saving, setSaving] = useState(false);
   const [calcServidor, setCalcServidor] = useState(false);
   // Qual motor produziu o `result` em cena. Os dois botões escrevem no mesmo
@@ -182,6 +193,7 @@ export default function CalculadoraRescisaoPage() {
    */
   const limparColaboradorImportado = () => {
     setSelectedColabId(undefined);
+    setResposta13(null);
     setResult(null);
     setOrigemCalculo(null);
     setForm((p) => ({ ...p, nomeColaborador: '', cpf: '', cargo: '', salario: '', dataAdmissao: '' }));
@@ -199,6 +211,7 @@ export default function CalculadoraRescisaoPage() {
       // a consulta falhava: com dois homônimos, o desligamento ia para o id da
       // importação que falhou, carregando os dados da anterior.
       setSelectedColabId(id);
+      setResposta13(null);
       setForm((p) => ({
         ...p,
         nomeColaborador: data.nome_completo,
@@ -252,7 +265,12 @@ export default function CalculadoraRescisaoPage() {
    * o botão "Salvar" mandava o cálculo para uma tabela que nenhuma tela exibia.
    * Fluxo pela metade (AGENTS.md, seção 3). Aqui ele fecha.
    */
-  const { data: historico = [], isLoading: carregandoHistorico } = useQuery({
+  const {
+    data: historico = [],
+    isLoading: carregandoHistorico,
+    isError: erroHistorico,
+    refetch: recarregarHistorico,
+  } = useQuery({
     queryKey: ['historico-rescisoes', empresaAtual?.id],
     queryFn: async () => {
       if (!empresaAtual?.id) return [];
@@ -275,6 +293,13 @@ export default function CalculadoraRescisaoPage() {
     enabled: !!empresaAtual?.id,
   });
 
+  const anoSaida = /^\d{4}-/.test(form.dataDesligamento) ? Number(form.dataDesligamento.slice(0, 4)) : undefined;
+  const registro13 = useDecimoTerceiroRegistrado(selectedColabId, empresaAtual?.id, anoSaida);
+  const pago13 = useMemo(
+    () => pagoDaResposta(resposta13 ?? respostaDaFolha(registro13.data)),
+    [resposta13, registro13.data]
+  );
+
   const validarForm = useCallback(() => {
     if (!form.salario || !form.dataAdmissao || !form.dataDesligamento) {
       toast.error('Preencha salário, data de admissão e desligamento');
@@ -284,8 +309,12 @@ export default function CalculadoraRescisaoPage() {
       toast.error('Informe a data prevista de fim do contrato (arts. 479/480)');
       return false;
     }
+    if (!pago13) {
+      toast.error(`Informe quanto do 13º de ${anoSaida} já foi pago`);
+      return false;
+    }
     return true;
-  }, [form]);
+  }, [form, pago13, anoSaida]);
 
   const handleCalcServidor = async () => {
     if (!validarForm()) return;
@@ -307,6 +336,7 @@ export default function CalculadoraRescisaoPage() {
         indenizacao_art_480_prejuizo: form.indenizacaoArt480Prejuizo
           ? Number(form.indenizacaoArt480Prejuizo)
           : undefined,
+        decimo_terceiro_pago: pago13!,
       });
 
       const data = result;
@@ -345,6 +375,7 @@ export default function CalculadoraRescisaoPage() {
         terminoIniciativa: form.tipo === 'termino_contrato' ? form.terminoIniciativa : undefined,
         dataPagamento: form.dataPagamento || undefined,
         indenizacaoArt480Prejuizo: form.indenizacaoArt480Prejuizo ? Number(form.indenizacaoArt480Prejuizo) : undefined,
+        decimoTerceiroPago: pago13,
       });
     } catch (err) {
       toast.error(
@@ -356,7 +387,7 @@ export default function CalculadoraRescisaoPage() {
     registrarCalculo(result);
     setOrigemCalculo('local');
     toast.success('Rescisão calculada com sucesso!');
-  }, [form, validarForm, registrarCalculo]);
+  }, [form, validarForm, registrarCalculo, pago13]);
 
   const salvarHistorico = useCallback(async () => {
     if (!result || !user || !empresaAtual) return;
@@ -460,14 +491,16 @@ export default function CalculadoraRescisaoPage() {
     // cálculo velho ao lado dos dados novos já causou homologação errada.
     setResult(null);
     setOrigemCalculo(null);
+    // A resposta sobre o 13º vale para um ano só.
+    if (k === 'dataDesligamento' && String(v).slice(0, 4) !== form.dataDesligamento.slice(0, 4)) setResposta13(null);
     setForm((p) => ({ ...p, [k]: v }));
   };
 
   return (
     <>
-      <PageTitle title="Calculadora de Rescisão" description="Cálculo rescisório trabalhista" />
+      <PageTitle title="Rescisão" description="Cálculo rescisório trabalhista" />
       <PageLayout
-        title="Calculadora de Rescisão"
+        title="Rescisão"
         description="Cálculo completo de verbas rescisórias com geração de TRCT"
         icon={<Calculator className="h-5 w-5 text-primary-foreground" />}
         gradient="from-warning to-destructive"
@@ -476,7 +509,7 @@ export default function CalculadoraRescisaoPage() {
           {/* Form */}
           <Card className="rounded-2xl shadow-elevated">
             <CardHeader>
-              <CardTitle className="text-base font-display">Dados da Rescisão</CardTitle>
+              <CardTitle className="text-heading font-display">Dados da Rescisão</CardTitle>
               <CardDescription className="font-body text-xs">
                 Preencha os dados para calcular as verbas rescisórias
               </CardDescription>
@@ -540,7 +573,7 @@ export default function CalculadoraRescisaoPage() {
                                 />
                                 <span className="truncate">{c.nome_completo}</span>
                                 {c.matricula && (
-                                  <span className="ml-auto shrink-0 pl-2 text-[11px] text-muted-foreground">
+                                  <span className="ml-auto shrink-0 pl-2 text-caption text-muted-foreground">
                                     {c.matricula}
                                   </span>
                                 )}
@@ -570,7 +603,7 @@ export default function CalculadoraRescisaoPage() {
                   >
                     <Avatar className="w-9">
                       {colabImportado.fotoUrl && <AvatarImage src={colabImportado.fotoUrl} alt="" />}
-                      <AvatarFallback className="text-[11px] font-body">
+                      <AvatarFallback className="text-caption font-body">
                         {colabImportado.nome
                           .split(' ')
                           .filter(Boolean)
@@ -581,7 +614,7 @@ export default function CalculadoraRescisaoPage() {
                     </Avatar>
                     <div className="min-w-0 leading-tight">
                       <p className="truncate font-body text-xs font-medium">{colabImportado.nome}</p>
-                      <p className="truncate font-body text-[11px] text-muted-foreground">
+                      <p className="truncate font-body text-caption text-muted-foreground">
                         {/* Campo ausente vira travessão: nada é inventado numa tela de rescisão. */}
                         {[
                           colabImportado.matricula || '—',
@@ -611,13 +644,7 @@ export default function CalculadoraRescisaoPage() {
                   <Label htmlFor={idCampo2} className="font-body text-xs">
                     CPF
                   </Label>
-                  <Input
-                    value={form.cpf}
-                    onChange={(e) => set('cpf', e.target.value)}
-                    className="rounded-xl"
-                    placeholder="000.000.000-00"
-                    id={idCampo2}
-                  />
+                  <CPFInput value={form.cpf} onChange={(v) => set('cpf', v)} className="rounded-xl" id={idCampo2} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -767,7 +794,7 @@ export default function CalculadoraRescisaoPage() {
                   className="rounded-xl"
                   id={idCampo12}
                 />
-                <p className="text-[11px] text-muted-foreground font-body">
+                <p className="text-caption text-muted-foreground font-body">
                   Após 10 dias corridos do desligamento aplica-se a multa do art. 477 §8º (1 salário).
                 </p>
               </div>
@@ -782,6 +809,19 @@ export default function CalculadoraRescisaoPage() {
                   id={idCampo13}
                 />
               </div>
+              {anoSaida && (
+                <DecimoTerceiroPagoField
+                  ano={anoSaida}
+                  empresaId={empresaAtual?.id}
+                  colaboradorId={selectedColabId}
+                  resposta={resposta13}
+                  onResposta={(r) => {
+                    setResult(null);
+                    setOrigemCalculo(null);
+                    setResposta13(r);
+                  }}
+                />
+              )}
               <div className="flex items-center justify-between">
                 <Label htmlFor={idCampo14} className="font-body text-xs">
                   Aviso prévio trabalhado?
@@ -804,10 +844,7 @@ export default function CalculadoraRescisaoPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <Button
-                  onClick={handleCalc}
-                  className="rounded-xl bg-gradient-to-r from-warning to-destructive font-body"
-                >
+                <Button onClick={handleCalc} className="rounded-xl font-body">
                   <Calculator className="h-4 w-4 mr-2" />
                   Calcular Local
                 </Button>
@@ -859,7 +896,7 @@ export default function CalculadoraRescisaoPage() {
         {/* Histórico — a contraparte de leitura do botão "Salvar". */}
         <Card className="mt-6 rounded-2xl">
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 text-base font-display">
+            <CardTitle className="text-heading flex items-center gap-2 font-display">
               <History className="h-4 w-4 text-primary" />
               Últimos cálculos salvos
             </CardTitle>
@@ -872,10 +909,18 @@ export default function CalculadoraRescisaoPage() {
               <div className="flex justify-center py-10">
                 <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
               </div>
+            ) : erroHistorico ? (
+              <div className="p-4">
+                <EstadoErroConsulta
+                  variante="compacto"
+                  titulo="Não foi possível carregar o histórico"
+                  onTentarNovamente={() => void recarregarHistorico()}
+                />
+              </div>
             ) : historico.length === 0 ? (
               <div className="py-10 text-center">
                 <p className="text-sm font-body text-muted-foreground">Nenhum cálculo salvo ainda.</p>
-                <p className="mt-1 text-xs font-body text-muted-foreground/60">
+                <p className="mt-1 text-xs font-body text-muted-foreground">
                   Calcule uma rescisão e clique em "Salvar" para guardar aqui.
                 </p>
               </div>
@@ -906,7 +951,7 @@ export default function CalculadoraRescisaoPage() {
                       <tr key={h.id} className="border-b border-border">
                         <td className="px-4 py-3">
                           <p className="text-sm font-body font-medium">{h.nome_colaborador || '—'}</p>
-                          <p className="text-[11px] font-body text-muted-foreground">{h.cargo || '—'}</p>
+                          <p className="text-caption font-body text-muted-foreground">{h.cargo || '—'}</p>
                         </td>
                         <td className="px-4 py-3 text-sm font-body text-muted-foreground">
                           {(h.tipo_rescisao || '—').replace(/_/g, ' ')}
@@ -919,7 +964,7 @@ export default function CalculadoraRescisaoPage() {
                         <td className="px-4 py-3 text-right text-sm font-body font-medium tabular-nums">
                           {typeof h.total_liquido === 'number' ? fmt(h.total_liquido) : '—'}
                         </td>
-                        <td className="px-4 py-3 text-[11px] font-body tabular-nums text-muted-foreground">
+                        <td className="px-4 py-3 text-body text-numeric font-body tabular-nums text-muted-foreground">
                           {h.created_at ? new Date(h.created_at).toLocaleString('pt-BR') : '—'}
                         </td>
                       </tr>

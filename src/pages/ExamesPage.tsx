@@ -15,6 +15,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Stethoscope } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type ExameRow = Tables<'exames'> & {
   colaborador: Pick<Tables<'colaboradores'>, 'nome_completo'> | null;
@@ -54,7 +55,12 @@ export default function ExamesPage() {
   // contagem exata. Antes a tela baixava a lista inteira em blocos de 1000 e
   // filtrava no cliente. `exames` não tem empresa_id — o filtro vai pelo
   // vínculo com o colaborador.
-  const { data: pagina, isLoading } = useQuery({
+  const {
+    data: pagina,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['exames', empresaAtual?.id, page, tipoFilter, resultadoFilter, busca],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -203,11 +209,14 @@ export default function ExamesPage() {
     },
   });
 
+  if (isError)
+    return <EstadoErroConsulta titulo="Não foi possível carregar os exames" onTentarNovamente={() => void refetch()} />;
+
   return (
     <>
-      <PageTitle title="Exames / ASOs" description="Controle de exames ocupacionais" />
+      <PageTitle title="Exames" description="Controle de exames ocupacionais" />
       <PageLayout
-        title="Exames Ocupacionais"
+        title="Exames"
         description="Controle de exames médicos obrigatórios — NR-7 / PCMSO"
         icon={<Stethoscope className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-accent"
@@ -216,7 +225,7 @@ export default function ExamesPage() {
 
         <div className="space-y-4">
           <div className="space-y-4">
-            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-start">
+            <div className="flex flex-col sm:flex-row items-start sm:items-start justify-between gap-3">
               <DataTableToolbar
                 search={search}
                 onSearchChange={(v) => {
@@ -224,6 +233,7 @@ export default function ExamesPage() {
                   setPage(1);
                 }}
                 searchPlaceholder="Buscar por colaborador ou médico..."
+                className="mb-0 w-full sm:flex-1"
                 filters={[
                   {
                     key: 'tipo',
@@ -252,7 +262,6 @@ export default function ExamesPage() {
                   setResultadoFilter('');
                   setPage(1);
                 }}
-                className="mb-0 w-full sm:flex-1"
               />
               <ExameFormDialog
                 colaboradores={colaboradores}
@@ -265,7 +274,11 @@ export default function ExamesPage() {
               <TableSkeleton rows={5} columns={7} />
             ) : (
               <>
-                <ExameTable data={exames} onExcluir={(id) => excluir.mutate(id)} onEditar={setEditando} />
+                <ExameTable
+                  data={exames}
+                  onExcluir={(id) => excluir.mutateAsync(id).catch(() => undefined)}
+                  onEditar={setEditando}
+                />
                 <DataTablePagination
                   currentPage={page}
                   totalPages={totalPages}

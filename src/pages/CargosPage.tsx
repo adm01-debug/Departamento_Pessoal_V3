@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useCallback, useState } from 'react';
 import { useCargos } from '@/hooks/useCargos';
 import { Badge } from '@/components/ui/badge';
@@ -15,12 +16,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import type { Cargo } from '@/types/entities';
 import { parseMoedaBR } from '@/utils/format';
-import { FormSelect } from '@/components/forms/FormSelect';
-import { SubstitutosDoCargo } from '@/components/cargos/SubstitutosDoCargo';
-import { useSyncedState } from '@/hooks/useSyncedState';
-import { useSubstitutosDoCargo, type Substitutos } from '@/hooks/useSubstitutosDoCargo';
-import { OPCOES_VINCULO, type Vinculo } from '@/constants/vinculos';
-import { safeErrorMessage } from '@/utils/safeError';
 
 interface CargoForm {
   nome: string;
@@ -28,7 +23,6 @@ interface CargoForm {
   descricao: string;
   nivel_hierarquico: string;
   salario_base: string;
-  tipo_contrato_padrao: Vinculo | null;
   ativo: boolean;
 }
 
@@ -38,12 +32,8 @@ const EMPTY_FORM: CargoForm = {
   descricao: '',
   nivel_hierarquico: '',
   salario_base: '',
-  tipo_contrato_padrao: null,
   ativo: true,
 };
-
-const SEM_SUBSTITUTO: Substitutos = { ids: [], juntos: false };
-const mesmos = (a: Substitutos, b: Substitutos) => a.juntos === b.juntos && a.ids.join() === b.ids.join();
 
 function toForm(cargo: Cargo): CargoForm {
   return {
@@ -52,7 +42,6 @@ function toForm(cargo: Cargo): CargoForm {
     descricao: cargo.descricao ?? '',
     nivel_hierarquico: cargo.nivel_hierarquico != null ? String(cargo.nivel_hierarquico) : '',
     salario_base: cargo.salario_base != null ? String(cargo.salario_base) : '',
-    tipo_contrato_padrao: cargo.tipo_contrato_padrao ?? null,
     ativo: cargo.ativo !== false,
   };
 }
@@ -80,12 +69,6 @@ export default function CargosPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Cargo | null>(null);
   const [form, setForm] = useState<CargoForm>(EMPTY_FORM);
-  const [salvandoSubstitutos, setSalvandoSubstitutos] = useState(false);
-  const atuais = useSubstitutosDoCargo(dialogOpen ? editing?.id : undefined);
-  const salvos = atuais.data ?? SEM_SUBSTITUTO;
-  const [substitutos, setSubstitutos] = useSyncedState(salvos, (s) => s, dialogOpen);
-  // A lista da página é paginada: o substituto pode estar em outra página.
-  const { cargos: todosCargos } = useCargos({ pageSize: 100 });
 
   const openNovo = useCallback(() => {
     setEditing(null);
@@ -123,7 +106,6 @@ export default function CargosPage() {
       nome,
       descricao: form.descricao.trim() || null,
       nivel_hierarquico: nivel,
-      tipo_contrato_padrao: form.tipo_contrato_padrao,
       ativo: form.ativo,
     };
     // cbo/salario_base: o cargoSchema não aceita null; vazio no cadastro é omitido.
@@ -131,18 +113,6 @@ export default function CargosPage() {
     if (salario !== undefined) payload.salario_base = salario;
     try {
       if (editing) {
-        // Antes do cargo: se a lista for recusada, nada foi gravado e o diálogo fica aberto.
-        if (atuais.isSuccess && !mesmos(substitutos, salvos)) {
-          setSalvandoSubstitutos(true);
-          try {
-            await atuais.salvar(editing.id, substitutos);
-          } catch (err) {
-            toast.error(safeErrorMessage(err, 'Não foi possível salvar os substitutos.'));
-            return;
-          } finally {
-            setSalvandoSubstitutos(false);
-          }
-        }
         await atualizar({ id: editing.id, data: payload });
       } else {
         await criar(payload);
@@ -161,7 +131,7 @@ export default function CargosPage() {
     }
   };
 
-  const isSaving = isCreating || isUpdating || salvandoSubstitutos;
+  const isSaving = isCreating || isUpdating;
 
   const handleSearchChange = useCallback(
     (val: string) => {
@@ -205,13 +175,12 @@ export default function CargosPage() {
         isRefreshing={isRefreshing}
         onAdd={openNovo}
         addLabel="Novo Cargo"
-        actions={<div className="flex gap-2">{/* Outras ações específicas se necessário */}</div>}
         stats={
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-3xl">
             <Card className="rounded-2xl bg-card/50 shadow-xs">
               <CardContent className="p-4">
-                <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Total Cargos</p>
-                <h3 className="text-2xl font-display font-bold">{total}</h3>
+                <p className="text-label uppercase text-muted-foreground">Total Cargos</p>
+                <p className="text-data">{total}</p>
               </CardContent>
             </Card>
           </div>
@@ -229,33 +198,25 @@ export default function CargosPage() {
             key={cargo.id}
             className="hover:bg-accent/20 transition-colors group border-b border-border last:border-0"
           >
-            <TableCell className="py-4 pl-6">
+            <TableCell className="pl-6">
               <div className="flex flex-col">
                 <span className="font-body font-bold text-sm text-foreground">{cargo.nome}</span>
                 {cargo.descricao && (
-                  <span className="text-[10px] text-muted-foreground truncate max-w-[250px]">{cargo.descricao}</span>
+                  <span className="text-xs text-muted-foreground truncate max-w-[420px]">{cargo.descricao}</span>
                 )}
               </div>
             </TableCell>
-            <TableCell className="font-mono text-[11px] font-medium">{cargo.cbo || 'Não inf.'}</TableCell>
+            <TableCell className="font-mono text-xs font-medium">{cargo.cbo || 'Não inf.'}</TableCell>
             <TableCell>
-              <Badge variant="outline" className="text-[10px] font-bold border-border bg-muted/30">
-                Lvl {cargo.nivel_hierarquico || 1}
+              <Badge variant="outline" className="text-xs font-semibold border-border bg-muted/30">
+                Nível {cargo.nivel_hierarquico || 1}
               </Badge>
             </TableCell>
             <TableCell className="font-body text-right text-sm font-bold text-success">
               {cargo.salario_base ? formatCurrency(cargo.salario_base) : '-'}
             </TableCell>
             <TableCell>
-              <Badge
-                className={
-                  cargo.ativo !== false
-                    ? 'bg-success/10 text-success border-0 text-[10px]'
-                    : 'bg-muted text-muted-foreground border-0 text-[10px]'
-                }
-              >
-                {cargo.ativo !== false ? 'Ativo' : 'Inativo'}
-              </Badge>
+              <StatusBadge status={cargo.ativo !== false ? 'ativo' : 'inativo'} />
             </TableCell>
             <TableCell className="text-right pr-6">
               <div className="flex justify-end gap-1">
@@ -286,7 +247,7 @@ export default function CargosPage() {
         )}
       />
       <Dialog open={dialogOpen} onOpenChange={(o) => !isSaving && setDialogOpen(o)}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>{editing ? 'Editar Cargo' : 'Novo Cargo'}</DialogTitle>
           </DialogHeader>
@@ -317,7 +278,7 @@ export default function CargosPage() {
                     if (!form.nome.trim()) setForm((f) => ({ ...f, nome: registro.descricao }));
                   }}
                 />
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Catálogo oficial CBO 2002. Digite para buscar por código ou nome.
                 </p>
               </div>
@@ -342,29 +303,6 @@ export default function CargosPage() {
                 onChange={(e) => setForm((f) => ({ ...f, salario_base: e.target.value }))}
               />
             </div>
-            <FormSelect
-              label="Vínculo esperado"
-              value={form.tipo_contrato_padrao ?? 'qualquer'}
-              options={[{ value: 'qualquer', label: 'Qualquer um' }, ...OPCOES_VINCULO]}
-              onChange={(v) =>
-                setForm((f) => ({ ...f, tipo_contrato_padrao: v === 'qualquer' ? null : (v as Vinculo) }))
-              }
-              description="Quem ocupar o cargo com outro vínculo aparece nas pendências do RH. Ninguém é trocado sozinho."
-            />
-            {editing &&
-              (atuais.isError ? (
-                <p role="alert" className="text-sm text-destructive">
-                  Não foi possível carregar os substitutos. O restante do cargo pode ser salvo.
-                </p>
-              ) : (
-                atuais.isSuccess && (
-                  <SubstitutosDoCargo
-                    value={substitutos}
-                    onChange={setSubstitutos}
-                    cargos={todosCargos.filter((c) => c.id !== editing.id && c.ativo !== false)}
-                  />
-                )
-              ))}
             <div className="space-y-2">
               <Label htmlFor="cargo-descricao">Descrição</Label>
               <Textarea

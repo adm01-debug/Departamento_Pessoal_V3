@@ -1,4 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useState, useMemo, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -15,6 +17,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+import { competenciaTexto, formatDate } from '@/utils/format';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { Receipt, DollarSign, Building2, Plus, FileText, Shield, Loader2, Zap, Calculator, Key } from 'lucide-react';
 import { ObrigacoesKPIs } from '@/components/obrigacoes/ObrigacoesKPIs';
@@ -44,6 +48,16 @@ function gerarCompetencias(): string[] {
 }
 
 export default function ObrigacoesFiscaisPage() {
+  const [aba, setAba] = useAbaNaUrl('fgts', [
+    'fgts',
+    'fgts_digital',
+    'inss',
+    'dctf',
+    'sefip',
+    'darf',
+    'certificados',
+    'simulacoes',
+  ]);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
@@ -57,7 +71,12 @@ export default function ObrigacoesFiscaisPage() {
   const [gerandoFgtsDigital, setGerandoFgtsDigital] = useState(false);
   const [fgtsDigitalValor, setFgtsDigitalValor] = useState('');
 
-  const { data: dctf = [], isLoading: l1 } = useQuery({
+  const {
+    data: dctf = [],
+    isLoading: l1,
+    isError: erroDctf,
+    refetch: refazerDctf,
+  } = useQuery({
     queryKey: ['dctfweb', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -70,7 +89,12 @@ export default function ObrigacoesFiscaisPage() {
     },
     enabled: !!empresaAtual?.id,
   });
-  const { data: sefip = [], isLoading: l2 } = useQuery({
+  const {
+    data: sefip = [],
+    isLoading: l2,
+    isError: erroSefip,
+    refetch: refazerSefip,
+  } = useQuery({
     queryKey: ['sefip', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -83,7 +107,12 @@ export default function ObrigacoesFiscaisPage() {
     },
     enabled: !!empresaAtual?.id,
   });
-  const { data: guiasFgts = [], isLoading: l3 } = useQuery({
+  const {
+    data: guiasFgts = [],
+    isLoading: l3,
+    isError: erroGuiasFgts,
+    refetch: refazerGuiasFgts,
+  } = useQuery({
     queryKey: ['guias-fgts', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -114,7 +143,12 @@ export default function ObrigacoesFiscaisPage() {
     },
     enabled: !!empresaAtual?.id,
   });
-  const { data: guiasInss = [], isLoading: l4 } = useQuery({
+  const {
+    data: guiasInss = [],
+    isLoading: l4,
+    isError: erroGuiasInss,
+    refetch: refazerGuiasInss,
+  } = useQuery({
     queryKey: ['guias-inss', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -128,7 +162,12 @@ export default function ObrigacoesFiscaisPage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const { data: certificados = [], isLoading: l5 } = useQuery({
+  const {
+    data: certificados = [],
+    isLoading: l5,
+    isError: erroCertificados,
+    refetch: refazerCertificados,
+  } = useQuery({
     queryKey: ['certificados', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -140,7 +179,12 @@ export default function ObrigacoesFiscaisPage() {
     },
     enabled: !!empresaAtual?.id,
   });
-  const { data: simulacoes = [], isLoading: l6 } = useQuery({
+  const {
+    data: simulacoes = [],
+    isLoading: l6,
+    isError: erroSimulacoes,
+    refetch: refazerSimulacoes,
+  } = useQuery({
     queryKey: ['simulacoes-fiscais', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -210,6 +254,34 @@ export default function ObrigacoesFiscaisPage() {
     onError: () => toast.error('Erro ao gerar guia'),
   });
 
+  /**
+   * Guia escolhida para baixa (E118) — guarda a ORIGEM, o id e o que o resumo
+   * do diálogo mostra. A baixa só é gravada depois da confirmação.
+   */
+  const [baixaAlvo, setBaixaAlvo] = useState<BaixaAlvo | null>(null);
+
+  const escolherBaixaFgtsOuInss = (id: string, tabela: GuiaTabela) => {
+    const guia = (tabela === 'guias_fgts' ? guiasFgts : guiasInss).find((g) => g.id === id);
+    setBaixaAlvo({
+      origem: tabela,
+      id,
+      competencia: guia?.competencia ?? null,
+      valor: guia?.valor_total ?? null,
+      vencimento: guia?.data_vencimento ?? null,
+    });
+  };
+
+  const escolherBaixaFgtsDigital = (id: string) => {
+    const guia = guiasFgtsDigital.find((g) => g.id === id);
+    setBaixaAlvo({
+      origem: 'guias_fgts_digital',
+      id,
+      competencia: guia?.competencia ?? null,
+      valor: guia?.valor_total ?? null,
+      vencimento: guia?.vencimento ?? null,
+    });
+  };
+
   const marcarPaga = useMutation({
     mutationFn: async ({ id, tabela }: { id: string; tabela: GuiaTabela }) => {
       // `.select('id')` devolve as linhas efetivamente alteradas: sem isso a
@@ -240,6 +312,8 @@ export default function ObrigacoesFiscaisPage() {
       qc.invalidateQueries({ queryKey: ['guias-inss'] });
       toast.success('Guia marcada como paga!');
     },
+    // Mesmo aviso de `marcarPagaFgtsDigital`: sem ele a falha de baixa era muda.
+    onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao marcar guia como paga.')),
   });
 
   const marcarPagaFgtsDigital = useMutation({
@@ -380,7 +454,7 @@ export default function ObrigacoesFiscaisPage() {
         icon={<Receipt className="h-5 w-5 text-primary-foreground" />}
         gradient="from-warning to-primary"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Select value={competencia} onValueChange={setCompetencia}>
               <SelectTrigger className="w-[130px] rounded-xl">
                 <SelectValue />
@@ -404,14 +478,14 @@ export default function ObrigacoesFiscaisPage() {
             </Button>
             <Dialog open={openGuia} onOpenChange={setOpenGuia}>
               <DialogTrigger asChild>
-                <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+                <Button className="rounded-xl font-body">
                   <Plus className="mr-2 h-4 w-4" />
                   Gerar Guia
                 </Button>
               </DialogTrigger>
               <DialogContent className="rounded-2xl">
                 <DialogHeader>
-                  <DialogTitle className="font-display">Gerar Guia de Recolhimento</DialogTitle>
+                  <DialogTitle>Gerar Guia de Recolhimento</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
@@ -461,7 +535,7 @@ export default function ObrigacoesFiscaisPage() {
                     />
                   </div>
                   <Button
-                    className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
+                    className="w-full rounded-xl "
                     onClick={() => gerarGuia.mutate()}
                     disabled={!guiaForm.valor || gerarGuia.isPending}
                   >
@@ -485,38 +559,51 @@ export default function ObrigacoesFiscaisPage() {
           <div className="flex justify-center p-12">
             <Spinner size="lg" />
           </div>
+        ) : erroDctf && erroSefip && erroGuiasFgts && erroGuiasInss && erroCertificados && erroSimulacoes ? (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar as obrigações fiscais"
+            onTentarNovamente={() => {
+              void refazerDctf();
+              void refazerSefip();
+              void refazerGuiasFgts();
+              void refazerGuiasInss();
+              void refazerCertificados();
+              void refazerSimulacoes();
+            }}
+          />
         ) : (
-          <Tabs defaultValue="fgts">
-            <TabsList className="rounded-xl mb-4">
-              <TabsTrigger value="fgts" className="rounded-lg font-body">
+          <Tabs value={aba} onValueChange={setAba}>
+            {' '}
+            <TabsList className="mb-4">
+              <TabsTrigger value="fgts" className="font-body">
                 <DollarSign className="h-4 w-4 mr-1" />
                 FGTS
               </TabsTrigger>
-              <TabsTrigger value="fgts_digital" className="rounded-lg font-body">
+              <TabsTrigger value="fgts_digital" className="font-body">
                 <Zap className="h-4 w-4 mr-1" />
                 FGTS Digital
               </TabsTrigger>
-              <TabsTrigger value="inss" className="rounded-lg font-body">
+              <TabsTrigger value="inss" className="font-body">
                 <Building2 className="h-4 w-4 mr-1" />
                 INSS / GPS
               </TabsTrigger>
-              <TabsTrigger value="dctf" className="rounded-lg font-body">
+              <TabsTrigger value="dctf" className="font-body">
                 <FileText className="h-4 w-4 mr-1" />
                 DCTFWeb
               </TabsTrigger>
-              <TabsTrigger value="sefip" className="rounded-lg font-body">
+              <TabsTrigger value="sefip" className="font-body">
                 <Receipt className="h-4 w-4 mr-1" />
                 SEFIP
               </TabsTrigger>
-              <TabsTrigger value="darf" className="rounded-lg font-body">
+              <TabsTrigger value="darf" className="font-body">
                 <Shield className="h-4 w-4 mr-1" />
                 DARF / IRRF
               </TabsTrigger>
-              <TabsTrigger value="certificados" className="rounded-lg font-body">
+              <TabsTrigger value="certificados" className="font-body">
                 <Key className="h-4 w-4 mr-1" />
                 Certificados
               </TabsTrigger>
-              <TabsTrigger value="simulacoes" className="rounded-lg font-body">
+              <TabsTrigger value="simulacoes" className="font-body">
                 <Calculator className="h-4 w-4 mr-1" />
                 Simulações
               </TabsTrigger>
@@ -526,7 +613,7 @@ export default function ObrigacoesFiscaisPage() {
                 guias={guiasFgts}
                 tabela="guias_fgts"
                 emptyMessage="Nenhuma guia FGTS gerada"
-                onMarcarPaga={(id, t) => marcarPaga.mutate({ id, tabela: t })}
+                onMarcarPaga={escolherBaixaFgtsOuInss}
               />
             </TabsContent>
             <TabsContent value="fgts_digital">
@@ -538,7 +625,7 @@ export default function ObrigacoesFiscaisPage() {
                   </p>
                   <Dialog open={openFgtsDigital} onOpenChange={setOpenFgtsDigital}>
                     <DialogTrigger asChild>
-                      <Button className="rounded-xl">
+                      <Button variant="outline" className="rounded-xl">
                         <Plus className="h-4 w-4 mr-1" />
                         Registrar guia GFD
                       </Button>
@@ -623,7 +710,7 @@ export default function ObrigacoesFiscaisPage() {
                     <FgtsDigitalTable
                       guias={guiasFgtsDigital}
                       emptyMessage="Nenhuma guia FGTS Digital emitida nesta empresa"
-                      onMarcarPaga={(id) => marcarPagaFgtsDigital.mutate(id)}
+                      onMarcarPaga={escolherBaixaFgtsDigital}
                     />
                   </>
                 )}
@@ -634,7 +721,7 @@ export default function ObrigacoesFiscaisPage() {
                 guias={guiasInss}
                 tabela="guias_inss"
                 emptyMessage="Nenhuma guia INSS gerada"
-                onMarcarPaga={(id, t) => marcarPaga.mutate({ id, tabela: t })}
+                onMarcarPaga={escolherBaixaFgtsOuInss}
               />
             </TabsContent>
             <TabsContent value="dctf">
@@ -645,7 +732,8 @@ export default function ObrigacoesFiscaisPage() {
                     Receita continua no portal.
                   </p>
                   <Button
-                    className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body gap-1.5"
+                    variant="outline"
+                    className="rounded-xl font-body gap-1.5"
                     data-testid="abrir-gerar-dctf"
                     onClick={() => setOpenDctf(true)}
                     disabled={!empresaAtual?.id}
@@ -752,7 +840,51 @@ export default function ObrigacoesFiscaisPage() {
           totalFgtsCompetencia={totalFgtsCompetencia}
           onGerada={() => qc.invalidateQueries({ queryKey: ['dctfweb'] })}
         />
+
+        <ConfirmDialog
+          trigger={<span className="hidden" aria-hidden="true" />}
+          titulo={
+            baixaAlvo
+              ? `Marcar a guia de ${competenciaTexto(baixaAlvo.competencia)} como paga?`
+              : 'Marcar a guia como paga?'
+          }
+          descricao={
+            baixaAlvo
+              ? `Valor ${baixaAlvo.valor === null || baixaAlvo.valor === undefined ? '—' : formatCurrency(Number(baixaAlvo.valor))} · vencimento ${
+                  baixaAlvo.vencimento ? formatDate(baixaAlvo.vencimento) : '—'
+                }. A baixa não pode ser desfeita por esta tela.${
+                  baixaAlvo.origem === 'guias_fgts_digital' ? '' : ' O pagamento fica com a data de hoje.'
+                }`
+              : ''
+          }
+          textoConfirmar="Marcar como paga"
+          textoCancelar="Voltar"
+          reversivel
+          pendente={!!baixaAlvo && (marcarPaga.isPending || marcarPagaFgtsDigital.isPending)}
+          abertoExterno={!!baixaAlvo}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setBaixaAlvo(null);
+          }}
+          onConfirm={async () => {
+            if (!baixaAlvo) return;
+            if (baixaAlvo.origem === 'guias_fgts_digital') {
+              await marcarPagaFgtsDigital.mutateAsync(baixaAlvo.id);
+            } else {
+              await marcarPaga.mutateAsync({ id: baixaAlvo.id, tabela: baixaAlvo.origem });
+            }
+            setBaixaAlvo(null);
+          }}
+        />
       </PageLayout>
     </>
   );
 }
+
+/** Guia escolhida para baixa: origem (tabela), id e o resumo lido do diálogo. */
+type BaixaAlvo = {
+  origem: GuiaTabela | 'guias_fgts_digital';
+  id: string;
+  competencia: string | null;
+  valor: number | string | null;
+  vencimento: string | null;
+};

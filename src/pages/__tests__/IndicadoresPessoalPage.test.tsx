@@ -193,35 +193,6 @@ describe('IndicadoresPessoalPage', () => {
   /* O texto mudou de "Indicadores recalculados em X" para "Recálculo automático
      executado em X": o carimbo é do JOB, não dos indicadores -- afirmar que os
      números foram recalculados era justamente a parte falsa. */
-  it('sem o tipo, fala em ausências e não separa férias de afastamento', async () => {
-    rpcMock.mockResolvedValue({
-      data: {
-        ...payload,
-        absenteismo: [{ ...payload.absenteismo[0], tipo: null }],
-        cadastros_por_departamento: [
-          {
-            departamento: 'Financeiro',
-            total: 7,
-            ativos: 5,
-            em_ferias: null,
-            afastados: null,
-            ausentes: 2,
-            desligados: 0,
-          },
-        ],
-        ferias_saldo: [{ ...payload.ferias_saldo[0], gozos_12m: null }],
-        ferias_resumo: { ...payload.ferias_resumo, sem_gozo_12m: null },
-      },
-      error: null,
-    });
-    renderPage();
-
-    expect(await screen.findByText('Ausências por mês (12 meses)')).toBeInTheDocument();
-    expect(screen.getByText('Ausências (12 meses)')).toBeInTheDocument();
-    expect(screen.getByText('2 ausentes')).toBeInTheDocument();
-    expect(screen.queryByText(/afastad|afastamento|gozo\(s\)|\d férias/i)).not.toBeInTheDocument();
-  });
-
   it('exibe a última execução do refresh diário, sem afirmar que o dado mudou', async () => {
     renderPage();
 

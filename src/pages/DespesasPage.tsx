@@ -1,3 +1,5 @@
+import { StatusBadge } from '@/components/ui/status-badge';
+import { rotulo } from '@/constants/rotulos';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -12,11 +14,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { despesaService, type DespesaStatus, type DespesaTipo } from '@/services/despesaService';
 import { colaboradorService, folhaService } from '@/services';
 import { EnviarParaFolhaDialog, type DespesaParaFolha } from '@/components/despesas/EnviarParaFolhaDialog';
 import { useEmpresas } from '@/hooks';
+import { useColaboradorVinculo } from '@/hooks/useColaboradorVinculo';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { safeHref } from '@/utils/safeUrl';
@@ -27,22 +30,14 @@ import {
   CheckCircle,
   Clock,
   XCircle,
+  Undo2,
   Trash2,
   Eye,
   DollarSign as DollarIcon,
   Send,
 } from 'lucide-react';
-import { formatCurrency } from '@/utils/format';
-
-const statusColors: Record<DespesaStatus, 'default' | 'secondary' | 'destructive' | 'outline'> = {
-  rascunho: 'outline',
-  pendente: 'secondary',
-  aprovado: 'default',
-  rejeitado: 'destructive',
-  integrado_folha: 'default',
-  pago: 'default',
-  cancelado: 'outline',
-};
+import { formatCurrency, formatDate } from '@/utils/format';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const statusLabels: Record<DespesaStatus, string> = {
   rascunho: 'Rascunho',
@@ -84,6 +79,7 @@ export default function DespesasPage() {
   const idCampo8 = useId();
 
   const { empresaAtual } = useEmpresas();
+  const { colaboradorId } = useColaboradorVinculo();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(emptyForm);
@@ -92,7 +88,12 @@ export default function DespesasPage() {
   const [rejectMotivo, setRejectMotivo] = useState('');
   const [integrando, setIntegrando] = useState<DespesaParaFolha | null>(null);
 
-  const { data: despesas = [], isLoading } = useQuery({
+  const {
+    data: despesas = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['despesas', empresaAtual?.id],
     queryFn: () => despesaService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -149,6 +150,13 @@ export default function DespesasPage() {
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar despesa.')),
   });
 
+  const cancelar = useMutation({
+    mutationFn: (id: string) => despesaService.cancelarPropria(id),
+    onSuccess: () => toast.success('Despesa cancelada'),
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao cancelar a despesa.')),
+    onSettled: () => qc.invalidateQueries({ queryKey: ['despesas'] }),
+  });
+
   const marcarPago = useMutation({
     mutationFn: (id: string) => despesaService.marcarPago(id, empresaAtual!.id),
     onSuccess: () => {
@@ -198,11 +206,11 @@ export default function DespesasPage() {
 
   return (
     <>
-      <PageTitle title="Despesas e Reembolsos" description="Controle de despesas e reembolsos" />
-      <PageLayout title="Reembolsos & Despesas">
+      <PageTitle title="Despesas" description="Controle de despesas e reembolsos" />
+      <PageLayout title="Despesas">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           <Card>
-            <CardContent className="pt-4 flex items-center gap-3">
+            <CardContent className="p-4 flex items-center gap-3">
               <Receipt className="h-8 w-8 text-primary" />
               <div>
                 <p className="text-2xl font-bold">{despesas.length}</p>
@@ -211,7 +219,7 @@ export default function DespesasPage() {
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-4 flex items-center gap-3">
+            <CardContent className="p-4 flex items-center gap-3">
               <Clock className="h-8 w-8 text-warning" />
               <div>
                 <p className="text-2xl font-bold">{despesas.filter((d) => d.status === 'pendente').length}</p>
@@ -220,7 +228,7 @@ export default function DespesasPage() {
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-4 flex items-center gap-3">
+            <CardContent className="p-4 flex items-center gap-3">
               <DollarSign className="h-8 w-8 text-destructive" />
               <div>
                 <p className="text-2xl font-bold">{formatCurrency(totalPendente)}</p>
@@ -229,7 +237,7 @@ export default function DespesasPage() {
             </CardContent>
           </Card>
           <Card>
-            <CardContent className="pt-4 flex items-center gap-3">
+            <CardContent className="p-4 flex items-center gap-3">
               <CheckCircle className="h-8 w-8 text-success" />
               <div>
                 <p className="text-2xl font-bold">{formatCurrency(totalAprovado)}</p>
@@ -247,7 +255,7 @@ export default function DespesasPage() {
                 Nova Despesa
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-lg">
+            <DialogContent size="md">
               <DialogHeader>
                 <DialogTitle>Registrar despesa</DialogTitle>
               </DialogHeader>
@@ -362,6 +370,8 @@ export default function DespesasPage() {
 
         {isLoading ? (
           <Spinner />
+        ) : isError ? (
+          <EstadoErroConsulta titulo="Não foi possível carregar as despesas" onTentarNovamente={() => void refetch()} />
         ) : (
           <Card>
             <Table>
@@ -379,30 +389,27 @@ export default function DespesasPage() {
               </TableHeader>
               <TableBody>
                 {despesas.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={8} className="text-center text-muted-foreground py-8">
-                      Nenhuma despesa registrada
-                    </TableCell>
-                  </TableRow>
+                  <TableEmpty colSpan={8} titulo="Nenhuma despesa registrada" />
                 ) : (
                   despesas.map((d) => (
                     <TableRow key={d.id}>
-                      <TableCell className="max-w-[160px] truncate font-medium" title={d.colaborador?.nome_completo}>
+                      <TableCell className="font-medium max-w-[160px] truncate" title={d.colaborador?.nome_completo}>
                         {d.colaborador?.nome_completo || '—'}
                       </TableCell>
                       <TableCell>
-                        <Badge variant="outline">{tipoLabels[d.tipo as DespesaTipo] || d.tipo}</Badge>
+                        <Badge variant="outline">{tipoLabels[d.tipo as DespesaTipo] || rotulo(d.tipo)}</Badge>
                       </TableCell>
-                      <TableCell className="text-xs text-muted-foreground">{d.categoria}</TableCell>
+                      <TableCell className="font-body text-sm">{rotulo(d.categoria)}</TableCell>{' '}
                       <TableCell className="max-w-[120px] truncate" title={d.descricao}>
                         {d.descricao}
                       </TableCell>
-                      <TableCell className="whitespace-nowrap font-medium">{formatCurrency(Number(d.valor))}</TableCell>
-                      <TableCell className="whitespace-nowrap text-xs">{d.data_despesa}</TableCell>
+                      <TableCell className="font-medium whitespace-nowrap">{formatCurrency(Number(d.valor))}</TableCell>
+                      <TableCell className="text-xs whitespace-nowrap">{d.data_despesa}</TableCell>{' '}
                       <TableCell>
-                        <Badge variant={statusColors[d.status as DespesaStatus]}>
-                          {statusLabels[d.status as DespesaStatus] || d.status}
-                        </Badge>
+                        <StatusBadge
+                          status={d.status ?? 'pendente'}
+                          label={statusLabels[d.status as DespesaStatus] || undefined}
+                        />
                         {d.status === 'integrado_folha' && d.folha_id && competenciaPorFolha.get(d.folha_id) ? (
                           <span className="ml-2 text-xs text-muted-foreground">
                             {competenciaPorFolha.get(d.folha_id)}
@@ -415,8 +422,8 @@ export default function DespesasPage() {
                             <Button
                               aria-label={`Ver comprovante de ${d.descricao}`}
                               size="icon"
-                              variant="ghost"
                               className="h-8 w-8"
+                              variant="ghost"
                               title="Ver comprovante"
                               onClick={() => d.comprovante_url && abrirComprovante(d.comprovante_url)}
                             >
@@ -432,6 +439,7 @@ export default function DespesasPage() {
                                 className="text-success h-8 w-8"
                                 title="Aprovar"
                                 onClick={() => aprovar.mutate(d.id)}
+                                disabled={aprovar.isPending && aprovar.variables === d.id}
                               >
                                 <CheckCircle className="h-4 w-4" />
                               </Button>
@@ -471,6 +479,29 @@ export default function DespesasPage() {
                                 <DollarIcon className="h-4 w-4" />
                               </Button>
                             </>
+                          )}
+                          {d.status === 'pendente' && !!colaboradorId && d.colaborador_id === colaboradorId && (
+                            <ConfirmDialog
+                              trigger={
+                                <Button
+                                  size="icon"
+                                  variant="ghost"
+                                  className="h-8 w-8"
+                                  aria-label={`Cancelar minha despesa ${d.descricao}`}
+                                  title="Cancelar minha despesa"
+                                >
+                                  <Undo2 className="h-4 w-4" />
+                                </Button>
+                              }
+                              titulo="Cancelar a sua despesa?"
+                              descricao="Ela sai da fila de aprovação e fica guardada como cancelada. Para corrigir, lance outra."
+                              textoConfirmar="Cancelar despesa"
+                              textoCancelar="Voltar"
+                              onConfirm={async () => {
+                                await cancelar.mutateAsync(d.id);
+                              }}
+                              pendente={cancelar.isPending}
+                            />
                           )}
                           <ConfirmDialog
                             trigger={

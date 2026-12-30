@@ -1,8 +1,10 @@
 import { PageTitle } from '@/components/PageTitle';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -12,10 +14,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { faltasService } from '@/services';
+import { formatDate } from '@/utils/format';
 import type { Insertable } from '@/integrations/supabase/database.types';
+import type { FaltaComColaborador } from '@/services/faltasService';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
@@ -23,7 +27,6 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, UserX, Trash2, Check, X, FileText, Stethoscope } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { dataLocal } from '@/utils/dateLocal';
-import { formatDate } from '@/utils/format';
 
 const tipoLabels: Record<string, string> = {
   justificada: 'Justificada',
@@ -97,9 +100,15 @@ export default function FaltasPage() {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(initialForm);
-  const [statusFilter, setStatusFilter] = useState('todos');
-
-  const { data: faltas = [], isLoading } = useQuery({
+  const [statusFilter, setStatusFilter] = useAbaNaUrl('todos', ['todos', 'justificada', 'injustificada']);
+  /** Falta escolhida para rejeitar: o diálogo só abre com clique explícito. */
+  const [rejeitarAlvo, setRejeitarAlvo] = useState<FaltaComColaborador | null>(null);
+  const {
+    data: faltas = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery<FaltaComColaborador[]>({
     queryKey: ['faltas', empresaAtual?.id],
     queryFn: () => faltasService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -182,6 +191,13 @@ export default function FaltasPage() {
       </PageLayout>
     );
 
+  if (isError)
+    return (
+      <PageLayout title="Faltas">
+        <Spinner />
+      </PageLayout>
+    );
+
   const filtered = statusFilter === 'todos' ? faltas : faltas.filter((f) => f.status === statusFilter);
 
   const stats = {
@@ -203,7 +219,7 @@ export default function FaltasPage() {
     <>
       <PageTitle title="Faltas" description="Controle de faltas e ausências" />
       <PageLayout
-        title="Gestão de Faltas"
+        title="Faltas"
         description="Controle completo de ausências com workflow de aprovação"
         icon={<UserX className="h-5 w-5 text-destructive-foreground" />}
         gradient="from-destructive to-destructive/70"
@@ -258,17 +274,17 @@ export default function FaltasPage() {
               <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center">
                 <h3 className="text-lg font-display font-semibold">Faltas Registradas</h3>
                 <Tabs value={statusFilter} onValueChange={setStatusFilter} className="max-w-full">
-                  <TabsList className="h-8">
-                    <TabsTrigger value="todos" className="text-xs px-2 h-6">
+                  <TabsList>
+                    <TabsTrigger value="todos" className="text-xs px-2">
                       Todos
                     </TabsTrigger>
-                    <TabsTrigger value={STATUS_PENDENTE} className="text-xs px-2 h-6">
+                    <TabsTrigger value={STATUS_PENDENTE} className="text-xs px-2">
                       Pendentes
                     </TabsTrigger>
-                    <TabsTrigger value="justificada" className="text-xs px-2 h-6">
+                    <TabsTrigger value="justificada" className="text-xs px-2">
                       Aprovadas
                     </TabsTrigger>
-                    <TabsTrigger value="injustificada" className="text-xs px-2 h-6">
+                    <TabsTrigger value="injustificada" className="text-xs px-2">
                       Injustificadas
                     </TabsTrigger>
                   </TabsList>
@@ -281,9 +297,9 @@ export default function FaltasPage() {
                     Registrar Falta
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
+                <DialogContent size="md" className="max-h-[85vh] overflow-y-auto">
                   <DialogHeader>
-                    <DialogTitle className="font-display">Registrar Falta</DialogTitle>
+                    <DialogTitle>Registrar Falta</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>
@@ -402,44 +418,46 @@ export default function FaltasPage() {
                         id={idCampo10}
                       />
                     </div>
-                    <Button
+                    <MutationButton
+                      mutation={criar}
                       className="w-full rounded-xl"
                       onClick={() => criar.mutate(form)}
                       disabled={!form.colaborador_id || !form.data}
+                      pendingLabel="Salvando…"
                     >
                       Salvar
-                    </Button>
+                    </MutationButton>
                   </div>
                 </DialogContent>
               </Dialog>
             </div>
-            <Table>
+            <Table cabecalhoFixo>
               <TableHeader>
                 <TableRow className="bg-muted/30 hover:bg-muted/30">
                   <TableHead className="font-display font-semibold">Colaborador</TableHead>
                   <TableHead className="font-display font-semibold">Período</TableHead>
-                  <TableHead className="font-display font-semibold">Dias</TableHead>
+                  <TableHead className="font-display font-semibold text-right">Dias</TableHead>
                   <TableHead className="font-display font-semibold">Tipo</TableHead>
                   <TableHead className="font-display font-semibold">Status</TableHead>
                   <TableHead className="font-display font-semibold">CID</TableHead>
                   <TableHead className="font-display font-semibold">Motivo</TableHead>
-                  <TableHead className="font-display font-semibold w-[140px]">Ações</TableHead>
+                  <TableHead className="font-display font-semibold w-[140px] text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filtered.map((f) => (
                   <TableRow key={f.id} className="hover:bg-accent/30 transition-colors">
                     <TableCell
-                      className="max-w-[160px] truncate font-body font-medium"
-                      title={f.colaborador?.nome_completo ?? undefined}
+                      className="font-body font-medium max-w-[160px] truncate"
+                      title={f.colaborador?.nome_completo}
                     >
                       {f.colaborador?.nome_completo || '—'}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap font-body text-sm tabular-nums">
+                    <TableCell className="font-body text-sm whitespace-nowrap tabular-nums">
                       {formatDate(f.data)}
                       {f.data_fim && f.data_fim !== f.data ? ` a ${formatDate(f.data_fim)}` : ''}
                     </TableCell>
-                    <TableCell className="font-body">{f.dias_total || 1}</TableCell>
+                    <TableCell className="font-body text-right tabular-nums">{f.dias_total || 1}</TableCell>
                     <TableCell>
                       <Badge variant={f.tipo === 'injustificada' ? 'destructive' : 'secondary'} className="text-xs">
                         {tipoLabels[f.tipo] || f.tipo}
@@ -450,12 +468,12 @@ export default function FaltasPage() {
                         {(f.status && statusLabels[f.status]) || f.status || 'Registrada'}
                       </Badge>
                     </TableCell>
-                    <TableCell className="whitespace-nowrap font-body text-sm">{f.cid || '—'}</TableCell>
+                    <TableCell className="font-body text-sm whitespace-nowrap">{f.cid || '—'}</TableCell>
                     <TableCell className="max-w-[120px] truncate font-body text-sm" title={f.motivo || undefined}>
                       {f.motivo || '—'}
                     </TableCell>
                     <TableCell>
-                      <div className="flex gap-1">
+                      <div className="flex justify-end gap-1">
                         {(!f.status || f.status === STATUS_PENDENTE) && (
                           <>
                             <Button
@@ -464,6 +482,7 @@ export default function FaltasPage() {
                               aria-label="Aprovar"
                               className="w-7 rounded-lg hover:bg-success/10 text-success"
                               onClick={() => aprovar.mutate(f.id)}
+                              disabled={aprovar.isPending && aprovar.variables === f.id}
                               title="Aprovar"
                             >
                               <Check className="h-3.5 w-3.5" />
@@ -473,7 +492,8 @@ export default function FaltasPage() {
                               variant="ghost"
                               aria-label="Rejeitar"
                               className="w-7 rounded-lg hover:bg-destructive/10 text-destructive"
-                              onClick={() => rejeitar.mutate(f.id)}
+                              onClick={() => setRejeitarAlvo(f)}
+                              disabled={rejeitar.isPending && rejeitar.variables === f.id}
                               title="Rejeitar"
                             >
                               <X className="h-3.5 w-3.5" />
@@ -487,6 +507,7 @@ export default function FaltasPage() {
                             aria-label="Aplicar desconto"
                             className="w-7 rounded-lg hover:bg-warning/10 text-warning"
                             onClick={() => marcarDesconto.mutate(f.id)}
+                            disabled={marcarDesconto.isPending && marcarDesconto.variables === f.id}
                             title="Aplicar desconto"
                           >
                             <FileText className="h-3.5 w-3.5" />
@@ -508,17 +529,43 @@ export default function FaltasPage() {
                   </TableRow>
                 ))}
                 {filtered.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={8} className="text-center text-muted-foreground py-8 font-body">
-                      Nenhuma falta registrada
-                    </TableCell>
-                  </TableRow>
+                  <TableEmpty
+                    colSpan={8}
+                    titulo="Nenhuma falta registrada"
+                    filtrado={statusFilter !== 'todos'}
+                    onLimpar={() => setStatusFilter('todos')}
+                  />
                 )}
               </TableBody>
             </Table>
           </CardContent>
         </Card>
       </PageLayout>
+
+      <ConfirmDialog
+        trigger={<span className="hidden" aria-hidden="true" />}
+        titulo={
+          rejeitarAlvo
+            ? `Rejeitar a falta de ${rejeitarAlvo.colaborador?.nome_completo?.trim() || 'colaborador sem nome'} em ${formatDate(rejeitarAlvo.data)}?`
+            : 'Rejeitar esta falta?'
+        }
+        descricao="A falta muda de situação e deixa de entrar no desconto assim que você confirmar."
+        textoConfirmar="Rejeitar falta"
+        textoCancelar="Voltar"
+        pendente={!!rejeitarAlvo && rejeitar.isPending}
+        abertoExterno={!!rejeitarAlvo}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setRejeitarAlvo(null);
+        }}
+        onConfirm={async () => {
+          if (!rejeitarAlvo) return;
+          try {
+            await rejeitar.mutateAsync(rejeitarAlvo.id);
+          } finally {
+            setRejeitarAlvo(null);
+          }
+        }}
+      />
     </>
   );
 }

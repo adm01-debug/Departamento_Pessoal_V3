@@ -53,7 +53,6 @@ export const NULLABLE_TEXT_FIELDS = [
   'ctps_numero',
   'ctps_serie',
   'insalubridade_grau',
-  'email_corporativo',
 ] as const;
 
 export type CampoNormalizado = (typeof NULLABLE_TEXT_FIELDS)[number];

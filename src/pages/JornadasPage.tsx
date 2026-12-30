@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useId, useState } from 'react';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -10,13 +11,14 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useJornadas } from '@/hooks/useJornadas';
 import { useJornadaHorarios, useSalvarGradeHorarios } from '@/hooks/useNovasTabelas';
 import type { TablesInsert } from '@/integrations/supabase/types';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Trash2, CalendarClock, Pencil } from 'lucide-react';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { JornadaPadraoCard } from '@/components/settings/JornadaPadraoCard';
 import { useJornadaPadrao } from '@/hooks/useJornadaPadrao';
 
@@ -71,7 +73,7 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
           <CalendarClock className="h-4 w-4" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-lg">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Grade semanal — {nome}</DialogTitle>
         </DialogHeader>
@@ -85,6 +87,7 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
                 </Label>
                 <Input
                   type="time"
+                  aria-label={`Entrada de ${label}`}
                   value={l.entrada}
                   disabled={!l.dia_util}
                   onChange={(e) => setDraft((d) => ({ ...d, [value]: { ...linha(value), entrada: e.target.value } }))}
@@ -92,6 +95,7 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
                 />
                 <Input
                   type="time"
+                  aria-label={`Saída de ${label}`}
                   value={l.saida}
                   disabled={!l.dia_util}
                   onChange={(e) => setDraft((d) => ({ ...d, [value]: { ...linha(value), saida: e.target.value } }))}
@@ -119,7 +123,7 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
 }
 
 export default function JornadasPage() {
-  const { jornadas, isLoading, criar, atualizar, excluir } = useJornadas();
+  const { jornadas, isLoading, isError, refetch, criar, atualizar, excluir } = useJornadas();
   const cargaPadrao = String(useJornadaPadrao().hoje.horas);
 
   const idCampo2 = useId();
@@ -158,7 +162,7 @@ export default function JornadasPage() {
       setForm({
         nome: '',
         tipo: 'padrao',
-        carga_horaria_semanal: cargaPadrao,
+        carga_horaria_semanal: '44',
         horario_entrada: '08:00',
         horario_saida: '17:00',
         intervalo_minutos: '60',
@@ -170,6 +174,12 @@ export default function JornadasPage() {
     return (
       <PageLayout title="Jornadas">
         <Spinner />
+      </PageLayout>
+    );
+  if (isError)
+    return (
+      <PageLayout title="Jornadas">
+        <EstadoErroConsulta titulo="Não foi possível carregar as jornadas" onTentarNovamente={() => void refetch()} />
       </PageLayout>
     );
 
@@ -272,15 +282,15 @@ export default function JornadasPage() {
                 </DialogContent>
               </Dialog>
             </div>
-            <Table>
+            <Table cabecalhoFixo>
               <TableHeader>
                 <TableRow>
                   <TableHead>Nome</TableHead>
                   <TableHead>Tipo</TableHead>
                   <TableHead>Horário</TableHead>
-                  <TableHead>Carga</TableHead>
-                  <TableHead>Intervalo</TableHead>
-                  <TableHead>Ações</TableHead>
+                  <TableHead className="text-right tabular-nums">Carga</TableHead>
+                  <TableHead className="text-right tabular-nums">Intervalo</TableHead>
+                  <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -288,15 +298,15 @@ export default function JornadasPage() {
                   <TableRow key={j.id}>
                     <TableCell className="font-medium">{j.nome}</TableCell>
                     <TableCell>
-                      <Badge variant="outline">{j.tipo}</Badge>
+                      <Badge variant="outline">{rotulo(j.tipo)}</Badge>
                     </TableCell>
                     <TableCell>
                       {j.horario_entrada} — {j.horario_saida}
                     </TableCell>
-                    <TableCell>{j.carga_horaria_semanal}h/sem</TableCell>
-                    <TableCell>{j.intervalo_minutos}min</TableCell>
+                    <TableCell className="text-right tabular-nums">{j.carga_horaria_semanal}h/sem</TableCell>
+                    <TableCell className="text-right tabular-nums">{j.intervalo_minutos}min</TableCell>
                     <TableCell>
-                      <div className="flex gap-1">
+                      <div className="flex justify-end gap-1">
                         <Button
                           size="icon"
                           variant="ghost"
@@ -332,13 +342,7 @@ export default function JornadasPage() {
                     </TableCell>
                   </TableRow>
                 ))}
-                {jornadas.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={6} className="text-center text-muted-foreground">
-                      Nenhuma jornada cadastrada
-                    </TableCell>
-                  </TableRow>
-                )}
+                {jornadas.length === 0 && <TableEmpty colSpan={6} titulo="Nenhuma jornada cadastrada" />}
               </TableBody>
             </Table>
           </CardContent>

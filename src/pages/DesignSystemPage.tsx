@@ -90,6 +90,25 @@ function Section({
   );
 }
 
+const escalaTipografica = [
+  {
+    token: 'text-display',
+    tamanho: '30 px',
+    uso: 'só vitrine e login',
+    exemplo: 'Departamento Pessoal',
+  },
+  { token: 'text-h1', tamanho: '24 px', uso: 'título da tela', exemplo: 'Folha de pagamento' },
+  { token: 'text-h3', tamanho: '18 px', uso: 'seção da tela', exemplo: 'Competência atual' },
+  { token: 'text-heading', tamanho: '16 px', uso: 'título de cartão', exemplo: 'Resumo do mês' },
+  { token: 'text-body', tamanho: '14 px', uso: 'texto corrido', exemplo: 'Os valores foram recalculados.' },
+  { token: 'text-control', tamanho: '14 px', uso: 'rótulo e campo', exemplo: 'Competência' },
+  { token: 'text-caption', tamanho: '12 px', uso: 'ajuda e legenda', exemplo: 'Atualizado há 5 minutos' },
+  { token: 'text-label', tamanho: '12 px', uso: 'rótulo de campo', exemplo: 'Centro de custo' },
+  { token: 'text-overline', tamanho: '12 px', uso: 'título de grupo', exemplo: 'Descontos' },
+  { token: 'text-badge', tamanho: '12 px', uso: 'selo e etiqueta', exemplo: 'Em análise' },
+  { token: 'text-data', tamanho: '24 px', uso: 'número em destaque', exemplo: 'R$ 12.480,00' },
+];
+
 export default function DesignSystemPage() {
   const navigate = useNavigate();
 
@@ -107,8 +126,8 @@ export default function DesignSystemPage() {
           <ArrowLeft className="h-5 w-5" />
         </Button>
         <div>
-          <h1 className="text-3xl font-display font-bold tracking-tight">Design System</h1>
-          <p className="text-muted-foreground font-body mt-1">Task Gifts — Living Styleguide</p>
+          <h1 className="text-h1 font-display font-bold tracking-tight">Design System</h1>
+          <p className="text-muted-foreground font-body mt-1">Departamento Pessoal: guia visual</p>
         </div>
       </motion.div>
 
@@ -163,27 +182,25 @@ export default function DesignSystemPage() {
       {/* ═══ TYPOGRAPHY ═══ */}
       <Section title="Tipografia" icon={Type} delay={0.25}>
         <Card variant="elevated">
-          <CardContent className="p-6 space-y-6">
-            <div className="space-y-3">
-              <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">Display — Outfit</p>
-              <h1 className="text-4xl font-display font-bold tracking-tight">Heading 1 — Display Bold</h1>
-              <h2 className="text-3xl font-display font-semibold">Heading 2 — Display Semibold</h2>
-              <h3 className="text-2xl font-display font-medium">Heading 3 — Display Medium</h3>
-              <h4 className="text-xl font-display font-medium">Heading 4 — Display Medium</h4>
-            </div>
-            <div className="border-t border-border pt-4 space-y-2">
+          <CardContent className="p-6 space-y-4">
+            <div className="space-y-1">
               <p className="text-xs text-muted-foreground font-body uppercase tracking-wider">
-                Body — Plus Jakarta Sans
+                Titulos: Outfit (font-display)
               </p>
-              <p className="text-base font-body">Body Regular — The quick brown fox jumps over the lazy dog.</p>
-              <p className="text-base font-body font-medium">
-                Body Medium — The quick brown fox jumps over the lazy dog.
+              <p className="text-xs text-muted-foreground font-body">
+                Texto: Plus Jakarta Sans (font-body / font-sans)
               </p>
-              <p className="text-base font-body font-semibold">
-                Body Semibold — The quick brown fox jumps over the lazy dog.
-              </p>
-              <p className="text-sm font-body text-muted-foreground">Caption — Texto auxiliar e descrições.</p>
-              <p className="text-xs font-body uppercase tracking-wider text-muted-foreground">Overline — LABEL STYLE</p>
+            </div>
+            <div className="divide-y divide-border">
+              {escalaTipografica.map((t) => (
+                <div key={t.token} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3">
+                  <code className="w-32 shrink-0 font-mono text-caption text-muted-foreground">{t.token}</code>
+                  <p className={t.token}>{t.exemplo}</p>
+                  <span className="ml-auto text-caption text-muted-foreground">
+                    {t.tamanho} · {t.uso}
+                  </span>
+                </div>
+              ))}
             </div>
           </CardContent>
         </Card>
@@ -342,6 +359,30 @@ export default function DesignSystemPage() {
             { name: 'elevated', class: 'shadow-elevated' },
             { name: 'glass', class: 'shadow-glass' },
             { name: 'glow', class: 'shadow-glow' },
+            { name: 'elegant', class: 'shadow-elegant' },
+          ].map((s) => (
+            <div
+              key={s.name}
+              className={cn('h-24 rounded-2xl bg-card border border-border flex items-center justify-center', s.class)}
+            >
+              <p className="text-xs font-mono text-muted-foreground">{s.name}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* ═══ ANIMATIONS ═══ */}
+      <Section title="Animações" icon={Flame} delay={0.55}>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          {[
+            { name: 'fade-in', class: 'animate-fade-in' },
+            { name: 'slide-up', class: 'animate-slide-up' },
+            { name: 'scale-in', class: 'animate-scale-in' },
+            { name: 'bounce-in', class: 'animate-bounce-in' },
+            { name: 'float', class: 'animate-float' },
+            { name: 'glow-pulse', class: 'animate-glow-pulse' },
+            { name: 'pop', class: 'animate-pop' },
+            { name: 'wiggle', class: 'animate-wiggle' },
           ].map((a) => (
             <div
               key={a.name}

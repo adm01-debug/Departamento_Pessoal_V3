@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useState, useId } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -20,10 +21,7 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import jsPDF from 'jspdf';
-import { dataLocal, formatDateLocalISO } from '@/utils/dateLocal';
-import { jornadaPorExtenso } from '@/utils/jornadaPorExtenso';
-import { jornadaPadrao } from '@/calculators/tabelas';
-import { parametrosFolhaService } from '@/services/folha/parametrosFolhaService';
+import { dataLocal } from '@/utils/dateLocal';
 
 const TEMPLATES = [
   {
@@ -100,8 +98,7 @@ function gerarPDF(
         'nome_completo' | 'cpf_proj' | 'cargo' | 'salario_proj' | 'data_admissao'
       >
     | undefined,
-  empresa: Pick<Tables<'empresas'>, 'razao_social' | 'cnpj' | 'cidade'> | null | undefined,
-  horasPorSemana: number
+  empresa: Pick<Tables<'empresas'>, 'razao_social' | 'cnpj' | 'cidade'> | null | undefined
 ) {
   const doc = new jsPDF();
   const pageWidth = doc.internal.pageSize.getWidth();
@@ -151,7 +148,7 @@ function gerarPDF(
         `O(A) EMPREGADO(A) receberá a título de salário mensal o valor de ${salario}, pagável até o 5º dia útil do mês subsequente ao trabalhado.`,
         '',
         'CLÁUSULA 3ª - DA JORNADA DE TRABALHO',
-        `A jornada de trabalho será de ${jornadaPorExtenso(horasPorSemana)}, de segunda a sexta-feira, com intervalo para repouso e alimentação conforme legislação vigente.`,
+        'A jornada de trabalho será de 44 (quarenta e quatro) horas semanais, de segunda a sexta-feira, com intervalo para repouso e alimentação conforme legislação vigente.',
         '',
         'CLÁUSULA 4ª - DO PERÍODO DE EXPERIÊNCIA',
         'O presente contrato terá período de experiência de 45 (quarenta e cinco) dias, prorrogável por igual período, totalizando 90 (noventa) dias.',
@@ -261,7 +258,12 @@ export default function GeradorDocumentosPage() {
   const [selectedColaborador, setSelectedColaborador] = useState<string>('');
   const [generating, setGenerating] = useState(false);
 
-  const { data: colaboradores = [], isLoading } = useQuery({
+  const {
+    data: colaboradores = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['colaboradores_ativos', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -284,12 +286,7 @@ export default function GeradorDocumentosPage() {
     setGenerating(true);
     try {
       const colaborador = colaboradores.find((c) => c.id === selectedColaborador);
-      // Jornada em vigor na admissão: contrato antigo emitido de novo sai como era.
-      const jornada = jornadaPadrao(
-        colaborador?.data_admissao ?? formatDateLocalISO(new Date()),
-        await parametrosFolhaService.jornadas()
-      );
-      const pdf = gerarPDF(selectedTemplate!, colaborador, empresaAtual, jornada.horas);
+      const pdf = gerarPDF(selectedTemplate!, colaborador, empresaAtual);
       const templateName = TEMPLATES.find((t) => t.id === selectedTemplate)?.title || 'documento';
 
       if (action === 'download') {
@@ -369,7 +366,7 @@ export default function GeradorDocumentosPage() {
                       {category}
                     </Badge>
                   </div>
-                  <CardTitle className="text-sm font-display mt-3">{title}</CardTitle>
+                  <CardTitle className="text-heading font-display mt-3">{title}</CardTitle>
                   <CardDescription className="text-xs font-body">{description}</CardDescription>
                 </CardHeader>
                 <CardContent className="pt-0">
@@ -385,9 +382,9 @@ export default function GeradorDocumentosPage() {
 
         {/* Generation Dialog */}
         <Dialog open={!!selectedTemplate} onOpenChange={() => setSelectedTemplate(null)}>
-          <DialogContent className="rounded-2xl max-w-md">
+          <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle className="font-display flex items-center gap-2">
+              <DialogTitle className="flex items-center gap-2">
                 {template && (
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', template.gradient)}>
                     <template.icon className="h-4 w-4 text-primary-foreground" />
@@ -403,6 +400,12 @@ export default function GeradorDocumentosPage() {
                 </Label>
                 {isLoading ? (
                   <Spinner />
+                ) : isError ? (
+                  <EstadoErroConsulta
+                    variante="compacto"
+                    titulo="Não foi possível carregar os colaboradores"
+                    onTentarNovamente={() => void refetch()}
+                  />
                 ) : (
                   <Select value={selectedColaborador} onValueChange={setSelectedColaborador}>
                     <SelectTrigger className="rounded-xl" id={`colaborador-${uid}`}>
@@ -463,7 +466,7 @@ export default function GeradorDocumentosPage() {
               <Button
                 onClick={() => handleGenerate('download')}
                 disabled={generating || !selectedColaborador}
-                className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body"
+                className="rounded-xl font-body"
               >
                 {generating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Download className="h-4 w-4 mr-2" />}
                 Gerar PDF

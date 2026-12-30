@@ -55,6 +55,11 @@ describe('AppSidebar — menu por papel', () => {
       g.items.map((i) => i.path)
     );
 
+  it('Conferência de Cadastro: RH vê, gestor (que só altera cadastro) não', () => {
+    expect(caminhos(false, ['colaboradores.read', 'colaboradores.create'])).toContain('/conferencia-cadastro');
+    expect(caminhos(false, ['colaboradores.read', 'colaboradores.update'])).not.toContain('/conferencia-cadastro');
+  });
+
   it('usuário comum não vê folha, banco, rescisão nem auditoria', () => {
     const vistos = caminhos(false, []);
     for (const p of ['/folha', '/financeiro-bancario', '/calculadora-rescisao', '/desligamentos', '/auditoria']) {

@@ -1,4 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useState, useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -24,6 +26,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { medidasDisciplinaresService } from '@/services';
 import { colaboradorService } from '@/services';
@@ -38,6 +41,7 @@ import { dataLocal } from '@/utils/dateLocal';
 const tipoOptions = Object.entries(tipoLabels).map(([value, label]) => ({ value, label }));
 
 export default function MedidasDisciplinaresPage() {
+  const [aba, setAba] = useAbaNaUrl('lista', ['lista', 'kanban']);
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -62,7 +66,12 @@ export default function MedidasDisciplinaresPage() {
   });
   const isRHOrAdmin = (userRoles as string[]).some((r: string) => r === 'admin' || r === 'rh');
 
-  const { data: medidas = [], isLoading } = useQuery({
+  const {
+    data: medidas = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['medidas-disciplinares', empresaAtual?.id],
     queryFn: () => medidasDisciplinaresService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -209,6 +218,9 @@ export default function MedidasDisciplinaresPage() {
       >
         <MedidasKPIs stats={stats} />
 
+        {/* Sem registros a grade só desenharia um buraco: a linha do tempo
+            devolve nada e a escala de gravidade mostraria apenas zeros, que os
+            indicadores acima já trazem. */}
         {medidas.length > 0 && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
             <div className="lg:col-span-2">
@@ -238,14 +250,15 @@ export default function MedidasDisciplinaresPage() {
                 Nova Medida
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
+            <DialogContent size="md" className="max-h-[85vh] overflow-y-auto">
               <DialogHeader>
-                <DialogTitle className="font-display">Registrar Medida Disciplinar</DialogTitle>
+                <DialogTitle>Registrar Medida Disciplinar</DialogTitle>
               </DialogHeader>
               <div className="space-y-3">
                 <MedidaFormFields form={form} setForm={setForm} colaboradores={colaboradores} sugestao={sugestao} />
 
-                <Button
+                <MutationButton
+                  mutation={criar}
                   className="w-full rounded-xl"
                   onClick={() => criar.mutate(form)}
                   disabled={
@@ -256,13 +269,13 @@ export default function MedidasDisciplinaresPage() {
                   }
                 >
                   Registrar Medida Disciplinar
-                </Button>
+                </MutationButton>
               </div>
             </DialogContent>
           </Dialog>
         </div>
 
-        <Tabs defaultValue="lista" className="mt-4">
+        <Tabs value={aba} onValueChange={setAba} className="mt-4">
           <TabsList>
             <TabsTrigger value="lista">Lista</TabsTrigger>
             <TabsTrigger value="kanban">Workflow (Kanban)</TabsTrigger>
@@ -270,17 +283,23 @@ export default function MedidasDisciplinaresPage() {
           <TabsContent value="lista" className="mt-4">
             {isLoading ? (
               <TableSkeleton rows={6} columns={9} />
+            ) : isError ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar as medidas disciplinares"
+                onTentarNovamente={() => void refetch()}
+              />
             ) : (
               <MedidasTable
                 data={filtered}
                 onMarcarCiencia={(id) => marcarCiencia.mutate(id)}
-                onExcluir={(id) => excluir.mutate(id)}
+                onExcluir={(id) => excluir.mutateAsync(id).catch(() => undefined)}
                 onGerarPDF={(id) => gerarPDF.mutate(id)}
                 onAbrirDocumento={(path) => abrirDocumento.mutate(path)}
                 onAbrirContestacao={(m) => setContestMedida(m)}
                 onGerarLinkCiencia={isRHOrAdmin ? (m) => setLinkMedida(m) : undefined}
                 onAbrirIntegracoes={(m) => setIntegracoesMedida(m)}
                 onEditar={(m) => setEditarMedida(m)}
+                onCriar={() => setOpen(true)}
                 gerandoPDFId={gerarPDF.isPending ? (gerarPDF.variables as string) : null}
               />
             )}

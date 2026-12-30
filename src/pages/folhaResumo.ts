@@ -41,8 +41,6 @@ export interface FolhaResumo {
   /** Pessoas com férias pedidas no mês e não aprovadas, e com recibo sem pagamento registrado. */
   feriasSemAprovacao: number;
   feriasSemPagamento: number;
-  /** Pessoas cujos descontos passaram do que têm a receber. */
-  liquidosNegativos: number;
 }
 
 const feriasDe = (detalhes: unknown) =>
@@ -94,7 +92,6 @@ export function buildFolhaResumo(folha: FolhaCabecalhoResumo | null, empresa?: E
     divisorHora: divisoresUsados(items.map((i) => i.detalhes)),
     feriasSemAprovacao: items.filter((i) => feriasDe(i.detalhes)?.semAprovacao).length,
     feriasSemPagamento: items.filter((i) => feriasDe(i.detalhes)?.semPagamento).length,
-    liquidosNegativos: items.filter((i) => Number(i.total_proventos) < Number(i.total_descontos)).length,
   };
 }
 

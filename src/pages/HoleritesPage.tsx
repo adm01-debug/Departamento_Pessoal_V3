@@ -128,13 +128,20 @@ export default function HoleritesPage() {
 
   return (
     <>
-      <PageTitle title="Holerites Digitais" description="Consulta e emissão de demonstrativos de pagamento" />
+      <PageTitle title="Holerites" description="Consulta e emissão de demonstrativos de pagamento" />
       <PageLayout
-        title="Holerites Digitais"
+        title="Holerites"
         description="Gestão de demonstrativos de pagamento por competência"
         icon={<FileText className="h-5 w-5 text-primary-foreground" />}
         gradient="from-blue-600 to-indigo-600"
-        actions={<DistribuirHoleritesButton competencia={mesFiltro} />}
+        actions={
+          <DistribuirHoleritesButton
+            competencia={mesFiltro}
+            motivoDesabilitado={
+              isError ? 'Os holerites não carregaram. Tente novamente antes de distribuir.' : undefined
+            }
+          />
+        }
       >
         <div className="space-y-6">
           {/* Filtros em uma linha acima dos indicadores: como quadro lateral quase vazio
@@ -184,7 +191,11 @@ export default function HoleritesPage() {
                   <CardContent className="p-5">
                     <p className="text-xs text-muted-foreground font-medium mb-1">{kpi.label}</p>
                     <p className="text-2xl font-display font-bold tabular-nums">
-                      <AnimatedNumber value={kpi.value} format={formatCurrency} />
+                      {isError ? (
+                        <span className="text-muted-foreground">—</span>
+                      ) : (
+                        <AnimatedNumber value={kpi.value} format={formatCurrency} decimals={2} />
+                      )}{' '}
                     </p>
                   </CardContent>
                 </Card>
@@ -203,8 +214,9 @@ export default function HoleritesPage() {
                   <p className="text-sm text-muted-foreground animate-pulse">Carregando demonstrativos...</p>
                 </div>
               ) : isError ? (
-                <div className="py-10">
+                <div>
                   <EstadoErroConsulta
+                    variante="compacto"
                     data-testid="holerites-erro"
                     titulo="Não foi possível carregar os holerites"
                     descricao="Os demonstrativos desta competência não chegaram. Isto não significa que o colaborador não tenha holerite gerado."
@@ -226,11 +238,11 @@ export default function HoleritesPage() {
                   <Table>
                     <TableHeader>
                       <TableRow className="bg-muted/30 hover:bg-muted/30 border-b border-border">
-                        <TableHead className="font-display font-bold h-12">Colaborador</TableHead>
-                        <TableHead className="font-display font-bold h-12 text-right">Proventos</TableHead>
-                        <TableHead className="font-display font-bold h-12 text-right">Descontos</TableHead>
-                        <TableHead className="font-display font-bold h-12 text-right">Líquido</TableHead>
-                        <TableHead className="w-20 text-center font-display font-bold h-12">PDF</TableHead>
+                        <TableHead className="font-display font-bold">Colaborador</TableHead>
+                        <TableHead className="font-display font-bold text-right">Proventos</TableHead>
+                        <TableHead className="font-display font-bold text-right">Descontos</TableHead>
+                        <TableHead className="font-display font-bold text-right">Líquido</TableHead>
+                        <TableHead className="w-20 text-center font-display font-bold">PDF</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -251,7 +263,7 @@ export default function HoleritesPage() {
                                     {colab?.nome_completo || 'N/A'}
                                     {tabelasProvisoriasDe(h.detalhes).length > 0 && (
                                       <Badge variant="warning" className="ml-2">
-                                        Provisório
+                                        Provis?rio
                                       </Badge>
                                     )}
                                   </span>

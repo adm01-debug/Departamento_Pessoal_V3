@@ -1,4 +1,3 @@
-import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -14,6 +13,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { UnifiedAuditSection } from '@/components/admin/UnifiedAuditSection';
 import { BackupHealthSection } from '@/components/admin/BackupHealthSection';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 interface DlqRow {
   tipo_tarefa: string;
@@ -77,7 +77,7 @@ function SectionCard({
   return (
     <Card className="">
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
-        <CardTitle className="flex items-center gap-2 text-base font-semibold">
+        <CardTitle className="text-heading flex items-center gap-2">
           <Icon className="h-4 w-4 text-primary" />
           {title}
         </CardTitle>
@@ -185,17 +185,15 @@ export default function AdminOperacaoPage() {
 
   return (
     <PageLayout
-      title="Operação"
+      title="Operação (Painel)"
       description="DLQ, conflitos de folha, queries lentas e saúde de idempotência em tempo real."
-      backTo={false}
+      backTo="/configuracoes"
       actions={
         <Button onClick={refetchAll} variant="outline" size="sm" className="gap-2">
           <RefreshCw className="h-4 w-4" /> Atualizar
         </Button>
       }
     >
-      <PageTitle title="Operação — Painel Consolidado" />
-
       {/* KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
@@ -245,6 +243,12 @@ export default function AdminOperacaoPage() {
       >
         {dlq.isLoading ? (
           <Skeleton className="h-24" />
+        ) : dlq.isError ? (
+          <EstadoErroConsulta
+            variante="compacto"
+            titulo="Não foi possível carregar a fila de falhas"
+            onTentarNovamente={() => void dlq.refetch()}
+          />
         ) : !dlq.data?.length ? (
           <EmptyState msg="Sem worker de fila: fila_processamento não é alimentada nem consumida por nenhum processo — este painel não indica saúde" />
         ) : (

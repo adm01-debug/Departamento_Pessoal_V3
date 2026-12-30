@@ -1,5 +1,7 @@
 import { PageTitle } from '@/components/PageTitle';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { useRealTimeSubscription } from '@/hooks/useRealTimeSubscription';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { PageLayout } from '@/components/layout';
 import { entradaConteudoGlobal, entradaKpiGlobal } from '@/components/ui/entradaGlobal';
 import { propsGrupoEntradaDashboard } from '@/components/dashboard/entradaDashboard';
@@ -67,21 +69,20 @@ import { TipoVinculoCard } from '@/components/dashboard/TipoVinculoCard';
 import { supabase } from '@/integrations/supabase/client';
 // Entrada da tooltip: `CLASSE_ENTRADA_TOOLTIP` — aplicada pelo próprio `TooltipGrafico`.
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
-import { dataLocal } from '@/utils/dateLocal';
 // Tooltip dos gráficos sem `content` próprio (default do Recharts) — mesma régua.
 const TooltipUI = TooltipGrafico;
 
 const COLORS = [
-  'hsl(var(--primary))',
+  'hsl(var(--chart-1))',
   'hsl(var(--warning))',
   'hsl(var(--success))',
   'hsl(var(--info))',
-  'hsl(var(--destructive))',
-  'hsl(var(--accent))',
+  'hsl(var(--destructive-vivid))',
+  'hsl(var(--chart-4))',
 ];
 
 export default function DashboardExecutivoPage() {
+  const [aba, setAba] = useAbaNaUrl('evolucao', ['evolucao', 'custos', 'estrutura', 'estrategia', 'analitico']);
   const navigate = useNavigate();
   const { empresaAtualId } = useEmpresas();
   const [periodo, setPeriodo] = useState('6');
@@ -252,9 +253,8 @@ export default function DashboardExecutivoPage() {
       estagio: 'Estágio',
       aprendiz: 'Aprendiz',
       temporario: 'Temporário',
-      representante: 'Representante',
     };
-    const regimes = ['CLT', 'PJ', 'Estágio', 'Aprendiz', 'Temporário', 'Representante'];
+    const regimes = ['CLT', 'PJ', 'Estágio', 'Aprendiz', 'Temporário'];
     const contagem = new Map<string, number>(regimes.map((nome) => [nome, 0]));
     for (const colaborador of colaboradores ?? []) {
       if (colaborador.status === 'desligado') continue;
@@ -265,7 +265,7 @@ export default function DashboardExecutivoPage() {
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '');
       const nome = regimePorChave[chave];
-      // Regime fora dos conhecidos não vira fatia extra: a legenda é fechada.
+      // Regime fora dos 5 conhecidos não vira fatia extra: a legenda é fechada.
       if (!nome) continue;
       contagem.set(nome, (contagem.get(nome) ?? 0) + 1);
     }
@@ -281,7 +281,7 @@ export default function DashboardExecutivoPage() {
         icon={<BarChart3 className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Select value={periodo} onValueChange={setPeriodo}>
               <SelectTrigger className="w-[140px] rounded-xl">
                 <SelectValue />
@@ -329,11 +329,11 @@ export default function DashboardExecutivoPage() {
                       </div>
                       {kpi.alert && <AlertTriangle className="h-3.5 w-3.5 text-destructive animate-pulse" />}
                     </div>
-                    <p className="text-data">{formatValue(kpi.value, kpi.format)}</p>
+                    <p className="text-xl font-display font-bold">{formatValue(kpi.value, kpi.format)}</p>
                     <div className="flex items-center justify-between">
-                      <p className="text-[11px] text-muted-foreground font-body">{kpi.label}</p>
+                      <p className="text-caption text-muted-foreground font-body">{kpi.label}</p>
                       {kpi.delta !== undefined && (
-                        <Badge variant={kpi.delta >= 0 ? 'default' : 'destructive'} className="text-[9px] px-1.5">
+                        <Badge variant={kpi.delta >= 0 ? 'default' : 'destructive'} className="text-badge px-1.5">
                           {kpi.delta >= 0 ? (
                             <ArrowUpRight className="h-3 w-3" />
                           ) : (
@@ -357,7 +357,7 @@ export default function DashboardExecutivoPage() {
           animate="visible"
           className="space-y-4"
         >
-          <Tabs defaultValue="evolucao">
+          <Tabs value={aba} onValueChange={setAba}>
             <TabsList className="mb-4">
               <TabsTrigger value="evolucao">
                 <TrendingUp className="mr-1 h-4 w-4" />
@@ -383,9 +383,9 @@ export default function DashboardExecutivoPage() {
 
             <TabsContent value="evolucao">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <Card className="border rounded-2xl">
+                <Card className="border border-border rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Admissões vs Desligamentos</CardTitle>
+                    <CardTitle className="text-heading font-display">Admissões vs Desligamentos</CardTitle>
                   </CardHeader>
                   <CardContent>
                     {isLoading ? (
@@ -406,19 +406,19 @@ export default function DashboardExecutivoPage() {
                           <Legend
                             wrapperStyle={LEGENDA_GRAFICO}
                             iconSize={8}
-                            formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
+                            formatter={(v) => <span className="text-muted-foreground">{v}</span>}
                           />
                           <Bar dataKey="admissoes" name="Admissões" fill="hsl(var(--success))" radius={[4, 4, 0, 0]} />
                           <Bar
                             dataKey="demissoes"
                             name="Demissões"
-                            fill="hsl(var(--destructive))"
+                            fill="hsl(var(--destructive-vivid))"
                             radius={[4, 4, 0, 0]}
                           />
                           <Line
                             dataKey="saldo"
                             name="Saldo"
-                            stroke="hsl(var(--primary))"
+                            stroke="hsl(var(--chart-1))"
                             strokeWidth={2}
                             dot={{ r: 4 }}
                           />
@@ -428,9 +428,9 @@ export default function DashboardExecutivoPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="border rounded-2xl">
+                <Card className="border border-border rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Turnover Mensal (%)</CardTitle>
+                    <CardTitle className="text-heading font-display">Turnover Mensal (%)</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ResponsiveContainer width="100%" height={300}>
@@ -456,8 +456,8 @@ export default function DashboardExecutivoPage() {
                           type="monotone"
                           dataKey="turnover"
                           name="Turnover %"
-                          fill="hsl(var(--destructive) / 0.2)"
-                          stroke="hsl(var(--destructive))"
+                          fill="hsl(var(--destructive-vivid) / 0.2)"
+                          stroke="hsl(var(--destructive-vivid))"
                           strokeWidth={2}
                         />
                       </AreaChart>
@@ -468,9 +468,9 @@ export default function DashboardExecutivoPage() {
             </TabsContent>
 
             <TabsContent value="custos">
-              <Card className="border rounded-2xl">
+              <Card className="border border-border rounded-2xl">
                 <CardHeader>
-                  <CardTitle className="text-sm font-display">Evolução de Custos com Pessoal</CardTitle>
+                  <CardTitle className="text-heading font-display">Evolução de Custos com Pessoal</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <ResponsiveContainer width="100%" height={350}>
@@ -491,14 +491,14 @@ export default function DashboardExecutivoPage() {
                       <Legend
                         wrapperStyle={LEGENDA_GRAFICO}
                         iconSize={8}
-                        formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
+                        formatter={(v) => <span className="text-muted-foreground">{v}</span>}
                       />
                       <Area
                         type="monotone"
                         dataKey="bruto"
                         name="Bruto"
-                        fill="hsl(var(--primary) / 0.1)"
-                        stroke="hsl(var(--primary))"
+                        fill="hsl(var(--chart-1) / 0.1)"
+                        stroke="hsl(var(--chart-1))"
                         strokeWidth={2}
                       />
                       <Line
@@ -542,9 +542,9 @@ export default function DashboardExecutivoPage() {
                 />
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <Card className="border rounded-2xl">
+                <Card className="border border-border rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Distribuição por Departamento</CardTitle>
+                    <CardTitle className="text-heading font-display">Distribuição por Departamento</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ResponsiveContainer width="100%" height={300}>
@@ -568,9 +568,9 @@ export default function DashboardExecutivoPage() {
                   </CardContent>
                 </Card>
 
-                <Card className="border rounded-2xl">
+                <Card className="border border-border rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Headcount por Departamento</CardTitle>
+                    <CardTitle className="text-heading font-display">Headcount por Departamento</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <ResponsiveContainer width="100%" height={300}>
@@ -585,7 +585,7 @@ export default function DashboardExecutivoPage() {
                             borderRadius: '12px',
                           }}
                         />
-                        <Bar dataKey="value" name="Colaboradores" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
+                        <Bar dataKey="value" name="Colaboradores" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </CardContent>
@@ -596,9 +596,9 @@ export default function DashboardExecutivoPage() {
             <TabsContent value="estrategia" className="space-y-6">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Personnel Cost Projection */}
-                <Card className="border rounded-2xl overflow-hidden shadow-xs">
+                <Card className="border border-border rounded-2xl overflow-hidden shadow-xs">
                   <CardHeader className="bg-muted/30 pb-4">
-                    <CardTitle className="text-sm font-display flex items-center gap-2">
+                    <CardTitle className="text-heading font-display flex items-center gap-2">
                       <TrendingUp className="h-4 w-4 text-primary" /> Projeção de Fluxo de Caixa (Pessoal)
                     </CardTitle>
                   </CardHeader>
@@ -608,14 +608,14 @@ export default function DashboardExecutivoPage() {
                         <AreaChart data={strategic?.projections || []}>
                           <defs>
                             <linearGradient id="colorProj" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
-                              <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
+                              <stop offset="5%" stopColor="hsl(var(--chart-1))" stopOpacity={0.3} />
+                              <stop offset="95%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
                             </linearGradient>
                           </defs>
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
                           <XAxis
                             dataKey="mes_ref"
-                            tickFormatter={(v) => format(dataLocal(v), 'MMM/yy', { locale: ptBR })}
+                            tickFormatter={(v) => format(new Date(v), 'MMM/yy', { locale: ptBR })}
                             tick={EIXO_GRAFICO}
                           />
                           <YAxis tick={EIXO_GRAFICO} tickFormatter={(v) => `R$${v / 1000}k`} />
@@ -629,7 +629,7 @@ export default function DashboardExecutivoPage() {
                             type="monotone"
                             dataKey="total_estimado"
                             name="Custo Projetado"
-                            stroke="hsl(var(--primary))"
+                            stroke="hsl(var(--chart-1))"
                             fillOpacity={1}
                             fill="url(#colorProj)"
                             strokeWidth={3}
@@ -639,7 +639,7 @@ export default function DashboardExecutivoPage() {
                     </div>
                     <div className="mt-4 p-3 bg-info/5 rounded-xl border border-info/10 flex items-start gap-2">
                       <AlertTriangle className="h-4 w-4 text-info mt-0.5" />
-                      <p className="text-[10px] text-muted-foreground leading-tight">
+                      <p className="text-caption text-muted-foreground leading-tight">
                         A projeção considera a média das últimas folhas, provisões de férias/13º acumuladas e encargos
                         patronais (27,8%). Não considera admissões futuras não planejadas.
                       </p>
@@ -648,9 +648,9 @@ export default function DashboardExecutivoPage() {
                 </Card>
 
                 {/* Budget vs Actual */}
-                <Card className="border rounded-2xl overflow-hidden shadow-xs">
+                <Card className="border border-border rounded-2xl overflow-hidden shadow-xs">
                   <CardHeader className="bg-muted/30 pb-4">
-                    <CardTitle className="text-sm font-display flex items-center gap-2">
+                    <CardTitle className="text-heading font-display flex items-center gap-2">
                       <Landmark className="h-4 w-4 text-warning" /> Aderência Orçamentária por Depto.
                     </CardTitle>
                   </CardHeader>
@@ -680,7 +680,7 @@ export default function DashboardExecutivoPage() {
                             height={36}
                             wrapperStyle={LEGENDA_GRAFICO}
                             iconSize={8}
-                            formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
+                            formatter={(v) => <span className="text-muted-foreground">{v}</span>}
                           />
                           <Bar
                             dataKey="budget"
@@ -695,7 +695,7 @@ export default function DashboardExecutivoPage() {
                                 orcado == null
                                   ? 'hsl(var(--warning))'
                                   : Math.round(d.custo) > orcado
-                                    ? 'hsl(var(--destructive))'
+                                    ? 'hsl(var(--destructive-vivid))'
                                     : 'hsl(var(--success))';
                               return <Cell key={d.nome} fill={fill} />;
                             })}
@@ -704,7 +704,7 @@ export default function DashboardExecutivoPage() {
                       </ResponsiveContainer>
                     </div>
                     {!strategic?.budgets?.length && (
-                      <p className="mt-2 text-[10px] text-muted-foreground">
+                      <p className="mt-2 text-caption text-muted-foreground">
                         Sem orçamento cadastrado para {new Date().getFullYear()}.
                       </p>
                     )}
@@ -717,11 +717,11 @@ export default function DashboardExecutivoPage() {
                       `0,15 s + índice × 0,1 s` (`ui/progressMotion.ts`). */}
                     <div className="mt-4 space-y-2">
                       {amplitudeLideranca.length === 0 ? (
-                        <p className="text-[10px] text-muted-foreground">Sem liderança cadastrada na estrutura.</p>
+                        <p className="text-caption text-muted-foreground">Sem liderança cadastrada na estrutura.</p>
                       ) : (
                         amplitudeLideranca.map((faixa, i) => (
                           <div key={faixa.nome} className="space-y-1">
-                            <div className="flex items-center justify-between text-[10px] text-muted-foreground">
+                            <div className="flex items-center justify-between text-caption text-muted-foreground">
                               <span className="truncate">{faixa.nome}</span>
                               <span className="tabular-nums">
                                 {faixa.liderados} liderado{faixa.liderados === 1 ? '' : 's'}
@@ -747,15 +747,15 @@ export default function DashboardExecutivoPage() {
                       <div className="flex gap-4">
                         <div className="flex items-center gap-1.5">
                           <div className="h-2 w-2 rounded-full bg-success" />
-                          <span className="text-[10px] text-muted-foreground">Em conformidade</span>
+                          <span className="text-caption text-muted-foreground">Em conformidade</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <div className="h-2 w-2 rounded-full bg-destructive" />
-                          <span className="text-[10px] text-muted-foreground">Excesso orçamentário</span>
+                          <span className="text-caption text-muted-foreground">Excesso orçamentário</span>
                         </div>
                         <div className="flex items-center gap-1.5">
                           <div className="h-2 w-2 rounded-full bg-warning" />
-                          <span className="text-[10px] text-muted-foreground">Sem orçamento</span>
+                          <span className="text-caption text-muted-foreground">Sem orçamento</span>
                         </div>
                       </div>
                     </div>
@@ -798,9 +798,9 @@ export default function DashboardExecutivoPage() {
                 empresaId={empresaAtualId ?? undefined}
               />
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <Card className="lg:col-span-2 border rounded-2xl">
+                <Card className="lg:col-span-2 border border-border rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display flex items-center gap-2">
+                    <CardTitle className="text-heading font-display flex items-center gap-2">
                       <Clock className="h-4 w-4" /> Timeline de Auditoria (Real-time)
                     </CardTitle>
                   </CardHeader>
@@ -808,9 +808,9 @@ export default function DashboardExecutivoPage() {
                     <EventTimeline empresaId={empresaAtualId ?? undefined} />
                   </CardContent>
                 </Card>
-                <Card className="border rounded-2xl">
+                <Card className="border border-border rounded-2xl">
                   <CardHeader>
-                    <CardTitle className="text-sm font-display">Ações Rápidas</CardTitle>
+                    <CardTitle className="text-heading font-display">Ações Rápidas</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-2">
                     <Button
