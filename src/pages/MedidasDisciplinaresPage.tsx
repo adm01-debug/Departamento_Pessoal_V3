@@ -86,7 +86,7 @@ export default function MedidasDisciplinaresPage() {
   const { data: sugestao } = useQuery({
     queryKey: ['medida-sugestao', form.colaborador_id, empresaAtual?.id],
     queryFn: () => medidasDisciplinaresService.sugerirProxima(form.colaborador_id, empresaAtual!.id),
-    enabled: !!form.colaborador_id && !!empresaAtual?.id && open,
+    enabled: isRHOrAdmin && !!form.colaborador_id && !!empresaAtual?.id && open,
     staleTime: 60_000,
   });
 

@@ -112,7 +112,7 @@ export default function ESocialPage() {
   const [selectedCompetencia, setSelectedCompetencia] = useState(currentCompetenciaLocal());
   const [isValidating, setIsValidating] = useState<string | null>(null);
   const [auditOpen, setAuditOpen] = useState(false);
-  const [activeTab, setActiveTab] = useAbaNaUrl('eventos', ['eventos']);
+  const [activeTab, setActiveTab] = useAbaNaUrl('eventos', ['eventos', 'conciliacao', 'logs', 'timeline', 'config']);
   const [agora] = useState(() => Date.now());
 
   const certificadoAtivo = certificados.find((c) => c.ativo);
