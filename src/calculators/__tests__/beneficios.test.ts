@@ -24,7 +24,7 @@ import {
 
 describe('calcularDecimo13', () => {
   it('parcela 1 returns half the proportional value with no deductions', () => {
-    const result = calcularDecimo13({ ano: 2026, salarioBase: 3000, mesesTrabalhados: 12, parcela: 1 });
+    const result = calcularDecimo13({ competencia: '2026-12', salarioBase: 3000, mesesTrabalhados: 12, parcela: 1 });
     expect(result.bruto).toBeCloseTo(1500, 1);
     expect(result.inss).toBe(0);
     expect(result.irrf).toBe(0);
@@ -32,18 +32,18 @@ describe('calcularDecimo13', () => {
   });
 
   it('parcela 2 deducts INSS and IRRF', () => {
-    const result = calcularDecimo13({ ano: 2026, salarioBase: 5000, mesesTrabalhados: 12, parcela: 2 });
+    const result = calcularDecimo13({ competencia: '2026-12', salarioBase: 5000, mesesTrabalhados: 12, parcela: 2 });
     expect(result.inss).toBeGreaterThan(0);
     expect(result.liquido).toBeLessThan(result.bruto);
   });
 
   it('proportional: 6 months = 50% of salary', () => {
-    const result = calcularDecimo13({ ano: 2026, salarioBase: 3000, mesesTrabalhados: 6, parcela: 1 });
+    const result = calcularDecimo13({ competencia: '2026-12', salarioBase: 3000, mesesTrabalhados: 6, parcela: 1 });
     expect(result.bruto).toBeCloseTo(750, 1);
   });
 
   it('returns zero values when meses < 1', () => {
-    const result = calcularDecimo13({ ano: 2026, salarioBase: 3000, mesesTrabalhados: 0, parcela: 1 });
+    const result = calcularDecimo13({ competencia: '2026-12', salarioBase: 3000, mesesTrabalhados: 0, parcela: 1 });
     expect(result.bruto).toBe(0);
     expect(result.mensagem).toBeTruthy();
   });
@@ -73,12 +73,12 @@ describe('calcularFerias', () => {
 
 describe('calcularHorasExtrasComDsr', () => {
   it('50% adicional adds 50% per hour', () => {
-    const result = calcularHorasExtrasComDsr(3000, 10);
+    const result = calcularHorasExtrasComDsr(3000, 10, 0, 220);
     expect(result.valor50).toBeGreaterThan(0);
   });
 
   it('total = valor50 + valor100 + dsr', () => {
-    const result = calcularHorasExtrasComDsr(3000, 10, 0);
+    const result = calcularHorasExtrasComDsr(3000, 10, 0, 220);
     expect(result.totalComDsr).toBeCloseTo(result.total + result.dsr, 1);
   });
 });
@@ -99,11 +99,11 @@ describe('calcularAdicionalNoturno', () => {
     const valorHora = 3000 / 220;
     // Etapa 134: hora noturna reduzida (52min30s) => fator 60/52,5.
     const expected = valorHora * (60 / 52.5) * 0.2 * 44;
-    expect(calcularAdicionalNoturno(3000, 44)).toBeCloseTo(expected, 1);
+    expect(calcularAdicionalNoturno(3000, 44, 220)).toBeCloseTo(expected, 1);
   });
 
   it('returns 0 for 0 hours', () => {
-    expect(calcularAdicionalNoturno(3000, 0)).toBe(0);
+    expect(calcularAdicionalNoturno(3000, 0, 220)).toBe(0);
   });
 });
 
@@ -163,12 +163,12 @@ describe('calcularSalarioMaternidade', () => {
 
 describe('calcularAuxilioDoenca', () => {
   it('is 91% of average salary', () => {
-    const result = calcularAuxilioDoenca(5000);
+    const result = calcularAuxilioDoenca(5000, '2026-06');
     expect(result).toBeCloseTo(5000 * 0.91, 1);
   });
 
   it('never goes below salario minimo', () => {
-    const result = calcularAuxilioDoenca(100);
+    const result = calcularAuxilioDoenca(100, '2026-06');
     expect(result).toBeGreaterThan(0);
   });
 });
@@ -176,14 +176,14 @@ describe('calcularAuxilioDoenca', () => {
 describe('calcularSobreaviso', () => {
   it('is 1/3 of hour value times hours', () => {
     const valorHora = 3000 / 220;
-    expect(calcularSobreaviso(3000, 66)).toBeCloseTo(valorHora * (1 / 3) * 66, 1);
+    expect(calcularSobreaviso(3000, 66, 220)).toBeCloseTo(valorHora * (1 / 3) * 66, 1);
   });
 });
 
 describe('calcularProntidao', () => {
   it('is 2/3 of hour value times hours', () => {
     const valorHora = 3000 / 220;
-    expect(calcularProntidao(3000, 66)).toBeCloseTo(valorHora * (2 / 3) * 66, 1);
+    expect(calcularProntidao(3000, 66, 220)).toBeCloseTo(valorHora * (2 / 3) * 66, 1);
   });
 });
 

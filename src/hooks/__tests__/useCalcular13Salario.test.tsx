@@ -31,14 +31,14 @@ const baseDados = {
 };
 
 const mockResultado = {
-  colaboradorId: 'colab-1',
-  anoReferencia: 2026,
-  parcela: 2,
+  colaborador_id: 'c1',
+  competencia: '2026-12',
+  parcela: '2',
   avos: 12,
-  proventos: { salarioBase: 5000, mediaVariaveis: 0, valorBruto: 5000, valorParcela: 5000 },
-  descontos: { inss: 600, irrf: 100, pensaoAlimenticia: 0, adiantamento1Parcela: 0, totalDescontos: 700 },
-  liquido: 4300,
-  dataLimitePagamento: '2026-12-20',
+  proventos: { salario_base: 3000, media_variaveis: 0, valor_bruto_integral: 3000, valor_parcela: 1500 },
+  descontos: { inss: 248.58, irrf: 0, pensao_alimenticia: 0, adiantamento_1_parcela: 1500, total: 248.58 },
+  liquido: 1251.42,
+  data_limite_pagamento: '2026-12-20',
 };
 
 describe('useCalcular13Salario', () => {
@@ -85,7 +85,12 @@ describe('useCalcular13Salario', () => {
     await act(async () => {
       await result.current.calcular(baseDados);
     });
-    expect(result.current.resultado).toEqual(mockResultado);
+    expect(result.current.resultado).toMatchObject({
+      avos: 12,
+      proventos: { valorBruto: 3000, valorParcela: 1500 },
+      descontos: { inss: 248.58, adiantamento1Parcela: 1500, totalDescontos: 248.58 },
+      liquido: 1251.42,
+    });
   });
 
   it('calls supabase.functions.invoke with correct args', async () => {
@@ -126,7 +131,12 @@ describe('useCalcular13Salario', () => {
     await act(async () => {
       returned = await result.current.calcular(baseDados);
     });
-    expect(returned).toEqual(mockResultado);
+    expect(returned).toMatchObject({
+      avos: 12,
+      proventos: { valorBruto: 3000, valorParcela: 1500 },
+      descontos: { inss: 248.58, adiantamento1Parcela: 1500, totalDescontos: 248.58 },
+      liquido: 1251.42,
+    });
   });
 
   it('shows error toast and returns null on supabase error', async () => {

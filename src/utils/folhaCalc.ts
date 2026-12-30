@@ -7,7 +7,10 @@ import {
   tabelaIRRF,
 } from '@/calculators/impostos';
 import { calcularHorasExtras, calcularDSR, calcular13Salario, calcularAdicionalNoturno } from '@/calculators';
-import { DEDUCAO_DEPENDENTE_IRRF } from '@/calculators/tabelas';
+import { divisorSemDia, type Referencia } from '@/calculators/tabelas';
+import { salarioFamilia } from '../../supabase/functions/_shared/salarioFamilia';
+import { calcular13 } from '../../supabase/functions/_shared/decimoTerceiro';
+import { diasTrabalhados, salarioSemFerias, type FeriasNoMes } from '../../supabase/functions/_shared/feriasNaFolha';
 
 // Configure Decimal for financial precision
 Decimal.set({ precision: 20, rounding: Decimal.ROUND_HALF_UP });
@@ -57,8 +60,11 @@ export interface CalculoParams {
   // Deduções adicionais da base legal do IRRF que NÃO viram linha de desconto
   // genérica (ex.: pensão alimentícia — já aparece como evento próprio).
   deducoesIrrf?: number;
-  // Ano-calendário da competência — seleciona a tabela INSS/IRRF correta.
-  ano: number;
+  // Competência ('AAAA-MM') — seleciona a tabela de INSS/IRRF e o divisor da hora.
+  competencia: Referencia;
+  // Férias que caem no mês: o salário perde os dias e o recibo já pago é descontado.
+  ferias?: FeriasNoMes;
+  dependentesSalarioFamilia?: number;
   // Etapa 129/130/131 (rubricas_folha.incide_*): a rubrica declara em qual base
   // o provento entra. Ausente = incide (comportamento historico), para que
   // evento sem rubrica cadastrada nao mude de resultado.
@@ -75,16 +81,16 @@ export interface EventoCalculoFolha {
   incideFgts?: boolean;
 }
 
-function descreverFaixaInss(salarioBruto: number, ano: number): string {
-  const { faixas, teto } = tabelaINSS(ano);
+function descreverFaixaInss(salarioBruto: number, competencia: Referencia): string {
+  const { faixas, teto } = tabelaINSS(competencia);
   if (salarioBruto >= teto) return 'Teto (14%)';
   const faixa = faixas.find((f) => salarioBruto <= f.limite) || faixas[faixas.length - 1];
 
   return `${(faixa.aliquota * 100).toFixed(1).replace('.0', '')}%`;
 }
 
-function descreverFaixaIrrf(base: number, ano: number): string {
-  const { faixas } = tabelaIRRF(ano);
+function descreverFaixaIrrf(base: number, competencia: Referencia): string {
+  const { faixas } = tabelaIRRF(competencia);
   if (base <= faixas[0].limite) return 'Isento';
   for (const f of faixas) {
     if (base <= f.limite) return `${(f.aliquota * 100).toFixed(1).replace('.0', '')}%`;
@@ -93,9 +99,9 @@ function descreverFaixaIrrf(base: number, ano: number): string {
 }
 
 export const folhaCalc = {
-  calcularINSS: (salarioBruto: number, ano: number): { valor: number; faixa: string } => ({
-    valor: _inss(salarioBruto, ano),
-    faixa: descreverFaixaInss(salarioBruto, ano),
+  calcularINSS: (salarioBruto: number, competencia: Referencia): { valor: number; faixa: string } => ({
+    valor: _inss(salarioBruto, competencia),
+    faixa: descreverFaixaInss(salarioBruto, competencia),
   }),
 
   calcularIRRF: (
@@ -103,11 +109,12 @@ export const folhaCalc = {
     inss: number,
     dependentes = 0,
     outrasDeducoes = 0,
-    ano: number
+    competencia: Referencia,
+    inssDescontado?: number
   ): { valor: number; faixa: string } => {
-    const valor = _irrf(salarioBruto, dependentes, outrasDeducoes, false, ano);
-    const base = salarioBruto - inss - dependentes * DEDUCAO_DEPENDENTE_IRRF - outrasDeducoes;
-    return { valor, faixa: descreverFaixaIrrf(base, ano) };
+    const valor = _irrf(salarioBruto, dependentes, outrasDeducoes, false, competencia, inssDescontado);
+    const base = salarioBruto - inss - dependentes * tabelaIRRF(competencia).dependente - outrasDeducoes;
+    return { valor, faixa: descreverFaixaIrrf(base, competencia) };
   },
 
   calcularFGTS: (salarioBruto: number): number => _fgts(salarioBruto),
@@ -127,19 +134,28 @@ export const folhaCalc = {
       percentualNoturno = 20,
       meses13 = 0,
       parcela13,
-      jornada = 220,
       horasFalta = 0,
       diasUteis = 26,
       domingosFeriados = 4,
       deducoesIrrf = 0,
-      ano,
+      competencia,
+      ferias,
+      dependentesSalarioFamilia = 0,
       eventos = [],
     } = params;
+    const jornada = params.jornada ?? divisorSemDia(competencia);
 
     const detalheEventos: EventoCalculoFolha[] = [];
 
     // 1. Proventos Fixos
-    detalheEventos.push({ codigo: '1000', descricao: 'Salário Base', tipo: 'provento', valor: salarioBase });
+    const diasFerias = ferias?.dias ?? 0;
+    detalheEventos.push({
+      codigo: '1000',
+      descricao: diasFerias > 0 ? `Salário (${diasTrabalhados(String(competencia), diasFerias)} dias)` : 'Salário Base',
+      tipo: 'provento',
+      valor: salarioSemFerias(salarioBase, String(competencia), diasFerias),
+    });
+    ferias?.eventos.forEach((ev) => detalheEventos.push(ev));
 
     // 2. Horas Extras
     const valorHE50 = calcularHorasExtras(salarioBase, jornada, horasExtras50, 0.5);
@@ -170,16 +186,31 @@ export const folhaCalc = {
     if (dsr > 0)
       detalheEventos.push({ codigo: '1003', descricao: 'DSR sobre Horas Extras', tipo: 'provento', valor: dsr });
 
-    // 4. 13º Salário
+    // 4. 13º Salário: tem INSS e IRRF próprios, só na 2ª parcela, sobre o valor
+    // cheio e fora da base do salário do mês. Na 1ª parcela só há FGTS.
     let decimoTerceiro = 0;
     if (parcela13) {
-      decimoTerceiro = calcular13Salario(salarioBase, meses13 || 12, parcela13);
+      const r13 = calcular13({
+        salarioBase,
+        avos: meses13 || 12,
+        parcela: parcela13 === 1 ? '1' : '2',
+        dependentes,
+        competencia,
+      });
+      decimoTerceiro = r13.valorParcela;
       detalheEventos.push({
-        codigo: parcela13 === 1 ? '1011' : '1012',
+        // '1012' é o adicional de periculosidade: a 2ª parcela não pode usá-lo.
+        codigo: parcela13 === 1 ? '1011' : '1014',
         descricao: `13º Salário - ${parcela13}ª Parcela`,
         tipo: 'provento',
         valor: decimoTerceiro,
+        incideInss: false,
+        incideIrrf: false,
       });
+      if (r13.inss > 0)
+        detalheEventos.push({ codigo: '5021', descricao: 'INSS sobre 13º', tipo: 'desconto', valor: r13.inss });
+      if (r13.irrf > 0)
+        detalheEventos.push({ codigo: '5022', descricao: 'IRRF sobre 13º', tipo: 'desconto', valor: r13.irrf });
     }
 
     // 5. Adicionais
@@ -196,6 +227,21 @@ export const folhaCalc = {
 
     // 7. Eventos Customizados
     eventos.forEach((ev) => detalheEventos.push(ev));
+
+    // Salário-família: depois de todos os proventos, porque o limite é a remuneração do mês.
+    // Etapa 131: benefício previdenciário, fora das bases de INSS, IRRF e FGTS
+    // (Decreto 3.048/99, art. 214 §9º, I).
+    const cotaFamilia = salarioFamilia(dependentesSalarioFamilia, salarioBase, detalheEventos, competencia);
+    if (cotaFamilia > 0)
+      detalheEventos.push({
+        codigo: '1010',
+        descricao: 'Salário-Família',
+        tipo: 'provento',
+        valor: cotaFamilia,
+        incideInss: false,
+        incideIrrf: false,
+        incideFgts: false,
+      });
 
     const proventos = detalheEventos
       .filter((e) => e.tipo === 'provento')
@@ -217,17 +263,22 @@ export const folhaCalc = {
     const baseIrrf = somaBase('incideIrrf');
     const baseFgts = somaBase('incideFgts');
 
-    const { valor: inss, faixa: faixaInss } = folhaCalc.calcularINSS(baseInss, ano);
-    detalheEventos.push({ codigo: '5000', descricao: 'Desconto INSS', tipo: 'desconto', valor: inss });
+    // O INSS é um só no mês; o que o recibo de férias já descontou não se cobra de novo.
+    const inssFerias = ferias?.inss ?? 0;
+    const { valor: inssDoMes, faixa: faixaInss } = folhaCalc.calcularINSS(baseInss, competencia);
+    const inssDaFolha = Decimal.max(0, new Decimal(inssDoMes).minus(inssFerias)).toNumber();
+    detalheEventos.push({ codigo: '5000', descricao: 'Desconto INSS', tipo: 'desconto', valor: inssDaFolha });
 
-    const { valor: irrf, faixa: faixaIrrf } = folhaCalc.calcularIRRF(
+    const { valor: irrfDaFolha, faixa: faixaIrrf } = folhaCalc.calcularIRRF(
       baseIrrf,
-      inss,
+      inssDaFolha,
       dependentes,
       descontosExtras + deducoesIrrf,
-      ano
+      competencia,
+      diasFerias > 0 ? inssDaFolha : undefined
     );
-    if (irrf > 0) detalheEventos.push({ codigo: '5001', descricao: 'Desconto IRRF', tipo: 'desconto', valor: irrf });
+    if (irrfDaFolha > 0)
+      detalheEventos.push({ codigo: '5001', descricao: 'Desconto IRRF', tipo: 'desconto', valor: irrfDaFolha });
 
     // 9. FGTS (Encargo)
     const fgts = folhaCalc.calcularFGTS(baseFgts);
@@ -253,8 +304,9 @@ export const folhaCalc = {
       proventos,
       descontos,
       liquido,
-      inss,
-      irrf,
+      // Do mês inteiro, com a parte que o recibo de férias já descontou.
+      inss: new Decimal(inssDaFolha).plus(inssFerias).toNumber(),
+      irrf: new Decimal(irrfDaFolha).plus(ferias?.irrf ?? 0).toNumber(),
       fgts,
       baseInss,
       baseIrrf,

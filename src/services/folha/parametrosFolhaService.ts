@@ -1,3 +1,4 @@
+import { lerDivisores, type DivisorPorData } from '@/calculators/tabelas';
 import { supabase } from '@/integrations/supabase/client';
 
 /**
@@ -8,6 +9,9 @@ import { supabase } from '@/integrations/supabase/client';
  */
 export const CHAVE_PERCENTUAL_NOTURNO = 'folha.percentual_adicional_noturno';
 export const PERCENTUAL_NOTURNO_PADRAO = 20;
+
+/** Tipo da linha em `parametros_fiscais` que guarda o divisor da hora. */
+export const TIPO_DIVISOR_HORA = 'divisor_hora';
 
 /** Converte o texto da `configuracoes` em percentual utilizável (1–100). */
 export function normalizarPercentualNoturno(valor: unknown): number {
@@ -27,5 +31,30 @@ export const parametrosFolhaService = {
     // Falha de leitura não pode travar a folha: cai no piso legal.
     if (error || !data) return PERCENTUAL_NOTURNO_PADRAO;
     return normalizarPercentualNoturno(data.valor);
+  },
+
+  /**
+   * Divisor da hora por data (`parametros_fiscais`; sem linha, a tabela legal).
+   * Diferente do percentual acima, falha de leitura para o cálculo: divisor
+   * errado calado pagaria a hora a menos.
+   */
+  async divisores(): Promise<DivisorPorData[]> {
+    const { data, error } = await supabase
+      .from('parametros_fiscais')
+      .select('vigencia_inicio, valor_fixo')
+      .eq('tipo', TIPO_DIVISOR_HORA)
+      .eq('ativo', true);
+    if (error) throw error;
+    return lerDivisores(data);
+  },
+
+  /** O banco confere quem pede (administrador ou RH de todas as empresas), exige o motivo e registra. */
+  async definirDivisor(aPartirDe: string, horas: number, motivo: string): Promise<void> {
+    const { error } = await supabase.rpc('definir_divisor_hora', {
+      p_a_partir_de: aPartirDe,
+      p_horas: horas,
+      p_motivo: motivo,
+    });
+    if (error) throw error;
   },
 };

@@ -56,6 +56,7 @@ import { CalendarioFerias } from '@/components/ferias/CalendarioFerias';
 import { GerenciamentoPeriodos } from '@/components/ferias/GerenciamentoPeriodos';
 import { FeriasSaldoReport } from '@/components/ferias/FeriasSaldoReport';
 import { calculoFerias, toFeriasCalcView, type CalculoFeriasResult } from '@/utils/calculoFerias';
+import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { UiRecord } from '@/types/uiRecord';
 import type { Ferias } from '@/types/entities';
 import { format } from 'date-fns';
@@ -146,7 +147,7 @@ export default function FeriasPage() {
         salarioBase: parseFloat(calcForm.salario) || 0,
         diasFerias: parseInt(calcForm.diasFerias) || 30,
         diasAbono: parseInt(calcForm.diasAbono) || 0,
-        ano: new Date().getFullYear(),
+        competencia: currentCompetenciaLocal(),
       });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'Não foi possível calcular as férias');
