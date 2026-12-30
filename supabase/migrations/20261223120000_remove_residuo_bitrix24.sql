@@ -1,9 +1,16 @@
--- Remove o residuo estrutural do Bitrix24 (RB-206, etapa final da substituicao).
+-- Encerra o USO do residuo do Bitrix24, mas NAO apaga nada (RB-206, etapa final).
 --
--- O QUE JA FOI FEITO ANTES: a edge `sincronizar-bitrix` responde 410
--- `INTEGRACAO_DESCONTINUADA` desde o corte do RB-206; colaboradores sao
--- cadastrados em `/colaboradores`, `/cargos`, `/departamentos` e importados por
--- `/importacao`. O sinônimo `integracao` segue respondendo a chamadores antigos.
+-- REGRA DO DONO (30/12/2026, aplicada depois da revisao desta PR): nunca apagar
+-- tabela nem coluna, mesmo vazia. A versao anterior deste arquivo derrubava
+-- `bitrix24_config`, `bitrix24_sync_logs` (e a sequence) e as 3 colunas
+-- `bitrix_*` de `colaboradores`. Agora o objeto fica no banco e o que muda e o
+-- USO: a edge `sincronizar-bitrix` continua respondendo 410
+-- `INTEGRACAO_DESCONTINUADA`, a linha de retencao do log vira no-op e a view de
+-- PII para de projetar as 3 colunas mortas.
+--
+-- O QUE JA FOI FEITO ANTES: colaboradores sao cadastrados em `/colaboradores`,
+-- `/cargos`, `/departamentos` e importados por `/importacao`. O sinonimo
+-- `integracao` segue respondendo a chamadores antigos.
 -- MEDIDO (canonico `frjbfeamybqsejlvmqbl`, `canonical-sql-diag.yml`, read-only,
 -- 22/12/2026 -- ver docs/bitrix24/INVENTARIO-SUBSTITUICAO.md):
 --   bitrix24_config                  -> 0 linhas
@@ -12,110 +19,101 @@
 --   colaboradores.bitrix_sync_status -> 0 de 16 preenchidos
 --   colaboradores.bitrix_ultima_sync -> 0 de 16 preenchidos
 --   funcoes, cron e chamadores com `bitrix` -> 0
--- Nao ha dado a migrar: as tabelas e as colunas estao vazias e nunca foram
--- escritas por caminho ativo (o log e append-only por dois gatilhos e nenhum
--- codigo faz INSERT nele).
 --
 -- O QUE ESTA MIGRATION FAZ, NESTA ORDEM:
---   1. apaga a linha de retencao `bitrix24_sync_logs` em `config_retencao`
---      (criada pela 20261207105000). O sidecar daquela migration exige que toda
---      tabela acionada em `config_retencao` EXISTA (assercao 5); deixar a linha
---      e dropar a tabela reprovaria o gate canonico.
---   2. `DROP TABLE public.bitrix24_sync_logs` (arrasta os 2 gatilhos
---      `trg_bitrix24_sync_logs_no_*`, a pkey, as 3 policies e os grants).
---   3. `DROP TABLE public.bitrix24_config` (arrasta a pkey, a policy e os grants).
---   4. recria `public.v_colaboradores_pii_projetada` SEM as 3 colunas
---      `bitrix_*`: a view projeta coluna a coluna a partir de `colaboradores`, e
---      DROP COLUMN em tabela com view dependente falha. Nenhum chamador no
---      `src/` le `bitrix_*` pela view (`grep -rn 'bitrix_' src/` = so
---      `tableColumns.ts`), entao o contrato do front nao muda.
---   5. `ALTER TABLE public.colaboradores DROP COLUMN bitrix_id,
---      bitrix_sync_status, bitrix_ultima_sync` (RESTRICT, nao CASCADE: se
---      sobrou dependencia, o gate reprova em vez de derrubar objeto em silencio).
+--   1. `config_retencao` deixa de varrer `bitrix24_sync_logs`: `ativo = false`
+--      e `legal_hold = true` (nenhuma purga volta a tocar a tabela, nem se
+--      alguem reativar sem ler). A linha NAO e apagada: `dias` continua com o
+--      valor original e o CHECK `dias >= 1` segue valido. O sidecar da
+--      20261207105000 (assercao 5) exige que toda tabela citada exista -- e
+--      ela continua existindo.
+--   2. Comenta as tabelas, a sequence e as 3 colunas do Bitrix24 marcando o
+--      objeto como morto (quem abrir o banco em 2027 nao recria por engano nem
+--      "conserta" os dados).
+--   3. Recria `public.v_colaboradores_pii_projetada` SEM projetar as 3 colunas
+--      `bitrix_*` -- a view projeta coluna a coluna, entao basta a lista nova.
+--      As colunas continuam em `colaboradores`, apenas fora do contrato de
+--      leitura do front. Recriar a view (em vez de nao mexer) tambem realinha
+--      qualquer ambiente que tenha ficado com a versao antiga.
 --
--- NAO REMOVE `timeman_ultima_sync`/`timeman_ultimo_status`: apesar do nome,
+-- NAO MEXE em `timeman_ultima_sync`/`timeman_ultimo_status`: apesar do nome,
 -- sao residuo do modulo de ponto do Bitrix24 e NAO estao no inventario RB-206;
 -- sai numa etapa propria depois de decisao sobre o ponto.
 --
--- IDEMPOTENTE: cada passo e condicional, entao rodar duas vezes nao muda nada e
--- o `canonical-migrations.yml` pode reaplicar o lote inteiro depois de um merge.
---
--- REVERSIVEL PELO DDDL ANTIGO: as definicoes originais estao em
--- `supabase/baseline/20260831_canonical/canonical_schema.sql` (linhas 11168-11219,
--- 18550-18556, 24547-24551, 28140-29764, 34599-34615) e a implementacao
--- historica em `supabase/functions/sincronizar-bitrix/_legado/`.
+-- IDEMPOTENTE: cada passo e condicional ou reescreve o mesmo estado, entao
+-- rodar duas vezes nao muda nada e o `canonical-migrations.yml` pode reaplicar
+-- o lote inteiro depois de um merge.
 
 
 -- ---------------------------------------------------------------------------
--- 1. Retencao: apagar a linha que aponta para a tabela
+-- 1. Retencao: a tabela do log fica no banco, mas sai da varredura
 -- ---------------------------------------------------------------------------
 DO $rm$
 BEGIN
-  -- 1. Linha de retencao orfa. `config_retencao` existe desde a 20260724130000;
-  --    a guarda por to_regclass cobre ambiente que nunca aplicou aquela etapa.
+  -- `config_retencao` existe desde a 20260724130000; a guarda por to_regclass
+  -- cobre ambiente que nunca aplicou aquela etapa.
   IF to_regclass('public.config_retencao') IS NOT NULL THEN
-    DELETE FROM public.config_retencao WHERE tabela = 'bitrix24_sync_logs';
+    UPDATE public.config_retencao
+       SET ativo = false,
+           legal_hold = true
+     WHERE tabela = 'bitrix24_sync_logs';
   END IF;
 END
 $rm$;
 
 
 -- ---------------------------------------------------------------------------
--- 2. Tabela de log de sincronismo (0 linhas)
+-- 2. Catalogo: marcar o residuo como morto, sem remover
 -- ---------------------------------------------------------------------------
 DO $rm$
 BEGIN
-  -- 2. Log de sincronismo. append-only: os 2 gatilhos saem junto com a tabela.
-  IF to_regclass('public.bitrix24_sync_logs') IS NOT NULL THEN
-    DROP TABLE public.bitrix24_sync_logs;
-  END IF;
-END
-$rm$;
-
-
--- ---------------------------------------------------------------------------
--- 3. Tabela de configuracao (0 linhas)
--- ---------------------------------------------------------------------------
-DO $rm$
-BEGIN
-  -- 3. Configuracao do sincronismo (webhook_url, agenda, flags de sync).
-  -- Ordem importa. Com a tabela viva, a sequence tem nextval preso nela e o
-  -- DROP SEQUENCE morre ("default value ... depends on sequence"). Depois do
-  -- DROP TABLE a sequence normalmente ja saiu junto, mesmo quando o dono e
-  -- outro (em producao ela e do supabase_admin e o DDL roda como postgres).
-  -- Sobra so o caso em que ela existe solta; ai o DROP pode barrar em
-  -- "must be owner", que nao e defeito desta remocao e nao pode derrubar o
-  -- resto do script -- por isso o EXCEPTION so nesta limpeza.
   IF to_regclass('public.bitrix24_config') IS NOT NULL THEN
-    DROP TABLE public.bitrix24_config;
+    COMMENT ON TABLE public.bitrix24_config IS
+      'RESIDUO MORTO desde 20261223120000 (RB-206): integracao Bitrix24 descontinuada. '
+      'Preservada por regra do dono (nao apagar tabela nem coluna). Nenhum codigo '
+      'le ou escreve; a edge sincronizar-bitrix responde 410.';
+  END IF;
+  IF to_regclass('public.bitrix24_sync_logs') IS NOT NULL THEN
+    COMMENT ON TABLE public.bitrix24_sync_logs IS
+      'RESIDUO MORTO desde 20261223120000 (RB-206): trilha da integracao Bitrix24 '
+      'descontinuada. Append-only preservado, sem novas gravacoes e fora da varredura '
+      'de retencao (config_retencao.ativo = false).';
   END IF;
   IF to_regclass('public.bitrix24_config_id_seq') IS NOT NULL THEN
-    BEGIN
-      EXECUTE 'DROP SEQUENCE public.bitrix24_config_id_seq';
-    EXCEPTION WHEN insufficient_privilege THEN
-      RAISE NOTICE 'bitrix24_config_id_seq e de outro dono; fica para o dono remover';
-    END;
+    COMMENT ON SEQUENCE public.bitrix24_config_id_seq IS
+      'RESIDUO MORTO desde 20261223120000 (RB-206): sequencia de bitrix24_config, '
+      'preservada por regra do dono.';
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_attribute
+              WHERE attrelid = 'public.colaboradores'::regclass
+                AND attname = 'bitrix_id' AND NOT attisdropped) THEN
+    COMMENT ON COLUMN public.colaboradores.bitrix_id IS
+      'RESIDUO MORTO desde 20261223120000 (RB-206): vinculo com o Bitrix24 descontinuado. '
+      'Preservada por regra do dono; fora de v_colaboradores_pii_projetada.';
+    COMMENT ON COLUMN public.colaboradores.bitrix_sync_status IS
+      'RESIDUO MORTO desde 20261223120000 (RB-206): status do sync do Bitrix24 descontinuado. '
+      'Preservada por regra do dono; fora de v_colaboradores_pii_projetada.';
+    COMMENT ON COLUMN public.colaboradores.bitrix_ultima_sync IS
+      'RESIDUO MORTO desde 20261223120000 (RB-206): data do ultimo sync do Bitrix24 '
+      'descontinuado. Preservada por regra do dono; fora de v_colaboradores_pii_projetada.';
   END IF;
 END
 $rm$;
 
 
 -- ---------------------------------------------------------------------------
--- 4. View de PII: recriar sem as colunas do Bitrix24
+-- 3. View de PII: deixar de projetar as colunas do Bitrix24
 -- ---------------------------------------------------------------------------
 DO $rm$
 DECLARE
   v_reconstruir boolean;
 BEGIN
-  -- Se as colunas JA sairam mas a view ficou (segunda passada), o DROP VIEW
-  -- tem de acontecer mesmo assim: com a view de pe o ADD COLUMN IF NOT EXISTS
-  -- de uma reaplicacao le `bitrix_id` como ambiguo.
-  -- Recria a view quando ela projeta as colunas bitrix_* ou quando ela nao
-  -- existe mais (CREATE OR REPLACE falhou na passada anterior por causa das
-  -- colunas removidas). A condicao olha a propria view, nao a tabela, para
-  -- cobrir a primeira e a segunda passada.
-  v_reconstruir := to_regclass('public.v_colaboradores_pii_projetada') IS NOT NULL;
-  IF v_reconstruir THEN
+  -- Recria a view quando ela projeta as colunas bitrix_* ou quando a versao
+  -- vigente nao bate com a lista abaixo (ambiente que nunca aplicou nenhuma
+  -- das duas). Recriar a partir do zero tambem realinha a view se alguem
+  -- tiver rodado o rollback antigo, que a remontava com as 3 colunas.
+  v_reconstruir := to_regclass('public.v_colaboradores_pii_projetada') IS NULL;
+  IF NOT v_reconstruir THEN
     SELECT EXISTS (SELECT 1 FROM pg_attribute a
                     WHERE a.attrelid = to_regclass('public.v_colaboradores_pii_projetada')
                       AND a.attname LIKE 'bitrix%') INTO v_reconstruir;
@@ -167,31 +165,14 @@ BEGIN
       'proprio colaborador veem completo; os demais veem cpf_last4, ultimos 4 do '
       'PIS e salario NULL. As colunas projetadas sao cpf_proj, pis_proj e '
       'salario_proj; todas as demais mantem nome e tipo. Recriada pela '
-      '20261223120000 sem as colunas bitrix_*.';
+      '20261223120000 deixando bitrix_* fora da projecao (as colunas seguem '
+      'na tabela como residuo morto).';
   END IF;
 END
 $rm$;
 
 
--- ---------------------------------------------------------------------------
--- 5. Tabela colaboradores: remover as 3 colunas de vinculo
--- ---------------------------------------------------------------------------
-DO $rm$
-BEGIN
-  -- 5. Colunas de vinculo: 0 de 16 preenchidas. RESTRICT de proposito.
-  IF EXISTS (SELECT 1 FROM information_schema.columns
-              WHERE table_schema = 'public' AND table_name = 'colaboradores'
-                AND column_name = 'bitrix_id') THEN
-    ALTER TABLE public.colaboradores
-      DROP COLUMN bitrix_id,
-      DROP COLUMN bitrix_sync_status,
-      DROP COLUMN bitrix_ultima_sync;
-  END IF;
-END
-$rm$;
-
-
--- Comentario da tabela: registra no catalogo por que o objeto sumiu, para
--- quem abrir o banco em 2027 nao recriar por engano.
+-- Comentario da tabela: registra no catalogo que o residuo ficou parado, para
+-- quem abrir o banco em 2027 nao reativar nem apagar por engano.
 COMMENT ON TABLE public.colaboradores IS
-  'Origem dos colaboradores: cadastro direto no DP (RB-206). As colunas bitrix_* e as tabelas bitrix24_* foram removidas em 20261223120000.';
+  'Origem dos colaboradores: cadastro direto no DP (RB-206). As colunas bitrix_* e as tabelas bitrix24_* ficaram como residuo morto (preservadas por regra do dono, sem uso) desde 20261223120000.';
