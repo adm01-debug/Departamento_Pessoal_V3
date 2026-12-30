@@ -1,7 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { MemoryRouter } from 'react-router-dom';
 import { toast } from 'sonner';
 import AdminExtintoresPage from '@/pages/AdminExtintoresPage';
 
@@ -56,11 +55,9 @@ vi.mock('@/integrations/supabase/client', () => {
 function renderPage() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
-    <MemoryRouter>
-      <QueryClientProvider client={qc}>
-        <AdminExtintoresPage />
-      </QueryClientProvider>
-    </MemoryRouter>
+    <QueryClientProvider client={qc}>
+      <AdminExtintoresPage />
+    </QueryClientProvider>
   );
 }
 

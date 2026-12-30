@@ -1,5 +1,4 @@
-import { Label } from '@/components/ui/label';
-import { useState, useRef, useId } from 'react';
+import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { ACAO_IMPORTAR_AFDT } from './acoesCabecalhoPonto';
 import {
@@ -17,9 +16,8 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { formatDate } from '@/utils/format';
 
-type Tipo = 'AFDT' | 'ACJEF' | 'AEJ';
+type Tipo = 'AFD' | 'AFDT' | 'ACJEF' | 'AEJ';
 
 interface Resultado {
   importacao_id?: string;
@@ -32,11 +30,9 @@ interface Resultado {
 }
 
 export function ImportarAFDTDialog() {
-  const idTipo = useId();
-  const idArquivo = useId();
   const { empresaAtual } = useEmpresas();
   const [open, setOpen] = useState(false);
-  const [tipo, setTipo] = useState<Tipo>('AFDT');
+  const [tipo, setTipo] = useState<Tipo>('AFD');
   const [loading, setLoading] = useState(false);
   const [reconciliando, setReconciliando] = useState(false);
   const [reconc, setReconc] = useState<{
@@ -144,27 +140,27 @@ export function ImportarAFDTDialog() {
       <DialogTrigger asChild>
         <Button variant="outline" size="sm" className={ACAO_IMPORTAR_AFDT}>
           <FileUp className="h-4 w-4" />
-          Importar AFDT/ACJEF
+          Importar AFD/AFDT
         </Button>
       </DialogTrigger>
-      <DialogContent size="md">
+      <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle>Importar arquivo legal de ponto</DialogTitle>
           <DialogDescription>
-            Portaria MTP 671/2021 (ex-1510/2009). Arquivos AFDT, ACJEF ou AEJ até 3 MB.
+            O AFD é o arquivo que o relógio emite. Aceita o formato atual (Portaria MTP 671) e o antigo (1510), até 3
+            MB.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 py-2">
           <div className="space-y-2">
-            <Label htmlFor={idTipo} className="text-xs font-bold uppercase text-muted-foreground">
-              Tipo de arquivo
-            </Label>
+            <label className="text-xs font-bold uppercase text-muted-foreground">Tipo de arquivo</label>
             <Select value={tipo} onValueChange={(v) => setTipo(v as Tipo)}>
-              <SelectTrigger id={idTipo}>
+              <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value="AFD">AFD — Arquivo do relógio</SelectItem>
                 <SelectItem value="AFDT">AFDT — Detalhado de Marcações</SelectItem>
                 <SelectItem value="ACJEF">ACJEF — Controle de Jornada e Eventos</SelectItem>
                 <SelectItem value="AEJ">AEJ — Arquivo Eletrônico de Jornada</SelectItem>
@@ -173,12 +169,9 @@ export function ImportarAFDTDialog() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor={idArquivo} className="text-xs font-bold uppercase text-muted-foreground">
-              Arquivo (.txt)
-            </Label>
+            <label className="text-xs font-bold uppercase text-muted-foreground">Arquivo (.txt)</label>
             <input
               ref={fileRef}
-              id={idArquivo}
               type="file"
               accept=".txt,text/plain"
               className="block w-full text-sm file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-primary/10 file:text-primary hover:file:bg-primary/20"
@@ -216,7 +209,7 @@ export function ImportarAFDTDialog() {
                   <>
                     <dt className="text-muted-foreground">Período</dt>
                     <dd className="tabular-nums">
-                      {formatDate(resultado.periodo.inicio)} → {formatDate(resultado.periodo.fim)}
+                      {resultado.periodo.inicio} → {resultado.periodo.fim}
                     </dd>
                   </>
                 )}

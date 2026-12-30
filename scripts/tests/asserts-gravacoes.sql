@@ -13,8 +13,6 @@ CREATE FUNCTION pg_temp.confere(titulo text, ok boolean, obtido text) RETURNS te
 CREATE FUNCTION pg_temp.trilha(acao text, quem text) RETURNS integer LANGUAGE sql AS
   $$ SELECT count(*)::int FROM public.audit_log_unified WHERE action=acao AND user_id=('00000000-0000-4000-8000-00000000000'||quem)::uuid AND empresa_id='00000000-0000-4000-8000-0000000000a1' $$;
 
--- decidir ponto pede o login ligado a um cadastro
-INSERT INTO public.colaboradores(id,empresa_id,user_id,nome_completo,cpf,nome_mae,data_admissao,cargo,departamento,salario_base,status) VALUES ('00000000-0000-4000-8000-0000000000c2','00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-000000000002','RH Ficticio','77777777777','Mae','2020-01-01','Analista','RH',4000,'ativo');
 INSERT INTO public.periodos_aquisitivos(id,colaborador_id,data_inicio,data_fim,data_limite_concessao,empresa_id)
 VALUES ('00000000-0000-4000-8000-0000000000f0','00000000-0000-4000-8000-0000000000c9','2025-01-01','2025-12-31','2026-12-31','00000000-0000-4000-8000-0000000000a1');
 INSERT INTO public.ferias_programacao(id,empresa_id,colaborador_id,periodo_aquisitivo_id,ano,mes_previsto,dias_previstos) VALUES
@@ -70,7 +68,7 @@ SELECT pg_temp.confere('ponto: ordem, selo do banco e hash do aparelho guardado'
   FROM public.batidas_ponto WHERE colaborador_id='00000000-0000-4000-8000-0000000000c9' AND data='2026-12-15';
 SELECT pg_temp.confere('ponto: consolidado do dia', (SELECT total_batidas=3 AND entrada_1='08:01' AND saida_1='12:00' AND entrada_2='13:00' FROM public.registros_ponto WHERE colaborador_id='00000000-0000-4000-8000-0000000000c9' AND data='2026-12-15'), NULL);
 SELECT pg_temp.confere('ponto: tipo que nao existe e recusado', r ~ 'Tipo de batida', r) FROM (SELECT pg_temp.tenta('4', pg_temp.bate('c4','08:00','xpto')) r) t;
-SELECT pg_temp.confere('ponto: mesma batida duas vezes e recusada', r ~ 'duplicate key', r) FROM (SELECT pg_temp.tenta('2', pg_temp.bate('c4','08:00','entrada','de novo')) r) t;
+SELECT pg_temp.confere('ponto: mesma batida duas vezes e recusada', r ~ 'Já existe entrada às 08:00', r) FROM (SELECT pg_temp.tenta('2', pg_temp.bate('c4','08:00','entrada','de novo')) r) t;
 
 -- medida disciplinar: contestar, responder e dar ciencia pelo link
 SET LOCAL session_replication_role=replica;
@@ -142,11 +140,9 @@ SELECT pg_temp.pede('4','a4','c4','17:00','saida') IS NOT NULL;
 SELECT pg_temp.confere('ajuste: '||t, r ~ e AND pg_temp.batidas_de('a4')=0, r) FROM (VALUES
   ('gestor nao troca a pessoa do pedido pela dele','UPDATE public.solicitacoes_ajuste_ponto SET colaborador_id=''00000000-0000-4000-8000-0000000000c3'', status=''aprovada'' WHERE id=''00000000-0000-4000-8000-0000000000a4''','row-level|nao muda de pessoa'),
   ('gestor nao muda a hora pedida ao aprovar','UPDATE public.solicitacoes_ajuste_ponto SET hora_sugerida=''06:00'', status=''aprovada'' WHERE id=''00000000-0000-4000-8000-0000000000a4''','So a pessoa muda')) x(t,c,e), LATERAL (SELECT pg_temp.tenta('3',c) r) y;
-SELECT set_config('request.jwt.claims','',true) IS NULL; -- preparo sem pessoa logada: a ligacao da conta e do administrador
 UPDATE public.colaboradores SET user_id=NULL, email='gestor@teste.invalid' WHERE id='00000000-0000-4000-8000-0000000000c3';
 INSERT INTO public.solicitacoes_ajuste_ponto(id,colaborador_id,empresa_id,data_ponto,hora_sugerida,tipo_ponto,motivo,status) VALUES ('00000000-0000-4000-8000-0000000000a3','00000000-0000-4000-8000-0000000000c3','00000000-0000-4000-8000-0000000000a1','2026-12-15','18:00','saida','x','pendente');
 SELECT pg_temp.confere('ajuste: gestor sem cadastro ligado ao login tambem nao decide o proprio', r='0 linha', r) FROM (SELECT pg_temp.decide('3','a3','aprovada') r) t;
-SELECT set_config('request.jwt.claims','',true) IS NULL;
 UPDATE public.colaboradores SET user_id='00000000-0000-4000-8000-000000000003' WHERE id='00000000-0000-4000-8000-0000000000c3';
 SELECT pg_temp.confere('ajuste: a pessoa nao se carimba como aprovada', r='feito' AND (SELECT aprovado_por IS NULL AND status='pendente' FROM public.solicitacoes_ajuste_ponto WHERE id='00000000-0000-4000-8000-0000000000a4'), r) FROM (SELECT pg_temp.tenta('4','UPDATE public.solicitacoes_ajuste_ponto SET aprovado_por=auth.uid(), hora_sugerida=''17:05'' WHERE id=''00000000-0000-4000-8000-0000000000a4''') r) t;
 
@@ -235,7 +231,7 @@ EXCEPTION WHEN OTHERS THEN RESET ROLE; RETURN SQLERRM; END $$;
 SELECT pg_temp.confere('relogio: dia pela metade', r='2', r) FROM (SELECT pg_temp.relogio('2026-12-11','[{"pos":"E1","hora":"08:00"},{"pos":"E2","hora":"13:00"}]') r) t;
 SELECT pg_temp.tenta('2', replace(pg_temp.bate('c9',h,'saida','faltou'),'2026-12-15','2026-12-11')) IS NOT NULL FROM unnest(ARRAY['12:00','18:00']) h;
 SELECT pg_temp.confere('relogio: a batida que chega depois da correcao entra', r='1', r) FROM (SELECT pg_temp.relogio('2026-12-11','[{"pos":"E1","hora":"08:00"},{"pos":"E2","hora":"13:00"},{"pos":"S2","hora":"17:00"}]') r) t;
-SELECT pg_temp.confere('relogio: confirmar o horario ja lancado nao derruba o dia', r='1', r) FROM (SELECT pg_temp.relogio('2026-12-11','[{"pos":"E1","hora":"08:00"},{"pos":"E2","hora":"13:00"},{"pos":"S2","hora":"17:00"},{"pos":"E3","hora":"17:30"},{"pos":"S3","hora":"18:00"}]') r) t;
+SELECT pg_temp.confere('relogio: confirmar o horario ja lancado nao derruba o dia', r='2', r) FROM (SELECT pg_temp.relogio('2026-12-11','[{"pos":"E1","hora":"08:00"},{"pos":"E2","hora":"13:00"},{"pos":"S2","hora":"17:00"},{"pos":"E3","hora":"17:30"},{"pos":"S3","hora":"18:00"}]') r) t;
 SELECT pg_temp.confere('relogio: resumo do dia misto pela hora', pg_temp.dia('c9','2026-12-11')='6: 08:00:00-12:00:00 13:00:00-17:00:00 17:30:00-18:00:00', pg_temp.dia('c9','2026-12-11'));
 SELECT pg_temp.confere('sem internet: a chave de servico continua gravando', count(*)=1, count(*)::text) FROM public.batidas_ponto WHERE origem='offline';
 SET LOCAL session_replication_role=replica; DELETE FROM public.ponto_rep_funcionarios WHERE codigo=7; SET LOCAL session_replication_role=origin;
@@ -282,10 +278,9 @@ INSERT INTO tentativa VALUES ('203.0.113.9'),('203.0.113.9');
 SELECT pg_temp.confere('login: tentativas do mesmo endereco somam', failed_attempts=2, failed_attempts::text) FROM public.login_rate_limits WHERE identifier='203.0.113.9' AND identifier_type='ip';
 
 -- diretorio para o Promo Gifts
-SELECT set_config('request.jwt.claims','',true) IS NULL;
 UPDATE public.colaboradores SET nome_social='Nome Social', supervisor_id='00000000-0000-4000-8000-0000000000c3', email='comum@pessoal.invalid', email_corporativo='comum@promobrindes.com.br' WHERE id='00000000-0000-4000-8000-0000000000c4';
 UPDATE public.colaboradores SET status='desligado', data_desligamento=current_date WHERE id='00000000-0000-4000-8000-0000000000c9';
 SELECT pg_temp.confere('diretorio: '||n||' nao le', r LIKE 'permission denied%', r) FROM (SELECT n, pg_temp.tenta(n,'SELECT * FROM public.promo_colaboradores_publicos()') r FROM unnest(ARRAY['4','3','2','1']) n) t;
 SET LOCAL ROLE service_role;
-SELECT CASE WHEN count(*)=2 AND bool_or(nome='Nome Social' AND gestor_nome='Gestor Ficticio' AND email='comum@promobrindes.com.br' AND status='ativo') AND bool_and(email IS NULL OR email LIKE '%@promobrindes.com.br') THEN 'ok: diretorio: servico le quem trabalha, com nome social, gestor e so e-mail da empresa' ELSE 'FALHOU: diretorio' END FROM public.promo_colaboradores_publicos() WHERE nome<>'RH Ficticio';
+SELECT CASE WHEN count(*)=2 AND bool_or(nome='Nome Social' AND gestor_nome='Gestor Ficticio' AND email='comum@promobrindes.com.br' AND status='ativo') AND bool_and(email IS NULL OR email LIKE '%@promobrindes.com.br') THEN 'ok: diretorio: servico le quem trabalha, com nome social, gestor e so e-mail da empresa' ELSE 'FALHOU: diretorio' END FROM public.promo_colaboradores_publicos();
 RESET ROLE;

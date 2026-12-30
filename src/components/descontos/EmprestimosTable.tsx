@@ -1,6 +1,6 @@
-import { StatusBadge } from '@/components/ui/status-badge';
 import { useState } from 'react';
-import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import {
@@ -24,14 +24,12 @@ export type EmprestimoUpdate = {
 
 export function EmprestimosTable({
   emprestimos,
-  onCriar,
   fmt,
   onUpdate,
   updating = false,
   onEditar,
 }: {
   emprestimos: EmprestimoItem[];
-  onCriar?: () => void;
   fmt: (v: number | null) => string;
   onUpdate?: (v: EmprestimoUpdate) => void;
   updating?: boolean;
@@ -78,7 +76,7 @@ export function EmprestimosTable({
                 </div>
               </TableCell>
               <TableCell>
-                <StatusBadge status={e.status ?? '—'} />
+                <Badge variant={e.status === 'ativo' ? 'default' : 'secondary'}>{e.status}</Badge>
               </TableCell>
               {onUpdate && (
                 <TableCell className="text-right">
@@ -150,12 +148,11 @@ export function EmprestimosTable({
             </TableRow>
           ))}
           {emprestimos.length === 0 && (
-            <TableEmpty
-              colSpan={onUpdate ? 7 : 6}
-              titulo="Nenhum empréstimo registrado"
-              descricao={onCriar ? undefined : 'Os empréstimos consignados aparecem aqui depois de cadastrados.'}
-              acao={onCriar ? { label: 'Novo empréstimo', onClick: onCriar, icon: null } : undefined}
-            />
+            <TableRow>
+              <TableCell colSpan={onUpdate ? 7 : 6} className="text-center py-12 text-muted-foreground italic">
+                Nenhum empréstimo registrado.
+              </TableCell>
+            </TableRow>
           )}
         </TableBody>
       </Table>

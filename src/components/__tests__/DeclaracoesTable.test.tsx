@@ -28,14 +28,14 @@ describe('DctfTable', () => {
 
   it('renders competencias', () => {
     render(<DctfTable data={DCTF_DATA} />);
-    expect(screen.getByText('06/2024')).toBeInTheDocument();
-    expect(screen.getByText('07/2024')).toBeInTheDocument();
+    expect(screen.getByText('2024-06')).toBeInTheDocument();
+    expect(screen.getByText('2024-07')).toBeInTheDocument();
   });
 
   it('renders status badges', () => {
     render(<DctfTable data={DCTF_DATA} />);
-    expect(screen.getByText('Paga')).toBeInTheDocument();
-    expect(screen.getByText('Pendente')).toBeInTheDocument();
+    expect(screen.getByText('paga')).toBeInTheDocument();
+    expect(screen.getByText('pendente')).toBeInTheDocument();
   });
 
   it('shows — when data_envio is null', () => {
@@ -59,12 +59,12 @@ describe('SefipTable', () => {
 
   it('renders competencias', () => {
     render(<SefipTable data={SEFIP_DATA} />);
-    expect(screen.getByText('06/2024')).toBeInTheDocument();
+    expect(screen.getByText('2024-06')).toBeInTheDocument();
   });
 
   it('shows disponível icon for records with arquivo_url', () => {
     render(<SefipTable data={SEFIP_DATA} />);
-    expect(screen.getByText('Disponível')).toBeInTheDocument();
+    expect(screen.getByText('✅ Disponível')).toBeInTheDocument();
   });
 
   it('shows Baixar button when arquivo_url present', () => {

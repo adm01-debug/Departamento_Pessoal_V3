@@ -66,7 +66,7 @@ describe('AssinarAvisoDialog', () => {
 
   it('renders period dates', () => {
     render(<AssinarAvisoDialog open={true} onOpenChange={vi.fn()} solicitacao={SOLICITACAO} />);
-    expect(screen.getByText(/01\/08\/2026/)).toBeInTheDocument();
+    expect(screen.getByText(/2026-08-01/)).toBeInTheDocument();
   });
 
   it('renders dias_gozo', () => {

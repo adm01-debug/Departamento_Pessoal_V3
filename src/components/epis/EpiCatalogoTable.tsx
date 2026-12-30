@@ -1,5 +1,4 @@
 import type { Tables } from '@/integrations/supabase/types';
-import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { format, parseISO } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -35,7 +34,7 @@ interface EpiCatalogoTableProps {
 
 export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTableProps) {
   return (
-    <Card className="border border-border shadow-elevated rounded-2xl overflow-hidden">
+    <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-primary via-accent to-primary/50" />
       <CardContent className="pt-4 px-0">
         <TooltipProvider>
@@ -109,10 +108,10 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
-                                size="icon-sm"
+                                size="icon"
                                 variant="ghost"
                                 aria-label="Editar"
-                                className="rounded-lg"
+                                className="w-7 rounded-lg"
                                 onClick={() => onEditar(e)}
                               >
                                 <Pencil className="h-3.5 w-3.5" />
@@ -123,17 +122,15 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                         )}
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <ConfirmDialog
-                              trigger={
-                                <Button size="icon-sm" variant="ghost" aria-label="Excluir" className="rounded-lg">
-                                  {' '}
-                                  <Trash2 className="h-3.5 w-3.5 text-destructive" />
-                                </Button>
-                              }
-                              titulo={`Excluir o EPI ${e.nome}?`}
-                              descricao="O item sai do catálogo e não pode ser recuperado."
-                              onConfirm={() => onExcluir(e.id)}
-                            />
+                            <Button
+                              size="icon"
+                              variant="ghost"
+                              aria-label="Excluir"
+                              className="w-7 rounded-lg"
+                              onClick={() => onExcluir(e.id)}
+                            >
+                              <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                            </Button>
                           </TooltipTrigger>
                           <TooltipContent>Excluir EPI</TooltipContent>
                         </Tooltip>
@@ -195,26 +192,24 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                   <div className="flex items-center gap-1">
                     {onEditar && (
                       <Button
-                        size="icon-sm"
+                        size="icon"
                         variant="ghost"
                         aria-label="Editar"
-                        className=""
+                        className="w-7"
                         onClick={() => onEditar(e)}
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
                     )}
-                    <ConfirmDialog
-                      trigger={
-                        <Button size="icon-sm" variant="ghost" aria-label="Excluir" className="">
-                          {' '}
-                          <Trash2 className="h-3.5 w-3.5 text-destructive" />
-                        </Button>
-                      }
-                      titulo={`Excluir o EPI ${e.nome}?`}
-                      descricao="O item sai do catálogo e não pode ser recuperado."
-                      onConfirm={() => onExcluir(e.id)}
-                    />
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      aria-label="Excluir"
+                      className="w-7"
+                      onClick={() => onExcluir(e.id)}
+                    >
+                      <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                    </Button>
                   </div>
                 </div>
               </motion.div>

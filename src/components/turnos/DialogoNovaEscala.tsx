@@ -183,12 +183,12 @@ export function DialogoNovaEscala({
       open={aberto}
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
-      className="sm:max-w-[540px] sm:rounded-lg"
+      className="rounded-none sm:max-w-[540px] sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2 text-heading">
             <CalendarPlus className="h-4 w-4 text-primary" aria-hidden />
             {edicao ? 'Trocar turno' : 'Nova escala'}
           </DialogTitle>
@@ -343,8 +343,7 @@ export function DialogoNovaEscala({
             Cancelar
           </Button>
           <Button
-            size="sm"
-            className="rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow"
+            className="h-[32px] rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow"
             onClick={() => salvar.mutate()}
             disabled={!podeSalvar || salvar.isPending}
           >

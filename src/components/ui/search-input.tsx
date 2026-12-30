@@ -60,8 +60,8 @@ export function SearchInput({
         value && (
           <Button
             variant="ghost"
-            size="icon-sm"
-            className="absolute right-1 top-1/2 -translate-y-1/2"
+            size="icon"
+            className="absolute right-1 top-1/2 -translate-y-1/2  w-7"
             onClick={clear}
             aria-label="Limpar pesquisa"
           >

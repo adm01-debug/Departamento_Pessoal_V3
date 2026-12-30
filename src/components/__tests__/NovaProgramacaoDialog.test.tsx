@@ -114,7 +114,7 @@ describe('NovaProgramacaoDialog', () => {
 
   it('shows periodo aquisitivo when colaborador selected', () => {
     render(<NovaProgramacaoDialog open onOpenChange={vi.fn()} ano={2026} />);
-    expect(screen.getByText(/01\/01\/2025/)).toBeTruthy();
+    expect(screen.getByText(/2025-01-01/)).toBeTruthy();
   });
 
   it('Salvar button is disabled when no colaborador selected', () => {

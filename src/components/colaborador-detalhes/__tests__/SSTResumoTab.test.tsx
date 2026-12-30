@@ -96,7 +96,7 @@ describe('SSTResumoTab', () => {
   it('trata gravidade como inteiro da escala 1-5, com rótulo da escala', () => {
     renderizar({ incidentes: { data: [INCIDENTE] } });
     expect(screen.getByText('Gravidade 3 — Moderado')).toBeInTheDocument();
-    expect(screen.getByText('Encerrado')).toBeInTheDocument();
+    expect(screen.getByText('encerrado')).toBeInTheDocument();
   });
 
   it('gravidade fora da escala mostra o valor cru, sem rótulo inventado', () => {
@@ -114,7 +114,7 @@ describe('SSTResumoTab', () => {
     renderizar({ cats: { data: [CAT] } });
     expect(screen.getByText(/Típico — 20\/05\/2026/)).toBeInTheDocument();
     expect(screen.getByText('CAT Inicial')).toBeInTheDocument();
-    expect(screen.getByText('Transmitido')).toBeInTheDocument();
+    expect(screen.getByText('transmitido')).toBeInTheDocument();
   });
 
   it('status_esocial nulo na CAT não vira "pendente"', () => {

@@ -88,7 +88,7 @@ export function FeriasAuditTimeline({ solicitacaoId }: FeriasAuditTimelineProps)
     try {
       const dados = dadosDe(log);
       if (dados.aprovado_rh) return 'Aprovação final confirmada pelo RH';
-      if (dados.aprovado_gestor) return 'Solicitação aprovada pelo gestor direto';
+      if (dados.aprovado_gestor) return 'Primeira etapa aprovada';
       if (dados.enviado_contabilidade) return 'Enviado para processamento na contabilidade';
       if (dados.status === 'rejeitada') return 'Solicitação rejeitada';
       if (dados.status === 'cancelada' || dados.cancelado) return 'Solicitação cancelada';
@@ -101,17 +101,17 @@ export function FeriasAuditTimeline({ solicitacaoId }: FeriasAuditTimelineProps)
   return (
     <div className="space-y-4">
       <Tabs value={filtro} onValueChange={setFiltro} className="w-full">
-        <TabsList className="grid grid-cols-4 p-1">
-          <TabsTrigger value="all" className="text-[10px]">
+        <TabsList className="grid grid-cols-4 bg-muted/50 rounded-xl h-8 p-1">
+          <TabsTrigger value="all" className="text-[10px] rounded-lg">
             Tudo
           </TabsTrigger>
-          <TabsTrigger value="criacao" className="text-[10px]">
+          <TabsTrigger value="criacao" className="text-[10px] rounded-lg">
             Criação
           </TabsTrigger>
-          <TabsTrigger value="aprovacao" className="text-[10px]">
+          <TabsTrigger value="aprovacao" className="text-[10px] rounded-lg">
             Aprovação
           </TabsTrigger>
-          <TabsTrigger value="alteracao" className="text-[10px]">
+          <TabsTrigger value="alteracao" className="text-[10px] rounded-lg">
             Ajustes
           </TabsTrigger>
         </TabsList>

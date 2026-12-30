@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
  *   • halo é `box-shadow`: NÃO muda o tamanho do botão, NÃO entra no layout e
  *     NÃO empurra vizinho nenhum (diferente de `scale`/`width`);
  *   • some suavemente ao tirar o mouse, porque a transição é a própria
- *     transição da `box-shadow` (`transition-all` + `duration-fast` = 220ms,
+ *     transição da `box-shadow` (`transition-all` + `duration-base` = 200ms,
  *     dentro da faixa pedida de 200–250ms);
  *   • em `prefers-reduced-motion` o deslocamento/escala é zerado por
  *     `src/index.css` (classe-gancho `ponto-acao-cabecalho`) — o halo e a cor
@@ -64,11 +64,11 @@ const BASE_ACAO_CABECALHO = cn(
   // já tinham — este trabalho é de hover, não de largura (`whitespace-nowrap`
   // vem do `Button`, então nenhum rótulo quebra nem é cortado).
   'h-9 shrink-0 rounded-lg gap-1.5 border',
-  'font-body text-control font-medium leading-none',
+  'font-body text-[11px] font-medium leading-none',
   // Superfície escura preservada (a MESMA do `variant="outline"`) + a elevação
   // mínima `shadow-xs` do "Exportar", que é o degrau de onde o halo parte.
   'bg-background shadow-xs',
-  // Micro-interação: 220ms (`duration-fast`, o token de hover do sistema),
+  // Micro-interação: 200ms (`duration-base`, o token de hover do sistema),
   // -2px no hover (o máximo pedido) e pressão de 0.98 no clique.
   // `transition-all` leva cor, borda, fundo, sombra e deslocamento numa curva
   // só (`--ease-standard`), sem saltos.
@@ -100,7 +100,7 @@ const TOM_ESPELHO_671 = cn(
 );
 
 /**
- * 2. IMPORTAR AFDT/ACJEF — neutro.
+ * 2. IMPORTAR AFD/AFDT — neutro.
  *
  * Texto/ícone neutros (herdam o `foreground` do tema), borda discreta igual à
  * do repouso e `glow-neutral` no hover: luz difusa SEM cor, do jeito que uma
@@ -152,7 +152,7 @@ const TOM_MAIS_ACOES = cn(
 /** Espelho 671 (azul-ciano) — primeiro controle da faixa. */
 export const ACAO_ESPELHO_671 = cn(BASE_ACAO_CABECALHO, TOM_ESPELHO_671);
 
-/** Importar AFDT/ACJEF (neutro) — trigger do `ImportarAFDTDialog`. */
+/** Importar AFD/AFDT (neutro) — trigger do `ImportarAFDTDialog`. */
 export const ACAO_IMPORTAR_AFDT = cn(BASE_ACAO_CABECALHO, TOM_IMPORTAR);
 
 /** Gerar AEJ (verde-lime) — trigger do `GerarAEJDialog`. */

@@ -63,8 +63,6 @@ export function useContratoTemplates() {
   return {
     templates: listQuery.data ?? [],
     isLoading: listQuery.isLoading,
-    isError: listQuery.isError,
-    refetch: listQuery.refetch,
     salvar,
     duplicar,
     excluir,

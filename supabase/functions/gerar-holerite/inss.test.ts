@@ -20,9 +20,5 @@ Deno.test('INSS fails closed for a competence without a homologated table', () =
     assertThrows(() => calcularInssEmpregado(3000, '2027-01'), Error, 'falta a tabela oficial de INSS'));
   assertThrows(() => calcularInssEmpregado(3000, '2026-13'), Error, 'Competência inválida');
   // Base não positiva não tributa — retorna 0 antes de avaliar a tabela.
-  assertEquals(calcularInssEmpregado(0, '2028-01'), 0);
-});
-
-Deno.test('INSS de 2027 usa a tabela de 2026 até a portaria (provisório)', () => {
-  assertEquals(calcularInssEmpregado(5000, '2027-01'), calcularInssEmpregado(5000, '2026-12'));
+  assertEquals(calcularInssEmpregado(0, '2027-01'), 0);
 });

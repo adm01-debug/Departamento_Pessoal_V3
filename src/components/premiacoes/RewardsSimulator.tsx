@@ -116,6 +116,7 @@ import {
   useCrescimentoBarras,
 } from '@/components/ui/crescimentoBarras';
 import { useMovimentoReduzido } from '@/lib/motionMode';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
 
 // Régua do crescimento das barras deste card (fonte única: `ui/crescimentoBarras`).
 const BARRA_CRESCIMENTO_MS = CRESCIMENTO_BARRA_DURACAO_MS;
@@ -292,10 +293,7 @@ function KpiResultado({
         <p className="min-w-0 flex-1 truncate text-[10.5px] font-medium text-muted-foreground">{titulo}</p>
         {tooltip && <InfoTooltip content={tooltip} className="h-3 w-3" />}
       </div>
-      <p
-        data-testid="kpi-valor"
-        className={cn('mt-2 truncate text-xl font-semibold leading-none tracking-tight', valorClasse)}
-      >
+      <p data-testid="kpi-valor" className={cn('mt-2 truncate text-data', valorClasse)}>
         <span className="text-numeric">{ouTraco(valor, formato)}</span>
       </p>
       <p className="mt-1.5 line-clamp-2 text-[9.5px] leading-snug text-muted-foreground">{descricao}</p>
@@ -326,8 +324,8 @@ function LinhaResumo({
 
 /* ─── Gráfico: tick de duas linhas e tooltips do tema ─────────────────────── */
 
-const COR_LINHA_PAYOUT = 'hsl(var(--warning))';
-const COR_LINHA_ECONOMIA = 'hsl(var(--success))';
+const COR_LINHA_PAYOUT = '#F59E0B';
+const COR_LINHA_ECONOMIA = '#10B981';
 
 function TickCategoria({ x = 0, y = 0, payload }: { x?: number; y?: number; payload?: { value?: string | number } }) {
   const [linha1, linha2] = String(payload?.value ?? '').split('|');
@@ -803,7 +801,7 @@ export function RewardsSimulator() {
                 >
                   <SelectTrigger
                     aria-label="Cenário de simulação"
-                    className="h-9 w-[180px] rounded-lg border-border bg-background text-label"
+                    className="w-[180px] rounded-lg border-border bg-background text-label"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -953,7 +951,7 @@ export function RewardsSimulator() {
                 <Select value={visao} onValueChange={(v) => setVisao(v as VisaoImpacto)}>
                   <SelectTrigger
                     aria-label="Visão do impacto"
-                    className="h-9 w-[168px] rounded-lg border-border bg-background text-label"
+                    className="w-[168px] rounded-lg border-border bg-background text-label"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -1013,14 +1011,14 @@ export function RewardsSimulator() {
                             axisLine={false}
                             minTickGap={12}
                             height={28}
-                            tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }}
+                            tick={EIXO_GRAFICO}
                           />
                           <YAxis
                             tickFormatter={moedaEixo}
                             tickLine={false}
                             axisLine={false}
                             width={64}
-                            tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }}
+                            tick={EIXO_GRAFICO}
                           />
                           <TooltipGrafico content={<TooltipSerie />} cursor={{ stroke: 'hsl(var(--border))' }} />
                           <Area
@@ -1070,7 +1068,7 @@ export function RewardsSimulator() {
                             tickLine={false}
                             axisLine={false}
                             width={visao === 'retencao' ? 46 : 64}
-                            tick={{ fontSize: 12, fill: 'hsl(var(--muted-foreground))' }}
+                            tick={EIXO_GRAFICO}
                           />
                           <TooltipGrafico
                             cursor={{ fill: 'hsl(var(--muted) / 0.35)' }}
@@ -1148,7 +1146,7 @@ export function RewardsSimulator() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="h-9 w-fit shrink-0 gap-1 rounded-lg border-border bg-background px-2 text-[11px]"
+                      className="w-fit shrink-0 gap-1 rounded-lg border-border bg-background px-2 text-[11px]"
                     >
                       <Scale className="h-3.5 w-3.5" />
                       Selecionar cenários ({selecionados.length})
@@ -1192,7 +1190,7 @@ export function RewardsSimulator() {
                           <Button
                             variant="outline"
                             size="sm"
-                            className="mt-1.5 w-full rounded-md text-[11px]"
+                            className="mt-1.5  w-full rounded-md text-[11px]"
                             onClick={() => void recarregarCenarios()}
                           >
                             Tentar novamente
@@ -1244,7 +1242,7 @@ export function RewardsSimulator() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-9 gap-1.5 rounded-lg border-border bg-background px-2.5 text-[11px]"
+                    className="gap-1.5 rounded-lg border-border bg-background px-2.5 text-[11px]"
                     onClick={() => setVerTodos((v) => !v)}
                   >
                     <Eye className="h-3.5 w-3.5" />
@@ -1255,7 +1253,7 @@ export function RewardsSimulator() {
               <motion.div {...entradaSimulador(2)}>
                 <Button
                   size="sm"
-                  className="h-9 gap-1.5 rounded-lg px-3 text-[11px]"
+                  className="gap-1.5 rounded-lg px-3 text-[11px]"
                   onClick={saveScenario}
                   disabled={saveMutation.isPending}
                 >
@@ -1321,8 +1319,8 @@ export function RewardsSimulator() {
                   <DropdownMenuTrigger asChild>
                     <Button
                       variant="ghost"
-                      size="icon-sm"
-                      className="absolute right-1.5 top-1.5 text-muted-foreground"
+                      size="icon"
+                      className="absolute right-1.5 top-1.5  w-6 text-muted-foreground"
                       aria-label={`Ações de ${nomeDoCenario(s)}`}
                     >
                       <MoreVertical className="h-3.5 w-3.5" />
@@ -1367,7 +1365,7 @@ export function RewardsSimulator() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="mt-1 gap-1.5 rounded-lg border-border bg-background px-2.5 text-[11px]"
+                      className="mt-1  gap-1.5 rounded-lg border-border bg-background px-2.5 text-[11px]"
                       onClick={() => void recarregarCenarios()}
                     >
                       Tentar novamente

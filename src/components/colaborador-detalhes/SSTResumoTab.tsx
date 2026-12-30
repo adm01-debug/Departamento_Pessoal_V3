@@ -1,4 +1,3 @@
-import { StatusBadge } from '@/components/ui/status-badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -103,7 +102,7 @@ function LinhaIncidente({ incidente }: { incidente: IncidenteSSTColaborador }) {
         <Badge variant={toneGravidade(incidente.gravidade)}>
           {gravidade === null ? 'Gravidade não informada' : `Gravidade ${gravidade}`}
         </Badge>
-        {incidente.status !== null && <StatusBadge status={incidente.status} />}
+        {incidente.status !== null && <Badge variant="outline">{incidente.status}</Badge>}
       </span>
     </div>
   );
@@ -118,11 +117,7 @@ function LinhaCat({ cat }: { cat: CatSSTColaborador }) {
       <span className="flex items-center gap-2">
         <Badge variant="secondary">CAT {cat.tipo_cat}</Badge>
         {/* `status_esocial` nulo não é "pendente": é ausência de registro. */}
-        {cat.status_esocial === null ? (
-          <Badge variant="outline">Situação no eSocial não informada</Badge>
-        ) : (
-          <StatusBadge status={cat.status_esocial} />
-        )}
+        <Badge variant="outline">{cat.status_esocial ?? 'Situação no eSocial não informada'}</Badge>
       </span>
     </div>
   );
@@ -143,12 +138,11 @@ function LinhaRisco({ risco }: { risco: RiscoSSTColaborador }) {
         {risco.epi_eficaz === null ? (
           <Badge variant="outline">Eficácia do EPI não avaliada</Badge>
         ) : (
-          <StatusBadge
-            status={risco.epi_eficaz ? 'sucesso' : 'erro'}
-            label={risco.epi_eficaz ? 'EPI eficaz' : 'EPI não eficaz'}
-          />
+          <Badge variant={risco.epi_eficaz ? 'success' : 'destructive'}>
+            {risco.epi_eficaz ? 'EPI eficaz' : 'EPI não eficaz'}
+          </Badge>
         )}
-        {risco.status_esocial !== null && <StatusBadge status={risco.status_esocial} />}
+        {risco.status_esocial !== null && <Badge variant="outline">{risco.status_esocial}</Badge>}
       </span>
     </div>
   );
@@ -175,7 +169,7 @@ export function SSTResumoTab({ colaboradorId }: { colaboradorId: string }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-heading">SST — Segurança e Saúde no Trabalho</CardTitle>
+        <CardTitle className="text-lg">SST — Segurança e Saúde no Trabalho</CardTitle>
         <p className="text-xs text-muted-foreground">
           Incidentes, CAT e exposição a riscos deste colaborador. Registro e edição seguem na tela de SST.
         </p>

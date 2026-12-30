@@ -19,7 +19,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { todayLocalISO } from '@/utils/dateLocal';
-import { competenciaTexto, formatDate } from '@/utils/format';
+import { formatDate } from '@/utils/format';
 /** Motivo dos botões de geração ficarem desabilitados antes de escolher a folha. */
 const AVISO_SEM_FOLHA = 'Escolha a competência para gerar';
 
@@ -77,7 +77,6 @@ export default function FinanceiroBancarioPage() {
   const [processingRetorno, setProcessingRetorno] = useState(false);
   const [selectedFolha, setSelectedFolha] = useState('');
   const [configDialogOpen, setConfigDialogOpen] = useState(false);
-  const [salvandoConfig, setSalvandoConfig] = useState(false);
 
   // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const loadData = useCallback(async () => {
@@ -129,8 +128,6 @@ export default function FinanceiroBancarioPage() {
       nome_empresa: formData.get('nome_empresa') as string,
     };
 
-    if (salvandoConfig) return;
-    setSalvandoConfig(true);
     try {
       await cnabService.saveConfig(empresaAtual!.id, newConfig);
       setConfig(newConfig);
@@ -138,8 +135,6 @@ export default function FinanceiroBancarioPage() {
       setConfigDialogOpen(false);
     } catch (error) {
       toast.error('Erro ao salvar configuração');
-    } finally {
-      setSalvandoConfig(false);
     }
   };
 
@@ -268,15 +263,15 @@ export default function FinanceiroBancarioPage() {
 
   return (
     <>
-      <PageTitle title="Bancário (CNAB/Pix)" description="Gestão de pagamentos bancários (CNAB/Pix)" />
+      <PageTitle title="Bancário" description="Gestão de pagamentos bancários (CNAB/Pix)" />
       <PageLayout
-        title="Bancário (CNAB/Pix)"
+        title="Gestão Bancária"
         description="Geração de remessas e pagamentos em lote"
         icon={<Landmark className="h-5 w-5 text-primary-foreground" />}
         gradient="from-info to-primary"
       >
-        <div className="grid grid-cols-1 gap-6">
-          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+        <div className="grid gap-6">
+          <div className="flex items-center justify-between">
             <div className="space-y-1">
               <h3 className="text-lg font-display font-semibold">Nova Operação</h3>
               <p className="text-sm text-muted-foreground">Selecione uma folha para gerar os arquivos de pagamento</p>
@@ -287,13 +282,13 @@ export default function FinanceiroBancarioPage() {
                   Competência
                 </Label>
                 <Select value={selectedFolha} onValueChange={setSelectedFolha}>
-                  <SelectTrigger id={idFolha} className="w-full sm:w-[250px] rounded-xl border-border">
+                  <SelectTrigger id={idFolha} className="w-[250px] rounded-xl border-border">
                     <SelectValue placeholder="Selecione a competência" />
                   </SelectTrigger>
                   <SelectContent>
                     {folhas.map((f) => (
                       <SelectItem key={f.id} value={f.id}>
-                        {competenciaTexto(f.competencia)} - {f.tipo}
+                        {f.competencia} - {f.tipo}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -305,9 +300,9 @@ export default function FinanceiroBancarioPage() {
                     <Settings className="h-4 w-4" /> Configurar Banco
                   </Button>
                 </DialogTrigger>
-                <DialogContent size="md">
+                <DialogContent className="sm:max-w-[500px]">
                   <DialogHeader>
-                    <DialogTitle>Configuração Bancária</DialogTitle>
+                    <DialogTitle className="font-display">Configuração Bancária</DialogTitle>
                     <CardDescription>Informe os dados para geração do arquivo CNAB 240</CardDescription>
                   </DialogHeader>
                   <form onSubmit={handleSaveConfig} className="space-y-4 pt-4">
@@ -381,13 +376,8 @@ export default function FinanceiroBancarioPage() {
                       />
                     </div>
                     <DialogFooter>
-                      <Button
-                        type="submit"
-                        className="w-full"
-                        disabled={salvandoConfig}
-                        aria-busy={salvandoConfig || undefined}
-                      >
-                        {salvandoConfig ? 'Salvando…' : 'Salvar Configurações'}
+                      <Button type="submit" className="w-full">
+                        Salvar Configurações
                       </Button>
                     </DialogFooter>
                   </form>
@@ -494,7 +484,7 @@ export default function FinanceiroBancarioPage() {
             <TabsContent value="remessas">
               <Card className="border rounded-2xl overflow-hidden">
                 <CardHeader>
-                  <CardTitle className="text-heading font-display flex items-center gap-2">
+                  <CardTitle className="text-sm font-display flex items-center gap-2">
                     <History className="h-4 w-4 text-muted-foreground" /> Histórico de Remessas
                   </CardTitle>
                 </CardHeader>
@@ -541,7 +531,7 @@ export default function FinanceiroBancarioPage() {
             <TabsContent value="pix">
               <Card className="border rounded-2xl overflow-hidden">
                 <CardHeader>
-                  <CardTitle className="text-heading font-display flex items-center gap-2">
+                  <CardTitle className="text-sm font-display flex items-center gap-2">
                     <History className="h-4 w-4 text-muted-foreground" /> Histórico de Lotes PIX
                   </CardTitle>
                 </CardHeader>

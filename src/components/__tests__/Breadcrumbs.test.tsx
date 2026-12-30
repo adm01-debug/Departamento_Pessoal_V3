@@ -19,14 +19,10 @@ vi.mock('framer-motion', () => ({
 
 vi.mock('@/lib/utils', () => ({ cn: (...c: string[]) => c.filter(Boolean).join(' ') }));
 
-vi.mock('lucide-react', async (importOriginal) => {
-  const real = await importOriginal<typeof import('lucide-react')>();
-  return {
-    ...real,
-    ChevronRight: () => <span>&gt;</span>,
-    Home: () => <span>Home</span>,
-  };
-});
+vi.mock('lucide-react', () => ({
+  ChevronRight: () => <span>&gt;</span>,
+  Home: () => <span>Home</span>,
+}));
 
 import { Breadcrumbs } from '../layout/Breadcrumbs';
 import { useLocation } from 'react-router-dom';
@@ -76,8 +72,7 @@ describe('Breadcrumbs', () => {
   it('renders a Home link to /dashboard', () => {
     mockLocation('/colaboradores/novo');
     render(<Breadcrumbs />);
-    // E126: o rótulo do início passou de "Home" para "Início" (texto em português).
-    const homeLink = screen.getByRole('link', { name: 'Início' });
+    const homeLink = screen.getByRole('link', { name: 'Home' });
     expect(homeLink.getAttribute('href')).toBe('/dashboard');
   });
 

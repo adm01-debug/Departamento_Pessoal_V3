@@ -1,4 +1,3 @@
-import { StatusBadge } from '@/components/ui/status-badge';
 import { PageTitle } from '@/components/PageTitle';
 import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -11,7 +10,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
@@ -19,7 +19,6 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { atualizarCentroCusto } from '@/services/tabelasReferenciaService';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function CentrosCustoPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -29,12 +28,7 @@ export default function CentrosCustoPage() {
   const [form, setForm] = useState({ nome: '', codigo: '', descricao: '' });
   const [editandoId, setEditandoId] = useState<string | null>(null);
 
-  const {
-    data: centros = [],
-    isLoading,
-    isError,
-    refetch,
-  } = useQuery({
+  const { data: centros = [], isLoading } = useQuery({
     queryKey: ['centros-custo', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('centros_custo').select('*').order('nome');
@@ -104,13 +98,6 @@ export default function CentrosCustoPage() {
   };
 
   if (isLoading)
-    return (
-      <PageLayout title="Centros de Custo">
-        <Spinner />
-      </PageLayout>
-    );
-
-  if (isError)
     return (
       <PageLayout title="Centros de Custo">
         <Spinner />
@@ -190,7 +177,9 @@ export default function CentrosCustoPage() {
                     <TableCell>{c.codigo || '—'}</TableCell>
                     <TableCell className="max-w-[200px] truncate">{c.descricao || '—'}</TableCell>
                     <TableCell>
-                      <StatusBadge status={c.ativo !== false ? 'ativo' : 'inativo'} />
+                      <Badge variant={c.ativo !== false ? 'default' : 'secondary'}>
+                        {c.ativo !== false ? 'Ativo' : 'Inativo'}
+                      </Badge>
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-1">
@@ -221,7 +210,13 @@ export default function CentrosCustoPage() {
                     </TableCell>
                   </TableRow>
                 ))}
-                {centros.length === 0 && <TableEmpty colSpan={5} titulo="Nenhum centro cadastrado" />}
+                {centros.length === 0 && (
+                  <TableRow>
+                    <TableCell colSpan={5} className="text-center text-muted-foreground">
+                      Nenhum centro cadastrado
+                    </TableCell>
+                  </TableRow>
+                )}
               </TableBody>
             </Table>
           </CardContent>

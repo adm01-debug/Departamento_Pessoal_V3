@@ -1,5 +1,4 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { rotulo } from '@/constants/rotulos';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Spinner } from '@/components/ui/spinner';
@@ -8,14 +7,13 @@ import { cn } from '@/lib/utils';
 import type { AsoResumo } from '@/types/entities';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const CHART_COLORS = [
   'hsl(var(--success))',
   'hsl(var(--warning))',
-  'hsl(var(--destructive-vivid))',
+  'hsl(var(--destructive))',
   'hsl(var(--info))',
-  'hsl(var(--chart-1))',
+  'hsl(var(--primary))',
 ];
 
 interface SSTExamesTabProps {
@@ -23,8 +21,6 @@ interface SSTExamesTabProps {
   porTipo: { name: string; value: number }[];
   porDepartamento: { name: string; value: number }[];
   isLoading: boolean;
-  isError?: boolean;
-  onTentarNovamente?: () => void;
 }
 
 /**
@@ -39,14 +35,7 @@ function dataLocal(data: string | null | undefined): Date | null {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
-export function SSTExamesTab({
-  asos,
-  porTipo,
-  porDepartamento,
-  isLoading,
-  isError = false,
-  onTentarNovamente,
-}: SSTExamesTabProps) {
+export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTExamesTabProps) {
   const hoje = new Date();
   hoje.setHours(0, 0, 0, 0);
   const em30dias = new Date(hoje.getTime() + 30 * 24 * 60 * 60 * 1000);
@@ -54,7 +43,7 @@ export function SSTExamesTab({
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <Card className="border-border rounded-2xl">
+        <Card className="rounded-2xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-display">ASOs por Tipo</CardTitle>
           </CardHeader>
@@ -81,7 +70,7 @@ export function SSTExamesTab({
             </ResponsiveContainer>
           </CardContent>
         </Card>
-        <Card className="border-border rounded-2xl">
+        <Card className="rounded-2xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-display">ASOs por Departamento</CardTitle>
           </CardHeader>
@@ -89,8 +78,8 @@ export function SSTExamesTab({
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={porDepartamento.slice(0, 6)} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-                <XAxis type="number" tick={{ fontSize: 12 }} />
-                <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 12 }} />
+                <XAxis type="number" tick={EIXO_GRAFICO} />
+                <YAxis dataKey="name" type="category" width={100} tick={EIXO_GRAFICO} />
                 <TooltipGrafico />
                 <Bar dataKey="value" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
               </BarChart>
@@ -103,10 +92,8 @@ export function SSTExamesTab({
         <div className="flex justify-center p-8">
           <Spinner size="lg" />
         </div>
-      ) : isError ? (
-        <EstadoErroConsulta titulo="Não foi possível carregar os exames (ASO)" onTentarNovamente={onTentarNovamente} />
       ) : (
-        <Card className="rounded-2xl border-border overflow-hidden">
+        <Card className="rounded-2xl overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/30">
@@ -135,7 +122,7 @@ export function SSTExamesTab({
                       <TableCell className="font-body font-medium">{aso.colaborador?.nome_completo || '—'}</TableCell>
                       <TableCell>
                         <Badge variant="outline" className="font-body text-xs">
-                          {rotulo(aso.tipo)}
+                          {aso.tipo}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-sm font-body">

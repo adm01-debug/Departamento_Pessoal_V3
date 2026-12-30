@@ -22,13 +22,8 @@ function formatInterval(val: string | null | undefined) {
 
 export function PontoWeekSummary({ registrosSemana }: PontoWeekSummaryProps) {
   return (
-    <motion.div
-      className="flex-1"
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.2 }}
-    >
-      <Card className="h-full border shadow-elevated rounded-2xl overflow-hidden">
+    <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader>
           <CardTitle className="font-display flex items-center gap-2">
@@ -55,12 +50,12 @@ export function PontoWeekSummary({ registrosSemana }: PontoWeekSummaryProps) {
                   <div className="flex items-center gap-3 text-xs font-body">
                     <span className="text-success font-medium">{formatInterval(r.horas_trabalhadas)}</span>
                     {r.horas_extras && formatInterval(r.horas_extras) !== '00:00' && (
-                      <Badge variant="outline" className="text-badge h-5 px-1.5 text-info">
+                      <Badge variant="outline" className="text-[10px] h-5 px-1.5 text-info">
                         +{formatInterval(r.horas_extras)}
                       </Badge>
                     )}
                     {(r.atraso_minutos ?? 0) > 0 && (
-                      <Badge variant="destructive" className="text-badge h-5 px-1.5">
+                      <Badge variant="destructive" className="text-[10px] h-5 px-1.5">
                         {r.atraso_minutos}m
                       </Badge>
                     )}
@@ -68,7 +63,7 @@ export function PontoWeekSummary({ registrosSemana }: PontoWeekSummaryProps) {
                         aparecia aqui: um dia com 2h de débito mostrava só as
                         horas trabalhadas, sem sinal nenhum de que faltou. */}
                     {r.horas_falta && formatInterval(r.horas_falta) !== '00:00' && (
-                      <Badge variant="destructive" className="text-badge h-5 px-1.5">
+                      <Badge variant="destructive" className="text-[10px] h-5 px-1.5">
                         -{formatInterval(r.horas_falta)}
                       </Badge>
                     )}

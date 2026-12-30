@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Download, FileText, Fingerprint, RefreshCw, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { StatusBadge, type StatusVariant } from '@/components/ui/status-badge';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -143,7 +143,7 @@ export function SSTDocumentosTecnicosTab() {
 
       <CardContent>
         <Tabs defaultValue="os" className="w-full">
-          <TabsList className="mb-4 p-1">
+          <TabsList className="mb-4 rounded-xl bg-muted/30 p-1">
             <TabsTrigger value="os" className="gap-2">
               <FileText className="h-4 w-4" /> Ordens de Serviço
             </TabsTrigger>
@@ -209,11 +209,7 @@ export function SSTDocumentosTecnicosTab() {
                           <Hash valor={o.hash_sha256} />
                         </TableCell>
                         <TableCell>
-                          <StatusBadge
-                            status={o.status}
-                            tom={VARIANTE_STATUS[o.status] as StatusVariant}
-                            label={o.status}
-                          />
+                          <Badge variant={VARIANTE_STATUS[o.status] ?? 'secondary'}>{o.status}</Badge>
                         </TableCell>
                         <TableCell className="text-right">
                           <BotaoBaixar path={o.arquivo_path} />
@@ -282,11 +278,7 @@ export function SSTDocumentosTecnicosTab() {
                           <Hash valor={l.hash_sha256} />
                         </TableCell>
                         <TableCell>
-                          <StatusBadge
-                            status={l.status}
-                            tom={VARIANTE_STATUS[l.status] as StatusVariant}
-                            label={l.status}
-                          />
+                          <Badge variant={VARIANTE_STATUS[l.status] ?? 'secondary'}>{l.status}</Badge>
                         </TableCell>
                         <TableCell className="text-right">
                           <BotaoBaixar path={l.arquivo_path} />

@@ -124,7 +124,6 @@ export default defineConfig(({ mode }) => {
     optimizeDeps: {
       // force: true foi removido — forçar re-otimização a cada dev start prejudica a DX
     },
-    plugins: [],
     build: {
       // P3-053: source maps para Sentry — upload via @sentry/vite-plugin em CI
       sourcemap: !!process.env.VITE_SENTRY_DSN,
@@ -148,59 +147,6 @@ export default defineConfig(({ mode }) => {
           // `vendor-charts`, obrigando o login a baixar os gráficos.
           codeSplitting: {
             groups: [
-              // Shell autenticado (sidebar/header). Sem grupo próprio, os módulos que
-              // o layout e as páginas usam em comum (useEmpresas, dropdown-menu,
-              // tooltip, retry) saem do chunk de entrada e viram vários chunks
-              // pequenos, cada um contado como 1 KB inteiro pelo orçamento.
-              // Calendário do Design System. Todo `Input` do app é o `DateInput`
-              // (`src/components/ui/input.tsx`), então `react-day-picker` e o
-              // `date-fns` inteiro (98 + 79 módulos) entram em qualquer página.
-              // Sem grupo próprio eles escorriam para o chunk `layout` pelo
-              // caminho MainLayout → Input: 1182 KB no CI de 29/12 (limite 908).
-              // Animações compartilhadas. O `layout` puxa `framer-motion` pelo
-              // `PageTransition` e o `motion-dom` inteiro escorre junto (186 +
-              // 55 + 23 módulos, medido 29/12). Com os dois fora, o shell cabe
-              // no limite de 908 KB por chunk.
-              // Ícones, cliente Supabase e primitivos Radix são código do shell
-              // (sidebar, header, AuthContext, contexts). No `layout` eles
-              // pesavam 105 + 40 + 36 módulos e estouravam os 908 KB.
-              {
-                name: 'vendor-icons',
-                test: /[\\/]node_modules[\\/]lucide-react[\\/]/,
-                priority: 2,
-              },
-              {
-                name: 'vendor-supabase',
-                test: /[\\/]node_modules[\\/]@supabase[\\/]/,
-                priority: 2,
-              },
-              {
-                name: 'vendor-ui',
-                test: /[\\/]node_modules[\\/]@radix-ui[\\/]/,
-                priority: 2,
-              },
-              {
-                name: 'vendor-motion',
-                test: /[\\/]node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/,
-                priority: 2,
-              },
-              {
-                name: 'vendor-date',
-                test: /[\\/]node_modules[\\/](react-day-picker|date-fns|@date-fns)[\\/]/,
-                priority: 2,
-              },
-              {
-                name: 'layout',
-                test: /[\\/]src[\\/]components[\\/]layout[\\/]/,
-                priority: 2,
-              },
-              // Fica ACIMA do `layout`: no Linux o rolldown colava o exceljs dentro do
-              // chunk do shell e o maior chunk ia a 1191 KB (medido 29/12).
-              {
-                name: 'excelDownload',
-                test: /[\\/]node_modules[\\/]exceljs[\\/]/,
-                priority: 3,
-              },
               {
                 name: 'vendor-react',
                 test: /[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/,

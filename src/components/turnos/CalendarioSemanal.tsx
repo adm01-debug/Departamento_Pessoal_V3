@@ -113,14 +113,15 @@ const LINHAS_POR_PAGINA = 20;
 /**
  * Template único das colunas (cabeçalho e linhas compartilham a régua).
  *
- * A primeira coluna é fixa em `8.5rem` (136px na base de 20px do DS). As sete
+ * A primeira coluna é fixa em `8.5rem` (136px na base de 20px do DS) — largura
+ * que cabe avatar, nome e departamento sem truncar a maioria dos nomes. As sete
  * colunas de dia dividem o resto por igual, então os dias continuam
- * proporcionais entre si. O `min-w` do bloco interno (48rem = 768px) cabe nos
- * ~776px úteis do card a 1366 e dá cerca de 85px por dia — o mínimo em que o
- * nome do turno mais longo, "Administrativo", ainda cabe com o `px-1`. Nomes
- * longos de colaborador terminam em reticências (`truncate` + `title`). A
- * coluna de colaboradores é `sticky`, então o nome nunca sai de vista durante a
- * rolagem. Acima disso a grade estica: em 1920 as células passam de 150px e os
+ * proporcionais entre si. O `min-w` do bloco interno (48rem = 768px) garante
+ * que, com o container curto, a grade role na horizontal em vez de esmagar as
+ * células (~85px por dia em 1366 — o mínimo em que o nome do turno mais longo,
+ * "Administrativo", e o horário "08:00 – 17:00" ainda cabem inteiros); a coluna
+ * de colaboradores é `sticky`, então o nome nunca sai de vista durante a
+ * rolagem. Acima disso a grade estica: em 1920 as células passam de 130px e os
  * sete dias aparecem sem rolagem.
  *
  * ── PROPORÇÃO (revisão) ─────────────────────────────────────────────────────
@@ -141,6 +142,7 @@ const GRADE = 'grid grid-cols-[minmax(0,8.5rem)_repeat(7,minmax(0,1fr))] gap-1';
  * ultra-largo o bloco para de crescer e centraliza no card. Em 1920 ou menos o
  * teto não é alcançado, então nada muda.
  */
+const LARGURA_MAX_GRADE = 'max-w-[78.5rem]';
 
 /**
  * Raio das células — MENOR que o `rounded-md` do DS de propósito.
@@ -261,11 +263,11 @@ function CelulaComEscala({
             {/* Bolinha na cor do turno: o identificador visual do card. */}
             <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: cor }} aria-hidden />
             <span className="flex min-w-0 items-center gap-1">
-              <span className="min-w-0 truncate text-label font-semibold leading-tight text-foreground @min-[121px]:text-xs">
+              <span className="min-w-0 truncate text-[9px] font-semibold leading-tight text-foreground @min-[121px]:text-[10px]">
                 {nome}
               </span>
               {excedente > 0 && (
-                <span className="shrink-0 rounded-full bg-background/60 px-1 text-label font-semibold leading-tight tabular-nums text-foreground">
+                <span className="shrink-0 rounded-full bg-background/60 px-1 text-[8px] font-semibold leading-tight tabular-nums text-foreground">
                   +{excedente}
                 </span>
               )}
@@ -274,13 +276,13 @@ function CelulaComEscala({
                 colorida o cinza do tema fica no limite de contraste nos dois
                 temas; 80% do texto principal mantém a hierarquia (horário
                 abaixo do nome, corpo menor) com contraste AA em ambos. */}
-            <span className="col-start-2 min-w-0 truncate text-label leading-tight tabular-nums text-foreground/80 @min-[121px]:text-xs">
+            <span className="col-start-2 min-w-0 truncate text-[8px] leading-tight tabular-nums text-foreground/80 @min-[121px]:text-[9px]">
               {horario}
             </span>
           </span>
         </button>
       </TooltipTrigger>
-      <TooltipContent side="top" className="max-w-56 px-2 py-1.5 text-xs leading-snug">
+      <TooltipContent side="top" className="max-w-56 px-2 py-1.5 text-[11px] leading-snug">
         <p className="flex items-center gap-1.5 font-semibold">
           <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: cor }} aria-hidden />
           {nome}
@@ -329,12 +331,12 @@ export function CelulaVazia({
       )}
     >
       {folga ? (
-        <span className="text-label font-medium leading-tight">Folga</span>
+        <span className="text-[9px] font-medium leading-tight">Folga</span>
       ) : (
         // Sem escala: a célula existe (fundo/borda discretos, mesmo tamanho),
         // mas o texto diz o que é — nada de "Folga" inventada. Com permissão de
         // escrita o rótulo vira "+" no hover: a célula é o atalho de criação.
-        <span className={cn('text-label leading-tight', podeCriar && 'group-hover/celula:hidden')}>Sem escala</span>
+        <span className={cn('text-[9px] leading-tight', podeCriar && 'group-hover/celula:hidden')}>Sem escala</span>
       )}
       {!folga && podeCriar && <Plus className="hidden h-3 w-3 group-hover/celula:block" aria-hidden />}
     </button>
@@ -363,7 +365,7 @@ export function CalendarioSemanal({
           passa da altura disponível, ex.: 20 colaboradores expandidos). */}
       <div className="flex h-full min-h-fit flex-col overflow-hidden rounded-2xl border border-border bg-card/40">
         <div className="flex-1 overflow-x-auto">
-          <div className={cn('mx-auto flex min-h-full w-full min-w-[48rem] flex-col p-2')}>
+          <div className={cn('mx-auto flex min-h-full w-full min-w-[48rem] flex-col p-2', LARGURA_MAX_GRADE)}>
             {/* Cabeçalho: rótulo da primeira coluna + os sete dias.
                 `items-stretch` + `flex items-center` no rótulo: a primeira
                 célula tem a MESMA altura da linha de cabeçalhos e o texto fica
@@ -377,7 +379,7 @@ export function CalendarioSemanal({
             <div className={cn(GRADE, 'items-stretch pb-1')}>
               <div
                 className={cn(
-                  'sticky left-0 z-10 flex items-center px-1.5 text-xs font-medium text-muted-foreground',
+                  'sticky left-0 z-10 flex items-center px-1.5 text-[10px] font-medium text-muted-foreground',
                   FUNDO_CARD_OPACO
                 )}
               >
@@ -396,10 +398,15 @@ export function CalendarioSemanal({
                       hoje && 'border-primary/30 bg-primary/10'
                     )}
                   >
-                    <p className={cn('text-xs', hoje ? 'text-primary' : 'text-muted-foreground')}>
+                    <p className={cn('text-[10px]', hoje ? 'text-primary' : 'text-muted-foreground')}>
                       {rotuloDiaSemana(dia)}
                     </p>
-                    <p className={cn('text-xs font-semibold tabular-nums', hoje ? 'text-primary' : 'text-foreground')}>
+                    <p
+                      className={cn(
+                        'text-[11px] font-semibold tabular-nums',
+                        hoje ? 'text-primary' : 'text-foreground'
+                      )}
+                    >
                       {rotuloDiaMes(dia)}
                     </p>
                   </div>
@@ -410,7 +417,7 @@ export function CalendarioSemanal({
             {visiveis.length === 0 ? (
               <div className="flex flex-col items-center justify-center gap-2 py-14 text-center">
                 <CalendarX2 className="w-7 text-muted-foreground" aria-hidden />
-                <p className="text-sm text-muted-foreground">Nenhum colaborador para os filtros atuais.</p>
+                <p className="text-[13px] text-muted-foreground">Nenhum colaborador para os filtros atuais.</p>
               </div>
             ) : (
               <div className="flex flex-1 flex-col gap-1">
@@ -437,19 +444,19 @@ export function CalendarioSemanal({
                       <UserAvatar
                         name={linha.colaborador.nome_completo}
                         size="sm"
-                        className="h-6 w-6 shrink-0 text-label"
+                        className="h-6 w-6 shrink-0 text-[8px]"
                       />
                       <div className="min-w-0">
                         {/* `title` = acesso ao nome completo quando o truncamento
                           entrar em ação (a coluna é fixa, a largura não cresce). */}
                         <p
-                          className="truncate text-xs font-semibold leading-tight text-foreground"
+                          className="truncate text-[10px] font-semibold leading-tight text-foreground"
                           title={linha.colaborador.nome_completo}
                         >
                           {linha.colaborador.nome_completo}
                         </p>
                         <p
-                          className="truncate text-label leading-tight text-muted-foreground"
+                          className="truncate text-[9px] leading-tight text-muted-foreground"
                           title={linha.colaborador.departamento || 'Sem departamento'}
                         >
                           {linha.colaborador.departamento || 'Sem departamento'}
@@ -506,7 +513,7 @@ export function CalendarioSemanal({
                 <button
                   type="button"
                   onClick={() => setExpandido(true)}
-                  className="rounded-lg px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground"
+                  className="rounded-lg px-2.5 py-1 text-[10px] font-medium text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground"
                 >
                   Mostrar todos os {linhas.length} colaboradores
                 </button>

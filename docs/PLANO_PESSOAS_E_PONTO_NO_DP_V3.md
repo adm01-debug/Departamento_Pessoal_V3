@@ -26,24 +26,24 @@ pausado e nunca é excluído. Nenhum sistema está em uso ainda, então tudo é 
 ## Regra de identidade
 
 1. Código do usuário no Bitrix. 2. CPF. 3. Sede + código do AtecSoft, porque o mesmo código pode ser de pessoas
-   diferentes em RV e SP. O nome nunca decide sozinho: sem duas provas, o caso vai para conferência do RH.
+diferentes em RV e SP. O nome nunca decide sozinho: sem duas provas, o caso vai para conferência do RH.
 
 ## Etapas
 
 ### A. Em paralelo
 
 - [ ] **1. Copiar o banco antigo** (183). Reativar, copiar, contar, restaurar em banco de teste, pausar de novo.
-      Pronto quando: a cópia restaurada tem a mesma contagem.
+  Pronto quando: a cópia restaurada tem a mesma contagem.
 - [ ] **2. Mapa campo a campo** (184). Pronto quando: todo campo tem destino ou motivo registrado.
 - [ ] **3. Regras de acesso por papel aplicadas** (146). Pronto quando: provado por papel, antes de qualquer dado real.
 - [ ] **4. Telas de conferência do RH** (187). Diferenças entre origens e cadastro incompleto. Pronto quando: uma
-      diferença é resolvida e fica registrado quem resolveu e quando.
+  diferença é resolvida e fica registrado quem resolveu e quando.
 - [ ] **5. Cópia do banco do AtecSoft de cada sede** (188). Pronto quando: os dois arquivos abrem para leitura.
 
 ### B. Ensaio
 
 - [ ] **6. Juntar as origens em banco de teste** (185). Pronto quando: as contagens fecham, rodar de novo não duplica
-      e a lista de diferenças foi aprovada pelo RH.
+  e a lista de diferenças foi aprovada pelo RH.
 
 ### C. Carga única
 
@@ -61,14 +61,14 @@ pausado e nunca é excluído. Nenhum sistema está em uso ainda, então tudo é 
 
 Modelos simples, com dados inventados e durações estimadas; servem para escolher a ordem, não como promessa de prazo.
 
-| Pergunta                          | Resultado                                                                                    |
-| --------------------------------- | -------------------------------------------------------------------------------------------- |
-| Uma carga ou duas?                | Uma: 111 avisos aos outros sistemas em vez de 159, e incompletos caem de 59 para cerca de 28 |
-| Etapas em fila ou em paralelo?    | Pessoas prontas em cerca de 17 dias em fila e 11 em paralelo                                 |
-| Onde o prazo trava?               | Cerca de dois terços é espera por acesso e conferência, não programação                      |
-| Esperar um mês novo de ponto?     | Cerca de 48 dias; conferindo com meses fechados, cerca de 21                                 |
-| Cruzar pelo nome?                 | 95% das simulações trocaram ao menos uma pessoa; com duas provas, nenhuma                    |
-| Sortear 10 pessoas para conferir? | Só acha um erro em 3 cadastros em 29% das vezes; por isso a comparação cobre todos           |
+| Pergunta | Resultado |
+| --- | --- |
+| Uma carga ou duas? | Uma: 111 avisos aos outros sistemas em vez de 159, e incompletos caem de 59 para cerca de 28 |
+| Etapas em fila ou em paralelo? | Pessoas prontas em cerca de 17 dias em fila e 11 em paralelo |
+| Onde o prazo trava? | Cerca de dois terços é espera por acesso e conferência, não programação |
+| Esperar um mês novo de ponto? | Cerca de 48 dias; conferindo com meses fechados, cerca de 21 |
+| Cruzar pelo nome? | 95% das simulações trocaram ao menos uma pessoa; com duas provas, nenhuma |
+| Sortear 10 pessoas para conferir? | Só acha um erro em 3 cadastros em 29% das vezes; por isso a comparação cobre todos |
 
 ## Se algo der errado
 

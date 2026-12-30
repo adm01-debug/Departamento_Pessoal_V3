@@ -40,7 +40,6 @@ import { MotionCard, entradaCard } from '@/components/ui/entrada-cards';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
 import { cn } from '@/lib/utils';
 import { avisoProvisorio } from '@/calculators/tabelas';
-import { avisoPagoAMais } from '@/utils/rescisaoVerbas';
 import { fmt, type RescisaoResult } from '@/utils/rescisaoCalc';
 import {
   aliquotaEfetiva,
@@ -148,7 +147,7 @@ function KpiResultado({
   const cores = TONS[tom];
   return (
     <MotionCard {...entradaCard(indice)} className={SUBCARD_INTERNO}>
-      <CardContent className="flex items-center gap-2.5">
+      <CardContent className="flex items-center gap-2.5 p-3">
         {/* Ícone de destaque do KPI: 26px direto no fundo do card, na cor do tom
             (verde · vermelho · primary) — sem o chip quadrado que existia. */}
         <Icone className={cn('h-[26px] w-[26px] shrink-0', cores.texto)} />
@@ -158,7 +157,7 @@ function KpiResultado({
             o número aparece inteiro; `break-words` só age no último recurso
             (tela muito estreita), trocando o corte por uma quebra visível. */}
         <div className="min-w-0 flex-1">
-          <p className="text-caption font-body text-muted-foreground">{rotulo}</p>
+          <p className="text-[11px] font-body text-muted-foreground">{rotulo}</p>
           <p className={cn('break-words font-display text-base font-semibold leading-tight tabular-nums', cores.texto)}>
             R$ <AnimatedNumber value={valor} format={fmt} decimals={2} />
           </p>
@@ -194,7 +193,7 @@ function BlocoDemonstrativo({ secao }: { secao: SecaoDemonstrativo }) {
             colorida do bloco — nunca houve quadrado aqui, e a cor herdada da
             faixa (`text-success` · `text-destructive-vivid` · `text-info`) é a
             mesma. `gap-3` mantém os ~12px até o rótulo da seção. */}
-        <span className="flex items-center gap-3 text-overline">
+        <span className="flex items-center gap-3 font-display text-[11px] font-semibold uppercase tracking-wider">
           <Icone className="h-[22px] w-[22px] shrink-0" />
           {secao.titulo}
         </span>
@@ -285,7 +284,7 @@ function PainelAguardando() {
       // tracejado gigante com o miolo flutuando.
       className="overflow-hidden rounded-2xl border-dashed border-border bg-card/60"
     >
-      <CardContent className="">
+      <CardContent className="p-5">
         <div className="flex flex-col items-center text-center">
           {/* O estado de aguardo não tem cabeçalho: o ícone é a ilustração do
               placeholder e segue a mesma regra — sem o quadrado de 56px, 36px
@@ -318,14 +317,14 @@ function PainelAguardando() {
             >
               <item.icone className={cn('h-[22px] w-[22px]', item.tinta)} />
               <p className={cn('mt-2 font-display text-xs font-semibold', item.tinta)}>{item.titulo}</p>
-              <p className="mt-0.5 text-pretty text-caption font-body leading-snug text-muted-foreground">
+              <p className="mt-0.5 text-pretty text-[11px] font-body leading-snug text-muted-foreground">
                 {item.descricao}
               </p>
             </div>
           ))}
         </div>
 
-        <p className="mt-3 text-center text-caption font-body text-muted-foreground/80">
+        <p className="mt-3 text-center text-[11px] font-body text-muted-foreground/80">
           Cálculos baseados nas tabelas INSS/IRRF 2026
         </p>
       </CardContent>
@@ -389,15 +388,10 @@ export function ResultadoRescisao({
       {/* `flex-1`: o conteúdo ocupa TODA a altura restante do painel esticado.
           Cabeçalho, KPIs, líquido e botões têm altura natural; quem absorve a
           sobra é a `Tabs` (abaixo), que também é `flex-1`. */}
-      <CardContent className="flex flex-1 flex-col gap-4">
+      <CardContent className="flex flex-1 flex-col gap-4 p-5">
         {result?.tabelasProvisorias?.length ? (
           <p role="alert" className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm text-warning">
             {avisoProvisorio(result.tabelasProvisorias)}
-          </p>
-        ) : null}
-        {avisoPagoAMais(result) ? (
-          <p role="alert" className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm text-warning">
-            {avisoPagoAMais(result)}
           </p>
         ) : null}
         {/* ── KPIs superiores ──────────────────────────────────────────── */}
@@ -460,14 +454,14 @@ export function ResultadoRescisao({
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {resumo.itens.map((item, i) => (
                 <div key={item.rotulo} className={cn(SUBCARD_INTERNO, 'p-3')}>
-                  <p className="flex items-center gap-1.5 text-caption font-body text-muted-foreground">
+                  <p className="flex items-center gap-1.5 text-[11px] font-body text-muted-foreground">
                     <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', TONS[item.tom].ponto)} />
                     {item.rotulo}
                   </p>
                   <p className={cn('mt-1 font-display text-base font-semibold tabular-nums', TONS[item.tom].texto)}>
                     R$ <AnimatedNumber value={item.valor} format={fmt} decimals={2} />
                   </p>
-                  <p className="mt-0.5 text-caption font-body leading-snug text-muted-foreground">{item.detalhe}</p>
+                  <p className="mt-0.5 text-[11px] font-body leading-snug text-muted-foreground">{item.detalhe}</p>
                 </div>
               ))}
             </div>
@@ -529,7 +523,7 @@ export function ResultadoRescisao({
               </table>
             </div>
             <div className={cn(SUBCARD_INTERNO, 'px-3 py-2.5')}>
-              <p className="text-caption font-body leading-snug text-muted-foreground">
+              <p className="text-[11px] font-body leading-snug text-muted-foreground">
                 Bases derivadas das mesmas verbas do demonstrativo. INSS e IRRF são progressivos, por isso a última
                 coluna mostra a alíquota efetiva (encargo ÷ base) e não uma alíquota nominal.
               </p>
@@ -539,7 +533,7 @@ export function ResultadoRescisao({
           <TabsContent value="historico" className="mt-0">
             {historico.length === 0 ? (
               <div className={cn(SUBCARD_INTERNO, 'border-dashed px-4 py-6 text-center')}>
-                <History className="mx-auto h-5 w-5 text-muted-foreground" />
+                <History className="mx-auto h-5 w-5 text-muted-foreground/60" />
                 <p className="mt-2 text-xs font-body text-muted-foreground">
                   Nenhum cálculo nesta sessão ainda. Cada simulação aparece aqui com o líquido apurado.
                 </p>
@@ -607,7 +601,7 @@ export function ResultadoRescisao({
                   do tom (`text-primary`), direto no fundo do card. */}
               <Wallet className="h-[26px] w-[26px] shrink-0 text-primary" />
               <div>
-                <p className="text-caption font-body text-muted-foreground">Valor líquido estimado</p>
+                <p className="text-[11px] font-body text-muted-foreground">Valor líquido estimado</p>
                 <p className="font-display text-2xl font-semibold leading-tight tabular-nums text-primary">
                   R$ <AnimatedNumber value={result.totalLiquido} format={fmt} decimals={2} />
                 </p>
@@ -615,10 +609,10 @@ export function ResultadoRescisao({
             </div>
             <div className="flex min-w-0 items-start gap-2 sm:max-w-[20rem]">
               <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-              <p className="text-pretty text-caption font-body leading-snug text-muted-foreground">
+              <p className="text-pretty text-[11px] font-body leading-snug text-muted-foreground">
                 Cálculo realizado com base nos dados informados ({labelTipoRescisao(form.tipo)}). Confira as informações
                 antes de gerar o TRCT.
-                <span className="mt-0.5 block text-muted-foreground">
+                <span className="mt-0.5 block text-muted-foreground/80">
                   {dataCalculo}
                   {assinatura && ` · ${assinatura}`}
                 </span>

@@ -31,19 +31,19 @@ describe('ObrigacoesKPIs', () => {
 
   it('renders Total FGTS label and value', () => {
     render(<ObrigacoesKPIs {...BASE} />);
-    expect(screen.getByText('FGTS, todas as guias')).toBeInTheDocument();
+    expect(screen.getByText('Total FGTS')).toBeInTheDocument();
     expect(screen.getByText('R$ 15.000,00')).toBeInTheDocument();
   });
 
   it('renders Total INSS label and value', () => {
     render(<ObrigacoesKPIs {...BASE} />);
-    expect(screen.getByText('INSS, todas as guias')).toBeInTheDocument();
+    expect(screen.getByText('Total INSS')).toBeInTheDocument();
     expect(screen.getByText('R$ 9.500,00')).toBeInTheDocument();
   });
 
   it('renders Vencidas label and count', () => {
     render(<ObrigacoesKPIs {...BASE} />);
-    expect(screen.getByText('Guias vencidas')).toBeInTheDocument();
+    expect(screen.getByText('Vencidas')).toBeInTheDocument();
     expect(screen.getByText('3')).toBeInTheDocument();
   });
 

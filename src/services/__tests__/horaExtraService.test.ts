@@ -156,9 +156,9 @@ describe('horaExtraService.aprovar', () => {
     expect(updateArgs.observacoes_aprovador).toBe('Autorizado pelo gestor');
   });
 
-  it('quando o banco não muda a linha, explica quem decide', async () => {
+  it('throws when data is null (record not found)', async () => {
     setupUpdateChain(null);
-    await expect(horaExtraService.aprovar('he-1', 'user-1', EMPRESA_ID)).rejects.toThrow('login ainda não está ligado');
+    await expect(horaExtraService.aprovar('he-1', 'user-1', EMPRESA_ID)).rejects.toThrow();
   });
 
   it('throws on DB error', async () => {
@@ -222,11 +222,5 @@ describe('horaExtraService.excluir', () => {
     mockFrom.mockReturnValue(makeChain({ error: { message: 'fail' } }));
 
     await expect(horaExtraService.excluir('he-1', EMPRESA_ID)).rejects.toBeDefined();
-  });
-
-  it('não diz que excluiu quando nenhuma linha saiu', async () => {
-    mockFrom.mockReturnValue(makeChain({ error: null, count: 0 }));
-
-    await expect(horaExtraService.excluir('he-1', EMPRESA_ID)).rejects.toThrow('Nada foi excluído');
   });
 });

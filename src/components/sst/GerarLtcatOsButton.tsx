@@ -225,7 +225,7 @@ export function GerarLtcatOsButton() {
           Gerar LTCAT / OS
         </Button>
       </DialogTrigger>
-      <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Gerar Documento Técnico SST</DialogTitle>
           <DialogDescription>

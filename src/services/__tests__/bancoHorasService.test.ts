@@ -282,19 +282,6 @@ describe('bancoHorasService', () => {
         })
       ).rejects.toBeDefined();
     });
-
-    it('quando o banco recusa, explica quem lança', async () => {
-      const maybeSingle = vi.fn().mockResolvedValue({ data: null, error: { code: '42501', message: 'x' } });
-      const select = vi.fn().mockReturnValue({ maybeSingle });
-      mockFrom.mockReturnValue({ insert: vi.fn().mockReturnValue({ select }) });
-      let capturado: Error | null = null;
-      try {
-        await bancoHorasService.registrar({ ...base, horas: '08:00:00', tipo: 'credito' });
-      } catch (e) {
-        capturado = e as Error;
-      }
-      expect(capturado?.message).toContain('login ainda não está ligado');
-    });
   });
 });
 

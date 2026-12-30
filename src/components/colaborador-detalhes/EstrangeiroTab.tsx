@@ -9,7 +9,6 @@ import { Edit2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useDadosEstrangeiro, useSalvarDadosEstrangeiro } from '@/hooks/useColaboradorDetalhes';
 import { useSyncedState } from '@/hooks/useSyncedState';
-import { formatDate } from '@/utils/format';
 
 interface EstrangeiroData {
   pais_origem?: string;
@@ -61,7 +60,7 @@ export function EstrangeiroTab({ colaboradorId }: { colaboradorId: string }) {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="text-heading">Dados de Estrangeiro</CardTitle>
+        <CardTitle className="text-lg">Dados de Estrangeiro</CardTitle>
         {data && !editing && (
           <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
             <Edit2 className="mr-1 h-4 w-4" />
@@ -93,7 +92,7 @@ export function EstrangeiroTab({ colaboradorId }: { colaboradorId: string }) {
                 Data Chegada
               </Label>
               <p className="font-medium" id={`data-chegada-label-${uid}`}>
-                {formatDate(data.data_chegada)}
+                {data.data_chegada || '-'}
               </p>
             </div>
             <div>

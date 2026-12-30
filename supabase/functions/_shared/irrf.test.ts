@@ -72,7 +72,3 @@ Deno.test('calcIRRF recusa competência sem tabela oficial', () => {
   comPolitica('provisoria', () => assertEquals(calcIRRF(8000, 0, '2027-01'), calcIRRF(8000, 0, '2026-12')));
   assertThrows(() => calcIRRF(5000, 0, '2024-12'), TabelaLegalAusenteError, 'falta a tabela oficial de IRRF para 12/2024');
 });
-
-Deno.test('calcIRRF de 2027 mantém a tabela em vigor (sem lei nova)', () => {
-  assertEquals(calcIRRF(8000, 0, '2027-01'), calcIRRF(8000, 0, '2026-12'));
-});

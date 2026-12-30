@@ -10,7 +10,6 @@
  */
 import type { ReactNode } from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { useState } from 'react';
 import { render, screen, fireEvent, within } from '@testing-library/react';
 
 /** `data-*` não entra nos tipos de atributo do React — o duble declara o que lê. */
@@ -63,19 +62,11 @@ vi.mock('framer-motion', () => {
 
 const { paramsMock } = vi.hoisted(() => ({ paramsMock: { valor: '' } }));
 
-vi.mock('react-router-dom', () => {
-  // E130: a aba é lida e gravada em ?tab=; o dublê guarda o parâmetro.
-  return {
-    // E130: a aba mora em ?tab=; o dublê parte do link pedido e guarda o que a tela grava,
-    // preservando os outros parâmetros (o deep link `colaborador` continua na URL).
-    useSearchParams: () => {
-      const [busca, setBusca] = useState(() => new URLSearchParams(paramsMock.valor || undefined));
-      return [busca, setBusca] as const;
-    },
-    // O CTA "Iniciar Onboarding" navega para `/admissoes`; aqui basta o duble.
-    useNavigate: () => vi.fn(),
-  };
-});
+vi.mock('react-router-dom', () => ({
+  useSearchParams: () => [new URLSearchParams(paramsMock.valor), vi.fn()],
+  // O CTA "Iniciar Onboarding" navega para `/admissoes`; aqui basta o duble.
+  useNavigate: () => vi.fn(),
+}));
 
 vi.mock('@/hooks/useEmpresas', () => ({
   useEmpresas: () => ({ empresaAtual: { id: 'empresa-teste' } }),

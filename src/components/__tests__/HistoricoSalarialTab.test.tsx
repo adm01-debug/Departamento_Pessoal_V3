@@ -75,7 +75,7 @@ describe('HistoricoSalarialTab', () => {
   it('renders data_vigencia', () => {
     vi.mocked(useHistoricoSalarial).mockReturnValue({ data: MOCK_HISTORICO, isLoading: false } as never);
     render(<HistoricoSalarialTab colaboradorId="col-1" />);
-    expect(screen.getByText('01/03/2024')).toBeInTheDocument();
+    expect(screen.getByText('2024-03-01')).toBeInTheDocument();
   });
 
   it('renders salario_novo formatted as BRL', () => {

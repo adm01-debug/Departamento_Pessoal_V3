@@ -764,7 +764,9 @@ export function FeedbackAcoesRodape({
       >
         <motion.div variants={cascadeItemVariants}>
           <DialogHeader>
-            <DialogTitle>{motivoAberto === 'cancelar' ? 'Cancelar avaliação' : 'Reabrir avaliação'}</DialogTitle>
+            <DialogTitle className="font-display text-base">
+              {motivoAberto === 'cancelar' ? 'Cancelar avaliação' : 'Reabrir avaliação'}
+            </DialogTitle>
             <DialogDescription className="text-[11px]">
               {item.avaliado} · {item.tipoRotulo} · {item.data}
             </DialogDescription>
@@ -845,7 +847,7 @@ export function FeedbackAcoesRodape({
       >
         <motion.div variants={cascadeItemVariants}>
           <DialogHeader>
-            <DialogTitle>Devolver para correção</DialogTitle>
+            <DialogTitle className="font-display text-base">Devolver para correção</DialogTitle>
             <DialogDescription className="text-[11px]">
               {item.avaliado} · {item.tipoRotulo} · {item.data}
             </DialogDescription>

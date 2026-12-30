@@ -12,8 +12,6 @@ import { TelemetryTable } from '@/components/admin/telemetry/TelemetryTable';
 import { TelemetryFilters } from '@/components/admin/telemetry/TelemetryFilters';
 import { toast } from 'sonner';
 import { csvEscapeCell } from '@/utils/csv';
-import { PageLayout } from '@/components/layout';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /**
  * A linha vem da RPC `dp_telemetria_listar`, nao de um SELECT na tabela:
@@ -49,7 +47,6 @@ export default function AdminTelemetriaPage() {
   const {
     data: rows = [],
     isLoading,
-    isError,
     refetch,
     isRefetching,
   } = useQuery<TelemetryRow[]>({
@@ -211,17 +208,17 @@ export default function AdminTelemetriaPage() {
 
   return (
     <>
-      <PageLayout title="Telemetria" description="Monitoramento de performance e queries">
-        {' '}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <PageTitle title="Telemetria" description="Monitoramento de performance e queries" />
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Activity className="h-5 w-7 text-primary" />
+            <Activity className="w-7 text-primary" />
             <div>
               <h1 className="text-2xl font-bold">Telemetria de Queries</h1>
               <p className="text-sm text-muted-foreground">Monitoramento de performance do banco externo</p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={handleExportCSV}>
               <Download className="h-3.5 w-3.5 mr-1.5" />
               CSV
@@ -236,6 +233,7 @@ export default function AdminTelemetriaPage() {
             </Button>
           </div>
         </div>
+
         <TelemetryStatsCards verySlow={verySlow} slow={slow} errors={errors} avgDuration={avgDuration} />
         <TelemetryTopOffenders offenders={topOffenders} />
         <TelemetryCharts rows={rows} timeFilter={timeFilter} />
@@ -250,15 +248,8 @@ export default function AdminTelemetriaPage() {
           setCustomDateTo={setCustomDateTo}
           rowCount={rows.length}
         />
-        {isError ? (
-          <EstadoErroConsulta
-            titulo="Não foi possível carregar a telemetria"
-            onTentarNovamente={() => void refetch()}
-          />
-        ) : (
-          <TelemetryTable rows={rows} isLoading={isLoading} />
-        )}
-      </PageLayout>
+        <TelemetryTable rows={rows} isLoading={isLoading} />
+      </div>
     </>
   );
 }

@@ -8,8 +8,6 @@ import { AuthProvider, NotificationProvider, EmpresaProvider } from '@/contexts'
 import { ErrorBoundary } from '@/errors';
 import { loggerService } from '@/services/loggerService';
 import { instalarFaixasTributarias } from '@/services/faixasTributariasService';
-import { MotionConfig } from 'framer-motion';
-import { MOTION_REDUCED_MODE, sincronizarModoMovimentoDocumento } from '@/lib/motionMode';
 import App from './App';
 import './index.css';
 
@@ -316,8 +314,6 @@ if (import.meta.env.DEV) {
 // Confere se as faixas de INSS/IRRF do banco batem com a fonte única do cálculo
 // (supabase/functions/_shared/tabelasLegais.ts). Só avisa; não muda o cálculo.
 instalarFaixasTributarias();
-// E131: a preferencia de movimento reduzido vale para o app inteiro.
-sincronizarModoMovimentoDocumento();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -326,17 +322,15 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <QueryProvider>
           <BrowserRouter>
             <ThemeProvider>
-              <MotionConfig reducedMotion={MOTION_REDUCED_MODE}>
-                <ToastProvider>
-                  <AuthProvider>
-                    <NotificationProvider>
-                      <EmpresaProvider>
-                        <App />
-                      </EmpresaProvider>
-                    </NotificationProvider>
-                  </AuthProvider>
-                </ToastProvider>
-              </MotionConfig>
+              <ToastProvider>
+                <AuthProvider>
+                  <NotificationProvider>
+                    <EmpresaProvider>
+                      <App />
+                    </EmpresaProvider>
+                  </NotificationProvider>
+                </AuthProvider>
+              </ToastProvider>
             </ThemeProvider>
           </BrowserRouter>
         </QueryProvider>

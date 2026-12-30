@@ -13,7 +13,7 @@
  * página era o único que destoava do cabeçalho de referência ("Controle de
  * Ponto"): estava em `text-[21px] font-semibold`, enquanto o `PageLayout` — que
  * desenha o `<h1>` de praticamente todas as telas, inclusive a de Ponto — usa
- * `text-h1`. Em vez de cravar valores
+ * `text-2xl font-display font-medium tracking-tight`. Em vez de cravar valores
  * aproximados, as MESMAS classes foram repetidas aqui (família, tamanho, peso,
  * line-height do `text-2xl`, `tracking-tight` e cor herdada do `body`), então
  * título e subtítulo acompanham qualquer ajuste feito no cabeçalho padrão. O
@@ -54,25 +54,25 @@ export function CabecalhoSolicitacoes({ onNova, index = 0 }: CabecalhoSolicitaco
       >
         <div className="flex min-w-0 items-start gap-[12px] sm:items-center">
           {/* Ícone do módulo — o mesmo `Timer` que a navegação lateral usa para
-              "Horas Extras", no bloco de 34 px (42,5 px renderizados). */}
-          <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[11px] bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow">
+              "Horas Extras", no bloco de 40 px dos cabeçalhos de módulo. */}
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow-sm">
             <Timer className="h-[18px] w-[18px]" aria-hidden />
           </span>
           <div className="min-w-0">
             {/* MESMA receita do `<h1>` do `PageLayout` (cabeçalho padrão do
                 sistema, usado por "Controle de Ponto"): `text-2xl` +
-                `font-display` (Outfit, família de título desde a E046) + `font-medium` +
+                `font-display` (Plus Jakarta Sans) + `font-medium` +
                 `tracking-tight`, cor herdada do `body`. Nenhum valor
                 aproximado aqui — é a classe compartilhada, copiada. */}
-            <h1 className="text-h1">Solicitações de Hora Extra</h1>
+            <h1 className="text-2xl font-display font-medium tracking-tight">Solicitações de Hora Extra</h1>
             <p className="mt-[2px] text-body leading-snug text-muted-foreground">
               Gerencie as solicitações de horas extras, aprove ou rejeite e acompanhe o histórico.
             </p>
           </div>
         </div>
 
-        <Button size="sm" onClick={onNova} className="shrink-0 gap-2 rounded-lg px-3.5 font-semibold">
-          <Plus className="h-[14px] w-[14px]" aria-hidden />
+        <Button onClick={onNova} className="h-9 shrink-0 gap-2 rounded-lg px-4 text-control">
+          <Plus className="h-4 w-4" aria-hidden />
           Nova Solicitação
         </Button>
       </motion.header>

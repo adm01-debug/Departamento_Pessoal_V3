@@ -51,7 +51,7 @@ export function FiltroSelect({
                 {rotuloSelecionado}
               </span>
             </div>
-            {Icone && <Icone aria-hidden className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />}
+            {Icone && <Icone aria-hidden className="h-3.5 w-3.5 shrink-0 text-muted-foreground/70" />}
           </div>
         </SelectTrigger>
         <SelectContent side="bottom" align="start">

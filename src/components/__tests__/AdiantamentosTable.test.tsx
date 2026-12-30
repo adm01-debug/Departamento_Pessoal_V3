@@ -66,7 +66,7 @@ describe('AdiantamentosTable', () => {
 
   it('shows empty state when no adiantamentos', () => {
     render(<AdiantamentosTable adiantamentos={[]} fmt={fmt} onUpdateStatus={vi.fn()} cn={cn} />);
-    expect(screen.getByText('Nenhuma solicitação de adiantamento')).toBeInTheDocument();
+    expect(screen.getByText('Nenhuma solicitação de adiantamento.')).toBeInTheDocument();
   });
 
   it('formats values using fmt function', () => {

@@ -37,7 +37,7 @@ describe('FeriasReconciliacaoHistoricoCard', () => {
 
   it('shows empty state when no logs', () => {
     render(<FeriasReconciliacaoHistoricoCard />);
-    expect(screen.getByText(/A conferência automática roda todo dia às 03:15/i)).toBeInTheDocument();
+    expect(screen.getByText(/Aguardando a primeira execução/i)).toBeInTheDocument();
   });
 
   it('shows skeleton when loading', async () => {

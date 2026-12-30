@@ -15,7 +15,7 @@ export function RejeitarDialog({ open, onOpenChange, onConfirm, isPending }: Pro
   const [motivo, setMotivo] = useState('');
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="sm">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Rejeitar programação</DialogTitle>
         </DialogHeader>

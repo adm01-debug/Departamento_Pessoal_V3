@@ -299,11 +299,12 @@ Deno.serve(async (req) => {
     }
 
     // Segregação e dupla aprovação — via auditoria (schema não tem colunas dedicadas)
-    const { data: auditRows } = await service
+    const { data: auditRows, error: auditRowsErr } = await service
       .from('auditoria')
       .select('acao, usuario_id')
       .eq('entidade', 'pix_lotes')
       .eq('entidade_id', lote.id);
+    if (auditRowsErr) throw auditRowsErr;
 
     const criador = auditRows?.find((a) => a.acao === 'PIX_LOTE_CRIADO')?.usuario_id;
     if (criador === userId) {

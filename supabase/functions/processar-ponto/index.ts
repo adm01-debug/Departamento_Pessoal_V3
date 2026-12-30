@@ -1,3 +1,5 @@
+import { type ExpedienteDepartamento, expedienteCompleto } from '../_shared/expediente.ts';
+import { type FeriadoCadastrado, feriadoValeEm, type Local, lugarPorDepartamento } from '../_shared/feriadoDoLocal.ts';
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
@@ -62,17 +64,15 @@ const BodySchema = z
     path: ['colaboradorId'],
   });
 
-// Resolve a jornada do colaborador para o dia (em ordem de precedência — os
-// horários próprios do colaborador vencem qualquer grade da empresa):
-// 0) escala do dia: escalas_trabalho(colaborador_id, data) → turnos
-//    (a atribuição explícita para a data é a regra mais específica — antes
-//    era gravada pela tela de Turnos e ignorada pelo motor)
-// 1) campos próprios do colaborador (horario_entrada/saida/intervalo)
-// 2) jornada_semanal do colaborador (assume 6 dias úteis CLT)
-// 3) jornadas_horarios do dia da semana — inclusive dia_util=false = folga
-//    configurada (trabalhar na folga → tudo vira HE 100%)
-// 4) primeira jornada ativa da empresa
-// 5) fallback legal 8h + tolerância 10min
+// Resolve a jornada do colaborador para o dia, da regra mais específica para a mais geral:
+// 0) escala do dia (escalas_trabalho → turnos)
+// 1) grade da jornada LIGADA à pessoa: dia_util=false é folga (trabalhar na folga → HE 100%)
+// 2) horário próprio (horario_entrada/saida/intervalo)
+// 3) grade ou horário da jornada ligada
+// 4) horário do departamento, quando está completo; jornada_semanal própria divide pelos dias dele
+// 5) a confirmar: conta o trabalhado, sem hora extra, falta nem atraso
+// Até 27/12/2026 quem não tinha jornada ligada usava a de qualquer pessoa da empresa, ou 8 horas, ou a
+// semana dividida por 6 dias: hora extra e falta saíam de um horário que ninguém tinha dito.
 const resolverJornada = async (
   supabase: any,
   empresaId: string,
@@ -80,11 +80,18 @@ const resolverJornada = async (
   diaSemana: number,
   dataRef: string | undefined,
   toleranciaEmpresa: number,
+  departamento: ExpedienteDepartamento | null,
 ): Promise<JornadaDia> => {
   // Tolerância vem de configuracoes_ponto.tolerancia_minutos (tela de Regras
   // de Ponto). Era 10 fixo: a configuração salva nunca chegava ao cálculo de
   // atraso nem ao gatilho de HE (logica.ts:137/146 — tudo ou nada).
   const tolerancia = toleranciaEmpresa;
+  const FOLGA: JornadaDia = { minutos: 0, entradaEsperada: null, intervaloMin: 0, toleranciaMin: tolerancia, folga: true };
+  const A_CONFIRMAR: JornadaDia = { minutos: 0, entradaEsperada: null, intervaloMin: 0, toleranciaMin: tolerancia, aConfirmar: true };
+  // Os dias são os do departamento. Sem eles, só segunda a sexta são certos: o sábado pode ser 5x2 ou 6x1.
+  const dias = departamento?.expediente_dias?.length ? departamento.expediente_dias : null;
+  const foraDosDias = (): JornadaDia | null =>
+    dias ? (dias.includes(diaSemana) ? null : FOLGA) : diaSemana >= 1 && diaSemana <= 5 ? null : A_CONFIRMAR;
   const entradaColab = colab?.horario_entrada ? timeToMin(colab.horario_entrada) : null;
   const saidaColab = colab?.horario_saida ? timeToMin(colab.horario_saida) : null;
   const intervaloColab = Number(colab?.intervalo_minutos) || 0;
@@ -123,11 +130,7 @@ const resolverJornada = async (
   // intervalo_inicio, intervalo_fim (o intervalo é um período, não minutos).
   // Query limitada ao dia (sem paginação) e erro propagado — silenciar erro
   // como "sem grade" apagaria dia útil configurado e mudaria HE/falta.
-  // Jornada do colaborador quando vinculada (colaboradores.jornada_id) —
-  // folga de jornada ALHEIA não pode virar HE 100% de quem tem escala
-  // própria. Sem vínculo, usa as ativas da empresa. Dia útil prevalece
-  // sobre folga entre jornadas conflitantes; cada consulta é limit(1) com
-  // ordem determinística — a preferência é feita no banco, sem truncamento.
+  // Dia útil prevalece sobre folga; cada consulta é limit(1) com ordem determinística.
   const fetchDia = async (apenasUteis: boolean) => {
     let q = supabase
       .from('jornadas_horarios')
@@ -137,52 +140,34 @@ const resolverJornada = async (
       .order('id')
       .limit(1)
       .maybeSingle();
-    // colaboradores.jornada_id: existe onde a migration fixup foi aplicada
-    // — quando o colaborador a tem, a grade é a DELE (folga de jornada
-    // alheia não se aplica); sem o campo, grade por empresa (schema canônico).
     // jornada_id filtra a grade do colaborador, mas o escopo de tenant
     // (empresa_id) é mantido SEMPRE — um vínculo apontando para jornada de
     // outra empresa não pode ler/aplicar grade de outro tenant.
-    q = colab?.jornada_id
-      ? q.eq('jornada_id', colab.jornada_id).eq('jornadas.empresa_id', empresaId)
-      : q.eq('jornadas.empresa_id', empresaId);
+    q = q.eq('jornada_id', colab.jornada_id).eq('jornadas.empresa_id', empresaId);
     q = apenasUteis ? q.or('dia_util.is.null,dia_util.eq.true') : q.eq('dia_util', false);
     const { data, error } = await q;
     if (error) throw error;
     return data;
   };
-  const jh = (await fetchDia(true)) ?? (await fetchDia(false));
+  const jh = colab?.jornada_id ? (await fetchDia(true)) ?? (await fetchDia(false)) : null;
   // Folga só por configuração EXPLÍCITA do dia (dia_util=false) — grade
   // parcial sem linha de sábado não é descanso: poderia ser 5x2 ou 6x1.
   // A folga configurada vence TAMBÉM os horários próprios do colaborador
   // (regra 1): sem isso, sábado trabalhado de quem tem horario_entrada
   // virava 'falta' em vez de HE 100%.
   if (jh && jh.dia_util === false) {
-    return { minutos: 0, entradaEsperada: null, intervaloMin: 0, toleranciaMin: tolerancia, folga: true };
+    return FOLGA;
   }
-  // 1) horários próprios do colaborador
+  // 2) horários próprios do colaborador
   if (entradaColab !== null && saidaColab !== null) {
     let span = saidaColab - entradaColab;
     if (span <= 0) span += 1440; // turno cruza meia-noite
     const minutos = Math.max(0, span - intervaloColab);
     if (minutos > 0) {
+      const fora = jh ? null : foraDosDias();
+      if (fora) return fora;
       return { minutos, entradaEsperada: entradaColab, intervaloMin: intervaloColab, toleranciaMin: tolerancia };
     }
-  }
-  const semanal = Number(colab?.jornada_semanal);
-  const temSemanal = Number.isFinite(semanal) && semanal > 0;
-  // 44h é o DEFAULT do schema (002_colaboradores.sql), não uma escolha do
-  // colaborador: semanal customizada (≠44) vence os horários da grade; o
-  // default 44h cede para a grade do dia (senão turno 8h da grade virava
-  // HE 40min sobre o alvo 7h20 derivado).
-  const semanalCustom = temSemanal && semanal !== 44;
-  if (semanalCustom) {
-    return {
-      minutos: Math.round(semanal * 60 / 6),
-      entradaEsperada: entradaColab ?? (jh?.entrada ? timeToMin(jh.entrada) : null),
-      intervaloMin: intervaloColab,
-      toleranciaMin: tolerancia,
-    };
   }
   if (jh?.entrada && jh?.saida) {
     let span = timeToMin(jh.saida) - timeToMin(jh.entrada);
@@ -190,51 +175,49 @@ const resolverJornada = async (
     const int = jh.intervalo_inicio && jh.intervalo_fim
       ? Math.max(0, timeToMin(jh.intervalo_fim) - timeToMin(jh.intervalo_inicio))
       : 0;
-    return {
-      minutos: Math.max(0, span - int) || 480,
-      entradaEsperada: timeToMin(jh.entrada),
-      intervaloMin: int,
-      toleranciaMin: tolerancia,
-    };
+    if (span - int > 0) {
+      return { minutos: span - int, entradaEsperada: timeToMin(jh.entrada), intervaloMin: int, toleranciaMin: tolerancia };
+    }
   }
-  if (temSemanal) {
-    // semanal default (44h): sem grade no dia, cai para o alvo derivado.
-    return {
-      minutos: Math.round(semanal * 60 / 6),
-      entradaEsperada: entradaColab ?? (jh?.entrada ? timeToMin(jh.entrada) : null),
-      intervaloMin: intervaloColab,
-      toleranciaMin: tolerancia,
-    };
-  }
-  const { data: j } = await supabase
-    .from('jornadas')
-    .select('horario_entrada, horario_saida, intervalo_minutos, carga_horaria_semanal')
-    .eq('empresa_id', empresaId)
-    .eq('ativa', true)
-    .limit(1)
-    .maybeSingle();
-  if (j) {
-    if (j.horario_entrada && j.horario_saida) {
+  const expediente = expedienteCompleto(departamento);
+  // Jornada ligada sem grade do dia: o horário é o dela.
+  if (colab?.jornada_id && !jh) {
+    const { data: j, error: jErr } = await supabase
+      .from('jornadas')
+      .select('horario_entrada, horario_saida, intervalo_minutos')
+      .eq('id', colab.jornada_id)
+      .eq('empresa_id', empresaId)
+      .eq('ativa', true)
+      .maybeSingle();
+    if (jErr) throw jErr;
+    if (j?.horario_entrada && j?.horario_saida) {
+      const fora = foraDosDias();
+      if (fora) return fora;
       let span = timeToMin(j.horario_saida) - timeToMin(j.horario_entrada);
       if (span <= 0) span += 1440;
       const int = Number(j.intervalo_minutos) || 0;
-      return {
-        minutos: Math.max(0, span - int) || 480,
-        entradaEsperada: timeToMin(j.horario_entrada),
-        intervaloMin: int,
-        toleranciaMin: tolerancia,
-      };
-    }
-    const sem = Number(j.carga_horaria_semanal);
-    if (Number.isFinite(sem) && sem > 0) {
-      return { minutos: Math.round(sem * 60 / 6), entradaEsperada: null, intervaloMin: 0, toleranciaMin: tolerancia };
+      if (span - int > 0) {
+        return { minutos: span - int, entradaEsperada: timeToMin(j.horario_entrada), intervaloMin: int, toleranciaMin: tolerancia };
+      }
     }
   }
-  return { minutos: 480, entradaEsperada: 480, intervaloMin: 60, toleranciaMin: tolerancia };
+  if (expediente) {
+    if (!expediente.dias.includes(diaSemana)) return FOLGA;
+    // 44h é o DEFAULT do schema (002_colaboradores.sql), não uma escolha: só outro valor é jornada própria.
+    const semanal = Number(colab?.jornada_semanal);
+    const propria = Number.isFinite(semanal) && semanal > 0 && semanal !== 44;
+    return {
+      minutos: propria ? Math.round(semanal * 60 / expediente.dias.length) : expediente.minutos,
+      entradaEsperada: propria ? null : expediente.entrada,
+      intervaloMin: expediente.intervalo,
+      toleranciaMin: tolerancia,
+    };
+  }
+  return A_CONFIRMAR;
 };
 
 
-serve(async (req) => {
+export const handler = async (req: Request): Promise<Response> => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') {
     return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED', undefined, req);
@@ -346,11 +329,18 @@ serve(async (req) => {
       : 10;
 
     // Feriados da empresa (ou globais) dentro do período processado.
-    const { data: feriadosRows } = await supabase
-      .from('feriados')
-      .select('data')
-      .or(`empresa_id.eq.${empresaId},empresa_id.is.null`);
-    const feriados = new Set((feriadosRows ?? []).map((f: any) => f.data));
+    // Cada pessoa segue os feriados de onde trabalha. Falha de leitura para tudo:
+    // sem a lista, hora de feriado sairia a 50% em silêncio.
+    const [feriadosRes, departamentosRes, empresaRes] = await Promise.all([
+      supabase.from('feriados').select('data, uf, cidade').or(`empresa_id.eq.${empresaId},empresa_id.is.null`),
+      supabase.from('departamentos').select('nome, uf, cidade, expediente_dias, expediente_entrada, expediente_saida, expediente_intervalo_minutos').eq('empresa_id', empresaId).eq('ativo', true),
+      supabase.from('empresas').select('uf, cidade').eq('id', empresaId).maybeSingle(),
+    ]);
+    for (const r of [feriadosRes, departamentosRes, empresaRes]) if (r.error) throw r.error;
+    const feriados = (feriadosRes.data ?? []) as FeriadoCadastrado[];
+    const lugarDe = lugarPorDepartamento((departamentosRes.data ?? []) as any[], empresaRes.data as Local | null);
+    const nomeDoDepto = (s: unknown) => String(s ?? '').trim().toLowerCase();
+    const departamentoDe = new Map(((departamentosRes.data ?? []) as any[]).map((d) => [nomeDoDepto(d.nome), d as ExpedienteDepartamento]));
 
     // 'Hoje' no calendário das batidas (America/Sao_Paulo) — entre 21h e
     // meia-noite em BRT o dia UTC já virou e uma jornada aberta receberia
@@ -443,10 +433,13 @@ serve(async (req) => {
         colab,
         diaSemana,
         dataRef,
-        toleranciaEmpresa
+        toleranciaEmpresa,
+        departamentoDe.get(nomeDoDepto(colab?.departamento)) ?? null,
       );
       // DSR = domingo, feriado ou folga marcada na grade (dia_util=false).
-      const ehDsr = diaSemana === 0 || feriados.has(dataRef) || jornada.folga === true;
+      const lugar = lugarDe(colab?.departamento);
+      const ehFeriado = feriados.some((f) => f.data === dataRef && feriadoValeEm(f, lugar));
+      const ehDsr = diaSemana === 0 || ehFeriado || jornada.folga === true;
       const r = apurarDia(batidas, dataRef, jornada, ehDsr, dataRef === hojeISO);
 
       // ponto-jorn-0219: violações de jornada que a apuração de horas não
@@ -715,4 +708,6 @@ serve(async (req) => {
     }
     return createErrorResponse('Erro interno no processamento de ponto', 500, 'INTERNAL_SERVER_ERROR', undefined, req);
   }
-});
+};
+
+if (import.meta.main) serve(handler);

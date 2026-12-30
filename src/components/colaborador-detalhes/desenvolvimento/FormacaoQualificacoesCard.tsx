@@ -75,7 +75,7 @@ function AdicionarFormacaoDialog({
       title="Adicionar Formação"
       titleIcon={Plus}
       emptyMessage=""
-      size="sm"
+      className="max-w-md"
       items={[
         <div key="form" className="space-y-3">
           <div>
@@ -147,16 +147,16 @@ function Registro({
     <div className="grid grid-cols-[minmax(0,1fr)_130px_70px] items-center gap-3 rounded-xl border-2 border-border p-3 mb-2 last:mb-0">
       <div className="min-w-0">
         <p className="text-xs font-medium truncate">{titulo}</p>
-        {subtitulo && <p className="text-caption text-muted-foreground truncate mt-0.5">{subtitulo}</p>}
+        {subtitulo && <p className="text-[11px] text-muted-foreground truncate mt-0.5">{subtitulo}</p>}
       </div>
-      <span className="flex items-center gap-1 text-caption text-muted-foreground min-w-0">
+      <span className="flex items-center gap-1 text-[11px] text-muted-foreground min-w-0">
         {instituicao && (
           <>
             <Landmark className="h-3 w-3 shrink-0" /> <span className="truncate">{instituicao}</span>
           </>
         )}
       </span>
-      <span className="flex items-center gap-1 text-caption text-muted-foreground">
+      <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
         {ano && (
           <>
             <Calendar className="h-3 w-3 shrink-0" /> {ano}
@@ -228,7 +228,7 @@ export function FormacaoQualificacoesCard({
             <GraduationCap className="h-5 w-5 text-primary mt-0.5" />
             <div>
               <p className="text-sm font-display font-medium">Formação & Qualificações</p>
-              <p className="text-caption text-muted-foreground mt-0.5">
+              <p className="text-[11px] text-muted-foreground mt-0.5">
                 Formação acadêmica, certificações e outras qualificações
               </p>
             </div>

@@ -175,7 +175,7 @@ function AvatarIniciais({ nome, className }: { nome?: string | null; className?:
     <span
       aria-hidden
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-full text-caption font-semibold',
+        'flex shrink-0 items-center justify-center rounded-full font-display text-[10px] font-semibold',
         CORES_AVATAR[hash],
         className
       )}
@@ -196,7 +196,7 @@ function chipDoEvento(etapa: string): string {
 function CampoDetalhe({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-overline text-muted-foreground">{rotulo}</dt>
+      <dt className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{rotulo}</dt>
       <dd className="mt-0.5 break-words text-[12.5px] leading-snug text-foreground">{children}</dd>
     </div>
   );
@@ -257,8 +257,8 @@ function DetalheEventoDialog({
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
                 className={cn(
-                  'fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto border bg-background p-[var(--espaco-janela)] shadow-elevated rounded-2xl [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem]',
-                  'grid gap-4'
+                  'fixed left-[50%] top-[50%] z-50 w-full max-w-[460px] -translate-x-1/2 -translate-y-1/2 border bg-background p-5 shadow-lg sm:rounded-lg',
+                  'max-w-lg'
                 )}
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
@@ -270,7 +270,7 @@ function DetalheEventoDialog({
                     sequência (e somem de trás para frente). Carrega o `grid gap-3`
                     que antes ficava na casca — o espaçamento interno não muda. */}
                 <motion.div
-                  className={cn('grid gap-4')}
+                  className="grid gap-3"
                   variants={cascadeContainerVariants}
                   initial="closed"
                   animate="open"
@@ -278,7 +278,7 @@ function DetalheEventoDialog({
                 >
                   <motion.div variants={cascadeItemVariants}>
                     <DialogHeader>
-                      <DialogTitle className="flex items-start gap-3">
+                      <DialogTitle className="flex items-start gap-3 text-base">
                         <span
                           className={cn(
                             'mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl',
@@ -306,7 +306,7 @@ function DetalheEventoDialog({
                         {/* Mesma regra da coluna: a badge NUNCA quebra em duas linhas. */}
                         <span
                           className={cn(
-                            'inline-flex w-fit min-w-max shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-caption font-medium',
+                            'inline-flex w-fit min-w-max shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium',
                             etapa.badge
                           )}
                         >
@@ -316,7 +316,7 @@ function DetalheEventoDialog({
                       <CampoDetalhe rotulo="Status">
                         <span
                           className={cn(
-                            'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-overline',
+                            'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide',
                             seloStatus(evento.status)
                           )}
                         >
@@ -331,7 +331,9 @@ function DetalheEventoDialog({
                   {evento.evento_esocial && (
                     <motion.div variants={cascadeItemVariants}>
                       <div className="mt-1 rounded-xl border border-border bg-muted/30 p-3">
-                        <p className="text-overline text-muted-foreground">eSocial</p>
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                          eSocial
+                        </p>
                         <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-foreground">
                           <span className="inline-flex items-center gap-1.5 font-medium">
                             <FileCheck2 className="h-3.5 w-3.5 text-muted-foreground" /> {evento.evento_esocial}
@@ -834,7 +836,9 @@ export default function AuditoriaAdmissoesContent() {
           {painelAberto && (
             <div className="flex flex-wrap items-end gap-2 border-t border-border pt-3">
               <div className="flex w-[300px] flex-col gap-1">
-                <span className="text-overline text-muted-foreground">Tipo de evento</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  Tipo de evento
+                </span>
                 <Select value={filtros.tipo || VALOR_TODOS} onValueChange={atualizarDeSelect('tipo')}>
                   <SelectTrigger
                     aria-label="Filtrar por tipo de evento"
@@ -854,7 +858,7 @@ export default function AuditoriaAdmissoesContent() {
               </div>
 
               <div className="flex flex-col gap-1">
-                <span className="text-overline text-muted-foreground">De</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">De</span>
                 <Input
                   type="date"
                   value={filtros.de}
@@ -865,7 +869,7 @@ export default function AuditoriaAdmissoesContent() {
               </div>
 
               <div className="flex flex-col gap-1">
-                <span className="text-overline text-muted-foreground">Até</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Até</span>
                 <Input
                   type="date"
                   value={filtros.ate}
@@ -939,14 +943,14 @@ export default function AuditoriaAdmissoesContent() {
                   <h3 className="font-display text-sm font-semibold text-foreground">
                     Histórico de Auditoria – Admissões
                   </h3>
-                  <p className="mt-0.5 text-caption leading-snug text-muted-foreground">
+                  <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">
                     Rastreie e acompanhe todas as ações realizadas no processo de admissão
                   </p>
                 </div>
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
-                <span className="flex items-center gap-1.5 text-overline text-muted-foreground">
+                <span className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">
                   <ArrowUpDown className="h-3 w-3" /> Ordenar por
                 </span>
                 <Select value={ordem} onValueChange={(v) => setOrdem(v as OrdemAuditoria)}>
@@ -1014,7 +1018,7 @@ export default function AuditoriaAdmissoesContent() {
                           <span className="block text-[12px] font-medium tabular-nums text-foreground">
                             {quando.data}
                           </span>
-                          <span className="block text-body text-numeric tabular-nums text-muted-foreground">
+                          <span className="block text-[11px] tabular-nums text-muted-foreground">
                             {quando.hora || '—'}
                           </span>
                         </TableCell>
@@ -1032,9 +1036,11 @@ export default function AuditoriaAdmissoesContent() {
                             </span>
                             <div className="min-w-0">
                               <p className="text-[13px] font-medium leading-snug text-foreground">{evento.acao}</p>
-                              <p className="mt-0.5 text-caption leading-snug text-muted-foreground">{evento.detalhe}</p>
+                              <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">
+                                {evento.detalhe}
+                              </p>
                               {evento.evento_esocial && (
-                                <span className="mt-1.5 inline-flex flex-wrap items-center gap-1 rounded-md bg-muted/60 px-1.5 py-0.5 text-caption text-muted-foreground">
+                                <span className="mt-1.5 inline-flex flex-wrap items-center gap-1 rounded-md bg-muted/60 px-1.5 py-0.5 text-[10px] text-muted-foreground">
                                   <FileCheck2 className="h-3 w-3 shrink-0" />
                                   <span className="font-medium text-foreground">{evento.evento_esocial}</span>
                                   <span>{evento.protocolo ? `· recibo ${evento.protocolo}` : '· sem recibo'}</span>
@@ -1053,7 +1059,7 @@ export default function AuditoriaAdmissoesContent() {
                                 {evento.candidato || '—'}
                               </p>
                               {cargoDepartamento && (
-                                <p className="mt-0.5 text-caption leading-snug text-muted-foreground">
+                                <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
                                   {cargoDepartamento}
                                 </p>
                               )}
@@ -1070,7 +1076,7 @@ export default function AuditoriaAdmissoesContent() {
                         <TableCell className="min-w-[168px] align-top">
                           <span
                             className={cn(
-                              'inline-flex w-fit min-w-max shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-caption font-medium',
+                              'inline-flex w-fit min-w-max shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-medium',
                               etapa.badge
                             )}
                           >
@@ -1082,7 +1088,7 @@ export default function AuditoriaAdmissoesContent() {
                         <TableCell className="align-top">
                           <span
                             className={cn(
-                              'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-overline',
+                              'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
                               seloStatus(evento.status)
                             )}
                           >
@@ -1098,7 +1104,7 @@ export default function AuditoriaAdmissoesContent() {
                               <p className="text-[12.5px] font-medium leading-snug text-foreground">
                                 {evento.responsavel || 'Não atribuído'}
                               </p>
-                              <p className="mt-0.5 text-caption leading-snug text-muted-foreground">
+                              <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
                                 {evento.responsavel_cargo || '—'}
                               </p>
                             </div>
@@ -1182,7 +1188,7 @@ export default function AuditoriaAdmissoesContent() {
               <div className="flex flex-col items-center gap-2 border-t border-border px-4 py-12 text-center">
                 <Inbox className="h-8 w-8 text-muted-foreground/40" />
                 <p className="text-[12.5px] font-medium text-foreground">Nenhum evento encontrado</p>
-                <p className="max-w-sm text-caption leading-snug text-muted-foreground">
+                <p className="max-w-sm text-[11.5px] leading-snug text-muted-foreground">
                   Nenhum evento corresponde aos filtros informados. Ajuste a busca ou limpe os filtros para ver a trilha
                   completa.
                 </p>

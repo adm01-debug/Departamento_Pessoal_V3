@@ -178,12 +178,13 @@ describe('PontoPendenciasCard', () => {
     expect(screen.getByText('Solicitações de ajuste')).toBeInTheDocument();
     expect(screen.getByText('Sem batida hoje')).toBeInTheDocument();
 
-    expect(screen.getByText('Solicitações de ajuste')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Revisar pendências/i }));
+    expect(onRevisar).toHaveBeenCalledTimes(1);
+    // Há ajustes pendentes: o botão geral abre Ajustes, não a Visão Geral.
+    expect(onRevisar).toHaveBeenCalledWith('ajustes');
   });
 
-  // E092: cada pendencia aponta para a aba que a trata. O botao geral escolhe
-  // Ajustes quando existe pedido aguardando analise e Registros caso contrario.
-  it('chama o atalho com o destino de cada pendência', () => {
+  it('cada linha leva à aba da sua pendência', () => {
     const onRevisar = vi.fn();
     render(
       <PontoPendenciasCard
@@ -195,19 +196,15 @@ describe('PontoPendenciasCard', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: /Solicitações de ajuste/i }));
-    expect(onRevisar).toHaveBeenLastCalledWith('ajustes');
-
+    fireEvent.click(screen.getByRole('button', { name: /Marcações incompletas/i }));
     fireEvent.click(screen.getByRole('button', { name: /Sem batida hoje/i }));
-    expect(onRevisar).toHaveBeenLastCalledWith('registros');
 
-    fireEvent.click(screen.getByRole('button', { name: /Revisar pendências/i }));
-    expect(onRevisar).toHaveBeenLastCalledWith('ajustes');
-    expect(onRevisar).toHaveBeenCalledTimes(3);
+    expect(onRevisar.mock.calls).toEqual([['ajustes'], ['registros'], ['registros']]);
   });
 
-  it('o atalho geral cai em Registros quando não há ajuste pendente', () => {
+  it('sem ajustes pendentes, o botão geral abre Registros', () => {
     const onRevisar = vi.fn();
-    render(<PontoPendenciasCard jornadasAbertas={2} onRevisar={onRevisar} />);
+    render(<PontoPendenciasCard jornadasAbertas={1} onRevisar={onRevisar} />);
 
     fireEvent.click(screen.getByRole('button', { name: /Revisar pendências/i }));
     expect(onRevisar).toHaveBeenCalledWith('registros');

@@ -115,12 +115,10 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                     <div className="flex-1 text-center md:text-right">
                       <p className="text-caption text-muted-foreground font-bold mb-1">Novo Período</p>
                       <div className="flex items-center justify-center md:justify-end gap-2">
-                        <span className="text-base font-bold text-warning">
+                        <span className="text-base font-bold text-foreground">
                           Até {prorr.data_fim_nova ? format(dataLocal(prorr.data_fim_nova), 'dd/MM/yyyy') : '-'}
                         </span>
-                        <Badge variant="outline" className="border-transparent bg-warning text-warning-foreground">
-                          Estendido
-                        </Badge>
+                        <Badge className="border-transparent bg-warning text-warning-foreground">Estendido</Badge>
                       </div>
                     </div>
                   </div>
@@ -198,7 +196,7 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                   </div>
                   <div className="space-y-3">
                     <div>
-                      <p className="text-sm font-bold text-info">
+                      <p className="text-sm font-bold text-foreground">
                         {format(dataLocal(afastamento.data_pericia), "dd 'de' MMMM, yyyy 'às' HH:mm", { locale: ptBR })}
                       </p>
                       <div className="flex flex-wrap gap-2 mt-1.5">
@@ -213,7 +211,7 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                         <AlertCircle className="h-3 w-3" />
                         Local da Perícia:
                       </span>
-                      <span className="text-muted-foreground leading-tight block">
+                      <span className="text-foreground leading-tight block">
                         {afastamento.local_pericia || 'Local a ser confirmado pelo INSS / Ver no site Meu INSS'}
                       </span>
                     </div>
@@ -224,7 +222,7 @@ export function AfastamentoTimeline({ afastamentoId }: AfastamentoTimelineProps)
                           <Clock className="h-3 w-3" />
                           <span className="font-semibold">Cálculo de Dias Adicionais:</span>
                         </div>
-                        <p className="text-caption text-muted-foreground mt-1">
+                        <p className="text-caption text-foreground mt-1">
                           Se a perícia confirmar a incapacidade, a prorrogação estimada será de
                           <span className="font-bold ml-1">
                             +{afastamentoService.calcularDias(afastamento.data_fim_prevista, afastamento.data_pericia)}{' '}

@@ -11,8 +11,6 @@ interface CPFInputProps {
   disabled?: boolean;
   /** Id do campo, para o `<Label htmlFor>` se associar a ele (UI-22). */
   id?: string;
-  'aria-invalid'?: boolean | 'true' | 'false';
-  'aria-describedby'?: string;
 }
 
 const formatCPF = (value: string): string => {
@@ -39,16 +37,7 @@ const validateCPF = (cpf: string): boolean => {
   return d2 === parseInt(cleaned[10]);
 };
 
-export function CPFInput({
-  value: controlledValue,
-  onChange,
-  onValidate,
-  className,
-  disabled,
-  id,
-  'aria-invalid': ariaInvalid,
-  'aria-describedby': ariaDescribedBy,
-}: CPFInputProps) {
+export function CPFInput({ value: controlledValue, onChange, onValidate, className, disabled, id }: CPFInputProps) {
   const [displayValue, setDisplayValue] = useState(controlledValue ? formatCPF(controlledValue) : '');
   const [lastControlled, setLastControlled] = useState(controlledValue);
 
@@ -61,7 +50,7 @@ export function CPFInput({
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const formatted = formatCPF(e.target.value);
     setDisplayValue(formatted);
-    const raw = e.target.value.replace(/\D/g, '').slice(0, 11);
+    const raw = e.target.value.replace(/\D/g, '');
     onChange?.(raw);
     if (raw.length === 11) onValidate?.(validateCPF(raw));
   };
@@ -75,9 +64,6 @@ export function CPFInput({
       disabled={disabled}
       maxLength={14}
       id={id}
-      inputMode="numeric"
-      aria-invalid={ariaInvalid}
-      aria-describedby={ariaDescribedBy}
     />
   );
 }

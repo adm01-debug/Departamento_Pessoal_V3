@@ -106,7 +106,7 @@ export function CartaoSecaoBancoHoras({
                 {subtitulo && (
                   <p
                     className={cn(
-                      'text-caption leading-tight text-muted-foreground',
+                      'text-[10.5px] leading-tight text-muted-foreground',
                       subtituloMultilinha ? 'line-clamp-2' : 'truncate'
                     )}
                   >

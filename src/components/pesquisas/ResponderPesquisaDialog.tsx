@@ -127,9 +127,9 @@ export function ResponderPesquisaDialog({ pesquisa, open, onOpenChange, onRespon
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="md" className="max-h-[85vh] overflow-y-auto">
+      <DialogContent className="max-w-xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Responder pesquisa</DialogTitle>
+          <DialogTitle className="font-display">Responder pesquisa</DialogTitle>
           <DialogDescription className="font-body">
             {pesquisa?.titulo}
             {pesquisa?.anonima === false ? ' · identificada' : ' · anônima'}

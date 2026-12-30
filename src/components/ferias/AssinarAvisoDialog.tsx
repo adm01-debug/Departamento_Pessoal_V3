@@ -13,7 +13,6 @@ import { Loader2, ShieldCheck } from 'lucide-react';
 import { useAssinarAvisoFerias } from '@/hooks/useAssinarAvisoFerias';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import type { Ferias } from '@/types/entities';
-import { formatDate } from '@/utils/format';
 
 interface Props {
   open: boolean;
@@ -38,7 +37,7 @@ export function AssinarAvisoDialog({ open, onOpenChange, solicitacao }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="md">
+      <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-success" />
@@ -55,7 +54,7 @@ export function AssinarAvisoDialog({ open, onOpenChange, solicitacao }: Props) {
               <strong>Colaborador:</strong> {solicitacao?.colaborador?.nome_completo || '—'}
             </p>
             <p>
-              <strong>Período:</strong> {formatDate(solicitacao?.data_inicio)} a {formatDate(solicitacao?.data_fim)}
+              <strong>Período:</strong> {solicitacao?.data_inicio} a {solicitacao?.data_fim}
             </p>
             <p>
               <strong>Dias de gozo:</strong> {solicitacao?.dias_gozo ?? '—'}

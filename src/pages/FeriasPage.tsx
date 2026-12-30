@@ -18,10 +18,8 @@ import {
 } from '@/components/ferias';
 import { FeriasColetivasTab } from '@/components/ferias/FeriasColetivasTab';
 import { FeriasRelatorioDialog } from '@/components/ferias/FeriasRelatorioDialog';
+import { HorasSemPontoDialog } from '@/components/ferias/HorasSemPontoDialog';
 import { useFerias } from '@/hooks/useFerias';
-import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
-import { useQuery } from '@tanstack/react-query';
-import { colaboradorService } from '@/services';
 import { useFeriasAprovacao } from '@/hooks/useFeriasAprovacao';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useAuth } from '@/contexts';
@@ -52,16 +50,14 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { AusenciasDaEquipe } from '@/components/ferias/AusenciasDaEquipe';
+import { FeriasParaDecidir } from '@/components/ferias/FeriasParaDecidir';
 import { CalendarioFerias } from '@/components/ferias/CalendarioFerias';
 import { GerenciamentoPeriodos } from '@/components/ferias/GerenciamentoPeriodos';
 import { FeriasSaldoReport } from '@/components/ferias/FeriasSaldoReport';
 import { calculoFerias, toFeriasCalcView, type CalculoFeriasResult } from '@/utils/calculoFerias';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { UiRecord } from '@/types/uiRecord';
-import type { Ferias } from '@/types/entities';
-import { format } from 'date-fns';
-import { ConfirmDialog } from '@/components/ui/confirm-dialog';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 const statusOptions = [
   { value: 'pendente', label: 'Pendente' },
   { value: 'aprovada', label: 'Aprovada' },
@@ -72,12 +68,13 @@ const statusOptions = [
 ];
 
 export default function FeriasPage() {
-  const [aba, setAba] = useAbaNaUrl('dashboard', ['dashboard', 'solicitacoes', 'calendario', 'periodos', 'coletivas']);
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const { isAdmin, hasRole } = useAuth();
   // RLS de `ferias` só permite INSERT com pode_gerir_rh (admin ou RH da empresa).
   const podeSolicitar = isAdmin || hasRole('rh');
+  // O gestor não lê a tabela de férias: decide e consulta por telas sem salário nem valor.
+  const soGestor = !podeSolicitar && hasRole('gestor');
   const [statusFilter, setStatusFilter] = useState('');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -91,7 +88,7 @@ export default function FeriasPage() {
   const [openSolicitarManual, setOpenSolicitar] = useState(false);
   // Derivado da URL (não só no mount): o atalho "Solicitar Férias" abre o diálogo mesmo já estando em /ferias.
   const openSolicitar = podeSolicitar && (openSolicitarManual || searchParams.get('solicitar') === '1');
-  const { ferias, totalCount, isLoading, isFetching, isError, refetch, create, isCreating } = useFerias({
+  const { ferias, totalCount, isLoading, isFetching, error, refetch, create, isCreating } = useFerias({
     page,
     limit,
     search: search.length >= 3 ? search : undefined,
@@ -100,21 +97,16 @@ export default function FeriasPage() {
 
   useDataAccessLog('ferias', empresaAtual?.id, empresaAtual?.id);
 
-  // Mapa id → nome para o cartão de alertas de pagamento não expor o id interno.
-  const { data: colaboradores = [] } = useQuery({
-    queryKey: ['colaboradores', empresaAtual?.id],
-    queryFn: () => colaboradorService.list(empresaAtual!.id),
-    enabled: !!empresaAtual?.id,
-  });
-  const nomesColaboradores = Object.fromEntries(
-    colaboradores.map((c) => [c.id, c.nome_completo ?? 'Colaborador sem nome'])
-  );
-
-  const { aprovarGestor, aprovarRH, enviarContabilidade, rejeitar, cancelar, rejeitando, cancelando } =
-    useFeriasAprovacao();
-  /** Solicitação escolhida para rejeitar/cancelar: o diálogo só abre com clique explícito. */
-  const [rejeitarAlvo, setRejeitarAlvo] = useState<Ferias | null>(null);
-  const [cancelarAlvo, setCancelarAlvo] = useState<Ferias | null>(null);
+  const {
+    aprovarGestor,
+    aprovarRH,
+    enviarContabilidade,
+    rejeitar,
+    cancelar,
+    pontoIncompleto,
+    cancelarPontoIncompleto,
+    aprovandoRH,
+  } = useFeriasAprovacao();
 
   const handleOpenSolicitar = (open: boolean) => {
     setOpenSolicitar(open);
@@ -201,12 +193,12 @@ export default function FeriasPage() {
         icon={<Calendar className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary-glow to-primary"
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex gap-2">
             {podeSolicitar && (
               <>
                 <Button
                   size="sm"
-                  className="rounded-xl gap-1.5 font-body "
+                  className="rounded-xl gap-1.5 font-body bg-gradient-to-r from-primary-glow to-primary"
                   onClick={() => handleOpenSolicitar(true)}
                   disabled={!empresaAtual?.id}
                 >
@@ -243,9 +235,9 @@ export default function FeriasPage() {
                   Simulador
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-md">
+              <DialogContent className="max-w-md rounded-2xl">
                 <DialogHeader>
-                  <DialogTitle className="flex items-center gap-2">
+                  <DialogTitle className="flex items-center gap-2 font-display">
                     <Calculator className="h-5 w-5" /> Simulador de Férias
                   </DialogTitle>
                 </DialogHeader>
@@ -256,7 +248,7 @@ export default function FeriasPage() {
                     </Label>
                     <Input
                       type="number"
-                      placeholder="Ex.: 5000,00"
+                      placeholder="5000.00"
                       value={calcForm.salario}
                       onChange={(e) => setCalcForm((p) => ({ ...p, salario: e.target.value }))}
                       className="rounded-xl"
@@ -296,7 +288,7 @@ export default function FeriasPage() {
                   <Button
                     onClick={handleCalcFerias}
                     disabled={calcLoading || !calcForm.salario}
-                    className="w-full rounded-xl font-body"
+                    className="w-full rounded-xl bg-gradient-to-r from-primary-glow to-primary font-body"
                   >
                     {calcLoading ? (
                       <Loader2 className="h-4 w-4 animate-spin mr-2" />
@@ -353,37 +345,47 @@ export default function FeriasPage() {
           </div>
         }
       >
-        <FeriasKPIs stats={stats} />
+        <div className="grid lg:grid-cols-4 gap-6 mb-8">
+          <div className="lg:col-span-3">
+            <FeriasKPIs stats={stats} />
+          </div>
+          <div className="lg:col-span-1">
+            <FeriasInsights stats={stats} />
+          </div>
+        </div>
 
-        <Tabs value={aba} onValueChange={setAba} className="space-y-6">
-          {' '}
-          <TabsList className="p-1">
-            <TabsTrigger value="dashboard" className="gap-2 font-display">
+        <Tabs defaultValue="dashboard" className="space-y-6">
+          <TabsList className="bg-muted/50 p-1 rounded-xl">
+            <TabsTrigger value="dashboard" className="rounded-lg gap-2 font-display">
               <LayoutDashboard className="h-4 w-4" /> Dashboard
             </TabsTrigger>
-            <TabsTrigger value="solicitacoes" className="gap-2 font-display">
+            <TabsTrigger value="solicitacoes" className="rounded-lg gap-2 font-display">
               <List className="h-4 w-4" /> Solicitações
             </TabsTrigger>
-            <TabsTrigger value="calendario" className="gap-2 font-display">
+            <TabsTrigger value="calendario" className="rounded-lg gap-2 font-display">
               <CalendarDays className="h-4 w-4" /> Calendário
             </TabsTrigger>
-            <TabsTrigger value="periodos" className="gap-2 font-display">
+            <TabsTrigger value="periodos" className="rounded-lg gap-2 font-display">
               <History className="h-4 w-4" /> Períodos Aquisitivos
             </TabsTrigger>
-            <TabsTrigger value="coletivas" className="gap-2 font-display">
+            <TabsTrigger value="coletivas" className="rounded-lg gap-2 font-display">
               <FileDown className="h-4 w-4" /> Coletivas
             </TabsTrigger>
           </TabsList>
+
           <TabsContent value="dashboard" className="space-y-6">
             <FeriasAlertasCriticosCard />
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <FeriasAlertasPagamentoCard nomesColaboradores={nomesColaboradores} /> <FeriasReconciliacaoCard />
+            <div className="grid gap-6 lg:grid-cols-2">
+              <FeriasAlertasPagamentoCard />
+              <FeriasReconciliacaoCard />
             </div>
             <FeriasReconciliacaoHistoricoCard />
             <FeriasSaldoReport />
             <FeriasDashboard data={ferias} />
           </TabsContent>
+
           <TabsContent value="solicitacoes" className="space-y-6">
+            {soGestor && <FeriasParaDecidir />}
             <DataTableToolbar
               search={search}
               onSearchChange={(value) => {
@@ -412,13 +414,16 @@ export default function FeriasPage() {
 
             {isLoading ? (
               <TableSkeleton rows={6} columns={7} />
-            ) : isError ? (
-              <div>
-                <EstadoErroConsulta
-                  variante="compacto"
-                  titulo="Falha ao carregar as solicitações de férias"
-                  onTentarNovamente={() => void refetch()}
-                />
+            ) : error ? (
+              <div
+                role="alert"
+                className="flex flex-col items-center gap-3 rounded-2xl border border-destructive/20 p-8 text-center"
+              >
+                <AlertTriangle className="h-6 w-6 text-destructive" />
+                <p className="text-sm text-muted-foreground">Falha ao carregar as solicitações de férias.</p>
+                <Button variant="outline" size="sm" onClick={() => void refetch()}>
+                  Tentar novamente
+                </Button>
               </div>
             ) : !ferias?.length ? (
               <EmptyList entityName="solicitação de férias" />
@@ -435,8 +440,8 @@ export default function FeriasPage() {
                     onAprovarGestor={(id) => aprovarGestor(id)}
                     onAprovarRH={(id) => aprovarRH(id)}
                     onEnviarContabilidade={(id) => enviarContabilidade(id)}
-                    onRejeitar={(id) => setRejeitarAlvo(ferias.find((f) => f.id === id) ?? null)}
-                    onCancelar={(id) => setCancelarAlvo(ferias.find((f) => f.id === id) ?? null)}
+                    onRejeitar={(id) => rejeitar(id)}
+                    onCancelar={(id) => cancelar(id)}
                   />
                 </div>
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 px-2">
@@ -488,7 +493,7 @@ export default function FeriasPage() {
                                 size="sm"
                                 className={`h-8 w-8 p-0 rounded-lg transition-all font-body ${
                                   page === i
-                                    ? 'shadow-md shadow-primary/20 border-none text-white'
+                                    ? 'shadow-md shadow-primary/20 bg-gradient-to-r from-primary-glow to-primary border-none text-white'
                                     : 'hover:bg-primary/5 hover:text-primary'
                                 }`}
                                 onClick={() => setPage(i)}
@@ -528,81 +533,29 @@ export default function FeriasPage() {
               </>
             )}
           </TabsContent>
-          <TabsContent value="calendario">
-            <CalendarioFerias />
-          </TabsContent>
+
+          <TabsContent value="calendario">{soGestor ? <AusenciasDaEquipe /> : <CalendarioFerias />}</TabsContent>
+
           <TabsContent value="periodos">
             <div className="grid gap-6">
               <GerenciamentoPeriodos />
             </div>
           </TabsContent>
+
           <TabsContent value="coletivas">
             <FeriasColetivasTab />
           </TabsContent>
         </Tabs>
-
-        <FeriasInsights stats={stats} />
+        {pontoIncompleto && (
+          <HorasSemPontoDialog
+            key={pontoIncompleto.id}
+            mensagem={pontoIncompleto.mensagem}
+            isPending={aprovandoRH}
+            onCancelar={cancelarPontoIncompleto}
+            onConfirmar={(horas) => aprovarRH(pontoIncompleto.id, horas)}
+          />
+        )}
       </PageLayout>
-
-      <ConfirmDialog
-        trigger={<span className="hidden" aria-hidden="true" />}
-        titulo={
-          rejeitarAlvo
-            ? `Rejeitar as férias de ${nomeColaborador(rejeitarAlvo)} (${periodoFerias(rejeitarAlvo)})?`
-            : 'Rejeitar solicitação de férias?'
-        }
-        descricao="A solicitação muda de situação assim que você confirmar."
-        textoConfirmar="Rejeitar férias"
-        textoCancelar="Voltar"
-        pendente={!!rejeitarAlvo && rejeitando}
-        abertoExterno={!!rejeitarAlvo}
-        onAbertoExternoChange={(aberto) => {
-          if (!aberto) setRejeitarAlvo(null);
-        }}
-        onConfirm={async () => {
-          if (!rejeitarAlvo) return;
-          try {
-            await rejeitar(rejeitarAlvo.id);
-          } finally {
-            setRejeitarAlvo(null);
-          }
-        }}
-      />
-
-      <ConfirmDialog
-        trigger={<span className="hidden" aria-hidden="true" />}
-        titulo={
-          cancelarAlvo
-            ? `Cancelar as férias de ${nomeColaborador(cancelarAlvo)} (${periodoFerias(cancelarAlvo)})?`
-            : 'Cancelar solicitação de férias?'
-        }
-        descricao="A solicitação muda de situação assim que você confirmar."
-        textoConfirmar="Cancelar férias"
-        textoCancelar="Voltar"
-        pendente={!!cancelarAlvo && cancelando}
-        abertoExterno={!!cancelarAlvo}
-        onAbertoExternoChange={(aberto) => {
-          if (!aberto) setCancelarAlvo(null);
-        }}
-        onConfirm={async () => {
-          if (!cancelarAlvo) return;
-          try {
-            await cancelar(cancelarAlvo.id);
-          } finally {
-            setCancelarAlvo(null);
-          }
-        }}
-      />
     </>
   );
-}
-
-function nomeColaborador(f: Ferias) {
-  return f.colaborador?.nome_completo?.trim() || 'colaborador sem nome';
-}
-
-function periodoFerias(f: Ferias) {
-  const de = f.data_inicio ? format(new Date(f.data_inicio), 'dd/MM/yyyy') : 'data a definir';
-  const ate = f.data_fim ? format(new Date(f.data_fim), 'dd/MM/yyyy') : 'data a definir';
-  return `${de} a ${ate}`;
 }

@@ -79,7 +79,7 @@ describe('HistoricoContratosTab', () => {
       excluir: vi.fn(),
     } as never);
     render(<HistoricoContratosTab colaboradorId="col-1" />);
-    expect(screen.getByText('01/01/2023')).toBeInTheDocument();
+    expect(screen.getByText('2023-01-01')).toBeInTheDocument();
     expect(screen.getByText('Analista')).toBeInTheDocument();
     expect(screen.getByText('Admissão')).toBeInTheDocument();
   });

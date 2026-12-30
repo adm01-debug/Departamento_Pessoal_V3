@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core';
 import {
@@ -128,7 +127,7 @@ function Coluna({
       className={cn('flex min-w-[260px] flex-1 flex-col border-t-4', cor, isOver && 'ring-2 ring-primary')}
     >
       <CardHeader className="pb-3">
-        <CardTitle className="text-heading flex items-center justify-between">
+        <CardTitle className="flex items-center justify-between text-sm">
           <span className="flex items-center gap-2">
             <Icon className="h-4 w-4" />
             {titulo}
@@ -160,12 +159,7 @@ export function MedidasKanban() {
   const [rejeitarOpen, setRejeitarOpen] = useState<string | null>(null);
   const [motivo, setMotivo] = useState('');
 
-  const {
-    data: medidas = [],
-    isLoading,
-    isError,
-    refetch,
-  } = useQuery<Medida[]>({
+  const { data: medidas = [], isLoading } = useQuery<Medida[]>({
     queryKey: ['medidas-kanban', empresaAtual?.id],
     queryFn: () => medidasDisciplinaresService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -282,16 +276,6 @@ export function MedidasKanban() {
       </DndContext>
 
       {isLoading && <p className="mt-2 text-xs text-muted-foreground">Carregando…</p>}
-
-      {isError && !isLoading && (
-        <div className="mt-3">
-          <EstadoErroConsulta
-            variante="compacto"
-            titulo="Não foi possível carregar as medidas disciplinares"
-            onTentarNovamente={() => void refetch()}
-          />
-        </div>
-      )}
 
       <p className="mt-3 text-xs text-muted-foreground">
         Dica: arraste para <strong>Gestor → RH → Jurídico → Aplicada</strong>. Suspensões e casos graves/gravíssimos

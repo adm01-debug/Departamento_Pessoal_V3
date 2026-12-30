@@ -1,5 +1,4 @@
 import { PageTitle } from '@/components/PageTitle';
-import { rotulo } from '@/constants/rotulos';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -12,14 +11,13 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, CalendarRange, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function EscalasPage() {
   const idCampo1 = useId();
@@ -53,7 +51,7 @@ export default function EscalasPage() {
     intervalo_minutos: d.intervalo_minutos ? Number(d.intervalo_minutos) : null,
   });
 
-  const { data, isLoading, isError, refetch } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ['escalas', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('escalas').select('*').order('nome');
@@ -154,7 +152,7 @@ export default function EscalasPage() {
     <>
       <PageTitle title="Escalas" description="Gestão de escalas de trabalho" />
       <PageLayout
-        title="Escalas"
+        title="Escalas de Trabalho"
         description="Configuração de escalas e turnos rotativos"
         icon={<CalendarRange className="h-5 w-5 text-primary-foreground" />}
       >
@@ -260,34 +258,26 @@ export default function EscalasPage() {
               <div className="p-8 flex justify-center">
                 <Spinner />
               </div>
-            ) : isError ? (
-              <div className="p-4">
-                <EstadoErroConsulta
-                  variante="compacto"
-                  titulo="Não foi possível carregar as escalas"
-                  onTentarNovamente={() => void refetch()}
-                />
-              </div>
             ) : (
-              <Table cabecalhoFixo>
+              <Table>
                 <TableHeader>
                   <TableRow>
                     <TableHead>Nome</TableHead>
                     <TableHead>Tipo</TableHead>
-                    <TableHead className="text-right tabular-nums">Dias Trab.</TableHead>
-                    <TableHead className="text-right tabular-nums">Dias Folga</TableHead>
+                    <TableHead>Dias Trab.</TableHead>
+                    <TableHead>Dias Folga</TableHead>
                     <TableHead>Horário</TableHead>
                     <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Ações</TableHead>
+                    <TableHead></TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {data?.map((r) => (
                     <TableRow key={r.id}>
                       <TableCell className="font-medium">{r.nome}</TableCell>
-                      <TableCell>{rotulo(r.tipo)}</TableCell>{' '}
-                      <TableCell className="text-right tabular-nums">{r.dias_trabalho ?? '-'}</TableCell>
-                      <TableCell className="text-right tabular-nums">{r.dias_folga ?? '-'}</TableCell>
+                      <TableCell>{r.tipo || '-'}</TableCell>
+                      <TableCell>{r.dias_trabalho ?? '-'}</TableCell>
+                      <TableCell>{r.dias_folga ?? '-'}</TableCell>
                       <TableCell>
                         {r.horario_entrada && r.horario_saida ? `${r.horario_entrada} - ${r.horario_saida}` : '-'}
                       </TableCell>
@@ -295,7 +285,7 @@ export default function EscalasPage() {
                         <Badge variant={r.ativo ? 'default' : 'secondary'}>{r.ativo ? 'Ativa' : 'Inativa'}</Badge>
                       </TableCell>
                       <TableCell>
-                        <div className="flex justify-end gap-1">
+                        <div className="flex gap-1">
                           <Button
                             variant="ghost"
                             size="icon"
@@ -331,7 +321,13 @@ export default function EscalasPage() {
                       </TableCell>
                     </TableRow>
                   ))}
-                  {!data?.length && <TableEmpty colSpan={7} titulo="Nenhuma escala cadastrada" />}
+                  {!data?.length && (
+                    <TableRow>
+                      <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
+                        Nenhuma escala cadastrada
+                      </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
             )}

@@ -173,7 +173,6 @@ const SEGREDO_SINTETICO_PERMITIDO = new Set([
   'scripts/supabase_snapshot/test_snapshot.py', // fixture de snapshot (assinatura falsa)
   'scripts/maintenance/config.example.json', // exemplo com publishable fictícia
   'scripts/maintenance/maintenance.unit.mjs', // teste do config.example
-  'supabase/functions/_shared/sentry-mascara.test.ts', // JWT inventado: prova que a mascara o remove
 ]);
 const RAIZES_DE_CODIGO = ['supabase/functions', 'src', 'scripts', 'e2e'];
 const EXT_SEGREDO = /\.(?:ts|tsx|js|jsx|mjs|cjs|json|sh|py|yml|yaml)$/;

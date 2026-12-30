@@ -41,7 +41,7 @@ export function DarfTab({ totalIrrf, situacao = 'sem_folha', competencia, isLoad
     <div className="space-y-4">
       <Card className="rounded-2xl">
         <CardHeader className="pb-2">
-          <CardTitle className="text-heading font-display flex items-center gap-2">
+          <CardTitle className="text-sm font-display flex items-center gap-2">
             <Shield className="h-4 w-4 text-warning" />
             DARF — Documento de Arrecadação de Receitas Federais
           </CardTitle>
@@ -50,22 +50,22 @@ export function DarfTab({ totalIrrf, situacao = 'sem_folha', competencia, isLoad
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {darfs.map(({ label, value, color, venc }) => (
               <Card key={label} className="rounded-xl">
-                <CardContent className="p-4 text-left">
+                <CardContent className="p-4 text-center">
                   <p className="text-xs text-muted-foreground font-body mb-1">{label}</p>
                   <p className={`text-data ${color}`}>{value}</p>
                   <p className="text-[10px] text-muted-foreground font-body mt-1">{venc}</p>
                 </CardContent>
               </Card>
             ))}
-            <div className="md:col-span-2 p-3 bg-muted/30 rounded-xl">
-              <p className="text-xs text-muted-foreground font-body flex items-center gap-2">
-                <AlertTriangle className="h-3 w-3 text-warning" />
-                {!isLoading && !isError && totalIrrf === null
-                  ? MENSAGEM_SEM_VALOR[situacao](competencia)
-                  : `IRRF retido na folha mensal de ${competencia}.`}{' '}
-                Consulte seu contador para valores exatos.
-              </p>
-            </div>
+          </div>
+          <div className="mt-4 p-3 bg-muted/30 rounded-xl">
+            <p className="text-xs text-muted-foreground font-body flex items-center gap-2">
+              <AlertTriangle className="h-3 w-3 text-warning" />
+              {!isLoading && !isError && totalIrrf === null
+                ? MENSAGEM_SEM_VALOR[situacao](competencia)
+                : `IRRF retido na folha mensal de ${competencia}.`}{' '}
+              Consulte seu contador para valores exatos.
+            </p>
           </div>
         </CardContent>
       </Card>

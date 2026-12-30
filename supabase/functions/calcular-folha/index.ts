@@ -22,6 +22,10 @@ import { calcularInsalubridade, calcularPericulosidade } from '../_shared/adicio
 import { conferirTabelas, divisorDaHora, divisoresDoMes, lerDivisores, pesoDaHora } from '../_shared/tabelasLegais.ts';
 import { CONTRATOS_NA_FOLHA } from '../_shared/contratosNaFolha.ts';
 import { salarioFamilia } from '../_shared/salarioFamilia.ts';
+import { horasDoDia } from '../_shared/horasDoPonto.ts';
+import { CHAVE_NOTURNO, percentualNoturno as percentualNoturnoDe } from '../_shared/percentualNoturno.ts';
+import { descansoDoMes } from '../_shared/descansoRemunerado.ts';
+import { lugarPorDepartamento } from '../_shared/feriadoDoLocal.ts';
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import {
   diasTrabalhados, FERIAS_FOLHA_SELECT, feriasDoMes, type FeriasNoMes, type FeriasRegistro, FeriasSemReciboError, marcaFerias, salarioSemFerias,
@@ -40,25 +44,6 @@ const PAYROLL_TYPE = 'mensal';
 const round2 = roundCents;
 // IN RFB 2110/2022: contribuições previdenciárias e IR truncam centavos
 const trunc2 = truncCents;
-
-// Interval do Postgres ("HH:MM:SS" ou {hours,minutes,seconds}) → horas decimais.
-// Mesmo parser do front (pontoIntegracaoUtils.intervalToDecimal).
-const intervalParaHoras = (v: unknown): number => {
-  if (!v) return 0;
-  if (typeof v === 'string') {
-    const parts = v.split(':');
-    if (parts.length >= 2) {
-      return (parseInt(parts[0], 10) || 0) + (parseInt(parts[1], 10) || 0) / 60 + (parseInt(parts[2], 10) || 0) / 3600;
-    }
-  }
-  if (typeof v === 'object') {
-    const o = v as { hours?: number; minutes?: number; seconds?: number };
-    return (o.hours || 0) + (o.minutes || 0) / 60 + (o.seconds || 0) / 3600;
-  }
-  return 0;
-};
-
-
 
 // Handler exportado para teste de contrato (etapa 275); servidor so no entrypoint.
 export async function handler(req: Request): Promise<Response> {
@@ -104,7 +89,6 @@ export async function handler(req: Request): Promise<Response> {
     const [anoComp, mesComp] = competencia.split('-').map(Number);
     const dataInicio = `${competencia}-01`;
     const dataFim = new Date(Date.UTC(anoComp, mesComp, 0)).toISOString().slice(0, 10);
-    const diasNoMes = Number(dataFim.slice(8, 10));
     // Extrai a chave de idempotência DEPOIS de parsear o body — permite fallback via body
     // (alguns navegadores/proxies removem headers custom em preflights antigos).
     const idempotencyKey = extractIdempotencyKey(req, data);
@@ -194,13 +178,15 @@ export async function handler(req: Request): Promise<Response> {
     // Estes estados representam consolidação contábil ou envio externo — qualquer recálculo
     // exigiria reabrir a folha via fluxo auditado (`reabrir-folha`).
     const BLOCKED_STATUSES = new Set(['fechada', 'aprovada', 'transmitida', 'homologada']);
-    const { data: folhaExistente } = await admin
+    const { data: folhaExistente, error: folhaErr } = await admin
       .from('folhas_pagamento')
       .select('id, status, version, esocial_status')
       .eq('empresa_id', empresa_id)
       .eq('competencia', competencia)
       .eq('tipo', PAYROLL_TYPE)
       .maybeSingle();
+    // Sem saber o estado, uma folha fechada seria recalculada.
+    if (folhaErr) throw folhaErr;
 
     if (folhaExistente && BLOCKED_STATUSES.has(String(folhaExistente.status))) {
       // Auditoria bloqueante (best-effort) — registra tentativa negada de recálculo.
@@ -238,12 +224,13 @@ export async function handler(req: Request): Promise<Response> {
 
 
     // Contagem prévia p/ hard-cap
-    const { count: totalColabs } = await admin
+    const { count: totalColabs, error: totalErr } = await admin
       .from('colaboradores')
       .select('id', { count: 'exact', head: true })
       .eq('empresa_id', empresa_id)
       .in('status', ['ativo', 'ferias']) // quem está de férias continua na folha
       .in('tipo_contrato', CONTRATOS_NA_FOLHA);
+    if (totalErr) throw totalErr;
 
     if (!totalColabs) {
       await failIdempotency(admin, idempotencyId);
@@ -257,16 +244,13 @@ export async function handler(req: Request): Promise<Response> {
     // Percentual do adicional noturno negociado na CCT (piso legal: 20%) —
     // mesma chave lida pelo front em `parametrosFolhaService`, senão o mesmo
     // colaborador fecha com valor diferente no lote do front e na edge.
-    const { data: cfgNoturno } = await admin
+    const { data: cfgNoturno, error: noturnoErr } = await admin
       .from('configuracoes')
       .select('valor')
-      .eq('chave', 'folha.percentual_adicional_noturno')
+      .eq('chave', CHAVE_NOTURNO)
       .maybeSingle();
-    const percentualNoturnoBruto = Number(cfgNoturno?.valor);
-    const percentualNoturno =
-      Number.isFinite(percentualNoturnoBruto) && percentualNoturnoBruto > 0 && percentualNoturnoBruto <= 100
-        ? percentualNoturnoBruto
-        : 20;
+    if (noturnoErr) throw noturnoErr;
+    const percentualNoturno = percentualNoturnoDe(cfgNoturno?.valor);
 
     // Divisor da hora por data, o mesmo lido pela tela (`parametrosFolhaService.divisores`).
     // Falha de leitura para o cálculo: divisor errado calado pagaria a hora a menos.
@@ -278,27 +262,16 @@ export async function handler(req: Request): Promise<Response> {
     if (divisoresErr) throw divisoresErr;
     const divisores = lerDivisores(divisoresRows);
 
-    // DSR real da competência: domingos + feriados (empresa ou nacionais) —
-    // mesmo cômputo do cálculo em lote do front (calculoLoteService).
-    const { data: feriadosMes, error: feriadosErr } = await admin
-      .from('feriados')
-      .select('data, empresa_id')
-      .gte('data', dataInicio)
-      .lte('data', dataFim);
-    if (feriadosErr) throw feriadosErr;
-    // Set único de datas DSR — feriado em domingo conta uma vez só.
-    const dsrDatas = new Set<string>(
-      (feriadosMes ?? [])
-        .filter((f) => f.empresa_id === null || f.empresa_id === empresa_id)
-        .map((f) => f.data),
-    );
-    for (let d = 1; d <= diasNoMes; d++) {
-      if (new Date(Date.UTC(anoComp, mesComp - 1, d)).getUTCDay() === 0) {
-        dsrDatas.add(`${competencia}-${String(d).padStart(2, '0')}`);
-      }
-    }
-    const domingosFeriados = dsrDatas.size;
-    const diasUteis = Math.max(0, diasNoMes - domingosFeriados);
+    // Descanso remunerado: domingos + feriados de onde cada pessoa trabalha.
+    // Mesma conta do cálculo em lote da tela (calculoLoteService).
+    const [feriadosRes, lugaresRes, empresaRes] = await Promise.all([
+      admin.from('feriados').select('data, uf, cidade, empresa_id').gte('data', dataInicio).lte('data', dataFim),
+      admin.from('departamentos').select('nome, uf, cidade').eq('empresa_id', empresa_id).eq('ativo', true),
+      admin.from('empresas').select('uf, cidade').eq('id', empresa_id).maybeSingle(),
+    ]);
+    for (const r of [feriadosRes, lugaresRes, empresaRes]) if (r.error) throw r.error;
+    const feriadosMes = (feriadosRes.data ?? []).filter((f) => f.empresa_id === null || f.empresa_id === empresa_id);
+    const lugarDe = lugarPorDepartamento(lugaresRes.data ?? [], empresaRes.data);
 
     // Chunked fetch
     // Totais da folha — precisam existir antes do folhaPayload.
@@ -338,6 +311,9 @@ export async function handler(req: Request): Promise<Response> {
       fgts: number;
       total_descontos: number;
       salario_liquido: number;
+      baseInss: number;
+      baseIrrf: number;
+      baseFgts: number;
     }
     const itens: FolhaItemCalculado[] = [];
     // Etapa 241 (ER-22): `itens` é esvaziado a cada chunk de 500 logo depois de
@@ -425,19 +401,11 @@ export async function handler(req: Request): Promise<Response> {
         // Divisor que muda no meio do mês (ex.: dia 16): a hora de cada dia entra com o peso dele.
         const peso = pesoDaHora(r.data, jornadaDoCadastro.get(r.colaborador_id), divisores);
         const acc = variaveisPorColaborador.get(r.colaborador_id) ?? { he50: 0, he100: 0, noturno: 0, faltas: 0 };
-        // Legado = colunas da onda 5 NULL (registro anterior a elas): o total
-        // de horas_extras vira HE 50%, como o front faz. '00:00' gravado é
-        // zero explícito, não legado — senão horas já enviadas ao banco de
-        // horas seriam pagas de novo.
-        const legado = r.horas_extras_50 === null && r.horas_extras_100 === null && r.he_banco_horas === null;
-        if (legado) {
-          acc.he50 += intervalParaHoras(r.horas_extras) * peso;
-        } else {
-          acc.he50 += intervalParaHoras(r.horas_extras_50) * peso;
-          acc.he100 += intervalParaHoras(r.horas_extras_100) * peso;
-        }
-        acc.noturno += intervalParaHoras(r.horas_noturnas) * peso;
-        acc.faltas += intervalParaHoras(r.horas_falta) * peso;
+        const h = horasDoDia(r);
+        acc.he50 += h.he50 * peso;
+        acc.he100 += h.he100 * peso;
+        acc.noturno += h.noturno * peso;
+        acc.faltas += h.faltas * peso;
         variaveisPorColaborador.set(r.colaborador_id, acc);
       }
 
@@ -561,6 +529,7 @@ export async function handler(req: Request): Promise<Response> {
       }
 
       for (const c of colabs) {
+        const { diasUteis, domingosFeriados } = descansoDoMes(competencia, feriadosMes, lugarDe(c.departamento));
         const salarioBase = Number(c.salario_base) || 0;
         const ferias = feriasPorColaborador.get(c.id);
         const diasFerias = ferias?.dias ?? 0;
@@ -732,6 +701,7 @@ export async function handler(req: Request): Promise<Response> {
           inss, irrf, fgts,
           total_descontos: descontos,
           salario_liquido: liquido,
+          baseInss, baseIrrf, baseFgts,
         });
         totalItens += 1;
 
@@ -824,6 +794,10 @@ export async function handler(req: Request): Promise<Response> {
           inss: item.inss,
           irrf: item.irrf,
           fgts: item.fgts,
+          // As guias saem daqui: mesma chave que a tela grava (folhaCalc.processar).
+          baseInss: item.baseInss,
+          baseIrrf: item.baseIrrf,
+          baseFgts: item.baseFgts,
           detalheEventos: eventosPorColaborador.get(item.colaborador_id) ?? [],
           divisor_hora: divisoresDoMes(competencia, jornadaPorColaborador.get(item.colaborador_id), divisores),
           ...(feriasPorColaborador.has(item.colaborador_id) && { ferias: marcaFerias(feriasPorColaborador.get(item.colaborador_id)!) }),
