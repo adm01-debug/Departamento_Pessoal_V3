@@ -3,6 +3,121 @@ BEGIN;
 -- 1. Colunas de colaboradores ---------------------------------------------
 -- A view depende dessas colunas: ela sai primeiro (senao o banco le a coluna
 -- como ambigua nos dois lados do DROP TABLE).
+--
+-- A foto dos dependentes tem de ser tirada ANTES de qualquer DDL: o DROP VIEW
+-- derruba em cascata as views e materializadas que leem v_colaboradores_pii_projetada,
+-- e dentro da mesma transacao o catalogo (pg_depend e pg_rewrite) continua
+-- devolvendo o estado anterior ao DROP. Consultando depois, a lista sai vazia e
+-- o desfazer perde 12 views e 6 materializadas.
+-- Fecha em cadeia: uma materializada que le outra materializada que le
+-- colaboradores tambem cai no DROP TABLE CASCADE.
+CREATE TEMP TABLE _dp_fora ON COMMIT DROP AS
+  WITH RECURSIVE dep(oid) AS (
+    SELECT r.ev_class
+      FROM pg_depend d
+      JOIN pg_rewrite r ON r.oid = d.objid
+     WHERE d.refobjid IN ('public.colaboradores'::regclass,
+                          'public.colaboradores_publicos'::regclass)
+       AND r.ev_class <> d.refobjid
+    UNION
+    SELECT r.ev_class
+      FROM pg_depend d
+      JOIN pg_rewrite r ON r.oid = d.objid
+      JOIN dep ON dep.oid = d.refobjid
+     WHERE r.ev_class <> d.refobjid
+  )
+  SELECT DISTINCT oid FROM dep;
+
+-- O DROP TABLE CASCADE tambem leva as regras de acesso de OUTRAS tabelas que
+-- citam colaboradores na condicao (60 hoje). A definicao delas sobrevive ao
+-- DROP no catalogo, mas a lista de nomes nao: guardar aqui.
+CREATE TEMP TABLE _dp_idx ON COMMIT DROP AS
+SELECT indexdef FROM pg_indexes
+ WHERE schemaname = 'public' AND tablename = 'colaboradores'
+   AND indexname NOT IN (SELECT conindid::regclass::text FROM pg_constraint
+                          WHERE conrelid = 'public.colaboradores'::regclass AND conindid <> 0);
+
+-- Gatilhos da tabela: tambem somem no DROP TABLE.
+CREATE TEMP TABLE _dp_trg ON COMMIT DROP AS
+SELECT t.tgname, pg_get_triggerdef(t.oid) AS def, t.tgenabled
+  FROM pg_trigger t
+ WHERE t.tgrelid = 'public.colaboradores'::regclass AND NOT t.tgisinternal;
+
+-- Acessos da tabela que volta.
+-- Estado das opcoes de view e do RLS: o CREATE VIEW/ALTER TABLE recriado nasce
+-- sem eles e a comparacao acusa diferenca.
+CREATE TEMP TABLE _dp_opts ON COMMIT DROP AS
+SELECT c.relname, c.relkind, c.reloptions, c.relrowsecurity
+  FROM pg_class c
+ WHERE c.relnamespace = 'public'::regnamespace
+   AND c.relkind IN ('v', 'm')
+   AND (c.reloptions IS NOT NULL
+        OR c.oid IN (SELECT oid FROM _dp_fora));
+CREATE TEMP TABLE _dp_rls ON COMMIT DROP AS
+SELECT 'public.colaboradores'::regclass::text AS tabela, c.relrowsecurity
+  FROM pg_class c WHERE c.oid = 'public.colaboradores'::regclass;
+
+-- Constraints da propria tabela (CHECK e chaves) somem junto com ela.
+CREATE TEMP TABLE _dp_cons ON COMMIT DROP AS
+SELECT c.conname, pg_get_constraintdef(c.oid) AS def, c.contype
+  FROM pg_constraint c
+ WHERE c.conrelid = 'public.colaboradores'::regclass
+   AND c.contype <> 't'
+ ORDER BY c.contype = 'f', c.contype = 'c', c.conname;
+
+-- Chaves estrangeiras das outras tabelas: o DROP TABLE CASCADE leva junto.
+CREATE TEMP TABLE _dp_fk ON COMMIT DROP AS
+SELECT c.conrelid::regclass::text AS tabela, c.conname, pg_get_constraintdef(c.oid) AS def
+  FROM pg_constraint c
+ WHERE c.contype = 'f' AND c.confrelid = 'public.colaboradores'::regclass
+   AND c.conrelid <> 'public.colaboradores'::regclass;
+
+CREATE TEMP TABLE _dp_acl_tab ON COMMIT DROP AS
+SELECT a.grantee, a.privilege_type
+  FROM pg_class c
+ CROSS JOIN LATERAL aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a
+ WHERE c.oid = 'public.colaboradores'::regclass
+   AND a.grantee <> c.relowner AND a.grantee <> 0;
+
+-- Acessos (grant) de funcoes e views do ponto: o catalogo devolve o estado
+-- anterior ao DDL dentro da mesma transacao, entao a foto precisa ser aqui.
+CREATE TEMP TABLE _dp_grants ON COMMIT DROP AS
+SELECT c.relname AS nome, false AS eh_funcao, a.grantee, a.privilege_type
+  FROM pg_class c
+  JOIN pg_namespace n ON n.oid = c.relnamespace AND n.nspname = 'public'
+ CROSS JOIN LATERAL aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a
+ WHERE c.relkind IN ('v', 'm') AND a.grantee <> c.relowner
+UNION ALL
+SELECT p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS nome,
+       true, a.grantee, a.privilege_type
+  FROM pg_proc p
+  JOIN pg_namespace n ON n.oid = p.pronamespace AND n.nspname = 'public'
+ CROSS JOIN LATERAL aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a
+ WHERE p.prokind = 'f' AND a.grantee <> p.proowner
+   AND p.proname IN ('colaboradores_visiveis', 'rpc_colaboradores_rh',
+                     'rpc_colaboradores_publicos', 'rpc_colaborador_por_id',
+                     'colaborador_contrato');
+
+CREATE TEMP TABLE _dp_pol ON COMMIT DROP AS  SELECT p.oid,
+         p.polrelid,
+         c.relname AS tabela,
+         p.polname  AS nome,
+         p.polpermissive,
+         p.polcmd,
+         p.polroles,
+         pg_get_expr(p.polqual, p.polrelid)      AS qual,
+         pg_get_expr(p.polwithcheck, p.polrelid) AS wcheck
+    FROM pg_policy p
+    JOIN pg_class c ON c.oid = p.polrelid
+   WHERE c.relnamespace = 'public'::regnamespace
+     AND (p.polrelid <> 'public.colaboradores'::regclass
+          OR p.polname IN ('colaboradores_rh_manage','colaboradores_self_read',
+                           'colaboradores_time_read','dp_reader_select'))
+     AND (pg_get_expr(p.polqual, p.polrelid) ~ '\mcolaboradores\w*\M'
+       OR pg_get_expr(p.polwithcheck, p.polrelid) ~ '\mcolaboradores\w*\M'
+       OR p.polrelid = 'public.colaboradores'::regclass);
+
+
 DROP VIEW IF EXISTS public.v_colaboradores_pii_projetada;
 -- PostgreSQL nao insere coluna no meio da tabela. Rodando depois da migration
 -- as tres colunas voltam com attnum 155-157, enquanto a producao as tem em
@@ -14,6 +129,7 @@ DO $fix$
 DECLARE
   v_cols     text;
   v_dep      record;
+  v_feitas   int;
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_attribute
                   WHERE attrelid = 'public.colaboradores'::regclass
@@ -48,7 +164,7 @@ BEGIN
       FROM pg_proc p
      WHERE p.pronamespace = 'public'::regnamespace
        AND p.prokind IN ('f','p')
-       AND pg_get_functiondef(p.oid) ~ '(colaboradores|colaboradores_publicos)'
+       AND p.proname IN ('colaboradores_visiveis','rpc_colaboradores_rh','rpc_colaboradores_publicos','rpc_colaborador_por_id','colaborador_contrato')
        AND p.oid NOT IN (SELECT oid FROM _dp_dep WHERE tipo = 'f');
 
     INSERT INTO _dp_dep (tipo, nome, oid, def)
@@ -56,18 +172,14 @@ BEGIN
       FROM pg_class c
      WHERE c.relnamespace = 'public'::regnamespace
        AND c.relkind = 'v'
-       AND c.oid IN (SELECT d.refobjid FROM pg_depend d
-                       JOIN pg_rewrite r ON r.oid = d.objid
-                      WHERE r.ev_class = c.oid AND d.refobjid = 'public.colaboradores'::regclass);
+       AND c.oid IN (SELECT oid FROM _dp_fora);
 
     INSERT INTO _dp_dep (tipo, nome, oid, def)
     SELECT 'm', c.relname, c.oid, pg_get_viewdef(c.oid, true)
       FROM pg_class c
      WHERE c.relnamespace = 'public'::regnamespace
        AND c.relkind = 'm'
-       AND c.oid IN (SELECT d.refobjid FROM pg_depend d
-                       JOIN pg_rewrite r ON r.oid = d.objid
-                      WHERE r.ev_class = c.oid AND d.refobjid = 'public.colaboradores'::regclass);
+       AND c.oid IN (SELECT oid FROM _dp_fora);
 
     UPDATE _dp_dep SET idx = (SELECT string_agg(pg_get_indexdef(i.indexrelid), E';\n')
                                 FROM pg_index i WHERE i.indrelid = _dp_dep.oid)
@@ -87,21 +199,141 @@ BEGIN
       LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum
      WHERE a.attrelid = 'public.colaboradores'::regclass
        AND a.attnum > 0 AND NOT a.attisdropped;
-
     DROP TABLE public.colaboradores CASCADE;
     EXECUTE 'CREATE TABLE public.colaboradores (' || v_cols || ')';
+    FOR v_dep IN SELECT conname, def FROM _dp_cons ORDER BY contype = 'f', contype = 'c', conname LOOP
+      IF NOT EXISTS (SELECT 1 FROM pg_constraint
+                      WHERE conrelid = 'public.colaboradores'::regclass AND conname = v_dep.conname) THEN
+        BEGIN
+          EXECUTE format('ALTER TABLE public.colaboradores ADD CONSTRAINT %I %s',
+                         v_dep.conname, v_dep.def);
+        EXCEPTION WHEN duplicate_table OR duplicate_object THEN
+          RAISE NOTICE 'constraint ja existe: %', v_dep.conname;
+        END;
+      END IF;
+    END LOOP;
+    FOR v_dep IN SELECT indexdef FROM _dp_idx LOOP
+      BEGIN
+        EXECUTE v_dep.indexdef;
+      EXCEPTION WHEN duplicate_table OR duplicate_object THEN
+        RAISE NOTICE 'indice ja existe: %', v_dep.indexdef;
+      END;
+    END LOOP;
+    FOR v_dep IN SELECT a.grantee, a.privilege_type FROM _dp_acl_tab a LOOP
+      EXECUTE format('GRANT %s ON public.colaboradores TO %I',
+                     v_dep.privilege_type, pg_get_userbyid(v_dep.grantee));
+    END LOOP;
+    FOR v_dep IN SELECT tabela, conname, def FROM _dp_fk ORDER BY tabela, conname LOOP
+      EXECUTE format('ALTER TABLE public.%I ADD CONSTRAINT %I %s',
+                     v_dep.tabela, v_dep.conname, v_dep.def);
+    END LOOP;
 
     -- Funcoes primeiro: as views dependem delas.
     FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'f' ORDER BY oid LOOP
       EXECUTE v_dep.def;
     END LOOP;
+    -- Materializadas em ordem de dependencia: mv_passivo_trabalhista le outras
+    -- materializadas e nao pode nascer antes delas. A view comum
+    -- v_passivo_summary tambem le mv_passivo_trabalhista, entao as materializadas
+    -- vem antes de todas as views comuns.
+    WHILE EXISTS (SELECT 1 FROM _dp_dep WHERE tipo = 'm') LOOP
+      SELECT count(*) INTO v_feitas FROM _dp_dep WHERE tipo = 'm';
+      FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'm' ORDER BY oid LOOP
+        IF NOT EXISTS (SELECT 1 FROM _dp_dep f
+                        WHERE f.tipo = 'm' AND f.oid <> v_dep.oid
+                          AND v_dep.def ~ ('\m' || f.nome || '[^a-z0-9_]')) THEN
+          EXECUTE 'CREATE MATERIALIZED VIEW public.' || quote_ident(v_dep.nome)
+               || ' AS ' || v_dep.def;
+          IF v_dep.idx IS NOT NULL THEN EXECUTE v_dep.idx; END IF;
+          DELETE FROM _dp_dep WHERE oid = v_dep.oid AND tipo = 'm';
+        END IF;
+      END LOOP;
+      EXIT WHEN (SELECT count(*) FROM _dp_dep WHERE tipo = 'm') >= v_feitas;
+    END LOOP;
     FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'v' ORDER BY oid LOOP
       EXECUTE 'CREATE VIEW public.' || quote_ident(v_dep.nome) || ' AS ' || v_dep.def;
     END LOOP;
-    FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'm' ORDER BY oid LOOP
-      EXECUTE 'CREATE MATERIALIZED VIEW public.' || quote_ident(v_dep.nome)
-           || ' AS ' || v_dep.def;
-      IF v_dep.idx IS NOT NULL THEN EXECUTE v_dep.idx; END IF;
+    -- Opcoes das views e materializadas (security_invoker, security_barrier):
+    -- o CREATE VIEW recriado nasce sem elas.
+    FOR v_dep IN SELECT * FROM _dp_opts WHERE reloptions IS NOT NULL LOOP
+      BEGIN
+        EXECUTE format('ALTER %s public.%I SET (%s)',
+                       CASE WHEN v_dep.relkind = 'm' THEN 'MATERIALIZED VIEW' ELSE 'VIEW' END,
+                       v_dep.relname,
+                       array_to_string(v_dep.reloptions, ', '));
+      EXCEPTION WHEN undefined_table THEN
+        RAISE NOTICE 'sem como ajustar opcoes de %', v_dep.relname;
+      END;
+    END LOOP;
+    -- O CREATE TABLE recriado nasce sem RLS.
+    FOR v_dep IN SELECT * FROM _dp_rls WHERE relrowsecurity LOOP
+      EXECUTE 'ALTER TABLE ' || v_dep.tabela || ' ENABLE ROW LEVEL SECURITY';
+    END LOOP;
+    FOR v_dep IN SELECT nome, eh_funcao, grantee, privilege_type FROM _dp_grants
+                  ORDER BY eh_funcao DESC, nome, grantee, privilege_type LOOP
+      BEGIN
+        EXECUTE format('GRANT %s ON %s public.%s TO %s',
+                       v_dep.privilege_type,
+                       CASE WHEN v_dep.eh_funcao THEN 'FUNCTION' ELSE 'TABLE' END,
+                       v_dep.nome,
+                       CASE WHEN v_dep.grantee = 0 THEN 'PUBLIC'
+                            ELSE quote_ident(pg_get_userbyid(v_dep.grantee)) END);
+      EXCEPTION WHEN undefined_object OR undefined_table OR undefined_function THEN
+        RAISE NOTICE 'sem como conceder % em %', v_dep.privilege_type, v_dep.nome;
+      END;
+    END LOOP;
+    -- Funcao que nasce pelo CREATE FUNCTION da EXECUTE a PUBLIC: quem o original
+    -- nao dava acesso precisa perder de volta.
+    FOR v_dep IN SELECT p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS nome
+                   FROM pg_proc p
+                   JOIN pg_namespace n ON n.oid = p.pronamespace AND n.nspname = 'public'
+                  WHERE p.proname IN ('colaboradores_visiveis', 'rpc_colaboradores_rh',
+                                      'rpc_colaboradores_publicos', 'rpc_colaborador_por_id',
+                                      'colaborador_contrato') LOOP
+      -- anon e authenticated recebem EXECUTE explicito por padrao no schema; se o
+      -- original nao dava, tem de sair (PUBLIC sozinho nao basta).
+      IF NOT EXISTS (SELECT 1 FROM _dp_grants g
+                      WHERE g.eh_funcao AND g.nome = v_dep.nome
+                        AND g.grantee = 'anon'::regrole::oid) THEN
+        EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM PUBLIC, anon', v_dep.nome);
+      ELSE
+        EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM PUBLIC', v_dep.nome);
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM _dp_grants g
+                      WHERE g.eh_funcao AND g.nome = v_dep.nome
+                        AND g.grantee = 'authenticated'::regrole::oid) THEN
+        EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM authenticated', v_dep.nome);
+      END IF;
+    END LOOP;
+    -- Gatilhos por ultimo: dependem das funcoes recriadas acima.
+    FOR v_dep IN SELECT tgname, def, tgenabled FROM _dp_trg ORDER BY tgname LOOP
+      EXECUTE v_dep.def;
+      IF v_dep.tgenabled = 'D' THEN
+        EXECUTE format('ALTER TABLE public.colaboradores DISABLE TRIGGER %I', v_dep.tgname);
+      ELSIF v_dep.tgenabled = 'R' THEN
+        EXECUTE format('ALTER TABLE public.colaboradores ENABLE REPLICA TRIGGER %I', v_dep.tgname);
+      ELSIF v_dep.tgenabled = 'A' THEN
+        EXECUTE format('ALTER TABLE public.colaboradores ENABLE ALWAYS TRIGGER %I', v_dep.tgname);
+      END IF;
+    END LOOP;
+
+    -- Regras de acesso das outras tabelas: voltam depois das views porque a
+    -- condicao pode citar as views e as funcoes recriadas acima.
+    FOR v_dep IN SELECT * FROM _dp_pol ORDER BY oid LOOP
+      IF NOT EXISTS (SELECT 1 FROM pg_policy
+                      WHERE polrelid = v_dep.polrelid AND polname = v_dep.nome) THEN
+        EXECUTE format('CREATE POLICY %I ON public.%I AS %s FOR %s TO %s%s%s',
+                       v_dep.nome,
+                       v_dep.tabela,
+                       CASE WHEN v_dep.polpermissive THEN 'PERMISSIVE' ELSE 'RESTRICTIVE' END,
+                       CASE v_dep.polcmd WHEN 'r' THEN 'SELECT' WHEN 'a' THEN 'INSERT'
+                                         WHEN 'w' THEN 'UPDATE' WHEN 'd' THEN 'DELETE'
+                                         ELSE 'ALL' END,
+                       (SELECT string_agg(CASE WHEN r = 0 THEN 'PUBLIC' ELSE quote_ident(pg_get_userbyid(r)) END, ', ')
+                          FROM unnest(v_dep.polroles) r),
+                       coalesce(' USING (' || v_dep.qual   || ')', ''),
+                       coalesce(' WITH CHECK (' || v_dep.wcheck || ')', ''));
+      END IF;
     END LOOP;
   END IF;
 END
@@ -396,6 +628,7 @@ $vv$;
 
 -- 7. Permissoes da view --------------------------------------------------
 GRANT SELECT ON public.v_colaboradores_pii_projetada TO authenticated;
+GRANT ALL ON public.v_colaboradores_pii_projetada TO service_role;
 
 -- Desfazer de 20261223120000_remove_residuo_bitrix24.sql
 --
