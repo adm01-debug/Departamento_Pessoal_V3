@@ -6,6 +6,7 @@ import { brokeredPreviewStorage } from './previewAuthStorage';
 import { secureJsonParse } from '@/utils/secureJson';
 import { withTraceId } from '@/lib/tracing';
 import { csrfHeaders } from '@/lib/csrf';
+import { saidaPedida } from '@/lib/saidaPedida';
 import { layoutMockFetch } from '@/mocks/layoutMock';
 import { gestaoMockFetch } from '@/mocks/gestaoMock';
 
@@ -333,7 +334,7 @@ const callBridge = async <T = unknown>(
         ({ res } = await executarRequisicao(tokenRenovado));
       }
       if (res.status === 401) {
-        await encerrarSessaoExpirada(action, target, payload);
+        if (!saidaPedida()) await encerrarSessaoExpirada(action, target, payload);
         return { data: null, count: 0, error: { message: SESSAO_EXPIRADA_MSG } };
       }
     }
