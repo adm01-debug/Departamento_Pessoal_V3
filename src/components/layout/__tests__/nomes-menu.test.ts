@@ -41,6 +41,7 @@ const paginasDoApp = (() => {
 })();
 
 const TSX_EM_PAGES = readdirSync(resolve(RAIZ, 'src/pages'), { recursive: true, encoding: 'utf8' })
+  .filter((f) => !String(f).includes('__tests__'))
   .map((f) => String(f).replace(/\\/g, '/'))
   .filter((f) => f.endsWith('.tsx'));
 
