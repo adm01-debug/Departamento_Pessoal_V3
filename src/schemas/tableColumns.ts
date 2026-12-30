@@ -688,6 +688,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'updated_at',
     'version',
   ],
+  cargos_substitutos: ['cargo_id', 'created_at', 'empresa_id', 'id', 'ordem', 'substituto_id'],
   catalogo_cursos: [
     'ativo',
     'carga_horaria',
@@ -1032,6 +1033,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'valores',
   ],
   colaboradores_pin_origem: ['colaborador_id', 'failed_attempts', 'locked_until', 'origem', 'updated_at'],
+  comissao_destinos: ['definido_por', 'destino', 'empresa_id', 'id', 'tipo_contrato', 'updated_at'],
   comissao_percentual_autorizados: [
     'concedido_por',
     'created_at',
@@ -1418,6 +1420,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'responsavel_id',
     'updated_at',
   ],
+  departamentos_de_para: ['created_at', 'departamento_id', 'empresa_id', 'id', 'nome_origem', 'origem'],
   dependentes: [
     'colaborador_id',
     'cpf',
@@ -3724,6 +3727,20 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'status',
     'updated_at',
     'url_teste',
+  ],
+  registros_excluidos: [
+    'dados',
+    'empresa_id',
+    'excluido_em',
+    'excluido_por',
+    'id',
+    'lote',
+    'origem',
+    'registro_id',
+    'restaurado_em',
+    'restaurado_por',
+    'sem_conteudo',
+    'tabela',
   ],
   registros_ponto: [
     'aprovado',
