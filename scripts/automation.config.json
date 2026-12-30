@@ -8,7 +8,9 @@
     "scripts/graphify-local.unit.mjs",
     "scripts/autofix/lib.unit.mjs",
     "scripts/escala-global.unit.mjs",
-    "scripts/paridade-lockfiles.unit.mjs"
+    "scripts/paridade-lockfiles.unit.mjs",
+    "scripts/tests/psql-lote.test.mjs",
+    "scripts/estilo-catraca.mjs"
   ],
   "motor": ["sh", "scripts/maintenance/run.sh"],
   "motorConfig": "scripts/maintenance/config.json",
@@ -60,6 +62,20 @@
       "files": ["scripts/verificar-escala-global.mjs", "scripts/escala-global.unit.mjs"],
       "manual": ["node", "scripts/verificar-escala-global.mjs"],
       "triggers": ["manual", "precommit", "prepush", "PR", "pushmain"]
+    },
+    {
+      "id": "psql-lote",
+      "kind": "test",
+      "files": ["scripts/db/psql-lote.sh", "scripts/tests/psql-lote.test.mjs"],
+      "manual": ["node", "scripts/tests/psql-lote.test.mjs"],
+      "triggers": ["manual", "PR", "pushmain"]
+    },
+    {
+      "id": "estilo-catraca",
+      "kind": "test",
+      "files": ["scripts/estilo-catraca.mjs"],
+      "manual": ["node", "scripts/estilo-catraca.mjs"],
+      "triggers": ["manual", "PR", "pushmain"]
     },
     {
       "id": "paridade-lockfiles",
