@@ -76,7 +76,7 @@ export function PageLayout({
                         variant="ghost"
                         size="icon"
                         onClick={handleBack}
-                        className="h-9 w-9 rounded-xl border border-border/30 hover:border-primary/30 hover:bg-primary/5 shrink-0 transition-all"
+                        className="h-9 w-9 rounded-xl border border-border hover:border-primary/30 hover:bg-primary/5 shrink-0 transition-all"
                         aria-label="Voltar à página anterior"
                       >
                         <ArrowLeft className="h-4 w-4" />

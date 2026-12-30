@@ -5540,6 +5540,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           email_destinatario: string | null
+          erros_cpf: number
           empresa_id: string
           expira_em: string
           id: string
@@ -5561,6 +5562,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           email_destinatario?: string | null
+          erros_cpf?: number
           empresa_id: string
           expira_em: string
           id?: string
@@ -5582,6 +5584,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           email_destinatario?: string | null
+          erros_cpf?: number
           empresa_id?: string
           expira_em?: string
           id?: string
@@ -24735,6 +24738,7 @@ export type Database = {
           cargo_nome: string | null
           cpf: string | null
           data_admissao: string | null
+          data_desligamento: string | null
           departamento_nome: string | null
           email_corporativo: string | null
           empresa_id: string | null
@@ -25876,6 +25880,36 @@ export type Database = {
         Args: { attempts: number }
         Returns: string
       }
+      cancelar_despesa_propria: {
+        Args: { _despesa_id: string }
+        Returns: {
+          aprovado_em: string | null
+          aprovado_por: string | null
+          categoria: string
+          colaborador_id: string
+          comprovante_url: string | null
+          created_at: string | null
+          data_despesa: string
+          descricao: string
+          empresa_id: string | null
+          folha_id: string | null
+          id: string
+          integrado_folha_em: string | null
+          observacoes: string | null
+          observacoes_aprovador: string | null
+          rejeitado_motivo: string | null
+          status: string | null
+          tipo: string
+          updated_at: string | null
+          valor: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "despesas"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       candidatura_na_minha_empresa: {
         Args: { _candidatura_id: string }
         Returns: boolean
@@ -26024,7 +26058,7 @@ export type Database = {
         Returns: Json
       }
       contrato_preview_url_por_token: {
-        Args: { p_token: string }
+        Args: { p_cpf?: string; p_token: string }
         Returns: Json
       }
       contrato_resolver_template: {

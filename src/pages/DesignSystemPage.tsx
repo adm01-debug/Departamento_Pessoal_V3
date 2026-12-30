@@ -359,16 +359,11 @@ export default function DesignSystemPage() {
             { name: 'elevated', class: 'shadow-elevated' },
             { name: 'glass', class: 'shadow-glass' },
             { name: 'glow', class: 'shadow-glow' },
-            { name: 'glow-sm', class: 'shadow-glow-sm' },
-            { name: 'glow-lg', class: 'shadow-glow-lg' },
             { name: 'elegant', class: 'shadow-elegant' },
           ].map((s) => (
             <div
               key={s.name}
-              className={cn(
-                'h-24 rounded-2xl bg-card border border-border/20 flex items-center justify-center',
-                s.class
-              )}
+              className={cn('h-24 rounded-2xl bg-card border border-border flex items-center justify-center', s.class)}
             >
               <p className="text-xs font-mono text-muted-foreground">{s.name}</p>
             </div>
@@ -391,7 +386,7 @@ export default function DesignSystemPage() {
           ].map((a) => (
             <div
               key={a.name}
-              className="h-24 rounded-2xl bg-card border border-border/20 flex items-center justify-center"
+              className="h-24 rounded-2xl bg-card border border-border flex items-center justify-center"
             >
               <div className={cn('h-10 w-10 rounded-xl bg-primary', a.class)} />
               <p className="text-[10px] font-mono text-muted-foreground ml-2">{a.name}</p>
