@@ -28,6 +28,7 @@ export interface Empresa {
   cnpj: string | null;
   inscricao_estadual?: string | null;
   inscricao_municipal?: string | null;
+  cnae?: string | null;
   cep?: string | null;
   logradouro?: string | null;
   numero?: string | null;
