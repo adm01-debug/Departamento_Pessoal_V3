@@ -104,25 +104,23 @@ $rm$;
 -- 4. View de PII: recriar sem as colunas do Bitrix24
 -- ---------------------------------------------------------------------------
 DO $rm$
+DECLARE
+  v_reconstruir boolean;
 BEGIN
-  -- 4. A view precisa ser recriada sem as 3 colunas antes do DROP COLUMN.
   -- Se as colunas JA sairam mas a view ficou (segunda passada), o DROP VIEW
   -- tem de acontecer mesmo assim: com a view de pe o ADD COLUMN IF NOT EXISTS
   -- de uma reaplicacao le `bitrix_id` como ambiguo.
-  IF to_regclass('public.v_colaboradores_pii_projetada') IS NOT NULL
-     AND NOT EXISTS (SELECT 1 FROM information_schema.columns
-              WHERE table_schema = 'public' AND table_name = 'colaboradores'
-                AND column_name = 'bitrix_id') THEN
-    DROP VIEW public.v_colaboradores_pii_projetada;
-  END IF;
   -- Recria a view quando ela projeta as colunas bitrix_* ou quando ela nao
   -- existe mais (CREATE OR REPLACE falhou na passada anterior por causa das
   -- colunas removidas). A condicao olha a propria view, nao a tabela, para
   -- cobrir a primeira e a segunda passada.
-  IF to_regclass('public.v_colaboradores_pii_projetada') IS NULL
-     OR EXISTS (SELECT 1 FROM pg_attribute a
-                 WHERE a.attrelid = 'public.v_colaboradores_pii_projetada'::regclass
-                   AND a.attname LIKE 'bitrix%') THEN
+  v_reconstruir := to_regclass('public.v_colaboradores_pii_projetada') IS NOT NULL;
+  IF v_reconstruir THEN
+    SELECT EXISTS (SELECT 1 FROM pg_attribute a
+                    WHERE a.attrelid = to_regclass('public.v_colaboradores_pii_projetada')
+                      AND a.attname LIKE 'bitrix%') INTO v_reconstruir;
+  END IF;
+  IF v_reconstruir THEN
     -- CREATE OR REPLACE VIEW nao pode REMOVER coluna (erro 42P16
     -- "cannot drop columns from view"), entao dropa e recria. As permissoes
     -- da view sao regravadas logo abaixo com o mesmo GRANT da 20261203330000.

@@ -4,9 +4,108 @@ BEGIN;
 -- A view depende dessas colunas: ela sai primeiro (senao o banco le a coluna
 -- como ambigua nos dois lados do DROP TABLE).
 DROP VIEW IF EXISTS public.v_colaboradores_pii_projetada;
-ALTER TABLE public.colaboradores ADD COLUMN IF NOT EXISTS bitrix_id VARCHAR(50);
-ALTER TABLE public.colaboradores ADD COLUMN IF NOT EXISTS bitrix_sync_status VARCHAR(50);
-ALTER TABLE public.colaboradores ADD COLUMN IF NOT EXISTS bitrix_ultima_sync TIMESTAMP WITH TIME ZONE;
+-- PostgreSQL nao insere coluna no meio da tabela. Rodando depois da migration
+-- as tres colunas voltam com attnum 155-157, enquanto a producao as tem em
+-- 71-73. Como colaboradores_visiveis() devolve SETOF colaboradores, a ordem do
+-- tipo muda e a view recriada sai diferente (erro boolean = uuid). Por isso a
+-- tabela e reconstruida na ordem de producao, com os dependentes salvos e
+-- recriados dentro da mesma transacao.
+DO $fix$
+DECLARE
+  v_cols     text;
+  v_dep      record;
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_attribute
+                  WHERE attrelid = 'public.colaboradores'::regclass
+                    AND attname = 'bitrix_id') THEN
+    ALTER TABLE public.colaboradores ADD COLUMN bitrix_id VARCHAR(50);
+    ALTER TABLE public.colaboradores ADD COLUMN bitrix_sync_status VARCHAR(50);
+    ALTER TABLE public.colaboradores ADD COLUMN bitrix_ultima_sync TIMESTAMPTZ;
+  END IF;
+
+  -- As colunas ja estao em 71-73 e VIVAS (banco de producao): nada a reordenar.
+  -- Basta o numero bater: a migration deixa buracos dropped.71-73 e o ADD COLUMN
+  -- reaproveita os mesmos numeros, entao conferir so attname esconderia o buraco.
+  IF (SELECT count(*) FROM pg_attribute
+       WHERE attrelid = 'public.colaboradores'::regclass
+         AND attnum IN (71,72,73)
+         AND NOT attisdropped
+         AND attname IN ('bitrix_id','bitrix_sync_status','bitrix_ultima_sync')) < 3 THEN
+    IF (SELECT count(*) FROM public.colaboradores) > 0 THEN
+      RAISE EXCEPTION 'desfazer: colaboradores tem linha e as colunas bitrix_* vieram no fim; reordenar perderia dado';
+    END IF;
+
+    -- O DROP TABLE CASCADE leva junto view, materializada E funcao que cita a
+    -- tabela (colaboradores_visiveis() usa NULL::public.colaboradores). Guarda
+    -- a definicao de tudo que depende de colaboradores e recria no fim.
+    -- pg_depend nao registra funcao->tabela quando a tabela so aparece dentro
+    -- do corpo (::public.colaboradores), entao a busca e pela definicao.
+    CREATE TEMP TABLE _dp_dep (tipo text, nome text, oid oid, def text, idx text) ON COMMIT DROP;
+
+    INSERT INTO _dp_dep (tipo, nome, oid, def)
+    SELECT 'f', p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')', p.oid,
+           pg_get_functiondef(p.oid)
+      FROM pg_proc p
+     WHERE p.pronamespace = 'public'::regnamespace
+       AND p.prokind IN ('f','p')
+       AND pg_get_functiondef(p.oid) ~ '(colaboradores|colaboradores_publicos)'
+       AND p.oid NOT IN (SELECT oid FROM _dp_dep WHERE tipo = 'f');
+
+    INSERT INTO _dp_dep (tipo, nome, oid, def)
+    SELECT 'v', c.relname, c.oid, pg_get_viewdef(c.oid, true)
+      FROM pg_class c
+     WHERE c.relnamespace = 'public'::regnamespace
+       AND c.relkind = 'v'
+       AND c.oid IN (SELECT d.refobjid FROM pg_depend d
+                       JOIN pg_rewrite r ON r.oid = d.objid
+                      WHERE r.ev_class = c.oid AND d.refobjid = 'public.colaboradores'::regclass);
+
+    INSERT INTO _dp_dep (tipo, nome, oid, def)
+    SELECT 'm', c.relname, c.oid, pg_get_viewdef(c.oid, true)
+      FROM pg_class c
+     WHERE c.relnamespace = 'public'::regnamespace
+       AND c.relkind = 'm'
+       AND c.oid IN (SELECT d.refobjid FROM pg_depend d
+                       JOIN pg_rewrite r ON r.oid = d.objid
+                      WHERE r.ev_class = c.oid AND d.refobjid = 'public.colaboradores'::regclass);
+
+    UPDATE _dp_dep SET idx = (SELECT string_agg(pg_get_indexdef(i.indexrelid), E';\n')
+                                FROM pg_index i WHERE i.indrelid = _dp_dep.oid)
+     WHERE tipo = 'm';
+
+    -- Ordem de producao: bitrix_* entre empresa_id (70) e supervisor_id (71).
+    SELECT string_agg(quote_ident(attname) || ' ' || format_type(atttypid, atttypmod)
+                      || CASE WHEN attnotnull THEN ' NOT NULL' ELSE '' END
+                      || coalesce(' DEFAULT ' || pg_get_expr(d.adbin, d.adrelid), ''),
+                      ', ' ORDER BY
+                        CASE attname WHEN 'bitrix_id' THEN 70.5
+                                     WHEN 'bitrix_sync_status' THEN 70.6
+                                     WHEN 'bitrix_ultima_sync' THEN 70.7
+                                     ELSE attnum END)
+      INTO v_cols
+      FROM pg_attribute a
+      LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum
+     WHERE a.attrelid = 'public.colaboradores'::regclass
+       AND a.attnum > 0 AND NOT a.attisdropped;
+
+    DROP TABLE public.colaboradores CASCADE;
+    EXECUTE 'CREATE TABLE public.colaboradores (' || v_cols || ')';
+
+    -- Funcoes primeiro: as views dependem delas.
+    FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'f' ORDER BY oid LOOP
+      EXECUTE v_dep.def;
+    END LOOP;
+    FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'v' ORDER BY oid LOOP
+      EXECUTE 'CREATE VIEW public.' || quote_ident(v_dep.nome) || ' AS ' || v_dep.def;
+    END LOOP;
+    FOR v_dep IN SELECT * FROM _dp_dep WHERE tipo = 'm' ORDER BY oid LOOP
+      EXECUTE 'CREATE MATERIALIZED VIEW public.' || quote_ident(v_dep.nome)
+           || ' AS ' || v_dep.def;
+      IF v_dep.idx IS NOT NULL THEN EXECUTE v_dep.idx; END IF;
+    END LOOP;
+  END IF;
+END
+$fix$;
 
 CREATE UNIQUE INDEX IF NOT EXISTS colaboradores_empresa_bitrix_key
   ON public.colaboradores USING btree (empresa_id, bitrix_id) WHERE (bitrix_id IS NOT NULL);
