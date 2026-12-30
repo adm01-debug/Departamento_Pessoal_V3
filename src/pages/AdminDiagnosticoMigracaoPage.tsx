@@ -224,6 +224,7 @@ export default function AdminDiagnosticoMigracaoPage() {
     <>
       <PageTitle title="Diagnóstico da Migração" description="Sanity-check pós-cutover Supabase" />
       <PageLayout
+        backTo="/configuracoes"
         title="Diagnóstico da Migração"
         description="Valida se o novo projeto responde a queries, edge functions, cron jobs, storage e integrações"
         icon={<Activity className="h-5 w-5 text-primary-foreground" />}
@@ -250,7 +251,7 @@ export default function AdminDiagnosticoMigracaoPage() {
         {/* Health monitor persistente */}
         <Card className="mb-6">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base flex items-center gap-2">
+            <CardTitle className="text-heading flex items-center gap-2">
               <Activity className="h-4 w-4" /> Monitor de saúde contínuo (últimas {health.samples.length}/20 amostras)
             </CardTitle>
           </CardHeader>
@@ -298,13 +299,13 @@ export default function AdminDiagnosticoMigracaoPage() {
           {(['infra', 'tabelas', 'edge', 'cron', 'storage'] as const).map((cat) => (
             <Card key={cat}>
               <CardHeader>
-                <CardTitle className="capitalize text-base">{cat}</CardTitle>
+                <CardTitle className="text-heading capitalize">{cat}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
                 {grouped[cat].map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-start justify-between gap-3 py-1.5 border-b border-border/40 last:border-0"
+                    className="flex items-start justify-between gap-3 py-1.5 border-b border-border last:border-0"
                   >
                     <div className="flex items-start gap-2 min-w-0">
                       <StatusIcon status={c.status} />
@@ -322,7 +323,7 @@ export default function AdminDiagnosticoMigracaoPage() {
           {/* Circuit breakers */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Circuit breakers</CardTitle>
+              <CardTitle className="text-heading">Circuit breakers</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               {(['resend', 'generic'] as const).map((k) => {
@@ -331,7 +332,7 @@ export default function AdminDiagnosticoMigracaoPage() {
                 return (
                   <div
                     key={k}
-                    className="flex items-center justify-between gap-3 py-1.5 border-b border-border/40 last:border-0"
+                    className="flex items-center justify-between gap-3 py-1.5 border-b border-border last:border-0"
                   >
                     <div className="flex items-center gap-2">
                       <StatusIcon status={tone as Status} />
@@ -406,7 +407,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: 'ok
   const color =
     tone === 'ok' ? 'text-emerald-600' : tone === 'warn' ? 'text-amber-600' : tone === 'fail' ? 'text-destructive' : '';
   return (
-    <div className="rounded-lg border border-border/40 p-3">
+    <div className="rounded-lg border border-border p-3">
       <p className="text-xs text-muted-foreground uppercase tracking-wide">{label}</p>
       <p className={`text-lg font-semibold ${color}`}>{value}</p>
     </div>

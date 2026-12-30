@@ -29,7 +29,7 @@ export interface TurmaDetalheDialogProps {
 
 function LinhaDetalhe({ icone: Icone, rotulo, children }: { icone: LucideIcon; rotulo: string; children: ReactNode }) {
   return (
-    <div className="min-w-0 rounded-lg border border-border/40 bg-background/40 px-2.5 py-2">
+    <div className="min-w-0 rounded-lg border border-border bg-background/40 px-2.5 py-2">
       <dt className="flex items-center gap-1 text-[9.5px] uppercase tracking-[0.08em] text-muted-foreground">
         <Icone className="h-3 w-3 shrink-0" aria-hidden />
         {rotulo}
@@ -52,14 +52,14 @@ export function TurmaDetalheDialog({ turma, onOpenChange, onEditar }: TurmaDetal
   const IconeModalidade = chaveModalidade(exibida.modalidade) === 'online' ? Monitor : MapPin;
 
   return (
-    <TreinamentosCascadeDialog open={!!turma} onOpenChange={onOpenChange} blocks={4} className="max-w-[540px]">
+    <TreinamentosCascadeDialog open={!!turma} onOpenChange={onOpenChange} blocks={4} size="md">
       <TreinamentosCascadeItem>
         <DialogHeader>
           <div className="flex flex-wrap items-center gap-1.5">
             <TreinamentoCategoriaBadge categoria={exibida.categoria} />
             <TreinamentoStatusBadge status={exibida.status} />
           </div>
-          <DialogTitle className="mt-1 pr-6 text-left text-base leading-snug">{exibida.cursoNome}</DialogTitle>
+          <DialogTitle className="mt-1 pr-6 text-left leading-snug">{exibida.cursoNome}</DialogTitle>
           <DialogDescription className="text-left text-xs leading-relaxed">
             {exibida.descricao?.trim() || 'Este curso não possui descrição cadastrada.'}
           </DialogDescription>
@@ -67,8 +67,8 @@ export function TurmaDetalheDialog({ turma, onOpenChange, onEditar }: TurmaDetal
       </TreinamentosCascadeItem>
 
       <TreinamentosCascadeItem>
-        <div className="flex items-center gap-2.5 rounded-xl border border-border/50 bg-muted/20 p-3">
-          <Avatar className="h-10 w-10 border border-border/50">
+        <div className="flex items-center gap-2.5 rounded-xl border border-border bg-muted/20 p-3">
+          <Avatar className="h-10 w-10 border border-border">
             {exibida.instrutorFoto && (
               <AvatarImage src={exibida.instrutorFoto} alt={exibida.instrutorNome ?? 'Instrutor'} />
             )}
@@ -117,7 +117,7 @@ export function TurmaDetalheDialog({ turma, onOpenChange, onEditar }: TurmaDetal
       </TreinamentosCascadeItem>
 
       <TreinamentosCascadeItem className="mt-1">
-        <p className="rounded-lg border border-dashed border-border/50 bg-muted/10 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
+        <p className="rounded-lg border border-dashed border-border bg-muted/10 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
           {exibida.ocupacao
             ? `${exibida.ocupacao.inscritos} de ${exibida.ocupacao.capacidade} vagas ocupadas (${exibida.ocupacao.percentual}%).`
             : 'O sistema não possui contagem de inscritos por turma; por isso a ocupação não é exibida para este registro.'}
@@ -128,7 +128,7 @@ export function TurmaDetalheDialog({ turma, onOpenChange, onEditar }: TurmaDetal
               type="button"
               variant="outline"
               onClick={() => onEditar(exibida)}
-              className="h-9 rounded-lg px-4 text-[11.5px]"
+              className="rounded-lg px-4 text-[11.5px]"
               data-testid="editar-turma"
             >
               <Pencil className="mr-1.5 h-3.5 w-3.5" aria-hidden /> Editar turma

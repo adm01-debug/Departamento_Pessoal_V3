@@ -2,15 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
-import {
-  BarChart3,
-  Briefcase,
-  Loader2,
-  TriangleAlert,
-  Users,
-  Workflow,
-  type LucideIcon,
-} from 'lucide-react';
+import { BarChart3, Briefcase, Loader2, TriangleAlert, Users, Workflow, type LucideIcon } from 'lucide-react';
 import { CardContent } from '@/components/ui/card';
 import { InfoTooltip } from '@/components/ui/info-tooltip';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
@@ -112,7 +104,7 @@ function KpiCard({ kpi, index }: { kpi: KpiRecrutamento; index: number }) {
     <MotionCard
       {...entradaCard(index)}
       data-analytics-kpi={kpi.id}
-      className="group relative flex min-h-[126px] flex-col overflow-hidden rounded-2xl border-border/40 bg-card/70 shadow-card transition-colors hover:border-border/60"
+      className="group relative flex min-h-[126px] flex-col overflow-hidden rounded-2xl border-border bg-card/70 shadow-card transition-colors hover:border-border"
     >
       <span
         aria-hidden
@@ -238,7 +230,7 @@ export function AnalyticsRecrutamento({
             />
           )}
           {temBase && !erro && !carregando && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/40 bg-card/60 px-2.5 py-1 text-[10px] leading-none text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-2.5 py-1 text-[10px] leading-none text-muted-foreground">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-success" />
               Base de referência: {format(analytics.referencia, 'dd MMM yyyy', { locale: ptBR })}
             </span>
@@ -263,10 +255,10 @@ export function AnalyticsRecrutamento({
         <div
           className={cn(
             'flex flex-col items-center justify-center gap-1.5 rounded-2xl px-4 py-10 text-center',
-            'border border-dashed border-border/40 bg-background/30'
+            'border border-dashed border-border bg-background/30'
           )}
         >
-          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground/60" aria-hidden />
+          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" aria-hidden />
           <p className="text-[12px] font-medium text-foreground/80">Carregando a base do recrutamento…</p>
           <p className="max-w-[300px] text-[10.5px] leading-snug text-muted-foreground">
             Os indicadores aparecem quando a leitura terminar.

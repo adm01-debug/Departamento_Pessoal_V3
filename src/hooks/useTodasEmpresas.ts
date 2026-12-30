@@ -36,11 +36,15 @@ export function useTodasEmpresas() {
 
   const reativarEmpresa = useMutation({
     mutationFn: (id: string) => empresaService.reativar(id),
-    onSuccess: () => {
+    onSuccess: (r) => {
       void queryClient.invalidateQueries({ queryKey: ['todas-empresas-list'] });
       void queryClient.invalidateQueries({ queryKey: ['todas-empresas'] });
       void queryClient.invalidateQueries({ queryKey: ['user-empresas'] });
-      toast.success('Empresa reativada.');
+      const retidos = r?.vinculos_no_arquivo ?? 0;
+      toast.success(
+        `Empresa reativada. ${r?.vinculos_devolvidos ?? 0} acesso(s) devolvido(s).` +
+          (retidos > 0 ? ` ${retidos} não voltou(aram): conta bloqueada ou inexistente, ou pessoa desligada.` : '')
+      );
     },
     onError: (error: Error) => {
       toast.error(safeErrorMessage(error, 'Erro ao reativar empresa.'));

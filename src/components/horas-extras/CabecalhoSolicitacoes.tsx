@@ -13,7 +13,7 @@
  * página era o único que destoava do cabeçalho de referência ("Controle de
  * Ponto"): estava em `text-[21px] font-semibold`, enquanto o `PageLayout` — que
  * desenha o `<h1>` de praticamente todas as telas, inclusive a de Ponto — usa
- * `text-2xl font-display font-medium tracking-tight`. Em vez de cravar valores
+ * `text-h1`. Em vez de cravar valores
  * aproximados, as MESMAS classes foram repetidas aqui (família, tamanho, peso,
  * line-height do `text-2xl`, `tracking-tight` e cor herdada do `body`), então
  * título e subtítulo acompanham qualquer ajuste feito no cabeçalho padrão. O
@@ -61,20 +61,17 @@ export function CabecalhoSolicitacoes({ onNova, index = 0 }: CabecalhoSolicitaco
           <div className="min-w-0">
             {/* MESMA receita do `<h1>` do `PageLayout` (cabeçalho padrão do
                 sistema, usado por "Controle de Ponto"): `text-2xl` +
-                `font-display` (Plus Jakarta Sans) + `font-medium` +
+                `font-display` (Outfit, família de título desde a E046) + `font-medium` +
                 `tracking-tight`, cor herdada do `body`. Nenhum valor
                 aproximado aqui — é a classe compartilhada, copiada. */}
-            <h1 className="text-2xl font-display font-medium tracking-tight">Solicitações de Hora Extra</h1>
-            <p className="mt-[2px] text-[11px] leading-snug text-muted-foreground">
+            <h1 className="text-h1">Solicitações de Hora Extra</h1>
+            <p className="mt-[2px] text-body leading-snug text-muted-foreground">
               Gerencie as solicitações de horas extras, aprove ou rejeite e acompanhe o histórico.
             </p>
           </div>
         </div>
 
-        <Button
-          onClick={onNova}
-          className="h-[31px] shrink-0 gap-[7px] rounded-[10px] px-[14px] text-[11px] font-semibold"
-        >
+        <Button onClick={onNova} className="h-[31px] shrink-0 gap-[7px] rounded-[10px] px-[14px] text-xs font-semibold">
           <Plus className="h-[14px] w-[14px]" aria-hidden />
           Nova Solicitação
         </Button>

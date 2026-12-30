@@ -36,7 +36,7 @@ export const BarChartWidget = memo(function BarChartWidget({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 + i * 0.05 }}
-                className="text-[10px] font-medium font-display text-muted-foreground group-hover:text-foreground transition-colors"
+                className="text-caption font-medium text-muted-foreground group-hover:text-foreground transition-colors"
               >
                 {item.value}
               </motion.span>
@@ -48,10 +48,12 @@ export const BarChartWidget = memo(function BarChartWidget({
               className={cn(
                 'w-full rounded-t-lg min-h-[4px] transition-all duration-200 group-hover:opacity-100',
                 item.color || 'bg-gradient-to-t from-primary to-primary-glow',
-                'opacity-80 group-hover:shadow-glow-sm'
+                'opacity-80 group-hover:shadow-glow'
               )}
             />
-            <span className="text-[9px] text-muted-foreground font-body truncate w-full text-center">{item.label}</span>
+            <span className="text-caption text-muted-foreground truncate w-full text-center" title={item.label}>
+              {item.label}
+            </span>
           </div>
         );
       })}

@@ -29,7 +29,7 @@ const ESTILOS: Record<SituacaoRealCertificado, { rotulo: string; icone: LucideIc
   sem_validade: {
     rotulo: 'Validade não informada',
     icone: Shield,
-    classe: 'border-border/60 bg-muted/40 text-muted-foreground',
+    classe: 'border-border bg-muted/40 text-muted-foreground',
   },
 };
 

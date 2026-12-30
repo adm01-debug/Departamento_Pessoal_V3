@@ -43,7 +43,7 @@ import { cn } from '@/lib/utils';
 // TabsList/TabsTrigger "crus" do Animate UI não têm nenhuma classe própria
 // (são só um `div role=tablist` e um `motion.button` em branco).
 const LIST_CONTAINER_CLASSNAME =
-  'inline-flex items-center text-muted-foreground bg-muted/50 rounded-xl p-1 border border-border/30 w-full justify-start flex-nowrap overflow-x-auto h-auto';
+  'inline-flex items-center text-muted-foreground bg-muted/50 rounded-xl p-1 border border-border w-full justify-start flex-nowrap overflow-x-auto h-auto';
 
 const TRIGGER_CLASSNAME =
   'inline-flex items-center justify-center whitespace-nowrap font-medium ring-offset-background transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 relative z-10 rounded-lg font-body px-4 py-2 text-sm gap-1.5 data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none';

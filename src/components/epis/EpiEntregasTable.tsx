@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { motion } from 'framer-motion';
 import { Package, RotateCcw } from 'lucide-react';
-import { addMonths, format, parseISO, isBefore } from 'date-fns';
+import { addMonths, format, parseISO, isBefore, startOfToday } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
 interface EpiEntregasTableProps {
@@ -43,9 +43,9 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
   };
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+    <Card className="border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-accent via-primary to-accent/50" />
-      <CardContent className="pt-4 px-0">
+      <CardContent className="p-4 px-0">
         <TooltipProvider>
           {/* Desktop */}
           <div className="hidden md:block">
@@ -67,7 +67,7 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
               <TableBody>
                 {data.map((e, i) => {
                   const vencimento = getVencimento(e);
-                  const isVencido = vencimento && isBefore(vencimento, new Date());
+                  const isVencido = vencimento && isBefore(vencimento, startOfToday());
                   const isProximo = vencimento && !isVencido && isBefore(vencimento, addMonths(new Date(), 1));
                   const isDevolvido = !!e.data_devolucao;
 
@@ -77,7 +77,7 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: i * 0.02 }}
-                      className={`border-b border-border/20 hover:bg-accent/20 transition-colors ${isVencido ? 'bg-destructive/5' : ''}`}
+                      className={`border-b border-border hover:bg-accent/20 transition-colors ${isVencido ? 'bg-destructive/5' : ''}`}
                     >
                       <TableCell className="font-body font-medium text-sm pl-6">{e.epi?.nome || '—'}</TableCell>
                       <TableCell className="text-xs font-mono text-muted-foreground">{e.epi?.ca || '—'}</TableCell>
@@ -131,7 +131,7 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
                                   size="icon"
                                   variant="ghost"
                                   aria-label="Registrar devolução"
-                                  className="h-7 w-7 rounded-lg"
+                                  className="w-7 rounded-lg"
                                   onClick={() => onDevolver(e.id)}
                                 >
                                   <RotateCcw className="h-3.5 w-3.5 text-muted-foreground" />
@@ -163,14 +163,14 @@ export function EpiEntregasTable({ data, onDevolver }: EpiEntregasTableProps) {
           <div className="md:hidden space-y-3 px-4">
             {data.map((e, i) => {
               const vencimento = getVencimento(e);
-              const isVencido = vencimento && isBefore(vencimento, new Date());
+              const isVencido = vencimento && isBefore(vencimento, startOfToday());
               return (
                 <motion.div
                   key={e.id}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.03 }}
-                  className={`p-3 rounded-xl border bg-card space-y-2 ${isVencido ? 'border-destructive/30 bg-destructive/5' : 'border-border/30'}`}
+                  className={`p-3 rounded-xl border bg-card space-y-2 ${isVencido ? 'border-destructive/30 bg-destructive/5' : 'border-border'}`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-body font-medium text-sm">{e.epi?.nome || '—'}</span>

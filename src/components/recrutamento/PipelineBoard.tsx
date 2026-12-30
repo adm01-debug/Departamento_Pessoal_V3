@@ -213,7 +213,7 @@ export function PipelineBoard({
         data-pipeline-erro
         className="rounded-xl border border-[hsl(var(--destructive-vivid)/0.35)] bg-[hsl(var(--destructive-vivid)/0.06)] px-6 py-12 text-center"
       >
-        <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-[hsl(var(--destructive-vivid)/0.35)] bg-[hsl(var(--destructive-vivid)/0.10)] text-[hsl(var(--destructive-vivid))]">
+        <span className="mx-auto mb-3 flex w-11 items-center justify-center rounded-full border border-[hsl(var(--destructive-vivid)/0.35)] bg-[hsl(var(--destructive-vivid)/0.10)] text-[hsl(var(--destructive-vivid))]">
           <AlertTriangle className="h-5 w-5" aria-hidden />
         </span>
         <p className="text-[12.5px] font-semibold text-foreground">Não foi possível carregar o pipeline</p>
@@ -286,7 +286,7 @@ export function PipelineBoard({
 
       <footer
         data-pipeline-footer
-        className="mt-3 flex flex-col gap-2 border-t border-border/40 pt-3 text-[10px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
+        className="mt-3 flex flex-col gap-2 border-t border-border pt-3 text-[10px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
       >
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span>

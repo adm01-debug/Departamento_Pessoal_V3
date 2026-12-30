@@ -10,13 +10,14 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, MapPin, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function LotacoesPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -26,7 +27,7 @@ export default function LotacoesPage() {
   const [form, setForm] = useState({ nome: '', codigo: '', endereco: '' });
   const [editandoId, setEditandoId] = useState<string | null>(null);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['lotacoes', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('lotacoes').select('*').order('nome');
@@ -168,6 +169,14 @@ export default function LotacoesPage() {
               <div className="p-8 flex justify-center">
                 <Spinner />
               </div>
+            ) : isError ? (
+              <div className="p-4">
+                <EstadoErroConsulta
+                  variante="compacto"
+                  titulo="Não foi possível carregar as lotações"
+                  onTentarNovamente={() => void refetch()}
+                />
+              </div>
             ) : (
               <Table>
                 <TableHeader>
@@ -217,13 +226,7 @@ export default function LotacoesPage() {
                       </TableCell>
                     </TableRow>
                   ))}
-                  {!data?.length && (
-                    <TableRow>
-                      <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
-                        Nenhuma lotação cadastrada
-                      </TableCell>
-                    </TableRow>
-                  )}
+                  {!data?.length && <TableEmpty colSpan={5} titulo="Nenhuma lotação cadastrada" />}
                 </TableBody>
               </Table>
             )}

@@ -66,8 +66,12 @@ describe('formatBytes', () => {
 });
 
 describe('sleep', () => {
-  beforeEach(() => { vi.useFakeTimers(); });
-  afterEach(() => { vi.useRealTimers(); });
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   it('resolves after specified ms', async () => {
     const p = sleep(1000);
@@ -77,8 +81,12 @@ describe('sleep', () => {
 });
 
 describe('debounce', () => {
-  beforeEach(() => { vi.useFakeTimers(); });
-  afterEach(() => { vi.useRealTimers(); });
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   it('calls fn after delay', () => {
     const fn = vi.fn();

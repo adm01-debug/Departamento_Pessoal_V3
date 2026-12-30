@@ -72,7 +72,7 @@ const ABAS = [
 
 /** Skin do indicador deslizante da tablist (mesmo mecanismo do Dossiê). */
 const ABAS_CONTAINER =
-  'w-full rounded-xl border border-border/40 bg-muted/20 p-1 text-muted-foreground inline-flex items-center h-auto';
+  'w-full rounded-xl border border-border bg-muted/20 p-1 text-muted-foreground inline-flex items-center h-auto';
 /** Trigger: inativo = cinza secundário sobre o fundo escuro do container, com
  *  hover para uma tonalidade intermediária (`hover:text-foreground`); ativo =
  *  texto/ícone ESCUROS (`text-primary-foreground`) para ficarem legíveis sobre o
@@ -121,13 +121,13 @@ const TONS_SECAO: Record<SecaoDemonstrativo['id'], { cabecalho: string; valor: s
  * (`CARD_PANEL`) e no `FormularioRescisao` desta feature — subcard embutido, não
  * "caixa clara" flutuando. A separação vem da:
  *   • superfície um degrau abaixo (`bg-background/50`);
- *   • borda sutil de baixa opacidade (`border-border/40`);
+ *   • borda sutil de baixa opacidade (`border-border`);
  *   • sombra curta de 1px, apenas para assentar o bloco (`0 1px 2px rgba(0,0,0,.35)`);
  *   • cantos `rounded-xl` (mesma régua do design system para blocos internos).
  * Nada de gradiente, glow ou realce claro: o destaque vem da superfície e do
  * CONTEÚDO, mantendo o navy premium e o contraste refinado do sistema.
  */
-const SUBCARD_INTERNO = 'rounded-xl border border-border/40 bg-background/50 shadow-[0_1px_2px_rgba(0,0,0,0.35)]';
+const SUBCARD_INTERNO = 'rounded-xl border border-border bg-background/50 shadow-[0_1px_2px_rgba(0,0,0,0.35)]';
 
 /** KPI de topo do painel (Proventos · Descontos · Valor líquido). */
 function KpiResultado({
@@ -146,7 +146,7 @@ function KpiResultado({
   const cores = TONS[tom];
   return (
     <MotionCard {...entradaCard(indice)} className={SUBCARD_INTERNO}>
-      <CardContent className="flex items-center gap-2.5 p-3">
+      <CardContent className="flex items-center gap-2.5">
         {/* Ícone de destaque do KPI: 26px direto no fundo do card, na cor do tom
             (verde · vermelho · primary) — sem o chip quadrado que existia. */}
         <Icone className={cn('h-[26px] w-[26px] shrink-0', cores.texto)} />
@@ -156,7 +156,7 @@ function KpiResultado({
             o número aparece inteiro; `break-words` só age no último recurso
             (tela muito estreita), trocando o corte por uma quebra visível. */}
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-body text-muted-foreground">{rotulo}</p>
+          <p className="text-caption font-body text-muted-foreground">{rotulo}</p>
           <p className={cn('break-words font-display text-base font-semibold leading-tight tabular-nums', cores.texto)}>
             R$ <AnimatedNumber value={valor} format={fmt} decimals={2} />
           </p>
@@ -192,7 +192,7 @@ function BlocoDemonstrativo({ secao }: { secao: SecaoDemonstrativo }) {
             colorida do bloco — nunca houve quadrado aqui, e a cor herdada da
             faixa (`text-success` · `text-destructive-vivid` · `text-info`) é a
             mesma. `gap-3` mantém os ~12px até o rótulo da seção. */}
-        <span className="flex items-center gap-3 font-display text-[11px] font-semibold uppercase tracking-wider">
+        <span className="flex items-center gap-3 text-overline">
           <Icone className="h-[22px] w-[22px] shrink-0" />
           {secao.titulo}
         </span>
@@ -202,7 +202,7 @@ function BlocoDemonstrativo({ secao }: { secao: SecaoDemonstrativo }) {
       </div>
       <table className="w-full border-collapse text-xs font-body">
         <thead>
-          <tr className="border-b border-border/30 bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
+          <tr className="border-b border-border bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
             <th scope="col" className="px-3 py-2 text-left font-medium">
               Descrição
             </th>
@@ -218,7 +218,7 @@ function BlocoDemonstrativo({ secao }: { secao: SecaoDemonstrativo }) {
           {secao.linhas.map((linha) => (
             <tr
               key={linha.descricao}
-              className="border-b border-border/20 transition-colors last:border-0 hover:bg-muted/20"
+              className="border-b border-border transition-colors last:border-0 hover:bg-muted/20"
             >
               <td className="px-3 py-3 text-foreground/90">{linha.descricao}</td>
               <td className="px-3 py-3 text-right tabular-nums text-muted-foreground">{linha.referencia}</td>
@@ -281,16 +281,16 @@ function PainelAguardando() {
       // Se a seção 1 crescer (colaborador selecionado), o card a acompanha — o
       // conteúdo permanece no topo e o excedente fica na base, nunca um card
       // tracejado gigante com o miolo flutuando.
-      className="overflow-hidden rounded-2xl border-dashed border-border/50 bg-card/60"
+      className="overflow-hidden rounded-2xl border-dashed border-border bg-card/60"
     >
-      <CardContent className="p-5">
+      <CardContent className="">
         <div className="flex flex-col items-center text-center">
           {/* O estado de aguardo não tem cabeçalho: o ícone é a ilustração do
               placeholder e segue a mesma regra — sem o quadrado de 56px, 36px
               direto no fundo do card. Cor muted segue igual; os espaçamentos
               verticais foram compactados (`p-5`, `mt-3`) para o conteúdo caber
               na régua da seção 1 sem inflar a linha. */}
-          <Calculator className="h-9 w-9 text-muted-foreground" />
+          <Calculator className="w-9 text-muted-foreground" />
           <h3 className="mt-3 font-display text-[15px] font-semibold">Preencha os dados e clique em calcular</h3>
           <p className="mt-1 max-w-md text-pretty text-xs font-body leading-relaxed text-muted-foreground">
             O resultado aparece aqui com o demonstrativo completo das verbas rescisórias, descontos legais e o valor
@@ -310,20 +310,20 @@ function PainelAguardando() {
             <div
               key={item.titulo}
               className={cn(
-                'rounded-xl border border-border/60 bg-background p-3 transition-colors duration-base hover:bg-background/70',
+                'rounded-xl border border-border bg-background p-3 transition-colors duration-base hover:bg-background/70',
                 item.bordaHover
               )}
             >
               <item.icone className={cn('h-[22px] w-[22px]', item.tinta)} />
               <p className={cn('mt-2 font-display text-xs font-semibold', item.tinta)}>{item.titulo}</p>
-              <p className="mt-0.5 text-pretty text-[11px] font-body leading-snug text-muted-foreground">
+              <p className="mt-0.5 text-pretty text-caption font-body leading-snug text-muted-foreground">
                 {item.descricao}
               </p>
             </div>
           ))}
         </div>
 
-        <p className="mt-3 text-center text-[11px] font-body text-muted-foreground/80">
+        <p className="mt-3 text-center text-caption font-body text-muted-foreground/80">
           Cálculos baseados nas tabelas INSS/IRRF 2026
         </p>
       </CardContent>
@@ -362,10 +362,10 @@ export function ResultadoRescisao({
       // cresce e reparte a sobra entre os seus blocos. Assim o painel termina na
       // MESMA régua da coluna esquerda e os botões finais alinham com "Calcular
       // rescisão" — sem vão interno único.
-      className="flex h-full flex-col overflow-hidden rounded-2xl border-border/30 bg-card shadow-elevated"
+      className="flex h-full flex-col overflow-hidden rounded-2xl border-border bg-card shadow-elevated"
     >
       {/* ── Cabeçalho do painel ────────────────────────────────────────── */}
-      <div className="flex items-start justify-between gap-3 border-b border-border/30 p-5 pb-4">
+      <div className="flex items-start justify-between gap-3 border-b border-border p-5 pb-4">
         <div className="flex items-start gap-3">
           {/* Ícone do cabeçalho do painel: sem o quadrado de 32px (fundo, borda
               e raio) — 24px direto no fundo do card, com o `-mt-1` centrando os
@@ -387,7 +387,7 @@ export function ResultadoRescisao({
       {/* `flex-1`: o conteúdo ocupa TODA a altura restante do painel esticado.
           Cabeçalho, KPIs, líquido e botões têm altura natural; quem absorve a
           sobra é a `Tabs` (abaixo), que também é `flex-1`. */}
-      <CardContent className="flex flex-1 flex-col gap-4 p-5">
+      <CardContent className="flex flex-1 flex-col gap-4">
         {/* ── KPIs superiores ──────────────────────────────────────────── */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <KpiResultado
@@ -448,23 +448,23 @@ export function ResultadoRescisao({
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {resumo.itens.map((item, i) => (
                 <div key={item.rotulo} className={cn(SUBCARD_INTERNO, 'p-3')}>
-                  <p className="flex items-center gap-1.5 text-[11px] font-body text-muted-foreground">
+                  <p className="flex items-center gap-1.5 text-caption font-body text-muted-foreground">
                     <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', TONS[item.tom].ponto)} />
                     {item.rotulo}
                   </p>
                   <p className={cn('mt-1 font-display text-base font-semibold tabular-nums', TONS[item.tom].texto)}>
                     R$ <AnimatedNumber value={item.valor} format={fmt} decimals={2} />
                   </p>
-                  <p className="mt-0.5 text-[11px] font-body leading-snug text-muted-foreground">{item.detalhe}</p>
+                  <p className="mt-0.5 text-caption font-body leading-snug text-muted-foreground">{item.detalhe}</p>
                 </div>
               ))}
             </div>
 
             <div className={cn(SUBCARD_INTERNO, 'overflow-hidden')}>
-              <p className="border-b border-border/30 bg-muted/20 px-3 py-2 font-display text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="border-b border-border bg-muted/20 px-3 py-2 font-display text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Memória de cálculo
               </p>
-              <dl className="divide-y divide-border/20">
+              <dl className="divide-y divide-border">
                 {resumo.memoria.map((linha) => (
                   <div
                     key={linha.rotulo}
@@ -482,7 +482,7 @@ export function ResultadoRescisao({
             <div className={cn(SUBCARD_INTERNO, 'overflow-hidden')}>
               <table className="w-full border-collapse text-xs font-body">
                 <thead>
-                  <tr className="border-b border-border/30 bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
+                  <tr className="border-b border-border bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
                     <th scope="col" className="px-3 py-1.5 text-left font-medium">
                       Base
                     </th>
@@ -501,7 +501,7 @@ export function ResultadoRescisao({
                   {bases.map((linha) => (
                     <tr
                       key={linha.descricao}
-                      className="border-b border-border/20 transition-colors last:border-0 hover:bg-muted/20"
+                      className="border-b border-border transition-colors last:border-0 hover:bg-muted/20"
                     >
                       <td className="px-3 py-1.5 text-foreground/90">{linha.descricao}</td>
                       <td className="px-3 py-1.5 text-right tabular-nums text-muted-foreground">
@@ -517,7 +517,7 @@ export function ResultadoRescisao({
               </table>
             </div>
             <div className={cn(SUBCARD_INTERNO, 'px-3 py-2.5')}>
-              <p className="text-[11px] font-body leading-snug text-muted-foreground">
+              <p className="text-caption font-body leading-snug text-muted-foreground">
                 Bases derivadas das mesmas verbas do demonstrativo. INSS e IRRF são progressivos, por isso a última
                 coluna mostra a alíquota efetiva (encargo ÷ base) e não uma alíquota nominal.
               </p>
@@ -527,7 +527,7 @@ export function ResultadoRescisao({
           <TabsContent value="historico" className="mt-0">
             {historico.length === 0 ? (
               <div className={cn(SUBCARD_INTERNO, 'border-dashed px-4 py-6 text-center')}>
-                <History className="mx-auto h-5 w-5 text-muted-foreground/60" />
+                <History className="mx-auto h-5 w-5 text-muted-foreground" />
                 <p className="mt-2 text-xs font-body text-muted-foreground">
                   Nenhum cálculo nesta sessão ainda. Cada simulação aparece aqui com o líquido apurado.
                 </p>
@@ -536,7 +536,7 @@ export function ResultadoRescisao({
               <div className={cn(SUBCARD_INTERNO, 'overflow-hidden')}>
                 <table className="w-full border-collapse text-xs font-body">
                   <thead>
-                    <tr className="border-b border-border/30 bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
+                    <tr className="border-b border-border bg-muted/20 text-[10px] uppercase tracking-wide text-muted-foreground">
                       <th scope="col" className="px-3 py-1.5 text-left font-medium">
                         Colaborador
                       </th>
@@ -553,7 +553,7 @@ export function ResultadoRescisao({
                   </thead>
                   <tbody>
                     {historico.map((item) => (
-                      <tr key={item.id} className="border-b border-border/20 last:border-0 hover:bg-muted/20">
+                      <tr key={item.id} className="border-b border-border last:border-0 hover:bg-muted/20">
                         <td className="max-w-[10rem] truncate px-3 py-1.5 text-foreground/90">
                           {item.nome || 'Sem colaborador'}
                         </td>
@@ -595,7 +595,7 @@ export function ResultadoRescisao({
                   do tom (`text-primary`), direto no fundo do card. */}
               <Wallet className="h-[26px] w-[26px] shrink-0 text-primary" />
               <div>
-                <p className="text-[11px] font-body text-muted-foreground">Valor líquido estimado</p>
+                <p className="text-caption font-body text-muted-foreground">Valor líquido estimado</p>
                 <p className="font-display text-2xl font-semibold leading-tight tabular-nums text-primary">
                   R$ <AnimatedNumber value={result.totalLiquido} format={fmt} decimals={2} />
                 </p>
@@ -603,10 +603,10 @@ export function ResultadoRescisao({
             </div>
             <div className="flex min-w-0 items-start gap-2 sm:max-w-[20rem]">
               <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-              <p className="text-pretty text-[11px] font-body leading-snug text-muted-foreground">
+              <p className="text-pretty text-caption font-body leading-snug text-muted-foreground">
                 Cálculo realizado com base nos dados informados ({labelTipoRescisao(form.tipo)}). Confira as informações
                 antes de gerar o TRCT.
-                <span className="mt-0.5 block text-muted-foreground/80">
+                <span className="mt-0.5 block text-muted-foreground">
                   {dataCalculo}
                   {assinatura && ` · ${assinatura}`}
                 </span>
@@ -621,7 +621,7 @@ export function ResultadoRescisao({
             variant="outline"
             onClick={onSalvar}
             disabled={saving}
-            className="h-11 rounded-xl font-display text-sm"
+            className="h-9  rounded-xl font-display text-sm"
           >
             {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
             Salvar simulação
@@ -629,7 +629,7 @@ export function ResultadoRescisao({
           <Button
             type="button"
             onClick={onGerarPDF}
-            className="h-11 rounded-xl bg-primary font-display text-sm font-semibold text-primary-foreground shadow-glow transition-all hover:bg-primary/90"
+            className="h-9  rounded-xl bg-primary font-display text-sm font-semibold text-primary-foreground shadow-glow transition-all hover:bg-primary/90"
           >
             <Download className="mr-2 h-4 w-4" />
             Gerar TRCT (PDF)

@@ -260,6 +260,27 @@ for (const file of files) {
   }
 }
 
+// 6. A lista de migrations é um comando só: sem a barra no fim de uma linha, o passo "Preparar" para com erro de
+// sintaxe e nenhuma publicação de banco sai. Aconteceu em 29/12/2026, ao pôr cinco ramos em dia.
+{
+  const arquivo = 'canonical-migrations.yml';
+  const raw = readFileSync(join(WORKFLOWS_DIR, arquivo), 'utf-8');
+  const linhas = raw.match(/^ *for migration in \\\n([\s\S]*?)\n *do$/m)?.[1].split('\n') ?? [];
+  const nomes = linhas.map((l) => l.trim().replace(/ \\$/, ''));
+  const erros = [];
+  if (linhas.length === 0) erros.push('não achei a lista `for migration in \\ ... do`');
+  linhas.forEach((l, i) => {
+    const ultima = i === linhas.length - 1;
+    if (!/^\d{14}_[\w-]+\.sql$/.test(nomes[i])) erros.push(`linha inesperada na lista: ${l.trim()}`);
+    else if (/ \\$/.test(l) === ultima) erros.push(`${nomes[i]} ${ultima ? 'é a última e não leva barra no fim' : 'está sem a barra no fim da linha'}`);
+    else if (!existsSync(join(ROOT, 'supabase/migrations', nomes[i]))) erros.push(`${nomes[i]} não existe em supabase/migrations`);
+  });
+  nomes.filter((n, i) => nomes.indexOf(n) !== i).forEach((n) => erros.push(`${n} aparece duas vezes`));
+  console.log(`\n── ${arquivo}: lista de migrations`);
+  if (erros.length > 0) fail(`${arquivo}: ${erros.join('; ')}`);
+  else pass(`lista de migrations inteira (${nomes.length})`);
+}
+
 console.log(`\n─────────────────────────────────────────`);
 if (failures > 0) {
   console.error(`\n${failures} contrato(s) violado(s). Corrija antes de mergear.\n`);

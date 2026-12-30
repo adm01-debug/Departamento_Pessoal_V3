@@ -93,7 +93,7 @@ export default function VerificarCienciaPage() {
       <div className="w-full max-w-2xl space-y-6">
         <div className="text-center space-y-2">
           <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
-            <ShieldCheck className="h-7 w-7 text-primary" />
+            <ShieldCheck className="w-7 text-primary" />
           </div>
           <h1 className="text-3xl font-bold">Verificação de Ciência</h1>
           <p className="text-muted-foreground">

@@ -34,15 +34,15 @@ const ROTULO_NIVEL: Record<NivelAlertaPreditivo, string> = {
 function Linha({ alerta, origem }: { alerta: AlertaPreditivo; origem: 'turnover' | 'absenteismo' }) {
   const Icone = origem === 'turnover' ? UserMinus : TrendingDown;
   return (
-    <li className="flex items-start gap-2.5 py-2 border-b border-border/30 last:border-0">
+    <li className="flex items-start gap-2.5 py-2 border-b border-border last:border-0">
       <Icone className="h-4 w-4 mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="font-medium text-sm truncate">{alerta.nome}</span>
-          <Badge variant="outline" className={cn('text-[11px] px-1.5 py-0', ESTILO_NIVEL[alerta.nivel])}>
+          <Badge variant="outline" className={cn('text-badge px-1.5', ESTILO_NIVEL[alerta.nivel])}>
             {ROTULO_NIVEL[alerta.nivel]}
           </Badge>
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-caption text-muted-foreground">
             {origem === 'turnover' ? 'risco de saída' : 'risco de absenteísmo'}
           </span>
         </div>

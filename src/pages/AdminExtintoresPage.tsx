@@ -1,10 +1,13 @@
+import { StatusBadge } from '@/components/ui/status-badge';
+import { PageLayout } from '@/components/layout';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useId, useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -23,11 +26,13 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { AlertCircle, Flame, ShieldCheck, Timer, Plus, ClipboardCheck, QrCode, Pencil, Trash2 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { loggerService } from '@/services/loggerService';
 import { z } from 'zod';
 import { validateTablePayload } from '@/schemas/validate';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface Dashboard {
   total: number;
@@ -93,7 +98,7 @@ const TIPOS = [
 ];
 
 const statusVariant = (s: string) =>
-  s === 'ATIVO' ? 'default' : s === 'VENCIDO' ? 'destructive' : s === 'MANUTENCAO' ? 'secondary' : 'outline';
+  s === 'ATIVO' ? 'success' : s === 'VENCIDO' ? 'error' : s === 'MANUTENCAO' ? 'warning' : 'default';
 
 export default function AdminExtintoresPage() {
   const idCampo1 = useId();
@@ -322,15 +327,12 @@ export default function AdminExtintoresPage() {
   ];
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2">
-            <Flame className="h-8 w-8 text-primary" />
-            Gestão de Extintores (NR-23)
-          </h1>
-          <p className="text-muted-foreground mt-1">Inventário, inspeções periódicas e vencimentos.</p>
-        </div>
+    <PageLayout
+      title="Extintores (NR-23)"
+      description="Inventário, inspeções periódicas e vencimentos."
+      icon={<Flame className="h-5 w-5 text-primary-foreground" />}
+      backTo="/sst"
+      actions={
         <Dialog open={openNovo} onOpenChange={fecharDialogExtintor}>
           <DialogTrigger asChild>
             <Button>
@@ -434,17 +436,17 @@ export default function AdminExtintoresPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
-      </div>
-
+      }
+    >
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         {kpis.map((k) => (
           <Card key={k.label}>
-            <CardContent className="pt-4">
+            <CardContent className="p-4">
               <div className="flex items-center gap-2">
-                <k.icon className={`h-5 w-5 ${k.color}`} />
+                <k.icon className={`h-5 w-5 shrink-0 ${k.color}`} />
                 <span className="text-xs text-muted-foreground">{k.label}</span>
               </div>
-              <p className="text-2xl font-bold mt-1">{k.value}</p>
+              <p className="text-data mt-1">{k.value}</p>
             </CardContent>
           </Card>
         ))}
@@ -456,9 +458,19 @@ export default function AdminExtintoresPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <p className="text-muted-foreground">Carregando...</p>
+            <div className="space-y-2 py-4">
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+              <Skeleton className="h-12 w-full" />
+            </div>
+          ) : extintoresQuery.isError ? (
+            <EstadoErroConsulta
+              variante="compacto"
+              titulo="Não foi possível carregar os extintores"
+              onTentarNovamente={() => void extintoresQuery.refetch()}
+            />
           ) : extintores.length === 0 ? (
-            <p className="text-muted-foreground">Nenhum extintor cadastrado.</p>
+            <EmptyState className="py-12" icon={Flame} title="Nenhum extintor cadastrado" />
           ) : (
             <Table>
               <TableHeader>
@@ -481,10 +493,10 @@ export default function AdminExtintoresPage() {
                     <TableCell>{TIPOS.find((t) => t.value === e.tipo)?.label ?? e.tipo}</TableCell>
                     <TableCell>{e.capacidade_kg}kg</TableCell>
                     <TableCell>{e.localizacao}</TableCell>
-                    <TableCell>{new Date(e.data_proxima_recarga).toLocaleDateString('pt-BR')}</TableCell>
-                    <TableCell>{new Date(e.data_proximo_teste_hidrostatico).toLocaleDateString('pt-BR')}</TableCell>
+                    <TableCell>{dataLocal(e.data_proxima_recarga).toLocaleDateString('pt-BR')}</TableCell>
+                    <TableCell>{dataLocal(e.data_proximo_teste_hidrostatico).toLocaleDateString('pt-BR')}</TableCell>
                     <TableCell>
-                      <Badge variant={statusVariant(e.status)}>{e.status}</Badge>
+                      <StatusBadge status={e.status} tom={statusVariant(e.status)} />
                     </TableCell>
                     <TableCell>
                       <span className="text-xs font-mono text-muted-foreground flex items-center gap-1">
@@ -588,6 +600,6 @@ export default function AdminExtintoresPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </PageLayout>
   );
 }

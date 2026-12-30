@@ -98,7 +98,7 @@ describe('LogsIntegracoesTab', () => {
   it('renders status badges', () => {
     vi.mocked(useQuery).mockReturnValue({ data: MOCK_LOGS, isLoading: false } as never);
     render(<LogsIntegracoesTab />);
-    expect(screen.getByText('sucesso')).toBeInTheDocument();
-    expect(screen.getByText('erro')).toBeInTheDocument();
+    expect(screen.getByText('Sucesso')).toBeInTheDocument();
+    expect(screen.getByText('Erro')).toBeInTheDocument();
   });
 });

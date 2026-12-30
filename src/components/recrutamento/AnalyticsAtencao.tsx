@@ -57,7 +57,7 @@ export function AnalyticsAtencao({ atencao, index }: { atencao: PontoAtencao[]; 
             return (
               <li
                 key={alerta.id}
-                className="flex gap-2 rounded-xl border border-border/40 bg-background/40 p-2"
+                className="flex gap-2 rounded-xl border border-border bg-background/40 p-2"
                 title={`${alerta.titulo} — ${alerta.descricao}`}
               >
                 <span
@@ -79,7 +79,7 @@ export function AnalyticsAtencao({ atencao, index }: { atencao: PontoAtencao[]; 
       )}
 
       {atencao.length > 0 && (
-        <p className="mt-auto pt-2.5 text-[9.5px] leading-snug text-muted-foreground/80">
+        <p className="mt-auto pt-2.5 text-[9.5px] leading-snug text-muted-foreground">
           Regras: permanência &gt; 21 dias, vaga parada &gt; 15 dias e conversão &lt; 60%.
         </p>
       )}

@@ -771,6 +771,13 @@ export type Database = {
             foreignKeyName: "ajustes_ponto_colaborador_id_fkey"
             columns: ["colaborador_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ajustes_ponto_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -1607,6 +1614,13 @@ export type Database = {
             foreignKeyName: "banco_horas_colaborador_id_fkey"
             columns: ["colaborador_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "banco_horas_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -1702,6 +1716,8 @@ export type Database = {
           created_at: string | null
           data: string
           dentro_raio: boolean | null
+          desconsiderada_em: string | null
+          desconsiderada_por: string | null
           device_metadata: Json | null
           dispositivo_id: string | null
           distancia_local_metros: number | null
@@ -1725,6 +1741,7 @@ export type Database = {
           ordem: number
           origem: string | null
           precisao_metros: number | null
+          substituida_por: string | null
           sync_at: string | null
           timestamp_dispositivo: string | null
           timezone: string | null
@@ -1742,6 +1759,8 @@ export type Database = {
           created_at?: string | null
           data: string
           dentro_raio?: boolean | null
+          desconsiderada_em?: string | null
+          desconsiderada_por?: string | null
           device_metadata?: Json | null
           dispositivo_id?: string | null
           distancia_local_metros?: number | null
@@ -1765,6 +1784,7 @@ export type Database = {
           ordem: number
           origem?: string | null
           precisao_metros?: number | null
+          substituida_por?: string | null
           sync_at?: string | null
           timestamp_dispositivo?: string | null
           timezone?: string | null
@@ -1782,6 +1802,8 @@ export type Database = {
           created_at?: string | null
           data?: string
           dentro_raio?: boolean | null
+          desconsiderada_em?: string | null
+          desconsiderada_por?: string | null
           device_metadata?: Json | null
           dispositivo_id?: string | null
           distancia_local_metros?: number | null
@@ -1805,6 +1827,7 @@ export type Database = {
           ordem?: number
           origem?: string | null
           precisao_metros?: number | null
+          substituida_por?: string | null
           sync_at?: string | null
           timestamp_dispositivo?: string | null
           timezone?: string | null
@@ -1818,6 +1841,13 @@ export type Database = {
             columns: ["colaborador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "batidas_ponto_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -1846,6 +1876,13 @@ export type Database = {
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "batidas_ponto_substituida_por_fkey"
+            columns: ["substituida_por"]
+            isOneToOne: false
+            referencedRelation: "batidas_ponto"
             referencedColumns: ["id"]
           },
         ]
@@ -3698,6 +3735,64 @@ export type Database = {
           },
         ]
       }
+      colaborador_cargos_historico: {
+        Row: {
+          cargo: string | null
+          cargo_id: string | null
+          colaborador_id: string
+          desde: string
+          empresa_id: string
+          id: string
+          promocao_id: string | null
+          registrado_em: string
+          registrado_por: string | null
+        }
+        Insert: {
+          cargo?: string | null
+          cargo_id?: string | null
+          colaborador_id: string
+          desde: string
+          empresa_id: string
+          id?: string
+          promocao_id?: string | null
+          registrado_em?: string
+          registrado_por?: string | null
+        }
+        Update: {
+          cargo?: string | null
+          cargo_id?: string | null
+          colaborador_id?: string
+          desde?: string
+          empresa_id?: string
+          id?: string
+          promocao_id?: string | null
+          registrado_em?: string
+          registrado_por?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "colaborador_cargos_historico_cargo_id_fkey"
+            columns: ["cargo_id"]
+            isOneToOne: false
+            referencedRelation: "cargos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "colaborador_cargos_historico_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "colaborador_cargos_historico_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       colaborador_lotacoes: {
         Row: {
           colaborador_id: string
@@ -3803,7 +3898,7 @@ export type Database = {
           conjuge_telefone: string | null
           conselho_profissional: string | null
           conta: string | null
-          cpf: string
+          cpf: string | null
           cpf_hash: string | null
           cpf_last4: string | null
           created_at: string
@@ -3813,7 +3908,7 @@ export type Database = {
           ctps_serie: string | null
           ctps_uf: string | null
           cursos_certificacoes: string | null
-          data_admissao: string
+          data_admissao: string | null
           data_chegada_pais: string | null
           data_desligamento: string | null
           data_exame_admissional: string | null
@@ -3849,6 +3944,7 @@ export type Database = {
           instagram: string | null
           intervalo_minutos: number | null
           jornada_horas_mensais: string | null
+          jornada_id: string | null
           jornada_semanal: number | null
           linkedin: string | null
           local_trabalho: string | null
@@ -3862,7 +3958,7 @@ export type Database = {
           naturalidade_cidade: string | null
           naturalidade_uf: string | null
           nome_completo: string
-          nome_mae: string
+          nome_mae: string | null
           nome_nascimento: string | null
           nome_pai: string | null
           nome_social: string | null
@@ -3900,7 +3996,7 @@ export type Database = {
           timeman_ultimo_status: string | null
           tipo_admissao: string | null
           tipo_conta: Database["public"]["Enums"]["tipo_conta"] | null
-          tipo_contrato: Database["public"]["Enums"]["tipo_contrato"]
+          tipo_contrato: Database["public"]["Enums"]["tipo_contrato"] | null
           tipo_estabilidade: string | null
           tipo_pagamento: string | null
           tipo_pagamento_id: number | null
@@ -3953,7 +4049,7 @@ export type Database = {
           conjuge_telefone?: string | null
           conselho_profissional?: string | null
           conta?: string | null
-          cpf: string
+          cpf?: string | null
           cpf_hash?: string | null
           cpf_last4?: string | null
           created_at?: string
@@ -3963,7 +4059,7 @@ export type Database = {
           ctps_serie?: string | null
           ctps_uf?: string | null
           cursos_certificacoes?: string | null
-          data_admissao: string
+          data_admissao?: string | null
           data_chegada_pais?: string | null
           data_desligamento?: string | null
           data_exame_admissional?: string | null
@@ -3999,6 +4095,7 @@ export type Database = {
           instagram?: string | null
           intervalo_minutos?: number | null
           jornada_horas_mensais?: string | null
+          jornada_id?: string | null
           jornada_semanal?: number | null
           linkedin?: string | null
           local_trabalho?: string | null
@@ -4012,7 +4109,7 @@ export type Database = {
           naturalidade_cidade?: string | null
           naturalidade_uf?: string | null
           nome_completo: string
-          nome_mae: string
+          nome_mae?: string | null
           nome_nascimento?: string | null
           nome_pai?: string | null
           nome_social?: string | null
@@ -4050,7 +4147,7 @@ export type Database = {
           timeman_ultimo_status?: string | null
           tipo_admissao?: string | null
           tipo_conta?: Database["public"]["Enums"]["tipo_conta"] | null
-          tipo_contrato?: Database["public"]["Enums"]["tipo_contrato"]
+          tipo_contrato?: Database["public"]["Enums"]["tipo_contrato"] | null
           tipo_estabilidade?: string | null
           tipo_pagamento?: string | null
           tipo_pagamento_id?: number | null
@@ -4103,7 +4200,7 @@ export type Database = {
           conjuge_telefone?: string | null
           conselho_profissional?: string | null
           conta?: string | null
-          cpf?: string
+          cpf?: string | null
           cpf_hash?: string | null
           cpf_last4?: string | null
           created_at?: string
@@ -4113,7 +4210,7 @@ export type Database = {
           ctps_serie?: string | null
           ctps_uf?: string | null
           cursos_certificacoes?: string | null
-          data_admissao?: string
+          data_admissao?: string | null
           data_chegada_pais?: string | null
           data_desligamento?: string | null
           data_exame_admissional?: string | null
@@ -4149,6 +4246,7 @@ export type Database = {
           instagram?: string | null
           intervalo_minutos?: number | null
           jornada_horas_mensais?: string | null
+          jornada_id?: string | null
           jornada_semanal?: number | null
           linkedin?: string | null
           local_trabalho?: string | null
@@ -4162,7 +4260,7 @@ export type Database = {
           naturalidade_cidade?: string | null
           naturalidade_uf?: string | null
           nome_completo?: string
-          nome_mae?: string
+          nome_mae?: string | null
           nome_nascimento?: string | null
           nome_pai?: string | null
           nome_social?: string | null
@@ -4200,7 +4298,7 @@ export type Database = {
           timeman_ultimo_status?: string | null
           tipo_admissao?: string | null
           tipo_conta?: Database["public"]["Enums"]["tipo_conta"] | null
-          tipo_contrato?: Database["public"]["Enums"]["tipo_contrato"]
+          tipo_contrato?: Database["public"]["Enums"]["tipo_contrato"] | null
           tipo_estabilidade?: string | null
           tipo_pagamento?: string | null
           tipo_pagamento_id?: number | null
@@ -4287,6 +4385,13 @@ export type Database = {
             referencedColumns: ["colaborador_id"]
           },
           {
+            foreignKeyName: "colaboradores_jornada_id_fkey"
+            columns: ["jornada_id"]
+            isOneToOne: false
+            referencedRelation: "jornadas"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "colaboradores_nacionalidade_id_fkey"
             columns: ["nacionalidade_id"]
             isOneToOne: false
@@ -4340,6 +4445,227 @@ export type Database = {
             columns: ["local_trabalho_id"]
             isOneToOne: false
             referencedRelation: "locais_trabalho"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      colaboradores_conferencia: {
+        Row: {
+          aberta_em: string
+          campo: string
+          colaborador_id: string
+          empresa_id: string
+          escolhido_em: string | null
+          escolhido_por: string | null
+          escolhido_por_email: string | null
+          id: string
+          observacao: string | null
+          origem_escolhida: string | null
+          situacao: string
+          valor_escolhido: string | null
+          valores: NonNullable<Json>
+        }
+        Insert: {
+          aberta_em?: string
+          campo: string
+          colaborador_id: string
+          empresa_id: string
+          escolhido_em?: string | null
+          escolhido_por?: string | null
+          escolhido_por_email?: string | null
+          id?: string
+          observacao?: string | null
+          origem_escolhida?: string | null
+          situacao?: string
+          valor_escolhido?: string | null
+          valores: NonNullable<Json>
+        }
+        Update: {
+          aberta_em?: string
+          campo?: string
+          colaborador_id?: string
+          empresa_id?: string
+          escolhido_em?: string | null
+          escolhido_por?: string | null
+          escolhido_por_email?: string | null
+          id?: string
+          observacao?: string | null
+          origem_escolhida?: string | null
+          situacao?: string
+          valor_escolhido?: string | null
+          valores?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "colaboradores_conferencia_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "colaboradores_conferencia_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "colaboradores_conferencia_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "mv_ferias_balance"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "colaboradores_conferencia_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "mv_fgts_passivo"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "colaboradores_conferencia_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "mv_passivo_trabalhista"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "colaboradores_conferencia_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "mv_provisao_13"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "colaboradores_conferencia_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "vw_cadastro_incompleto"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "colaboradores_conferencia_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "vw_colaboradores_completo"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "colaboradores_conferencia_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "vw_colaboradores_situacao_cadastro"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "colaboradores_conferencia_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "vw_passivo_trabalhista_consolidado"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "colaboradores_conferencia_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      comissao_regras: {
+        Row: {
+          arquivado_em: string | null
+          arquivado_por: string | null
+          arquivado_por_email: string | null
+          cargo_id: string | null
+          colaborador_id: string | null
+          criado_em: string
+          criado_por: string | null
+          criado_por_email: string | null
+          empresa_id: string
+          encerrada_por_regra_id: string | null
+          encerrado_em: string | null
+          encerrado_por: string | null
+          encerrado_por_email: string | null
+          escopo: string
+          id: string
+          motivo: string | null
+          percentual: number
+          vigencia_fim: string | null
+          vigencia_inicio: string
+        }
+        Insert: {
+          arquivado_em?: string | null
+          arquivado_por?: string | null
+          arquivado_por_email?: string | null
+          cargo_id?: string | null
+          colaborador_id?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          criado_por_email?: string | null
+          empresa_id: string
+          encerrada_por_regra_id?: string | null
+          encerrado_em?: string | null
+          encerrado_por?: string | null
+          encerrado_por_email?: string | null
+          escopo: string
+          id?: string
+          motivo?: string | null
+          percentual: number
+          vigencia_fim?: string | null
+          vigencia_inicio: string
+        }
+        Update: {
+          arquivado_em?: string | null
+          arquivado_por?: string | null
+          arquivado_por_email?: string | null
+          cargo_id?: string | null
+          colaborador_id?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          criado_por_email?: string | null
+          empresa_id?: string
+          encerrada_por_regra_id?: string | null
+          encerrado_em?: string | null
+          encerrado_por?: string | null
+          encerrado_por_email?: string | null
+          escopo?: string
+          id?: string
+          motivo?: string | null
+          percentual?: number
+          vigencia_fim?: string | null
+          vigencia_inicio?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comissao_regras_cargo_id_fkey"
+            columns: ["cargo_id"]
+            isOneToOne: false
+            referencedRelation: "cargos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comissao_regras_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comissao_regras_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comissao_regras_encerrada_por_regra_id_fkey"
+            columns: ["encerrada_por_regra_id"]
+            isOneToOne: false
+            referencedRelation: "comissao_regras"
             referencedColumns: ["id"]
           },
         ]
@@ -5712,6 +6038,13 @@ export type Database = {
             foreignKeyName: "controle_acesso_colaborador_id_fkey"
             columns: ["colaborador_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "controle_acesso_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -6816,6 +7149,13 @@ export type Database = {
             columns: ["colaborador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "despesas_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -8090,6 +8430,13 @@ export type Database = {
             foreignKeyName: "epis_entregas_colaborador_id_fkey"
             columns: ["colaborador_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "epis_entregas_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -8181,6 +8528,13 @@ export type Database = {
             columns: ["colaborador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "epis_fichas_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -8400,6 +8754,13 @@ export type Database = {
             columns: ["colaborador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "escalas_trabalho_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -9084,6 +9445,13 @@ export type Database = {
             foreignKeyName: "feedbacks_360_avaliado_id_fkey"
             columns: ["avaliado_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "feedbacks_360_avaliado_id_fkey"
+            columns: ["avaliado_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -9106,6 +9474,13 @@ export type Database = {
             columns: ["avaliador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "feedbacks_360_avaliador_id_fkey"
+            columns: ["avaliador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -10112,6 +10487,13 @@ export type Database = {
             foreignKeyName: "ferias_programacao_colaborador_id_fkey"
             columns: ["colaborador_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ferias_programacao_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -10273,6 +10655,13 @@ export type Database = {
             columns: ["colaborador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ferias_solicitacoes_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -10710,6 +11099,42 @@ export type Database = {
           user_id?: string | null
           version_atual?: number
           version_esperada?: number
+        }
+        Relationships: []
+      }
+      folha_liquido_negativo: {
+        Row: {
+          causas: Json
+          colaborador_id: string
+          decidido_em: string
+          decidido_por: string
+          decisao: string
+          empresa_id: string
+          folha_id: string
+          id: string
+          valor_liquido: number
+        }
+        Insert: {
+          causas: Json
+          colaborador_id: string
+          decidido_em?: string
+          decidido_por: string
+          decisao: string
+          empresa_id: string
+          folha_id: string
+          id?: string
+          valor_liquido: number
+        }
+        Update: {
+          causas?: Json
+          colaborador_id?: string
+          decidido_em?: string
+          decidido_por?: string
+          decisao?: string
+          empresa_id?: string
+          folha_id?: string
+          id?: string
+          valor_liquido?: number
         }
         Relationships: []
       }
@@ -12020,6 +12445,13 @@ export type Database = {
             foreignKeyName: "inscricoes_cursos_colaborador_id_fkey"
             columns: ["colaborador_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inscricoes_cursos_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -12447,6 +12879,120 @@ export type Database = {
           },
         ]
       }
+      legado_people_hub: {
+        Row: {
+          carregado_em: string
+          colaborador_id: string | null
+          copiado_em: string
+          empresa_id: string
+          id: string
+          id_origem: string
+          linha: NonNullable<Json>
+          pessoa_origem_id: string | null
+          tabela_origem: string
+        }
+        Insert: {
+          carregado_em?: string
+          colaborador_id?: string | null
+          copiado_em: string
+          empresa_id: string
+          id?: string
+          id_origem: string
+          linha: NonNullable<Json>
+          pessoa_origem_id?: string | null
+          tabela_origem: string
+        }
+        Update: {
+          carregado_em?: string
+          colaborador_id?: string | null
+          copiado_em?: string
+          empresa_id?: string
+          id?: string
+          id_origem?: string
+          linha?: NonNullable<Json>
+          pessoa_origem_id?: string | null
+          tabela_origem?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "legado_people_hub_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "legado_people_hub_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "legado_people_hub_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "mv_ferias_balance"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "legado_people_hub_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "mv_fgts_passivo"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "legado_people_hub_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "mv_passivo_trabalhista"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "legado_people_hub_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "mv_provisao_13"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "legado_people_hub_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "vw_cadastro_incompleto"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "legado_people_hub_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "vw_colaboradores_completo"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "legado_people_hub_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "vw_colaboradores_situacao_cadastro"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "legado_people_hub_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "vw_passivo_trabalhista_consolidado"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "legado_people_hub_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lgpd_consentimentos: {
         Row: {
           aceito: boolean | null
@@ -12493,6 +13039,13 @@ export type Database = {
             columns: ["colaborador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lgpd_consentimentos_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -13701,6 +14254,13 @@ export type Database = {
             foreignKeyName: "metas_okrs_colaborador_id_fkey"
             columns: ["colaborador_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "metas_okrs_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -13957,6 +14517,13 @@ export type Database = {
             columns: ["colaborador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onboarding_colaborador_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -14805,6 +15372,13 @@ export type Database = {
             columns: ["colaborador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pdi_plano_desenvolvimento_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -18296,6 +18870,13 @@ export type Database = {
             foreignKeyName: "registros_ponto_colaborador_id_fkey"
             columns: ["colaborador_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "registros_ponto_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -19147,6 +19728,13 @@ export type Database = {
             foreignKeyName: "solicitacoes_ajuste_ponto_colaborador_id_fkey"
             columns: ["colaborador_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "solicitacoes_ajuste_ponto_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -19225,6 +19813,13 @@ export type Database = {
             columns: ["colaborador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "solicitacoes_hora_extra_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -20835,6 +21430,13 @@ export type Database = {
             foreignKeyName: "transferencias_colaborador_id_fkey"
             columns: ["colaborador_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transferencias_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -20908,6 +21510,13 @@ export type Database = {
             columns: ["colaborador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treinamento_certificados_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -21076,6 +21685,13 @@ export type Database = {
             foreignKeyName: "treinamento_instancias_instrutor_id_fkey"
             columns: ["instrutor_id"]
             isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treinamento_instancias_instrutor_id_fkey"
+            columns: ["instrutor_id"]
+            isOneToOne: false
             referencedRelation: "vw_cadastro_incompleto"
             referencedColumns: ["id"]
           },
@@ -21123,6 +21739,13 @@ export type Database = {
             columns: ["colaborador_id"]
             isOneToOne: false
             referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "treinamento_participantes_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
             referencedColumns: ["id"]
           },
           {
@@ -21444,6 +22067,56 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "user_empresas_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_empresas_arquivo: {
+        Row: {
+          arquivado_em: string
+          arquivado_por: string | null
+          devolvido_em: string | null
+          devolvido_por: string | null
+          empresa_id: string
+          id: string
+          is_default: boolean | null
+          motivo: string
+          user_id: string
+          vinculo_criado_em: string | null
+          vinculo_id: string
+        }
+        Insert: {
+          arquivado_em?: string
+          arquivado_por?: string | null
+          devolvido_em?: string | null
+          devolvido_por?: string | null
+          empresa_id: string
+          id?: string
+          is_default?: boolean | null
+          motivo: string
+          user_id: string
+          vinculo_criado_em?: string | null
+          vinculo_id: string
+        }
+        Update: {
+          arquivado_em?: string
+          arquivado_por?: string | null
+          devolvido_em?: string | null
+          devolvido_por?: string | null
+          empresa_id?: string
+          id?: string
+          is_default?: boolean | null
+          motivo?: string
+          user_id?: string
+          vinculo_criado_em?: string | null
+          vinculo_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_empresas_arquivo_empresa_id_fkey"
             columns: ["empresa_id"]
             isOneToOne: false
             referencedRelation: "empresas"
@@ -22815,16 +23488,53 @@ export type Database = {
       }
     }
     Views: {
+      cargos_publicos: {
+        Row: {
+          ativo: boolean | null
+          cbo: string | null
+          departamento_id: string | null
+          empresa_id: string | null
+          id: string | null
+          nivel_hierarquico: number | null
+          nome: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cargos_departamento_id_fkey"
+            columns: ["departamento_id"]
+            isOneToOne: false
+            referencedRelation: "departamentos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cargos_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       colaboradores_publicos: {
         Row: {
           cargo: string
-          departamento_id: string | null
-          empresa_id: string | null
+          departamento: string
+          empresa_id: string
+          foto_url: string | null
           id: string
+          matricula: string | null
           nome_completo: string
           status: Database["public"]["Enums"]["status_colaborador"]
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "colaboradores_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       v_colaboradores_pii_projetada: {
         Row: {
@@ -24043,6 +24753,27 @@ export type Database = {
           },
         ]
       }
+      vw_colaboradores_situacao_cadastro: {
+        Row: {
+          cadastro_incompleto: boolean
+          colaborador_id: string
+          conferencias_pendentes: number
+          empresa_id: string
+          falta_completar: string[]
+          falta_para_ativar: string[]
+          nome_completo: string
+          status: Database["public"]["Enums"]["status_colaborador"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "colaboradores_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       vw_dashboard_time: {
         Row: {
           afastados: number | null
@@ -24515,6 +25246,272 @@ export type Database = {
       }
     }
     Functions: {
+      arquivar_comissao_regra: {
+        Args: { _regra_id: string }
+        Returns: undefined
+      }
+      colaborador_conferencia_resolver: {
+        Args: {
+          _conferencia_id: string
+          _observacao?: string
+          _origem: string
+          _valor?: string
+        }
+        Returns: Json
+      }
+      colaboradores_visiveis: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          agencia: string | null
+          aposentado: boolean | null
+          bairro: string | null
+          banco_codigo: string | null
+          banco_nome: string | null
+          cadastro_incompleto: boolean
+          cargo: string
+          cargo_confianca: boolean | null
+          cargo_id: string | null
+          categoria_trabalhador: string | null
+          categoria_trabalhador_id: number | null
+          cbo: string | null
+          celular: string | null
+          centro_custo: string | null
+          centro_custo_id: string | null
+          cep: string | null
+          certificado_reservista: string | null
+          cidade: string | null
+          cipa: boolean | null
+          cnh_categoria: string | null
+          cnh_data_emissao: string | null
+          cnh_numero: string | null
+          cnh_validade: string | null
+          codigo_firebird: number | null
+          complemento: string | null
+          conjuge_cpf: string | null
+          conjuge_data_nascimento: string | null
+          conjuge_nome: string | null
+          conjuge_telefone: string | null
+          conselho_profissional: string | null
+          conta: string | null
+          cpf: string | null
+          cpf_hash: string | null
+          cpf_last4: string | null
+          created_at: string
+          created_by: string | null
+          ctps_data_emissao: string | null
+          ctps_numero: string | null
+          ctps_serie: string | null
+          ctps_uf: string | null
+          cursos_certificacoes: string | null
+          data_admissao: string | null
+          data_chegada_pais: string | null
+          data_desligamento: string | null
+          data_exame_admissional: string | null
+          data_nascimento: string | null
+          data_saida_pais: string | null
+          data_senioridade: string | null
+          departamento: string
+          email: string | null
+          email_corporativo: string | null
+          email_pessoal: string | null
+          empresa_id: string
+          escolaridade: Database["public"]["Enums"]["escolaridade"] | null
+          estado_civil: Database["public"]["Enums"]["estado_civil"] | null
+          etnia: string | null
+          expatriado: boolean | null
+          experiencia_fim_1: string | null
+          experiencia_fim_2: string | null
+          experiencia_tipo: string | null
+          face_id: string | null
+          facebook: string | null
+          formacao: string | null
+          foto_referencia_url: string | null
+          foto_url: string | null
+          genero_documento_id: number | null
+          gestor_ferias_id: string | null
+          horario_entrada: string | null
+          horario_saida: string | null
+          id: string
+          identidade_genero: string | null
+          identificador_tipo: string | null
+          identificador_validade: string | null
+          insalubridade_grau: string | null
+          inscricao_orgao_classe: string | null
+          instagram: string | null
+          intervalo_minutos: number | null
+          jornada_horas_mensais: string | null
+          jornada_id: string | null
+          jornada_semanal: number | null
+          linkedin: string | null
+          local_trabalho: string | null
+          local_trabalho_id: string | null
+          logradouro: string | null
+          matricula: string | null
+          metadata: Json | null
+          moeda: string | null
+          moeda_base: string | null
+          nacionalidade: string | null
+          nacionalidade_id: number | null
+          naturalidade_cidade: string | null
+          naturalidade_uf: string | null
+          nome_completo: string
+          nome_mae: string | null
+          nome_nascimento: string | null
+          nome_pai: string | null
+          nome_social: string | null
+          numero: string | null
+          observacoes: string | null
+          pais_nascimento: string | null
+          pais_origem: string | null
+          pais_residencia_fiscal: string | null
+          periculosidade: boolean
+          pis_pasep: string | null
+          pix_chave: string | null
+          pix_tipo: string | null
+          primeiro_emprego: boolean | null
+          pronomes: string | null
+          regime_fiscal_especial: boolean | null
+          reservista: string | null
+          reservista_ra: string | null
+          reservista_serie: string | null
+          rg: string | null
+          rg_data_emissao: string | null
+          rg_data_validade: string | null
+          rg_orgao_emissor: string | null
+          rg_uf: string | null
+          salario_base: number
+          seguro_desemprego: boolean | null
+          sexo: Database["public"]["Enums"]["sexo"] | null
+          status: Database["public"]["Enums"]["status_colaborador"]
+          supervisor_id: string | null
+          telefone: string | null
+          telefone_residencial: string | null
+          tiktok: string | null
+          time_id: string | null
+          timeman_ultima_sync: string | null
+          timeman_ultimo_status: string | null
+          tipo_admissao: string | null
+          tipo_conta: Database["public"]["Enums"]["tipo_conta"] | null
+          tipo_contrato: Database["public"]["Enums"]["tipo_contrato"] | null
+          tipo_estabilidade: string | null
+          tipo_pagamento: string | null
+          tipo_pagamento_id: number | null
+          tipo_salario: string | null
+          tipo_salario_descricao: string | null
+          tipo_salario_id: number | null
+          tipo_sanguineo: string | null
+          titulo_eleitor: string | null
+          titulo_eleitor_uf: string | null
+          titulo_secao: string | null
+          titulo_zona: string | null
+          uf: string | null
+          unidade: string | null
+          uniforme_calca: string | null
+          uniforme_calcado: string | null
+          uniforme_camiseta: string | null
+          updated_at: string
+          user_id: string | null
+          version: number | null
+          whatsapp: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "colaboradores"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      comissao_percentual_efetivo: {
+        Args: { _empresa_id: string; _colaborador_id: string; _data?: string | null }
+        Returns: Json
+      }
+      comissao_por_colaborador: {
+        Args: { _empresa_id: string }
+        Returns: Json
+      }
+      comissao_regras_listar: {
+        Args: { _empresa_id: string }
+        Returns: Json
+      }
+      corrigir_batida_ponto: {
+        Args: { p_batida_id: string; p_hora?: string; p_motivo: string; p_tipo?: string }
+        Returns: {
+          ajustado: boolean | null
+          ajustado_por: string | null
+          anomalia_detectada: boolean | null
+          biometria_score: number | null
+          biometria_status: string | null
+          colaborador_id: string
+          created_at: string | null
+          data: string
+          dentro_raio: boolean | null
+          desconsiderada_em: string | null
+          desconsiderada_por: string | null
+          device_metadata: Json | null
+          dispositivo_id: string | null
+          distancia_local_metros: number | null
+          empresa_id: string | null
+          foto_biometria_url: string | null
+          hash_biometrico: string | null
+          hash_comprovante: string | null
+          hash_digital: string | null
+          hash_integridade: string | null
+          hora: string
+          id: string
+          id_fiscal_ponto: string | null
+          ip_address: string | null
+          is_offline: boolean | null
+          justificativa_anomalia: string | null
+          latitude: number | null
+          longitude: number | null
+          motivo_ajuste: string | null
+          offline: boolean | null
+          offset_timezone: number | null
+          ordem: number
+          origem: string | null
+          precisao_metros: number | null
+          substituida_por: string | null
+          sync_at: string | null
+          timestamp_dispositivo: string | null
+          timezone: string | null
+          tipo: string
+          updated_at: string | null
+          versao_app: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "batidas_ponto"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      cpf_digitos_conferem: { Args: { _cpf: string }; Returns: boolean }
+      encerrar_comissao_regra: {
+        Args: { _regra_id: string; _fim: string }
+        Returns: undefined
+      }
+      fn_arquivar_people_hub: {
+        Args: {
+          p_copiado_em: string
+          p_empresa: string
+          p_linhas: Json
+          p_tabela: string
+        }
+        Returns: Json
+      }
+      fn_importar_pessoas_carga_unica: {
+        Args: {
+          p_arquivar?: string[]
+          p_empresa: string
+          p_gravar?: boolean
+          p_pessoas: Json
+        }
+        Returns: Json
+      }
+      salvar_comissao_regra: {
+        Args: { _empresa_id: string; _escopo: string; _alvo_id: string; _percentual: number; _inicio: string; _motivo?: string | null }
+        Returns: string
+      }
       dp_telemetria_listar: {
         Args: { _de: string; _ate: string; _severidade?: string | null; _limite?: number }
         Returns: {
@@ -26008,6 +27005,8 @@ export type Database = {
           created_at: string | null
           data: string
           dentro_raio: boolean | null
+          desconsiderada_em: string | null
+          desconsiderada_por: string | null
           device_metadata: Json | null
           dispositivo_id: string | null
           distancia_local_metros: number | null
@@ -26031,6 +27030,7 @@ export type Database = {
           ordem: number
           origem: string | null
           precisao_metros: number | null
+          substituida_por: string | null
           sync_at: string | null
           timestamp_dispositivo: string | null
           timezone: string | null

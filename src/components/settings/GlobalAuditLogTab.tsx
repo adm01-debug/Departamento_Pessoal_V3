@@ -65,7 +65,7 @@ export function GlobalAuditLogTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -78,7 +78,7 @@ export function GlobalAuditLogTab() {
               </CardDescription>
             </div>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" className="rounded-xl gap-2 h-9" onClick={handleExport}>
+              <Button variant="outline" size="sm" className="rounded-xl gap-2" onClick={handleExport}>
                 <Download className="h-4 w-4" /> Exportar CSV
               </Button>
             </div>
@@ -92,10 +92,10 @@ export function GlobalAuditLogTab() {
                 placeholder="Buscar por usuário, ação ou dados..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="pl-9 rounded-xl border-border/30"
+                className="pl-9 rounded-xl border-border"
               />
             </div>
-            <div className="flex items-center gap-2 bg-muted/30 px-3 py-1 rounded-xl border border-border/30">
+            <div className="flex items-center gap-2 bg-muted/30 px-3 py-1 rounded-xl border border-border">
               <Filter className="h-3.5 w-3.5 text-muted-foreground" />
               <select
                 value={tabelaFilter}
@@ -112,7 +112,7 @@ export function GlobalAuditLogTab() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-border/30 overflow-hidden bg-card">
+          <div className="rounded-xl border border-border overflow-hidden bg-card">
             {isLoading ? (
               <div className="p-12 flex justify-center">
                 <Spinner size="lg" />

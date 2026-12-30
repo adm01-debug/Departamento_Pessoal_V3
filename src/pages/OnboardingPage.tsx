@@ -64,6 +64,7 @@ import { SlidingIndicator } from '@/components/ui/sliding-indicator';
 import { cardVariants } from '@/components/dashboard/MetricCard';
 import { cn } from '@/lib/utils';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 // DOMÍNIO CANÔNICO: a página não fala mais com o Supabase direto — ver
 // `src/services/onboardingJornadaService.ts` e `src/hooks/useJornadaOnboarding.ts`.
 import {
@@ -93,6 +94,7 @@ import {
   type OrdemOnboarding,
 } from '@/components/admissoes/onboardingDerivacoes';
 import type { KitOnboarding, KitOnboardingInput } from '@/services/onboardingJornadaService';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /** Teto do `custom` da cascata (mesma trava das outras grades do produto). */
 const MAX_STAGGER_INDEX = 5;
@@ -231,7 +233,7 @@ function combinaChip(linha: LinhaOnboarding, chip: ChipAtivo | ChipConcluido): b
  */
 function GradeOnboarding({ linhas, acoes }: { linhas: LinhaOnboarding[]; acoes: OnboardingAcoes }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {linhas.map((linha, index) => (
         <motion.div
           key={String(linha.colaborador.id)}
@@ -265,7 +267,7 @@ function EstadoVazioJornada({
 }) {
   return (
     <motion.div custom={REVELA.cartoes} variants={cardVariants} initial="hidden" animate="visible">
-      <Card className="rounded-2xl border-2 border-dashed border-border/50 p-12 text-center text-muted-foreground">
+      <Card className="rounded-2xl border-2 border-dashed p-12 text-center text-muted-foreground">
         <Icone className={cn('mx-auto mb-4 h-12 w-12 opacity-20', tomIcone)} />
         <p className="font-display font-medium">{titulo}</p>
         <p className="text-sm">{descricao}</p>
@@ -294,7 +296,7 @@ function EstadoErroJornada({ onTentarNovamente }: { onTentarNovamente: () => voi
         <p className="mt-1 text-sm text-muted-foreground">
           Os dados não chegaram, então nada aqui pode ser lido como situação real dos colaboradores.
         </p>
-        <Button variant="outline" size="sm" onClick={onTentarNovamente} className="mt-4 h-9 gap-1.5 rounded-xl text-xs">
+        <Button variant="outline" size="sm" onClick={onTentarNovamente} className="mt-4 gap-1.5 rounded-xl text-xs">
           <RotateCcw className="h-3.5 w-3.5" /> Tentar novamente
         </Button>
       </Card>
@@ -303,7 +305,8 @@ function EstadoErroJornada({ onTentarNovamente }: { onTentarNovamente: () => voi
 }
 
 export default function OnboardingPage() {
-  const [activeTab, setActiveTab] = useState('ativos');
+  const [abaNaUrl, setAba] = useAbaNaUrl('ativos', ['ativos', 'concluidos']);
+  const activeTab = abaNaUrl;
   const { empresaAtual } = useEmpresas();
   // Deep link `/onboarding?colaborador=<id>` — o atalho contextual de Admissões
   // chega aqui já focado no colaborador certo.
@@ -545,7 +548,7 @@ export default function OnboardingPage() {
 
   /** Trocar de aba reinicia o chip: cada aba tem o SEU conjunto de chips. */
   const trocarAba = (aba: string) => {
-    setActiveTab(aba);
+    setAba(aba);
     setChip('todos');
     setPagina(1);
   };
@@ -599,7 +602,7 @@ export default function OnboardingPage() {
     <>
       <PageTitle title="Onboarding" description="Acompanhamento de novos colaboradores" />
       <PageLayout
-        title={kitsAbertos ? undefined : 'Jornada de Onboarding'}
+        title={kitsAbertos ? undefined : 'Onboarding'}
         description={
           kitsAbertos ? undefined : 'Acompanhe a integração, acessos, equipamentos e adaptação dos colaboradores.'
         }
@@ -683,7 +686,7 @@ export default function OnboardingPage() {
                     variant="outline"
                     size="sm"
                     onClick={() => setKitsAbertos(false)}
-                    className="h-9 shrink-0 gap-1.5 rounded-xl px-3 text-xs"
+                    className="shrink-0 gap-1.5 rounded-xl px-3 text-xs"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     Voltar para Jornada
@@ -731,7 +734,7 @@ export default function OnboardingPage() {
                   </motion.div>
                 </div>
 
-                <div className="border-t border-border/40" />
+                <div className="border-t border-border" />
               </div>
 
               {/* GESTÃO DE KITS — grade redesenhada em `GestaoKits`: busca, filtro
@@ -763,7 +766,7 @@ export default function OnboardingPage() {
             <AnimatePresence>
               <Tabs key="jornada" value={activeTab} onValueChange={trocarAba} className="w-full space-y-3">
                 <motion.div custom={REVELA.abas} variants={cardVariants} initial="hidden" animate="visible">
-                  <TabsList className="relative inline-grid h-auto grid-cols-2 gap-0 rounded-xl border border-border/40 bg-muted/40 p-1">
+                  <TabsList className="relative inline-grid h-auto grid-cols-2 gap-0 rounded-xl border border-border bg-muted/40 p-1">
                     {/* MESMA animação do toggle "Tabela/Cards" (GestaoCandidatos):
                     um indicador único que desliza por `transform` (CSS puro/GPU)
                     em vez de trocar a borda estática. `SlidingIndicator` é a peça
@@ -771,13 +774,13 @@ export default function OnboardingPage() {
                     <SlidingIndicator atual={activeTab === 'concluidos' ? 1 : 0} />
                     <TabsTrigger
                       value="ativos"
-                      className="relative z-10 gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
+                      className="relative z-10 gap-1.5 border border-transparent px-3 py-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
                     >
                       <Clock className="h-3.5 w-3.5" /> Em andamento ({resumo.emAndamento})
                     </TabsTrigger>
                     <TabsTrigger
                       value="concluidos"
-                      className="relative z-10 gap-1.5 rounded-lg border border-transparent px-3 py-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
+                      className="relative z-10 gap-1.5 border border-transparent px-3 py-1.5 text-xs data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:shadow-none"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" /> Concluídos ({resumo.concluidos})
                     </TabsTrigger>
@@ -787,7 +790,7 @@ export default function OnboardingPage() {
                 {/* 2. BUSCA E FILTROS — uma ÚNICA linha compacta no desktop: busca
                   expansível, selects de largura controlada e as ações fixas no
                   fim. Em telas estreitas a faixa rola na horizontal. */}
-                <div className="space-y-3 rounded-2xl border border-border/40 bg-card p-2.5 shadow-sm">
+                <div className="space-y-3 rounded-2xl border border-border bg-card p-2.5 shadow-sm">
                   <div className="overflow-x-auto">
                     <div className="flex items-center gap-2">
                       <motion.div
@@ -804,7 +807,7 @@ export default function OnboardingPage() {
                             onChange={(e) => setTermo(e.target.value)}
                             placeholder="Buscar por nome, cargo ou departamento..."
                             aria-label="Buscar na jornada de onboarding"
-                            className="h-10 w-full rounded-xl border-border/40 bg-background/70 pl-9 text-sm"
+                            className="h-10 w-full rounded-xl border-border bg-background/70 pl-9 text-sm"
                           />
                         </div>
                       </motion.div>
@@ -841,7 +844,7 @@ export default function OnboardingPage() {
                             <SelectTrigger
                               aria-label={campo.aria}
                               className={cn(
-                                'h-10 w-full rounded-xl border-border/40 bg-background/70 text-xs',
+                                'h-10 w-full rounded-xl border-border bg-background/70 text-xs',
                                 LABEL_SELECT_INTEIRO
                               )}
                             >
@@ -876,7 +879,7 @@ export default function OnboardingPage() {
                           <SelectTrigger
                             aria-label="Filtrar por etapa"
                             className={cn(
-                              'h-10 w-full rounded-xl border-border/40 bg-background/70 text-xs',
+                              'h-10 w-full rounded-xl border-border bg-background/70 text-xs',
                               LABEL_SELECT_INTEIRO
                             )}
                           >
@@ -912,7 +915,7 @@ export default function OnboardingPage() {
                             size="sm"
                             aria-expanded={painelAberto}
                             onClick={() => setPainelAberto((aberto) => !aberto)}
-                            className="h-10 min-w-[136px] shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border/40 px-3 text-xs"
+                            className="h-10 min-w-[136px] shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border px-3 text-xs"
                           >
                             <SlidersHorizontal className="h-3.5 w-3.5" /> Mais filtros
                             <ChevronDown className={cn('h-3 w-3 transition-transform', painelAberto && 'rotate-180')} />
@@ -932,7 +935,7 @@ export default function OnboardingPage() {
                             onClick={limparFiltros}
                             className={cn(
                               'h-10 min-w-[146px] shrink-0 gap-1.5 whitespace-nowrap rounded-xl border px-3 text-xs',
-                              temFiltro ? 'cursor-pointer border-transparent' : 'border-border/40 text-muted-foreground'
+                              temFiltro ? 'cursor-pointer border-transparent' : 'border-border text-muted-foreground'
                             )}
                           >
                             <RotateCcw className="h-3.5 w-3.5" /> Limpar filtros
@@ -944,11 +947,9 @@ export default function OnboardingPage() {
 
                   {/* Painel avançado — monta só quando "Mais filtros" está aberto */}
                   {painelAberto && (
-                    <div className="flex flex-wrap items-end gap-2 border-t border-border/40 pt-3">
+                    <div className="flex flex-wrap items-end gap-2 border-t border-border pt-3">
                       <div className="flex flex-col gap-1">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          Início da jornada
-                        </span>
+                        <span className="text-overline text-muted-foreground">Início da jornada</span>
                         <Select
                           value={periodo}
                           onValueChange={(v) => {
@@ -959,7 +960,7 @@ export default function OnboardingPage() {
                           <SelectTrigger
                             aria-label="Filtrar por período de início"
                             className={cn(
-                              'h-10 w-[214px] rounded-xl border-border/40 bg-background/60 text-[12px]',
+                              'h-10 w-[214px] rounded-xl border-border bg-background/60 text-[12px]',
                               LABEL_SELECT_INTEIRO
                             )}
                           >
@@ -1006,11 +1007,11 @@ export default function OnboardingPage() {
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="hidden text-[11px] text-muted-foreground sm:inline">Ordenar por</span>
+                    <span className="hidden text-caption text-muted-foreground sm:inline">Ordenar por</span>
                     <Select value={ordem} onValueChange={alterarOrdenacao}>
                       <SelectTrigger
                         aria-label="Ordenar a jornada"
-                        className="h-9 w-[170px] gap-1.5 rounded-xl border-border/40 bg-background/70 text-xs"
+                        className="w-[170px] gap-1.5 rounded-xl border-border bg-background/70 text-xs"
                       >
                         <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                         <SelectValue placeholder="Ordenar" />

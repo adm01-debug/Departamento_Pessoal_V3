@@ -20,9 +20,9 @@ export function UpcomingEvents({ eventos, onVerTodos, indisponivel }: UpcomingEv
   const preview = eventos.slice(0, 3);
 
   return (
-    <Card className="rounded-xl border-border/30">
+    <Card className="rounded-xl">
       <CardHeader className="flex flex-row items-center justify-between pt-4 pb-1.5 space-y-0">
-        <CardTitle className="flex items-center gap-2.5 text-base font-semibold">
+        <CardTitle className="text-heading flex items-center gap-2.5">
           <CalendarClock className="h-5 w-5 text-primary" /> Próximos eventos
         </CardTitle>
         {indisponivel && eventos.length > 0 && <span className="text-xs text-muted-foreground">lista incompleta</span>}

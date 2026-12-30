@@ -53,7 +53,7 @@ export function AlertasDesempenho({
       {...entradaCard(indice)}
       className="flex items-center gap-3 rounded-xl border border-destructive-vivid/30 bg-destructive-vivid/10 px-4 py-2.5"
     >
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-destructive-vivid/15 text-destructive-vivid">
+      <span className="flex w-7 shrink-0 items-center justify-center rounded-lg bg-destructive-vivid/15 text-destructive-vivid">
         <AlertTriangle className="h-4 w-4" />
       </span>
       <div className="min-w-0 flex-1">

@@ -399,7 +399,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
     <Sheet open={open} onOpenChange={(v) => !v && onClose()}>
       <SheetContent className="flex w-full flex-col gap-0 overflow-hidden p-0 font-body sm:max-w-xl">
         {/* ── Cabeçalho (fixo) ─────────────────────────────────────────── */}
-        <SheetHeader className="shrink-0 space-y-0 border-b border-border/40 bg-card/30 px-5 pb-4 pr-12 pt-5 text-left">
+        <SheetHeader className="shrink-0 space-y-0 border-b border-border bg-card/30 px-5 pb-4 pr-12 pt-5 text-left">
           {/* Bloco de identificação — UM grupo animado (não cada label solto),
               primeiro na cascata. `EntradaPresenca` devolve o keyframe inicial
               que o `initial={false}` do `PageTransition` bloqueia. */}
@@ -414,7 +414,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                 <SheetTitle className="truncate font-display text-base leading-tight text-foreground">
                   {nome}
                 </SheetTitle>
-                <p className="mt-1 flex items-center gap-1.5 truncate text-[11px] text-muted-foreground">
+                <p className="mt-1 flex items-center gap-1.5 truncate text-caption text-muted-foreground">
                   <Briefcase className="h-3 w-3 shrink-0" />
                   <span className="truncate">{cargo}</span>
                   <span className="shrink-0 text-border">•</span>
@@ -436,22 +436,22 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
 
         <Tabs defaultValue="detalhes" className="flex min-h-0 flex-1 flex-col">
           <div className="shrink-0 px-5 pt-4">
-            <TabsList className="grid h-10 w-full grid-cols-3 gap-1 rounded-xl border border-border/40 bg-card/40 p-1">
+            <TabsList className="grid h-10 w-full grid-cols-3 gap-1 rounded-xl border border-border bg-card/40 p-1">
               <TabsTrigger
                 value="detalhes"
-                className="rounded-lg font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
+                className="font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
               >
                 Detalhes
               </TabsTrigger>
               <TabsTrigger
                 value="checklist"
-                className="rounded-lg font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
+                className="font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
               >
                 Checklist
               </TabsTrigger>
               <TabsTrigger
                 value="rescisao"
-                className="rounded-lg font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
+                className="font-body text-xs text-muted-foreground data-[state=active]:bg-primary/15 data-[state=active]:text-primary data-[state=active]:shadow-none"
               >
                 Rescisão
               </TabsTrigger>
@@ -483,7 +483,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                   titulo="Andamento do processo"
                   icon={History}
                   aside={
-                    <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
+                    <span className="shrink-0 text-body text-numeric tabular-nums text-muted-foreground">
                       {`${etapasConcluidas} de ${ETAPA_FLUXO.length} etapas`}
                     </span>
                   }
@@ -493,7 +493,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
               )}
 
               <SecaoCard index={BASE_CONTEUDO_ABA + 2} titulo="Observações" icon={FileText}>
-                <p className="text-[11px] leading-relaxed text-muted-foreground">
+                <p className="text-caption leading-relaxed text-muted-foreground">
                   {d.motivo || 'Nenhuma observação registrada para este desligamento.'}
                 </p>
               </SecaoCard>
@@ -503,7 +503,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                 titulo="Documentos vinculados"
                 icon={FolderOpen}
                 aside={
-                  <span className="shrink-0 rounded-full bg-muted/60 px-1.5 text-[10px] tabular-nums text-muted-foreground">
+                  <span className="shrink-0 rounded-full bg-muted/60 px-1.5 text-body text-numeric tabular-nums text-muted-foreground">
                     {documentos.length}
                   </span>
                 }
@@ -605,7 +605,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                           }
                           placeholder="30"
                         />
-                        <p className="text-[10px] text-muted-foreground mt-1">
+                        <p className="text-caption text-muted-foreground mt-1">
                           Desconto do aviso não cumprido (art. 487, §2º) — proporcional aos dias faltantes.
                         </p>
                       </div>
@@ -670,7 +670,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                               }
                               placeholder="0,00"
                             />
-                            <p className="text-[10px] text-muted-foreground mt-1">
+                            <p className="text-caption text-muted-foreground mt-1">
                               A indenização é limitada às perdas comprovadas (teto = metade do período restante).
                             </p>
                           </div>
@@ -697,7 +697,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                   </Button>
                 }
               >
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-border/40 bg-card/40 p-2.5">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card/40 p-2.5">
                   <span className="flex min-w-0 items-center gap-1.5 text-[10px] text-muted-foreground">
                     <History className="h-3 w-3 shrink-0" />
                     <span className="truncate">
@@ -711,7 +711,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                     size="sm"
                     onClick={handleCalcular}
                     disabled={calculating || d.status === 'homologado' || d.status === 'finalizado'}
-                    className="shrink-0 gap-1.5 font-body text-[11px]"
+                    className="shrink-0 gap-1.5 font-body text-caption"
                   >
                     <RefreshCw className={cn('h-3.5 w-3.5', calculating && 'animate-spin')} />
                     {d.valor_liquido ? 'Recalcular' : 'Calcular'}
@@ -719,7 +719,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                 </div>
 
                 {mostrarBaseCalculo && (
-                  <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-xl border border-border/40 bg-muted/20 p-3">
+                  <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-xl border border-border bg-muted/20 p-3">
                     <InfoPar label="Salário-base" valor={formatCurrency(d.salario_base)} />
                     <InfoPar label="Tipo" valor={TIPO_LABELS[d.tipo] ?? d.tipo ?? '—'} />
                     <InfoPar label="Admissão" valor={formatDate(admissao)} />
@@ -820,9 +820,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                 >
                   <div className="mb-2 flex items-center gap-1.5">
                     <FileCheck2 className="h-3.5 w-3.5 text-primary" />
-                    <span className="font-display text-[11px] font-semibold uppercase tracking-wide text-primary">
-                      Resumo final
-                    </span>
+                    <span className="text-overline text-primary">Resumo final</span>
                   </div>
                   <LinhaValor rotulo="Total de proventos" valor={d.total_proventos} />
                   <LinhaValor rotulo="Total de descontos" valor={d.total_descontos} tom="negativo" />
@@ -838,7 +836,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
               </EntradaPresenca>
 
               <SecaoCard index={BASE_CONTEUDO_ABA + 8} titulo="Observações" icon={FileText}>
-                <p className="text-[11px] leading-relaxed text-muted-foreground">
+                <p className="text-caption leading-relaxed text-muted-foreground">
                   {d.motivo || 'Nenhuma observação registrada para este desligamento.'}
                 </p>
               </SecaoCard>
@@ -898,7 +896,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                   />
                 )}
                 {homologacaoFinalizada && !pagamentoRegistrado && d.assinado_empresa && d.assinado_colaborador && (
-                  <div className="space-y-2 rounded-md border border-border/60 p-2.5">
+                  <div className="space-y-2 rounded-md border border-border p-2.5">
                     <Label htmlFor="comprovante-pagamento" className="text-[11px] font-body">
                       Comprovante do pagamento (opcional)
                     </Label>
@@ -979,13 +977,11 @@ function SecaoCard({
 }) {
   return (
     <EntradaPresenca>
-      <motion.section {...entradaCard(index)} className="rounded-2xl border border-border/40 bg-card/40 p-3.5">
+      <motion.section {...entradaCard(index)} className="rounded-2xl border border-border bg-card/40 p-3.5">
         <header className="mb-3 flex items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-1.5">
             <Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-            <span className="truncate font-display text-[11px] font-semibold uppercase tracking-wide text-foreground">
-              {titulo}
-            </span>
+            <span className="truncate text-overline text-foreground">{titulo}</span>
           </span>
           {aside}
         </header>
@@ -999,8 +995,8 @@ function SecaoCard({
 function InfoPar({ label, valor }: { label: string; valor: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className="mt-0.5 truncate text-[11px] font-medium text-foreground" title={valor}>
+      <p className="text-overline text-muted-foreground">{label}</p>
+      <p className="mt-0.5 truncate text-caption font-medium text-foreground" title={valor}>
         {valor}
       </p>
     </div>
@@ -1027,16 +1023,18 @@ function ResumoCard({
         {...entradaCard(index)}
         className={cn(
           'min-w-0 rounded-xl border p-2.5',
-          destaque ? 'border-primary/30 bg-primary/10' : 'border-border/40 bg-card/50'
+          destaque ? 'border-primary/30 bg-primary/10' : 'border-border bg-card/50'
         )}
       >
         <span className="flex items-center gap-1.5 text-muted-foreground">
           <Icon className={cn('h-3 w-3 shrink-0', destaque && 'text-primary')} />
-          <span className="truncate text-[9px] uppercase tracking-wide">{label}</span>
+          <span className="truncate text-overline" title={label}>
+            {label}
+          </span>
         </span>
         <p
           className={cn(
-            'mt-1 truncate font-display text-[11px] font-semibold tabular-nums',
+            'mt-1 truncate text-body text-numeric font-semibold tabular-nums',
             destaque ? 'text-primary' : 'text-foreground'
           )}
           title={valor}
@@ -1062,12 +1060,12 @@ function MetaCard({
 }) {
   return (
     <EntradaPresenca>
-      <motion.div {...entradaCard(index)} className="min-w-0 rounded-xl border border-border/40 bg-card/40 p-2.5">
+      <motion.div {...entradaCard(index)} className="min-w-0 rounded-xl border border-border bg-card/40 p-2.5">
         <span className="flex items-center gap-1.5 text-[9px] uppercase tracking-wide text-muted-foreground">
           <Icon className="h-3 w-3 shrink-0" />
           {label}
         </span>
-        <p className="mt-1 truncate text-[11px] font-medium tabular-nums text-foreground">{valor}</p>
+        <p className="mt-1 truncate text-body text-numeric font-medium tabular-nums text-foreground">{valor}</p>
       </motion.div>
     </EntradaPresenca>
   );
@@ -1123,12 +1121,12 @@ function EtapaStepper({ etapa }: { etapa: string }) {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: atraso, duration: 0.55, ease: [0.34, 1.56, 0.64, 1] }}
                 className={cn(
-                  'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] font-medium transition-colors',
+                  'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-caption font-medium transition-colors',
                   concluida
                     ? 'border-primary bg-primary text-primary-foreground'
                     : emAndamento
                       ? 'border-primary bg-primary/15 text-primary'
-                      : 'border-border/50 bg-muted/40 text-muted-foreground'
+                      : 'border-border bg-muted/40 text-muted-foreground'
                 )}
               >
                 {concluida ? <Check className="h-3 w-3" /> : i + 1}
@@ -1151,7 +1149,7 @@ function EtapaStepper({ etapa }: { etapa: string }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: atraso + 0.2, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
               className={cn(
-                'w-full truncate px-0.5 text-center text-[9px] leading-tight',
+                'w-full truncate px-0.5 text-center text-caption leading-tight',
                 emAndamento ? 'font-medium text-primary' : concluida ? 'text-foreground/80' : 'text-muted-foreground'
               )}
             >
@@ -1171,7 +1169,7 @@ function DocumentosLista({ documentos, onBaixarTRCT }: { documentos: DocumentoPr
       {documentos.map((doc) => {
         const podeBaixar = doc.disponivel && doc.baixavel && Boolean(onBaixarTRCT);
         return (
-          <div key={doc.nome} className="flex items-center gap-3 rounded-xl border border-border/40 bg-card/40 p-2.5">
+          <div key={doc.nome} className="flex items-center gap-3 rounded-xl border border-border bg-card/40 p-2.5">
             <span
               className={cn(
                 'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg',
@@ -1181,8 +1179,8 @@ function DocumentosLista({ documentos, onBaixarTRCT }: { documentos: DocumentoPr
               <FileText className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[11px] font-medium text-foreground">{doc.nome}</p>
-              <p className="truncate text-[10px] text-muted-foreground">{doc.descricao}</p>
+              <p className="truncate text-caption font-medium text-foreground">{doc.nome}</p>
+              <p className="truncate text-caption text-muted-foreground">{doc.descricao}</p>
             </div>
             {podeBaixar ? (
               <button
@@ -1190,17 +1188,17 @@ function DocumentosLista({ documentos, onBaixarTRCT }: { documentos: DocumentoPr
                 onClick={onBaixarTRCT}
                 title="Baixar documento"
                 aria-label={`Baixar ${doc.nome}`}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border/40 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                className="flex w-7 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
               >
                 <Download className="h-3.5 w-3.5" />
               </button>
             ) : (
               <span
                 className={cn(
-                  'shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium',
+                  'shrink-0 rounded-full border px-2 py-0.5 text-caption font-medium',
                   doc.disponivel
                     ? 'border-success/30 bg-success/10 text-success'
-                    : 'border-border/50 bg-muted/40 text-muted-foreground'
+                    : 'border-border bg-muted/40 text-muted-foreground'
                 )}
               >
                 {doc.disponivel ? 'Disponível' : 'Pendente'}
@@ -1235,7 +1233,7 @@ function KpiCard({
         {...entradaCard(index)}
         className={cn(
           'min-w-0 rounded-2xl border p-2.5',
-          destaque ? 'border-primary/30 bg-primary/10' : 'border-border/40 bg-card/40'
+          destaque ? 'border-primary/30 bg-primary/10' : 'border-border bg-card/40'
         )}
       >
         <span className={cn('flex h-7 w-7 items-center justify-center rounded-lg', TOM_BG[tom])}>
@@ -1250,7 +1248,7 @@ function KpiCard({
         >
           {valor}
         </p>
-        <p className="mt-0.5 truncate text-[10px] text-muted-foreground">{rotulo}</p>
+        <p className="mt-0.5 truncate text-caption text-muted-foreground">{rotulo}</p>
       </motion.div>
     </EntradaPresenca>
   );
@@ -1274,16 +1272,14 @@ function BlocoValores({
 }) {
   return (
     <EntradaPresenca>
-      <motion.section {...entradaCard(index)} className="rounded-2xl border border-border/40 bg-card/40 p-3.5">
+      <motion.section {...entradaCard(index)} className="rounded-2xl border border-border bg-card/40 p-3.5">
         <header className="mb-2.5 flex items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-1.5">
             <Icon className={cn('h-3.5 w-3.5 shrink-0', TOM_TEXTO[tom])} />
-            <span className="truncate font-display text-[11px] font-semibold uppercase tracking-wide text-foreground">
-              {titulo}
-            </span>
+            <span className="truncate text-overline text-foreground">{titulo}</span>
           </span>
           {total && (
-            <span className={cn('shrink-0 font-display text-[11px] font-semibold tabular-nums', TOM_TEXTO[tom])}>
+            <span className={cn('shrink-0 text-body text-numeric font-semibold tabular-nums', TOM_TEXTO[tom])}>
               {total}
             </span>
           )}
@@ -1297,7 +1293,7 @@ function BlocoValores({
 /** Linha rótulo/valor das verbas (`formatCurrency` trata nulo como "—"). */
 function LinhaValor({ rotulo, valor, tom }: { rotulo: string; valor?: number | null; tom?: 'negativo' }) {
   return (
-    <div className="flex items-center justify-between gap-3 text-[11px]">
+    <div className="flex items-center justify-between gap-3 text-caption">
       <span className="min-w-0 truncate text-muted-foreground">{rotulo}</span>
       <span
         className={cn(

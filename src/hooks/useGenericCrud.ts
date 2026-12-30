@@ -181,6 +181,7 @@ export function useGenericCrud<T>({
     total: query.data?.total || 0,
     isLoading: query.isLoading,
     isFetching: query.isFetching,
+    isError: query.isError,
     error: query.error,
     page,
     setPage,

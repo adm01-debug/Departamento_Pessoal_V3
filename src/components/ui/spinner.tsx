@@ -15,11 +15,7 @@ const sizeClasses = {
 };
 
 export function Spinner({ size = 'md', className }: SpinnerProps) {
-  return (
-    <Loader2
-      className={cn('animate-spin text-primary', sizeClasses[size], className)}
-    />
-  );
+  return <Loader2 className={cn('animate-spin text-primary', sizeClasses[size], className)} />;
 }
 
 export function LoadingSpinner({ text = 'Carregando...' }: { text?: string }) {

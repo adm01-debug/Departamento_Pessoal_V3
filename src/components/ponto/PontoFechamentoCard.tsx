@@ -104,7 +104,7 @@ export function PontoFechamentoCard({
       onAnimationComplete={aoConcluirEntrada}
       className="h-full"
     >
-      <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
+      <Card className="border shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
         <CardContent className="p-3 flex flex-1 flex-col justify-between">
           <div className="flex items-center gap-2 min-w-0">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-success/15 text-success">
@@ -121,15 +121,13 @@ export function PontoFechamentoCard({
           {/* Período de apuração: ícone em quadrado à esquerda, legenda curta
               em cima e as duas datas embaixo, com a seta entre elas. Respiro
               moderado (12,5px reais) — sem faixa alta nem folga sobrando. */}
-          <div className="mt-2.5 flex min-w-0 items-center gap-2 rounded-lg border border-border/40 bg-background/50 px-3 py-2.5">
+          <div className="mt-2.5 flex min-w-0 items-center gap-2 rounded-lg border border-border bg-background/50 px-3 py-2.5">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground">
               <CalendarRange className="h-3.5 w-3.5" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[9px] uppercase leading-none tracking-widest text-muted-foreground">
-                Período de apuração
-              </p>
-              <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[11px] font-medium leading-none tabular-nums">
+              <p className="truncate text-overline leading-none text-muted-foreground">Período de apuração</p>
+              <div className="mt-1 flex min-w-0 items-center gap-1.5 text-body text-numeric font-medium leading-none tabular-nums">
                 <span className="truncate">{formatarDataCompleta(inicio)}</span>
                 <ArrowRight className="h-3 w-3 shrink-0 text-muted-foreground" />
                 <span className="truncate">{formatarDataCompleta(fim)}</span>
@@ -166,7 +164,7 @@ export function PontoFechamentoCard({
           {/* Processamento logo abaixo da barra: nada de seção intermediária.
               A linha quebra (`flex-wrap`) em card estreito para o badge de
               pendência descer em vez de picar o texto em "process…". */}
-          <div className="mt-2 flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[10px] font-body">
+          <div className="mt-2 flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 text-caption font-body">
             <span className="min-w-0 text-muted-foreground">
               <span className="tabular-nums text-foreground">
                 {processados} de {colaboradores}
@@ -186,7 +184,7 @@ export function PontoFechamentoCard({
             <Button
               size="sm"
               variant="outline"
-              className="mt-3 w-full h-8 rounded-lg gap-1.5 font-body text-[11px]"
+              className="mt-3 w-full h-8 rounded-lg gap-1.5 font-body text-caption"
               onClick={onAcompanhar}
             >
               Acompanhar fechamento

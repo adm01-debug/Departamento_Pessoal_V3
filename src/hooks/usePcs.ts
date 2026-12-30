@@ -73,7 +73,15 @@ export function usePcsPlanos() {
     onError: (e) => toast.error(erro(e, 'Não foi possível atualizar o plano')),
   });
 
-  return { planos: planos.data ?? [], isLoading: planos.isLoading, criar, atualizar, empresaId };
+  return {
+    planos: planos.data ?? [],
+    isLoading: planos.isLoading,
+    isError: planos.isError,
+    refetch: planos.refetch,
+    criar,
+    atualizar,
+    empresaId,
+  };
 }
 
 export function usePcsFatores(planoId: string | null) {
@@ -161,7 +169,6 @@ export function usePcsGrades(planoId: string | null) {
     gerar,
   };
 }
-
 
 export function usePcsEquidade(planoId: string | null, encargosPct: number) {
   const enquadramento = useQuery({

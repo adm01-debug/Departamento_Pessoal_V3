@@ -88,12 +88,12 @@ export function DialogoDiaEscalas({
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
       perfilSaida={CASCADE_SAIDA_RAPIDA}
-      className="rounded-none sm:max-w-[560px] sm:rounded-2xl"
+      className="sm:max-w-[560px] sm:rounded-2xl"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="text-heading">Escalas do dia — {rotuloDataCompleta(conteudo.data)}</DialogTitle>
+          <DialogTitle>Escalas do dia — {rotuloDataCompleta(conteudo.data)}</DialogTitle>
           <DialogDescription className="text-[10px] text-muted-foreground">
             {rotuloDiaSemanaCompleto(conteudo.data)}, {rotuloDataCompleta(conteudo.data)} · {total}{' '}
             {total === 1 ? 'escala' : 'escalas'}
@@ -102,7 +102,7 @@ export function DialogoDiaEscalas({
       </motion.div>
       <motion.div
         variants={cascadeItemVariants}
-        className="max-h-[55vh] overflow-y-auto scroll-interno rounded-xl border border-border/40 bg-muted/10"
+        className="max-h-[55vh] overflow-y-auto scroll-interno rounded-xl border border-border bg-muted/10"
       >
         {total === 0 ? (
           <div className="flex flex-col items-center justify-center gap-2 px-3 py-10 text-center">
@@ -110,7 +110,7 @@ export function DialogoDiaEscalas({
             <p className="text-[13px] text-muted-foreground">Nenhuma escala cadastrada neste dia.</p>
           </div>
         ) : (
-          <ul className="divide-y divide-border/40">
+          <ul className="divide-y divide-border">
             {ordenadas.map((escala) => {
               const turno = turnosPorId.get(escala.turno_id) ?? null;
               const cor = normalizarHex(turno?.cor ?? escala.turno?.cor);

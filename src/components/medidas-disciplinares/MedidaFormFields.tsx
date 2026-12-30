@@ -1,5 +1,6 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
+import { CPFInput } from '@/components/ui/cpf-input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -145,7 +146,7 @@ export function MedidaFormFields({
         </div>
       )}
 
-      <div className="space-y-3 p-3 rounded-xl bg-muted/50 border border-border/30">
+      <div className="space-y-3 p-3 rounded-xl bg-muted/50 border border-border">
         <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
           <Scale className="h-4 w-4" /> Embasamento Legal
         </div>
@@ -166,7 +167,7 @@ export function MedidaFormFields({
         </div>
       </div>
 
-      <div className="space-y-3 p-3 rounded-xl bg-muted/50 border border-border/30">
+      <div className="space-y-3 p-3 rounded-xl bg-muted/50 border border-border">
         <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
           <Users className="h-4 w-4" /> Testemunhas
         </div>
@@ -181,11 +182,10 @@ export function MedidaFormFields({
           </div>
           <div>
             <Label htmlFor="medidas-testemunha-1-cpf">CPF 1</Label>
-            <Input
+            <CPFInput
               id="medidas-testemunha-1-cpf"
               value={form.testemunha_1_cpf}
-              onChange={(e) => setForm((p) => ({ ...p, testemunha_1_cpf: e.target.value }))}
-              placeholder="000.000.000-00"
+              onChange={(v) => setForm((p) => ({ ...p, testemunha_1_cpf: v }))}
             />
           </div>
         </div>
@@ -200,11 +200,10 @@ export function MedidaFormFields({
           </div>
           <div>
             <Label htmlFor="medidas-testemunha-2-cpf">CPF 2</Label>
-            <Input
+            <CPFInput
               id="medidas-testemunha-2-cpf"
               value={form.testemunha_2_cpf}
-              onChange={(e) => setForm((p) => ({ ...p, testemunha_2_cpf: e.target.value }))}
-              placeholder="000.000.000-00"
+              onChange={(v) => setForm((p) => ({ ...p, testemunha_2_cpf: v }))}
             />
           </div>
         </div>

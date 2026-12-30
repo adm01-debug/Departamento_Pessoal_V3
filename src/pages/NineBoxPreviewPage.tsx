@@ -207,7 +207,7 @@ function Previa() {
           </p>
         </header>
 
-        <section className="flex flex-wrap items-end gap-4 rounded-xl border border-border/50 bg-card/50 p-3">
+        <section className="flex flex-wrap items-end gap-4 rounded-xl border border-border bg-card/50 p-3">
           <div className="space-y-1">
             <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Papel simulado</p>
             <div className="flex flex-wrap gap-1.5">
@@ -239,7 +239,7 @@ function Previa() {
 
         <section className="grid gap-3 sm:grid-cols-2">
           {cenarios.map((c) => (
-            <div key={c.id} className="space-y-2 rounded-xl border border-border/50 bg-card/50 p-4">
+            <div key={c.id} className="space-y-2 rounded-xl border border-border bg-card/50 p-4">
               <p className="font-display text-sm font-semibold">{c.titulo}</p>
               <p className="text-[11px] leading-relaxed text-muted-foreground">{c.texto}</p>
               <Button size="sm" variant="outline" className="h-8 text-xs" onClick={() => abrir(c.item)}>
@@ -255,7 +255,7 @@ function Previa() {
           </h2>
           <div className="grid gap-3 sm:grid-cols-3">
             {CENARIOS_SELO.map((c, indice) => (
-              <div key={c.empresa} className="space-y-2 rounded-xl border border-border/50 bg-card/50 p-3">
+              <div key={c.empresa} className="space-y-2 rounded-xl border border-border bg-card/50 p-3">
                 <p className="text-[11px] font-medium text-muted-foreground">{c.rotulo}</p>
                 <Button
                   size="sm"
@@ -282,7 +282,7 @@ function Previa() {
                 {/* `max-w-full` + rolagem DENTRO da caixa: a demonstração estreita
                     não pode empurrar a página inteira (era o único ponto em que a
                     prévia criava rolagem horizontal em telas pequenas). */}
-                <div className="max-w-full overflow-x-auto rounded-xl border border-border/50 bg-card/50 p-3">
+                <div className="max-w-full overflow-x-auto rounded-xl border border-border bg-card/50 p-3">
                   <div style={{ width: largura }} className="max-w-full">
                     <FeedbackAcoesRodape
                       item={itemPrevia({ status: 'concluido' }, CENARIOS_SELO[itemSelo].empresa)}
@@ -297,7 +297,7 @@ function Previa() {
 
         <section className="space-y-2">
           <h2 className="font-display text-sm font-semibold">Chamadas recebidas pelo serviço SIMULADO</h2>
-          <div className="rounded-xl border border-border/50 bg-card/50 p-3">
+          <div className="rounded-xl border border-border bg-card/50 p-3">
             {chamadas.length === 0 ? (
               <p className="text-[11px] text-muted-foreground">
                 Nenhuma ação executada ainda — e nada aqui sai do navegador.

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { DragEndEvent, DragStartEvent } from '@dnd-kit/core';
 import {
@@ -33,6 +34,7 @@ import { CITACAO_ART_474, excedeTetoSuspensao } from '@/schemas/medidasIntegraca
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { dataLocal } from '@/utils/dateLocal';
 
 type Status =
   'rascunho' | 'aguardando_gestor' | 'aguardando_rh' | 'aguardando_juridico' | 'aplicada' | 'rejeitada' | 'arquivada';
@@ -100,7 +102,7 @@ function CardMedida({ medida }: { medida: Medida }) {
       </p>
       <p className="mt-1 text-xs text-muted-foreground line-clamp-2">{medida.descricao}</p>
       <p className="mt-2 text-[10px] text-muted-foreground">
-        {format(new Date(medida.data_ocorrencia), 'dd/MM/yyyy', { locale: ptBR })}
+        {format(dataLocal(medida.data_ocorrencia), 'dd/MM/yyyy', { locale: ptBR })}
       </p>
     </div>
   );
@@ -126,7 +128,7 @@ function Coluna({
       className={cn('flex min-w-[260px] flex-1 flex-col border-t-4', cor, isOver && 'ring-2 ring-primary')}
     >
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center justify-between text-sm">
+        <CardTitle className="text-heading flex items-center justify-between">
           <span className="flex items-center gap-2">
             <Icon className="h-4 w-4" />
             {titulo}
@@ -158,7 +160,12 @@ export function MedidasKanban() {
   const [rejeitarOpen, setRejeitarOpen] = useState<string | null>(null);
   const [motivo, setMotivo] = useState('');
 
-  const { data: medidas = [], isLoading } = useQuery<Medida[]>({
+  const {
+    data: medidas = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery<Medida[]>({
     queryKey: ['medidas-kanban', empresaAtual?.id],
     queryFn: () => medidasDisciplinaresService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -275,6 +282,16 @@ export function MedidasKanban() {
       </DndContext>
 
       {isLoading && <p className="mt-2 text-xs text-muted-foreground">Carregando…</p>}
+
+      {isError && !isLoading && (
+        <div className="mt-3">
+          <EstadoErroConsulta
+            variante="compacto"
+            titulo="Não foi possível carregar as medidas disciplinares"
+            onTentarNovamente={() => void refetch()}
+          />
+        </div>
+      )}
 
       <p className="mt-3 text-xs text-muted-foreground">
         Dica: arraste para <strong>Gestor → RH → Jurídico → Aplicada</strong>. Suspensões e casos graves/gravíssimos

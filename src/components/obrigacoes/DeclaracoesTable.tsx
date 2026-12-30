@@ -1,17 +1,18 @@
+import { StatusBadge } from '@/components/ui/status-badge';
+import { competenciaTexto } from '@/utils/format';
 import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Download } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { CheckCircle, Download } from 'lucide-react';
 import type { Tables } from '@/integrations/supabase/types';
 
-const statusColors: Record<string, string> = {
-  pendente: 'bg-warning/15 text-warning border-0',
-  gerada: 'bg-info/15 text-info border-0',
-  paga: 'bg-success/15 text-success border-0',
-  enviada: 'bg-success/15 text-success border-0',
-  processada: 'bg-success/15 text-success border-0',
+/** O status da DCTFWeb é singular/plural da declaração, não da guia. */
+const ROTULOS_DCTF: Record<string, string> = {
+  paga: 'Paga',
+  gerada: 'Gerada',
+  enviada: 'Enviada',
+  processada: 'Processada',
+  pendente: 'Pendente',
 };
 
 function formatCurrency(v: number) {
@@ -24,14 +25,14 @@ interface DctfTableProps {
 
 export function DctfTable({ data }: DctfTableProps) {
   return (
-    <Card className="rounded-2xl border-border/30 overflow-hidden">
+    <Card className="rounded-2xl overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/30">
             <TableHead className="font-display">Competência</TableHead>
             <TableHead className="font-display">Status</TableHead>
             <TableHead className="font-display">Data Envio</TableHead>
-            <TableHead className="font-display">Valor Total</TableHead>
+            <TableHead className="font-display text-right">Valor Total</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -44,16 +45,14 @@ export function DctfTable({ data }: DctfTableProps) {
           ) : (
             data.map((d) => (
               <TableRow key={d.id} className="hover:bg-accent/30 transition-colors">
-                <TableCell className="font-body font-medium">{d.competencia}</TableCell>
+                <TableCell className="font-body font-medium">{competenciaTexto(d.competencia)}</TableCell>
                 <TableCell>
-                  <Badge className={cn('font-body text-xs', statusColors[d.status ?? ''] || statusColors.pendente)}>
-                    {d.status}
-                  </Badge>
+                  <StatusBadge status={d.status ?? 'pendente'} label={ROTULOS_DCTF[d.status ?? '']} />
                 </TableCell>
                 <TableCell className="font-body text-sm">
                   {d.data_transmissao ? new Date(d.data_transmissao).toLocaleDateString('pt-BR') : '—'}
                 </TableCell>
-                <TableCell className="font-body font-semibold">
+                <TableCell className="font-body font-semibold text-right tabular-nums">
                   {d.total_debitos ? formatCurrency(Number(d.total_debitos)) : '—'}
                 </TableCell>
               </TableRow>
@@ -80,14 +79,14 @@ interface SefipTableProps {
 
 export function SefipTable({ data }: SefipTableProps) {
   return (
-    <Card className="rounded-2xl border-border/30 overflow-hidden">
+    <Card className="rounded-2xl overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow className="bg-muted/30">
             <TableHead className="font-display">Competência</TableHead>
             <TableHead className="font-display">Status</TableHead>
             <TableHead className="font-display">Arquivo</TableHead>
-            <TableHead className="font-display">Ações</TableHead>
+            <TableHead className="font-display text-right">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -100,19 +99,26 @@ export function SefipTable({ data }: SefipTableProps) {
           ) : (
             data.map((s) => (
               <TableRow key={s.id} className="hover:bg-accent/30 transition-colors">
-                <TableCell className="font-body font-medium">{s.competencia}</TableCell>
+                <TableCell className="font-body font-medium">{competenciaTexto(s.competencia)}</TableCell>
                 <TableCell>
-                  <Badge className={cn('font-body text-xs', statusColors[s.status ?? ''] || statusColors.pendente)}>
-                    {s.status}
-                  </Badge>
+                  <StatusBadge status={s.status ?? 'pendente'} />
                 </TableCell>
-                <TableCell className="font-body text-sm">{s.conteudo ? '✅ Disponível' : '—'}</TableCell>
-                <TableCell>
+                <TableCell className="font-body text-sm">
+                  {s.conteudo ? (
+                    <span className="inline-flex items-center gap-1">
+                      <CheckCircle className="h-4 w-4 text-success" aria-hidden />
+                      Disponível
+                    </span>
+                  ) : (
+                    '—'
+                  )}
+                </TableCell>
+                <TableCell className="text-right">
                   {s.conteudo && (
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="rounded-lg text-xs h-7"
+                      className="rounded-lg text-xs "
                       onClick={() => baixarSefip(s.competencia, s.conteudo ?? '')}
                     >
                       <Download className="h-3 w-3 mr-1" />

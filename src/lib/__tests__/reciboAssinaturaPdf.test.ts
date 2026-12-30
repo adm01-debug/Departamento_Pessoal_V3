@@ -19,7 +19,9 @@ const { MockJsPDF, mockSave } = vi.hoisted(() => {
       pageSize: { getWidth: () => 210, getHeight: () => 297 },
     },
   };
-  const MockJsPDF = vi.fn().mockImplementation(function () { return mockDoc; });
+  const MockJsPDF = vi.fn().mockImplementation(function () {
+    return mockDoc;
+  });
   return { MockJsPDF, mockSave };
 });
 
@@ -54,7 +56,9 @@ describe('gerarReciboAssinaturaPDF', () => {
       save: mockSave,
       internal: { pageSize: { getWidth: () => 210, getHeight: () => 297 } },
     };
-    MockJsPDF.mockImplementation(function () { return freshDoc; });
+    MockJsPDF.mockImplementation(function () {
+      return freshDoc;
+    });
   });
 
   it('creates a jsPDF document', async () => {
@@ -75,10 +79,7 @@ describe('gerarReciboAssinaturaPDF', () => {
   it('generates QR code with correct URL', async () => {
     const QRCode = await import('qrcode');
     await gerarReciboAssinaturaPDF(MOCK_DATA);
-    expect(QRCode.default.toDataURL).toHaveBeenCalledWith(
-      expect.stringContaining('abc123def456'),
-      expect.any(Object)
-    );
+    expect(QRCode.default.toDataURL).toHaveBeenCalledWith(expect.stringContaining('abc123def456'), expect.any(Object));
   });
 
   it('works without contratoId', async () => {
@@ -88,20 +89,22 @@ describe('gerarReciboAssinaturaPDF', () => {
 
   it('adds QR code image to document', async () => {
     const addImage = vi.fn();
-    MockJsPDF.mockImplementation(function () { return ({
-      setFillColor: vi.fn(),
-      setTextColor: vi.fn(),
-      setFont: vi.fn().mockReturnThis(),
-      setFontSize: vi.fn(),
-      setDrawColor: vi.fn(),
-      rect: vi.fn(),
-      text: vi.fn(),
-      line: vi.fn(),
-      addImage,
-      splitTextToSize: vi.fn((t: string) => [t]),
-      save: mockSave,
-      internal: { pageSize: { getWidth: () => 210, getHeight: () => 297 } },
-    }); });
+    MockJsPDF.mockImplementation(function () {
+      return {
+        setFillColor: vi.fn(),
+        setTextColor: vi.fn(),
+        setFont: vi.fn().mockReturnThis(),
+        setFontSize: vi.fn(),
+        setDrawColor: vi.fn(),
+        rect: vi.fn(),
+        text: vi.fn(),
+        line: vi.fn(),
+        addImage,
+        splitTextToSize: vi.fn((t: string) => [t]),
+        save: mockSave,
+        internal: { pageSize: { getWidth: () => 210, getHeight: () => 297 } },
+      };
+    });
     await gerarReciboAssinaturaPDF(MOCK_DATA);
     expect(addImage).toHaveBeenCalledWith(
       expect.stringContaining('data:image/png'),

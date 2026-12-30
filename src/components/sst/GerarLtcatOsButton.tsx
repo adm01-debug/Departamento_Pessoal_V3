@@ -54,7 +54,7 @@ function ListaSelecao({
         <p className="mt-1 text-sm text-muted-foreground">{vazio}</p>
       ) : (
         <div
-          className="mt-1 max-h-40 space-y-2 overflow-y-auto rounded-lg border border-border/40 p-3"
+          className="mt-1 max-h-40 space-y-2 overflow-y-auto rounded-lg border border-border p-3"
           data-testid={testId}
         >
           {itens.map((i) => (
@@ -225,7 +225,7 @@ export function GerarLtcatOsButton() {
           Gerar LTCAT / OS
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+      <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Gerar Documento Técnico SST</DialogTitle>
           <DialogDescription>

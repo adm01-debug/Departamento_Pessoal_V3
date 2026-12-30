@@ -11,6 +11,7 @@ import {
 } from './esocialService';
 
 import { validateTablePayload } from '@/schemas/validate';
+import { dataLocal } from '@/utils/dateLocal';
 // Escapa HTML para prevenir XSS em dados vindos do usuário/candidato.
 const esc = (v: unknown): string => {
   if (v === null || v === undefined) return '—';
@@ -75,7 +76,7 @@ export const contratacaoService = {
         <p>Pelo trabalho realizado, o EMPREGADOR pagará ao EMPREGADO o salário mensal bruto de <strong>R$ ${Number(admissao.salario_proposto).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>, pago até o quinto dia útil do mês subsequente ao vencido.</p>
 
         <h3 style="color: #2c5282;">CLÁUSULA 3ª - DA VIGÊNCIA E JORNADA</h3>
-        <p>O presente contrato terá início em <strong>${new Date(admissao.data_prevista).toLocaleDateString('pt-BR')}</strong>, com prazo indeterminado. A jornada de trabalho será a estabelecida no regulamento interno da empresa, respeitando os limites legais.</p>
+        <p>O presente contrato terá início em <strong>${dataLocal(admissao.data_prevista).toLocaleDateString('pt-BR')}</strong>, com prazo indeterminado. A jornada de trabalho será a estabelecida no regulamento interno da empresa, respeitando os limites legais.</p>
 
         <h3 style="color: #2c5282;">CLÁUSULA 4ª - DA CONFIDENCIALIDADE E PRIVACIDADE (LGPD)</h3>
         <p>O EMPREGADO compromete-se a manter sigilo sobre informações confidenciais da empresa. Em conformidade com a LGPD, o EMPREGADO autoriza o tratamento de seus dados pessoais para fins de gestão de RH, benefícios e obrigações legais.</p>

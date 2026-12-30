@@ -11,12 +11,12 @@ export function S2399TSVTermino({ dados }: { dados: Record<string, unknown> }) {
   return (
     <div className="space-y-4 font-body">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card className="border-border/30 shadow-xs bg-muted/5">
+        <Card className="shadow-xs bg-muted/5">
           <CardContent className="p-4 flex items-start gap-3">
             <User className="h-4 w-4 text-primary mt-1" />
             <div>
               <Label
-                className="text-[10px] uppercase text-muted-foreground font-bold tracking-wider"
+                className="text-overline text-muted-foreground"
                 htmlFor={`identifica-o-do-trabalhador-label-${uid}`}
               >
                 Identificação do Trabalhador
@@ -24,7 +24,7 @@ export function S2399TSVTermino({ dados }: { dados: Record<string, unknown> }) {
               <p className="font-display font-bold text-sm" id={`identifica-o-do-trabalhador-label-${uid}`}>
                 CPF: {pii.cpf(d.cpfTrab)}
               </p>
-              <p className="text-[10px] text-muted-foreground italic">Matrícula: {d.matricula || '-'}</p>
+              <p className="text-caption text-muted-foreground italic">Matrícula: {d.matricula || '-'}</p>
             </div>
           </CardContent>
         </Card>
@@ -33,22 +33,19 @@ export function S2399TSVTermino({ dados }: { dados: Record<string, unknown> }) {
           <CardContent className="p-4 flex items-start gap-3">
             <LogOut className="h-4 w-4 text-destructive mt-1" />
             <div>
-              <Label
-                className="text-[10px] uppercase text-destructive font-bold tracking-wider"
-                htmlFor={`t-rmino-do-tsv-label-${uid}`}
-              >
+              <Label className="text-overline text-destructive" htmlFor={`t-rmino-do-tsv-label-${uid}`}>
                 Término do TSV
               </Label>
               <p className="font-display font-bold text-sm text-destructive" id={`t-rmino-do-tsv-label-${uid}`}>
                 {d.dtTerm || '-'}
               </p>
-              <p className="text-[10px] text-destructive/70 italic">Encerramento das atividades</p>
+              <p className="text-caption text-destructive/70 italic">Encerramento das atividades</p>
             </div>
           </CardContent>
         </Card>
       </div>
 
-      <div className="p-4 rounded-xl border border-border/30 bg-muted/20">
+      <div className="p-4 rounded-xl border border-border bg-muted/20">
         <div className="flex items-center gap-2 mb-3">
           <FileText className="h-4 w-4 text-muted-foreground" />
           <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
@@ -58,7 +55,7 @@ export function S2399TSVTermino({ dados }: { dados: Record<string, unknown> }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`motivo-do-t-rmino-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`motivo-do-t-rmino-label-${uid}`}>
               Motivo do Término
             </Label>
             <p className="text-xs font-semibold" id={`motivo-do-t-rmino-label-${uid}`}>
@@ -67,7 +64,7 @@ export function S2399TSVTermino({ dados }: { dados: Record<string, unknown> }) {
           </div>
 
           <div className="space-y-1">
-            <Label className="text-[10px] text-muted-foreground" htmlFor={`verbas-rescis-rias-label-${uid}`}>
+            <Label className="text-control text-muted-foreground" htmlFor={`verbas-rescis-rias-label-${uid}`}>
               Verbas Rescisórias
             </Label>
             <p className="text-xs font-semibold" id={`verbas-rescis-rias-label-${uid}`}>

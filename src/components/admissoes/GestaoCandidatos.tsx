@@ -290,7 +290,7 @@ function variacaoRecente(lista: AdmissaoLike[], referencia: number): { value: nu
 
 function CandidatoAvatar({ nome, className }: { nome?: string | null; className?: string }) {
   return (
-    <Avatar className={cn('h-8 w-8 border border-border/40', className)}>
+    <Avatar className={cn('h-8 w-8 border border-border', className)}>
       <AvatarFallback className="bg-primary/10 text-[11px] font-medium text-primary">{iniciais(nome)}</AvatarFallback>
     </Avatar>
   );
@@ -352,7 +352,7 @@ function PrazoCell({ admissao, hoje }: { admissao: AdmissaoLike; hoje: number })
   return (
     <div className="leading-tight">
       <span className="block text-xs font-medium tabular-nums text-foreground">{data.toLocaleDateString('pt-BR')}</span>
-      <span className={cn('block text-[11px]', tom, dias < 0 && 'font-medium')}>{auxiliar}</span>
+      <span className={cn('block text-caption', tom, dias < 0 && 'font-medium')}>{auxiliar}</span>
     </div>
   );
 }
@@ -361,7 +361,7 @@ function PrazoCell({ admissao, hoje }: { admissao: AdmissaoLike; hoje: number })
 function ResponsavelCell({ nome }: { nome: string }) {
   return (
     <div className="flex items-center gap-2">
-      <Avatar className="h-6 w-6 border border-border/40">
+      <Avatar className="h-6 w-6 border border-border">
         <AvatarFallback className="bg-muted text-[9px] font-medium text-muted-foreground">
           {iniciais(nome)}
         </AvatarFallback>
@@ -463,9 +463,9 @@ function FiltroSelect({
 }) {
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className={cn('h-10 rounded-lg border-border/40 bg-card px-3', className)}>
+      <SelectTrigger className={cn('h-10 rounded-lg border-border bg-card px-3', className)}>
         <div className="flex min-w-0 flex-col items-start gap-0.5 text-left [&>span:last-child]:w-full [&>span:last-child]:truncate">
-          <span className="text-[10px] uppercase leading-none tracking-wide text-muted-foreground">{label}</span>
+          <span className="text-overline leading-none text-muted-foreground">{label}</span>
           <SelectValue />
         </div>
       </SelectTrigger>
@@ -559,13 +559,13 @@ function EtapaPills({
               'inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-1.5 py-1.5 text-xs font-medium transition-colors duration-150',
               isAtivo
                 ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-border/40 bg-muted/30 text-muted-foreground hover:bg-muted hover:text-foreground'
+                : 'border-border bg-muted/30 text-muted-foreground hover:bg-muted hover:text-foreground'
             )}
           >
             {pill.label}
             <span
               className={cn(
-                'min-w-[16px] shrink-0 rounded-full px-1 text-center text-[10px] font-semibold leading-4 tabular-nums',
+                'min-w-[16px] shrink-0 rounded-full px-1 text-center text-body text-numeric font-semibold leading-4 tabular-nums',
                 isAtivo
                   ? 'bg-primary-foreground/20 text-primary-foreground'
                   : 'bg-muted-foreground/15 text-muted-foreground'
@@ -633,7 +633,7 @@ function VisualizacaoToggle({
   };
 
   return (
-    <div className="relative grid grid-cols-2 rounded-xl border border-border/40 bg-card/50 p-1">
+    <div className="relative grid grid-cols-2 rounded-xl border border-border bg-card/50 p-1">
       {/* UM contorno único e permanente — CSS puro, só `transform` (GPU).
           Peça COMPARTILHADA (`SlidingIndicator`): a MESMA animação também roda
           nos tabs de status da Jornada de Onboarding. */}
@@ -670,7 +670,7 @@ function chaveDe(a: AdmissaoLike): string {
 }
 
 /** Cabeçalho compartilhado pelas duas visões (mesma régua de colunas). */
-const HEAD_CLASS = 'h-11 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground';
+const HEAD_CLASS = 'h-11 text-overline text-muted-foreground';
 
 function TabelaCandidatos({
   itens,
@@ -690,7 +690,7 @@ function TabelaCandidatos({
   return (
     <Table>
       <TableHeader>
-        <TableRow className="border-border/30 bg-muted/40 hover:bg-muted/40">
+        <TableRow className="border-border bg-muted/40 hover:bg-muted/40">
           <TableHead className={HEAD_CLASS}>Candidato</TableHead>
           <TableHead className={HEAD_CLASS}>Cargo</TableHead>
           <TableHead className={HEAD_CLASS}>Departamento</TableHead>
@@ -715,7 +715,7 @@ function TabelaCandidatos({
               index={i}
               // Classes BASE do `TableRow` (ui/table) + ajustes desta tela.
               // (O `origin-center` do mecanismo fica no componente compartilhado.)
-              className="border-b border-border/20 transition-colors hover:bg-muted/30"
+              className="border-b border-border transition-colors hover:bg-muted/30"
             >
               <TableCell className="py-3">
                 <div className="flex items-center gap-2.5">
@@ -790,7 +790,7 @@ function InfoCandidato({
 }) {
   return (
     <div className="min-w-0 flex-1">
-      <p className="flex min-w-0 items-center gap-1 text-[10px] leading-tight text-muted-foreground">
+      <p className="flex min-w-0 items-center gap-1 text-caption leading-tight text-muted-foreground">
         <Icon className="h-3 w-3 shrink-0" aria-hidden />
         <span className="min-w-0">{label}</span>
       </p>
@@ -817,7 +817,7 @@ function MenuCardCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsA
         <Button
           variant="ghost"
           size="icon"
-          className="h-7 w-7 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="w-7 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
           disabled={enviando}
           aria-label={`Mais ações de ${admissao.nome ?? 'candidato'}`}
         >
@@ -863,7 +863,7 @@ function MenuCardCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsA
  * largo do que alto.
  * Os respiros são curtos de propósito (`gap-3` no topo, `mt-1.5`/`mt-2` +
  * `pt-2` entre as faixas) e as duas divisórias são as MESMAS bordas sutis de
- * antes (`border-border/20`): elas separam identidade / resumo / ações sem
+ * antes (`border-border`): elas separam identidade / resumo / ações sem
  * virar "card dentro de card".
  *
  * `flex flex-col` no card + `mt-*` dão a altura uniforme entre os cards da
@@ -893,7 +893,7 @@ function MenuCardCandidato({ admissao, sendingLink, onEnviarLink, onEnviarWhatsA
  * verde `--success` (`from-success/12 … to-success/8`) que pesava a superfície e
  * competia com as cores semânticas dos badges — o verde agora existe SÓ nos
  * badges/indicadores/barra de progresso, nunca no fundo permanente do card. A
- * borda é neutra e discreta (`border-border/40`) e a sombra é mínima
+ * borda é neutra e discreta (`border-border`) e a sombra é mínima
  * (`shadow-sm shadow-black/25`, 1–2px, sem glow). No hover a base fecha em
  * `bg-card` cheio (um degrau mais claro, ainda navy) e a borda recebe um fio
  * neutro de destaque (`hover:border-primary/25`); a sombra sobe discretamente
@@ -932,7 +932,7 @@ function CardsCandidatos({
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            className="flex flex-col rounded-xl border border-border/40 bg-card/85 p-3.5 shadow-sm shadow-black/25 transition-[background-color,border-color,box-shadow] hover:border-primary/25 hover:bg-card hover:shadow-md"
+            className="flex flex-col rounded-xl border border-border bg-card/85 p-3.5 shadow-sm shadow-black/25 transition-[background-color,border-color,box-shadow] hover:border-primary/25 hover:bg-card hover:shadow-md"
           >
             {/* TOPO — identidade à esquerda e status/ações FIXOS no topo-direita.
                 REGRA DEFINITIVA: TODA tag/status fica SEMPRE no canto superior
@@ -955,7 +955,7 @@ function CardsCandidatos({
                 tag): a tag nunca é esmagada nem reposicionada. */}
 
             <div className="flex items-start gap-3">
-              <CandidatoAvatar nome={a.nome} className="h-9 w-9 shrink-0" />
+              <CandidatoAvatar nome={a.nome} className="w-9 shrink-0" />
               <div className="flex min-w-0 flex-1 flex-col">
                 <p className="truncate overflow-hidden text-ellipsis whitespace-nowrap text-[15px] font-semibold leading-tight text-foreground">
                   {a.nome || 'Candidato sem nome'}
@@ -1002,9 +1002,9 @@ function CardsCandidatos({
                 linhas, o que custa 12,5px e mantém os três blocos na mesma
                 horizontal, como pede a referência.
                 A divisória superior é a MESMA borda sutil do rodapé
-                (`border-border/20`): separa identidade / resumo / ações sem
+                (`border-border`): separa identidade / resumo / ações sem
                 criar "cards dentro do card". */}
-            <div className="mt-2 flex items-start gap-x-2 border-t border-border/20 pt-2">
+            <div className="mt-2 flex items-start gap-x-2 border-t border-border pt-2">
               <InfoCandidato icon={Building2} label="Departamento" value={a.departamento || '—'} />
               <InfoCandidato
                 icon={Calendar}
@@ -1024,23 +1024,23 @@ function CardsCandidatos({
                 `whitespace-nowrap`. Se o nome do responsável for longo, o bloco
                 [Enviar Link + Detalhes] (atômico, `shrink-0`) desce inteiro — o
                 nome continua completo, sem "…". */}
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-border/20 pt-2">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-border pt-2">
               <div className="flex flex-1 items-center gap-2">
-                <Avatar className="h-6 w-6 shrink-0 border border-border/40">
+                <Avatar className="h-6 w-6 shrink-0 border border-border">
                   <AvatarFallback className="bg-muted text-[9px] font-medium text-muted-foreground">
                     {iniciais(responsavel)}
                   </AvatarFallback>
                 </Avatar>
                 <div>
                   <p className="whitespace-nowrap text-xs font-medium leading-tight text-foreground">{responsavel}</p>
-                  <p className="text-[10px] leading-tight text-muted-foreground">Responsável</p>
+                  <p className="text-caption leading-tight text-muted-foreground">Responsável</p>
                 </div>
               </div>
               <div className="ml-auto flex shrink-0 items-center gap-1.5">
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-7 gap-1.5 rounded-lg border-border/40 px-2 text-xs"
+                  className="gap-1.5 rounded-lg border-border px-2 text-xs"
                   disabled={enviando}
                   onClick={() => onEnviarLink(linhaDoBanco(a))}
                 >
@@ -1050,7 +1050,7 @@ function CardsCandidatos({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-7 gap-1.5 rounded-lg border-border/40 px-2 text-xs"
+                  className="gap-1.5 rounded-lg border-border px-2 text-xs"
                   aria-label={`Ver detalhes de ${a.nome ?? 'candidato'}`}
                   onClick={() => onOpenDetalhes(linhaDoBanco(a))}
                 >
@@ -1089,7 +1089,7 @@ function Paginacao({
   onPorPagina: (porPagina: number) => void;
 }) {
   return (
-    <div className="border-t border-border/30 px-4 py-1.5">
+    <div className="border-t border-border px-4 py-1.5">
       <AppPagination
         page={pagina}
         total={total}
@@ -1430,16 +1430,16 @@ export function GestaoCandidatos({
       {/* ── 2. Filtros + 3. Etapas ────────────────────────────────────────── */}
       <div className="space-y-2.5">
         <Collapsible open={maisFiltros} onOpenChange={setMaisFiltros}>
-          {/* BLOCO 1 — busca + filtros + ações numa ÚNICA linha, SEMPRE.
-              · `flex-nowrap` (sem prefixo): a linha NUNCA quebra, em nenhum
-                viewport — era o defeito ("Limpar filtros" caindo para baixo).
+          {/* BLOCO 1 — busca + filtros + ações numa linha só a partir de 1280px.
+              · Abaixo disso a linha QUEBRA (`flex-wrap`): manter tudo em uma
+                linha estourava a tela em 1366, 1280 e 375 e escondia "Limpar
+                filtros". A busca ocupa a linha inteira (`basis-full md:basis-0`).
               · Quem absorve a sobra da linha é SÓ a busca (`flex-1`), que por
                 isso é sempre o maior elemento; os filtros ficam com largura
                 fixa e controlada.
-              · Se a coluna ficar mais estreita que a soma dos `min-w`, o
-                `overflow-auto` do `<main>` (MainLayout) rola na horizontal —
-                encolher/rolar, nunca empilhar. */}
-          <div className="flex flex-nowrap items-center gap-2">
+              · No xl o vão cai para 4px (`gap-1`), que é o que faz a linha
+                caber em 1280px. */}
+          <div className="flex flex-wrap items-center gap-2 xl:flex-nowrap xl:gap-1 2xl:gap-2">
             {/* Busca: único item elástico (`flex-1` = basis 0 + grow 1) e com
                 piso de `min-w-[180px]` para nunca ser esmagada — é sempre o
                 maior elemento da linha. `h-10` = mesma altura dos filtros. */}
@@ -1448,7 +1448,7 @@ export function GestaoCandidatos({
               variants={cardVariants}
               initial="hidden"
               animate="visible"
-              className="relative min-w-[180px] flex-1"
+              className="relative min-w-[180px] flex-1 basis-full md:basis-0"
             >
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -1456,7 +1456,7 @@ export function GestaoCandidatos({
                 onChange={(e) => aoBuscar(e.target.value)}
                 placeholder="Buscar por nome, cargo, departamento..."
                 aria-label="Buscar candidatos"
-                className="h-10 rounded-lg border-border/40 bg-card pl-9"
+                className="h-10 rounded-lg border-border bg-card pl-9"
               />
             </motion.div>
 
@@ -1471,49 +1471,79 @@ export function GestaoCandidatos({
                 `min-w-[100px]` deixa encolher quando a coluna aperta (aí sim o
                 valor corta com "…" — `[&>span:last-child]:truncate` —, nunca
                 quebra a linha). */}
-            <motion.div custom={slotFiltro(1)} variants={cardVariants} initial="hidden" animate="visible">
+            <motion.div
+              custom={slotFiltro(1)}
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              className="min-w-[100px]"
+            >
               <FiltroSelect
                 label="Departamento"
                 value={departamento}
                 onChange={comReset(setDepartamento)}
                 options={opcoesDepartamento}
-                className="w-[136px] min-w-[100px]"
+                className="w-[136px] min-w-[100px] max-w-full"
               />
             </motion.div>
-            <motion.div custom={slotFiltro(2)} variants={cardVariants} initial="hidden" animate="visible">
+            <motion.div
+              custom={slotFiltro(2)}
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              className="min-w-[100px]"
+            >
               <FiltroSelect
                 label="Cargo"
                 value={cargo}
                 onChange={comReset(setCargo)}
                 options={opcoesCargo}
-                className="w-[136px] min-w-[100px]"
+                className="w-[136px] min-w-[100px] max-w-full"
               />
             </motion.div>
-            <motion.div custom={slotFiltro(3)} variants={cardVariants} initial="hidden" animate="visible">
+            <motion.div
+              custom={slotFiltro(3)}
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              className="min-w-[100px]"
+            >
               <FiltroSelect
                 label="Status"
                 value={status}
                 onChange={comReset(setStatus)}
                 options={opcoesStatus}
-                className="w-[136px] min-w-[100px]"
+                className="w-[136px] min-w-[100px] max-w-full"
               />
             </motion.div>
-            <motion.div custom={slotFiltro(4)} variants={cardVariants} initial="hidden" animate="visible">
+            <motion.div
+              custom={slotFiltro(4)}
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              className="min-w-[100px]"
+            >
               <FiltroSelect
                 label="Responsável"
                 value={responsavel}
                 onChange={comReset(setResponsavel)}
                 options={opcoesResponsavel}
-                className="w-[136px] min-w-[100px]"
+                className="w-[136px] min-w-[100px] max-w-full"
               />
             </motion.div>
-            <motion.div custom={slotFiltro(5)} variants={cardVariants} initial="hidden" animate="visible">
+            <motion.div
+              custom={slotFiltro(5)}
+              variants={cardVariants}
+              initial="hidden"
+              animate="visible"
+              className="min-w-[100px]"
+            >
               <FiltroSelect
                 label="Período"
                 value={periodo}
                 onChange={comReset(setPeriodo)}
                 options={PERIODOS}
-                className="w-[136px] min-w-[100px]"
+                className="w-[136px] min-w-[100px] max-w-full"
               />
             </motion.div>
 
@@ -1529,7 +1559,7 @@ export function GestaoCandidatos({
               className="ml-auto flex shrink-0 items-center gap-2"
             >
               <CollapsibleTrigger asChild>
-                <Button variant="outline" size="sm" className="h-10 gap-2 rounded-lg border-border/40 bg-card text-xs">
+                <Button variant="outline" size="sm" className="h-10 gap-2 rounded-lg border-border bg-card text-xs">
                   <SlidersHorizontal className="h-3.5 w-3.5" />
                   Mais filtros
                   <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', maisFiltros && 'rotate-180')} />
@@ -1584,7 +1614,7 @@ export function GestaoCandidatos({
                   'h-10 gap-2 rounded-lg border text-xs shadow-xs',
                   possuiFiltroAtivo
                     ? 'border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground'
-                    : 'border-border/60 bg-muted/60 text-foreground hover:border-border hover:bg-muted hover:text-foreground disabled:border-border/30 disabled:bg-muted/30 disabled:text-muted-foreground'
+                    : 'border-border bg-muted/60 text-foreground hover:border-border hover:bg-muted hover:text-foreground disabled:border-border disabled:bg-muted/30 disabled:text-muted-foreground'
                 )}
               >
                 <FilterX className="h-3.5 w-3.5" />
@@ -1619,7 +1649,7 @@ export function GestaoCandidatos({
                   }}
                   style={{ overflow: 'hidden' }}
                 >
-                  <div className="mt-2 flex flex-wrap items-center gap-4 rounded-xl border border-border/30 bg-muted/20 p-3">
+                  <div className="mt-2 flex flex-wrap items-center gap-4 rounded-xl border border-border bg-muted/20 p-3">
                     <div className="flex items-center gap-2">
                       <label htmlFor="gestao-salario-min" className="text-xs text-muted-foreground">
                         Salário mínimo
@@ -1632,7 +1662,7 @@ export function GestaoCandidatos({
                         value={salarioMin}
                         onChange={(e) => aoFiltrarSalario(e.target.value)}
                         placeholder="R$ 0"
-                        className="h-8 w-28 rounded-lg border-border/40 bg-card text-xs"
+                        className="h-8 w-28 rounded-lg border-border bg-card text-xs"
                       />
                     </div>
                     <label className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground">
@@ -1654,9 +1684,9 @@ export function GestaoCandidatos({
         variants={cardVariants}
         initial="hidden"
         animate="visible"
-        className="overflow-hidden rounded-2xl border-border/40 bg-card/60 shadow-xs"
+        className="overflow-hidden rounded-2xl border-border bg-card/60 shadow-xs"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/30 px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
           <h2 className="flex items-center gap-2 font-display text-sm font-medium text-foreground">
             <List className="h-4 w-4 text-primary" />
             Candidatos
@@ -1672,7 +1702,7 @@ export function GestaoCandidatos({
                 32px dos botões internos — é o que faz os DOIS BLOCOS caírem no
                 mesmo centro: eles são irmãos no `flex items-center` do
                 cabeçalho, então mesma altura = mesmo alinhamento vertical.
-                `rounded-lg` e `border-border/40` mantidos: cores, tipografia,
+                `rounded-lg` e `border-border` mantidos: cores, tipografia,
                 ícones, opções e a lógica de ordenação ficam intocados.
                 Largura enxuta mas FIXA (`w-[150px]`, não `w-auto`) — o rótulo
                 mais largo é "Mais recentes" (85,1px na fonte do app) e os 150px
@@ -1700,7 +1730,7 @@ export function GestaoCandidatos({
                 travam o rótulo numa linha só: o `SelectValue` do Radix descarta
                 `className`, então o corte tem de vir do PAI. */}
             <Select value={ordenacao} onValueChange={comReset(setOrdenacao)}>
-              <SelectTrigger className="flex h-[42px] w-[150px] flex-row items-center justify-between gap-2 whitespace-nowrap rounded-lg border-border/40 bg-card px-2.5 py-0">
+              <SelectTrigger className="flex h-[42px] w-[150px] flex-row items-center justify-between gap-2 whitespace-nowrap rounded-lg border-border bg-card px-2.5 py-0">
                 <div className="flex min-w-0 flex-row items-center gap-2 [&>span]:whitespace-nowrap">
                   <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                   <SelectValue />

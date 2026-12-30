@@ -162,9 +162,7 @@ class FeriasService extends BaseService<Ferias> {
 
     // Calcula próximo cursor (ID do último item)
     const nextCursor =
-      hasMore && returnData.length > 0
-        ? encodeCursor('id', returnData[returnData.length - 1].id, 'after')
-        : null;
+      hasMore && returnData.length > 0 ? encodeCursor('id', returnData[returnData.length - 1].id, 'after') : null;
 
     return {
       data: returnData,

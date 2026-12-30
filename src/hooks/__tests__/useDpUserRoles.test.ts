@@ -95,7 +95,6 @@ async function montar() {
   return result;
 }
 
-
 /**
  * `expect(promessa).rejects.toThrow(<string>)` do vitest 5 nao compara a mensagem
  * (o recebido sai vazio) e por isso falhava aqui. Este helper espera a rejeicao e
@@ -184,7 +183,10 @@ describe('useDpUserRoles', () => {
     const result = await montar();
 
     expect(result.current.podeConceder).toBe(false);
-    await rejeitarCom(result.current.conceder({ userId: 'u-rh', papel: 'auditoria', expiresAt: null, notes: null }), ERRO_CONCEDER_EXIGE_ADMIN);
+    await rejeitarCom(
+      result.current.conceder({ userId: 'u-rh', papel: 'auditoria', expiresAt: null, notes: null }),
+      ERRO_CONCEDER_EXIGE_ADMIN
+    );
     expect(insertMock).not.toHaveBeenCalled();
   });
 
@@ -202,7 +204,10 @@ describe('useDpUserRoles', () => {
   it('recusa conceder papel que o usuário já tem ativo', async () => {
     const result = await montar();
 
-    await rejeitarCom(result.current.conceder({ userId: 'u-rh', papel: 'rh', expiresAt: null, notes: null }), ERRO_PAPEL_JA_ATIVO);
+    await rejeitarCom(
+      result.current.conceder({ userId: 'u-rh', papel: 'rh', expiresAt: null, notes: null }),
+      ERRO_PAPEL_JA_ATIVO
+    );
     expect(insertMock).not.toHaveBeenCalled();
   });
 

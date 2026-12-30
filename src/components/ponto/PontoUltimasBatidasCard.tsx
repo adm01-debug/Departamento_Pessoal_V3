@@ -143,7 +143,7 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
 
   return (
     <motion.div custom={11} variants={cardVariants} initial="hidden" animate="visible" className="h-full">
-      <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
+      <Card className="border shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
         <CardContent className="p-3 pb-0 flex flex-1 flex-col gap-1.5">
           <div className="flex items-center gap-2 min-w-0">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-warning/15 text-warning">
@@ -168,25 +168,25 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
 
           {linhas.length > 0 ? (
             <div className="-mx-3 overflow-x-auto">
-              <Table className="text-[11px]">
+              <Table className="text-control">
                 <TableHeader>
-                  <TableRow className="border-border/40 hover:bg-transparent">
-                    <TableHead className="h-[1.35rem] px-3 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
+                  <TableRow className="border-border hover:bg-transparent">
+                    <TableHead className="px-3 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
                       Colaborador
                     </TableHead>
-                    <TableHead className="h-[1.35rem] px-2 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground hidden md:table-cell">
+                    <TableHead className="px-2 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground hidden md:table-cell">
                       Data
                     </TableHead>
-                    <TableHead className="h-[1.35rem] px-2 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
+                    <TableHead className="px-2 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
                       Hora
                     </TableHead>
-                    <TableHead className="h-[1.35rem] px-2 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
+                    <TableHead className="px-2 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground">
                       Tipo
                     </TableHead>
-                    <TableHead className="h-[1.35rem] px-2 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground hidden lg:table-cell">
+                    <TableHead className="px-2 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground hidden lg:table-cell">
                       Origem
                     </TableHead>
-                    <TableHead className="h-[1.35rem] pl-2 pr-3 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground text-right">
+                    <TableHead className="pl-2 pr-3 text-[9px] font-body font-semibold uppercase tracking-wider text-muted-foreground text-right">
                       Status
                     </TableHead>
                   </TableRow>
@@ -197,13 +197,13 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
                     return (
                       <TableRow
                         key={batida.id ?? `${batida.colaborador_id ?? 'batida'}-${indice}`}
-                        className="h-[1.9rem] border-border/30 hover:bg-background/80 transition-colors"
+                        className="h-[1.9rem] border-border hover:bg-background/80 transition-colors"
                       >
                         <TableCell className="px-3 py-0 align-middle">
                           <span className="flex min-w-0 items-center gap-1.5">
                             <span
                               aria-hidden="true"
-                              className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-primary/15 text-[8px] font-semibold text-primary"
+                              className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-primary/15 text-caption font-semibold text-primary"
                             >
                               {iniciais(batida.colaborador?.nome_completo, batida.colaborador_id)}
                             </span>
@@ -219,18 +219,18 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
                           {batida.hora || '--:--'}
                         </TableCell>
                         <TableCell className="px-2 py-0 align-middle">
-                          <Badge variant="outline" className="font-body text-[9px] px-1.5 py-0">
+                          <Badge variant="outline" className="font-body text-badge px-1.5 py-0">
                             {rotuloTipo(batida.tipo)}
                           </Badge>
                         </TableCell>
-                        <TableCell className="px-2 py-0 align-middle font-body text-[10px] text-muted-foreground whitespace-nowrap hidden lg:table-cell">
+                        <TableCell className="px-2 py-0 align-middle font-body text-control text-muted-foreground whitespace-nowrap hidden lg:table-cell">
                           {rotuloOrigem(batida)}
                         </TableCell>
                         <TableCell className="pl-2 pr-3 py-0 align-middle text-right">
                           {/* Ponto + rótulo: o ponto dá a leitura rápida da
                               situação e o texto mantém a informação acessível
                               (não depende só de cor). */}
-                          <span className="inline-flex items-center gap-1 font-body text-[10px] whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1 font-body text-caption whitespace-nowrap">
                             <span
                               className={cn(
                                 'h-1.5 w-1.5 rounded-full shrink-0',
@@ -247,7 +247,7 @@ export function PontoUltimasBatidasCard({ batidas = [], limite = 5, onVerTodas }
               </Table>
             </div>
           ) : (
-            <div className="flex items-center justify-center rounded-lg border border-dashed border-border/60 py-5">
+            <div className="flex items-center justify-center rounded-lg border border-dashed border-border py-5">
               <p className="text-[11px] text-muted-foreground font-body">Nenhuma batida registrada hoje.</p>
             </div>
           )}

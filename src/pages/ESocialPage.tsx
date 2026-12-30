@@ -1,8 +1,8 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { StatusBadge } from '@/components/ui/status-badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import {
   FileCheck,
@@ -31,6 +31,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useESocial } from '@/hooks/useESocial';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { getEventoDescricao, validarAnteDeEnviar } from '@/services/esocialService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
@@ -111,7 +112,7 @@ export default function ESocialPage() {
   const [selectedCompetencia, setSelectedCompetencia] = useState(currentCompetenciaLocal());
   const [isValidating, setIsValidating] = useState<string | null>(null);
   const [auditOpen, setAuditOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState('eventos');
+  const [activeTab, setActiveTab] = useAbaNaUrl('eventos', ['eventos', 'conciliacao', 'logs', 'timeline', 'config']);
   const [agora] = useState(() => Date.now());
 
   const certificadoAtivo = certificados.find((c) => c.ativo);
@@ -172,7 +173,14 @@ export default function ESocialPage() {
     toast.success('XML exportado com sucesso');
   };
 
-  const statusVariant = (s: string) => (s === 'enviado' ? 'success' : s === 'erro' ? 'error' : 'warning');
+  const statusVariant = (s: string) =>
+    s === 'enviado' || s === 'sucesso' || s === 'transmitido' || s === 'processado_com_sucesso'
+      ? 'success'
+      : s === 'erro' || s === 'falhou'
+        ? 'error'
+        : s === 'simulado' || (s === 'processando' && 'info')
+          ? 'info'
+          : 'warning';
   const errosObj = (erros: ESocialEvento['erros']): Record<string, unknown> | null =>
     erros && typeof erros === 'object' && !Array.isArray(erros) ? (erros as Record<string, unknown>) : null;
   const errosMensagem = (erros: ESocialEvento['erros']): string => {
@@ -230,12 +238,12 @@ export default function ESocialPage() {
     <>
       <PageTitle title="eSocial" description="Gestão de eventos eSocial" />
       <PageLayout
-        title="Central eSocial"
-        description="Validação e gestão de eventos; a transmissão exige integração e homologação com o eSocial."
+        title="eSocial"
+        description="Valide e acompanhe eventos. Transmitir exige integração e homologação."
         icon={<FileCheck className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
               size="sm"
@@ -259,16 +267,13 @@ export default function ESocialPage() {
                 }
               }}
             >
-              {gerandoEventosSST ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <HeartPulse className="h-4 w-4" />
-              )}
+              {gerandoEventosSST ? <Loader2 className="h-4 w-4 animate-spin" /> : <HeartPulse className="h-4 w-4" />}
               Gerar Eventos de SST ({selectedCompetencia})
             </Button>
             <Button
+              variant="outline"
               size="sm"
-              className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow"
+              className="rounded-xl gap-1.5 border-primary/20 hover:bg-primary/5"
               disabled={isSending || enviandoLote || !empresaAtual}
               onClick={() => {
                 if (empresaAtual?.id) {
@@ -291,7 +296,7 @@ export default function ESocialPage() {
       >
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
           <div className="lg:col-span-3 space-y-6">
-            <div className="grid gap-4 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               {statsData.map(({ label, value, gradient }, i) => (
                 <motion.div
                   key={label}
@@ -299,13 +304,15 @@ export default function ESocialPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.06 }}
                 >
-                  <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
+                  <Card className="border shadow-elevated rounded-2xl overflow-hidden group hover:shadow-glow transition-all">
                     <div className={cn('h-[2px] bg-gradient-to-r', gradient)} />
-                    <CardContent className="pt-6">
+                    <CardContent className="p-4">
                       {isLoading ? (
                         <Skeleton className="h-8 w-16" />
                       ) : (
-                        <div className="text-3xl font-display font-bold">{value}</div>
+                        <div className="text-data" data-testid={`esocial-${label.toLowerCase().replace(/ /g, '-')}`}>
+                          {value}
+                        </div>
                       )}
                       <p className="text-xs text-muted-foreground font-body mt-1">{label}</p>
                     </CardContent>
@@ -315,35 +322,35 @@ export default function ESocialPage() {
             </div>
 
             <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-              <TabsList className="bg-muted/30 p-1 rounded-2xl border border-border/20 flex-wrap h-auto">
+              <TabsList className="bg-muted/30 p-1 rounded-2xl border border-border flex-wrap h-auto">
                 <TabsTrigger
                   value="eventos"
-                  className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
+                  className="gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
                 >
                   <LayoutDashboard className="h-4 w-4" /> Eventos
                 </TabsTrigger>
                 <TabsTrigger
                   value="conciliacao"
-                  className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
+                  className="gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
                 >
                   <BarChart3 className="h-4 w-4" /> Conciliação
-                  <span className="text-[10px] font-normal text-muted-foreground">(indisponível)</span>
+                  <span className="text-caption font-normal text-muted-foreground">(indisponível)</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="logs"
-                  className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
+                  className="gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
                 >
                   <ShieldCheck className="h-4 w-4" /> Logs de Transmissão
                 </TabsTrigger>
                 <TabsTrigger
                   value="timeline"
-                  className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
+                  className="gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
                 >
                   <History className="h-4 w-4" /> Timeline
                 </TabsTrigger>
                 <TabsTrigger
                   value="config"
-                  className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
+                  className="gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
                 >
                   <Settings2 className="h-4 w-4" /> Configurações
                 </TabsTrigger>
@@ -361,14 +368,14 @@ export default function ESocialPage() {
 
               <TabsContent value="eventos" className="space-y-6">
                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-                  <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+                  <Card className="border shadow-elevated rounded-2xl overflow-hidden">
                     <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
                     <CardHeader className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex shrink-0 items-center gap-2.5">
                         <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
                           <FileCheck className="h-4 w-4 text-primary-foreground" />
                         </div>
-                        <CardTitle className="font-display">Eventos eSocial</CardTitle>
+                        <CardTitle className="whitespace-nowrap font-display">Eventos eSocial</CardTitle>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
@@ -382,13 +389,13 @@ export default function ESocialPage() {
                             >
                               <Badge
                                 variant="secondary"
-                                className="rounded-lg h-9 px-3 bg-primary/10 text-primary border-primary/20"
+                                className="rounded-lg px-3 bg-primary/10 text-primary border-primary/20"
                               >
                                 {selectedIds.length} selecionados
                               </Badge>
                               <Button
                                 size="sm"
-                                className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow"
+                                className="rounded-xl gap-1.5 "
                                 onClick={handleEnviarLote}
                                 disabled={isSending || enviandoLote}
                               >
@@ -402,7 +409,7 @@ export default function ESocialPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-9 w-9 rounded-xl text-muted-foreground hover:text-destructive"
+                                className="w-9 rounded-xl text-muted-foreground hover:text-destructive"
                                 onClick={() => setSelectedIds([])}
                                 aria-label="Limpar seleção"
                               >
@@ -418,21 +425,21 @@ export default function ESocialPage() {
                             type="month"
                             value={selectedCompetencia}
                             onChange={(e) => setSelectedCompetencia(e.target.value)}
-                            className="border-none bg-transparent h-7 w-32 focus-visible:ring-0 text-xs font-bold"
+                            className="border-none bg-transparent w-32 focus-visible:ring-0 text-xs font-bold"
                           />
                         </div>
                         <div className="relative w-full md:w-48">
                           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                           <Input
                             placeholder="Buscar evento..."
-                            className="pl-9 rounded-xl h-9 text-xs"
+                            className="pl-9 rounded-xl text-xs"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                           />
                         </div>
 
                         <Select value={filterStatus} onValueChange={setFilterStatus}>
-                          <SelectTrigger className="w-[140px] rounded-xl h-9">
+                          <SelectTrigger className="w-[140px] rounded-xl">
                             <SelectValue placeholder="Status" />
                           </SelectTrigger>
                           <SelectContent>
@@ -461,7 +468,7 @@ export default function ESocialPage() {
                           </DialogTrigger>
                           <DialogContent>
                             <DialogHeader>
-                              <DialogTitle className="font-display">Gestão de Certificados Digitais</DialogTitle>
+                              <DialogTitle>Gestão de Certificados Digitais</DialogTitle>
                               <CardDescription>Gerencie seus certificados ICP-Brasil (A1/A3)</CardDescription>
                             </DialogHeader>
                             <div className="space-y-4 pt-4">
@@ -515,16 +522,13 @@ export default function ESocialPage() {
                         </Dialog>
                         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                           <DialogTrigger asChild>
-                            <Button
-                              size="sm"
-                              className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 text-primary-foreground font-body"
-                            >
+                            <Button size="sm" className="rounded-xl hover:opacity-90 text-primary-foreground font-body">
                               <Plus className="h-4 w-4 mr-1" /> Novo Evento
                             </Button>
                           </DialogTrigger>
                           <DialogContent>
                             <DialogHeader>
-                              <DialogTitle className="font-display">Criar Evento eSocial</DialogTitle>
+                              <DialogTitle>Criar Evento eSocial</DialogTitle>
                             </DialogHeader>
                             <div className="space-y-4 pt-2">
                               <Select value={novoTipo} onValueChange={setNovoTipo}>
@@ -542,7 +546,7 @@ export default function ESocialPage() {
                               <Button
                                 onClick={handleCriar}
                                 disabled={!novoTipo || !empresaAtual?.id}
-                                className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow text-primary-foreground"
+                                className="w-full rounded-xl text-primary-foreground"
                               >
                                 Criar Evento
                               </Button>
@@ -565,16 +569,15 @@ export default function ESocialPage() {
                           <p className="text-sm mt-1">Crie um novo evento para começar</p>
                         </div>
                       ) : (
-                        <div className="space-y-3">
-                          <div className="flex items-center gap-2 px-3.5 mb-2">
+                        <div className="space-y-2">
+                          <div className="mb-2 flex items-center gap-2 px-3">
                             <Checkbox
                               checked={selectedIds.length === filteredEventos.length && filteredEventos.length > 0}
                               onCheckedChange={toggleSelectAll}
-                              className="rounded border-border/40 data-[state=checked]:bg-primary"
+                              aria-label="Selecionar todos os eventos"
+                              className="rounded border-border data-[state=checked]:bg-primary"
                             />
-                            <span className="text-[10px] uppercase font-semibold text-muted-foreground tracking-wider">
-                              Selecionar Todos
-                            </span>
+                            <span className="text-overline text-muted-foreground">Selecionar Todos</span>
                           </div>
                           {filteredEventos.map((e, i) => (
                             <motion.div
@@ -583,7 +586,7 @@ export default function ESocialPage() {
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ delay: 0.05 + i * 0.03 }}
                               className={cn(
-                                'flex items-center justify-between p-3.5 rounded-xl glass hover:border-border/60 transition-all group',
+                                'flex items-center justify-between p-3.5 rounded-xl glass hover:border-border transition-all group',
                                 e.status === 'processando' && 'border-primary/40 bg-primary/5 animate-pulse'
                               )}
                             >
@@ -591,7 +594,8 @@ export default function ESocialPage() {
                                 <Checkbox
                                   checked={selectedIds.includes(e.id)}
                                   onCheckedChange={() => handleToggleSelect(e.id)}
-                                  className="rounded border-border/40 data-[state=checked]:bg-primary"
+                                  aria-label={`Selecionar evento ${e.tipo_evento}`}
+                                  className="rounded border-border data-[state=checked]:bg-primary"
                                   onClick={(ev) => ev.stopPropagation()}
                                 />
                                 {e.status === 'processando' ? (
@@ -613,7 +617,7 @@ export default function ESocialPage() {
                                             <p className="font-bold mb-1">Erro de Transmissão:</p>
                                             <p className="max-w-xs text-xs">{errosMensagem(e.erros)}</p>
                                             {errosCodigo(e.erros) && (
-                                              <p className="text-[10px] mt-2 opacity-80">
+                                              <p className="text-caption mt-2 opacity-80">
                                                 Código: {errosCodigo(e.erros)}
                                               </p>
                                             )}
@@ -623,13 +627,13 @@ export default function ESocialPage() {
                                     )}
                                   </p>
                                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
-                                    <p className="text-[10px] text-muted-foreground font-body flex items-center gap-1">
+                                    <p className="text-caption text-muted-foreground font-body flex items-center gap-1">
                                       <Calendar className="h-3 w-3" />
                                       {e.status === 'enviado' ? 'Enviado em:' : 'Criado em:'}{' '}
                                       {formatDate(e.data_envio || e.created_at)}
                                     </p>
                                     {e.protocolo && (
-                                      <p className="text-[10px] text-primary font-mono bg-primary/5 px-1.5 rounded border border-primary/10">
+                                      <p className="text-caption text-primary font-mono bg-primary/5 px-1.5 rounded border border-primary/10">
                                         Protocolo: {e.protocolo}
                                       </p>
                                     )}
@@ -639,7 +643,7 @@ export default function ESocialPage() {
                               <div className="flex items-center gap-2">
                                 <StatusBadge
                                   status={e.status || 'pendente'}
-                                  variant={statusVariant(e.status || 'pendente')}
+                                  tom={statusVariant(e.status || 'pendente')}
                                 />
                                 <div className="flex gap-1">
                                   <TooltipProvider>
@@ -711,7 +715,7 @@ export default function ESocialPage() {
                                       size="sm"
                                       disabled={isSending || enviandoLote}
                                       onClick={() => enviarEvento({ eventoId: e.id, empresaId: empresaAtual.id })}
-                                      className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 text-primary-foreground font-body h-8"
+                                      className="rounded-xl hover:opacity-90 text-primary-foreground font-body h-8"
                                     >
                                       {eventoEmEnvio === e.id ? (
                                         <Loader2 className="h-3 w-3 animate-spin" />
@@ -727,7 +731,7 @@ export default function ESocialPage() {
                                       size="sm"
                                       disabled={isSending || enviandoLote}
                                       onClick={() => reenviarEvento({ eventoId: e.id, empresaId: empresaAtual.id })}
-                                      className="rounded-xl bg-gradient-to-r from-destructive to-destructive/70/70 hover:opacity-90 text-primary-foreground font-body h-8"
+                                      className="rounded-xl bg-gradient-to-r from-destructive to-destructive hover:opacity-90 text-destructive-foreground font-body h-8"
                                     >
                                       {eventoEmEnvio === e.id ? (
                                         <Loader2 className="h-3 w-3 animate-spin" />
@@ -750,7 +754,7 @@ export default function ESocialPage() {
               </TabsContent>
 
               <TabsContent value="timeline">
-                <Card className="border border-border/30 rounded-2xl overflow-hidden">
+                <Card className="border rounded-2xl overflow-hidden">
                   <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
                   <CardHeader>
                     <CardTitle className="font-display flex items-center gap-2">
@@ -784,16 +788,16 @@ export default function ESocialPage() {
 
             <ESocialPendenciasCard stats={stats} onNavigate={setActiveTab} />
 
-            <Card className="border border-border/30 rounded-2xl overflow-hidden bg-gradient-to-br from-background to-muted/20">
+            <Card className="border rounded-2xl overflow-hidden bg-gradient-to-br from-background to-muted/20">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+                <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
                   Status do Webservice
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium">Gov.br Gateway</span>
-                  <Badge variant="outline" className="text-[10px] text-muted-foreground border-border/40 gap-1.5">
+                  <Badge variant="outline" className="text-[10px] text-muted-foreground border-border gap-1.5">
                     <div className="h-1.5 w-1.5 rounded-full bg-muted-foreground" /> Não verificado
                   </Badge>
                 </div>
@@ -804,7 +808,7 @@ export default function ESocialPage() {
                 <Button
                   variant="ghost"
                   disabled
-                  className="w-full text-[10px] h-8 text-muted-foreground rounded-xl gap-2"
+                  className="w-full text-caption h-8 text-muted-foreground rounded-xl gap-2"
                 >
                   <Globe className="h-3 w-3" /> Monitoramento externo não configurado
                 </Button>

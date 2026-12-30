@@ -3,6 +3,7 @@ import autoTable from 'jspdf-autotable';
 import { format, subDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import type { Tables } from '@/integrations/supabase/database.types';
+import { dataLocal } from '@/utils/dateLocal';
 
 /**
  * Aviso de Férias (padrão MTE / CLT arts. 135 e 145)
@@ -44,7 +45,7 @@ export interface AvisoFeriasResult {
   filename: string;
 }
 
-const fmtDate = (d?: string | Date | null) => (d ? format(new Date(d), 'dd/MM/yyyy', { locale: ptBR }) : '—');
+const fmtDate = (d?: string | Date | null) => (d ? format(dataLocal(d), 'dd/MM/yyyy', { locale: ptBR }) : '—');
 
 function lastAutoTableY(doc: jsPDF): number {
   return (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY;
@@ -119,8 +120,8 @@ export async function gerarAvisoFeriasPDF(input: AvisoFeriasInput): Promise<Avis
 
   // Período e valores
   const dataPagamento = ferias?.data_pagamento
-    ? new Date(ferias.data_pagamento)
-    : subDays(ferias.data_inicio ? new Date(ferias.data_inicio) : new Date(), 2); // CLT art. 145: até 2 dias antes
+    ? dataLocal(ferias.data_pagamento)
+    : subDays(ferias.data_inicio ? dataLocal(ferias.data_inicio) : new Date(), 2); // CLT art. 145: até 2 dias antes
 
   autoTable(doc, {
     startY: lastAutoTableY(doc) + 4,

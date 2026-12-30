@@ -77,7 +77,7 @@ function CampoFiltro({
    * e desalinhava tudo em relação às pills).
    */
   return (
-    <div className="min-w-0 rounded-lg border border-border/80 bg-background/45 px-2 pb-1 pt-1.5">
+    <div className="min-w-0 rounded-lg border border-border bg-background/45 px-2 pb-1 pt-1.5">
       <span className="flex items-center gap-1 text-[8px] font-semibold uppercase leading-none tracking-[0.08em] text-muted-foreground">
         {icone}
         {rotulo}
@@ -169,7 +169,7 @@ export function VagasPainel({
         data-vagas-erro
         className="rounded-xl border border-[hsl(var(--destructive-vivid)/0.35)] bg-[hsl(var(--destructive-vivid)/0.06)] px-6 py-10 text-center"
       >
-        <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-[hsl(var(--destructive-vivid)/0.35)] bg-[hsl(var(--destructive-vivid)/0.10)] text-[hsl(var(--destructive-vivid))]">
+        <span className="mx-auto mb-3 flex w-11 items-center justify-center rounded-full border border-[hsl(var(--destructive-vivid)/0.35)] bg-[hsl(var(--destructive-vivid)/0.10)] text-[hsl(var(--destructive-vivid))]">
           <AlertTriangle className="h-5 w-5" aria-hidden />
         </span>
         <p className="text-sm font-medium text-foreground">Não foi possível carregar as vagas</p>
@@ -190,7 +190,7 @@ export function VagasPainel({
       {/* PAINEL ÚNICO DE FILTROS — um só container navy para pills e selects.
           O espaçamento externo vem exclusivamente do `gap` do pai (16px) e da
           margem única do `TabsContent` (16px): não há margens empilhadas. */}
-      <div className="rounded-xl border border-border/55 bg-card p-3">
+      <div className="rounded-xl border border-border bg-card p-3">
         <div className="flex flex-col gap-3 xl:flex-row xl:flex-wrap xl:items-center xl:justify-between">
           {/* Pills: à esquerda, largura própria, quebra de linha quando faltar espaço. */}
           <div
@@ -259,7 +259,7 @@ export function VagasPainel({
                 type="button"
                 variant="ghost"
                 onClick={limparFiltros}
-                className="col-span-2 h-[46px] justify-self-end gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:text-foreground lg:col-span-4 xl:col-auto"
+                className="col-span-2  justify-self-end gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:text-foreground lg:col-span-4 xl:col-auto"
               >
                 <X className="h-3 w-3" aria-hidden />
                 Limpar
@@ -272,7 +272,7 @@ export function VagasPainel({
       {filtradas.length === 0 ? (
         <div
           data-vagas-empty
-          className="rounded-xl border border-dashed border-border/60 bg-card/30 px-6 py-10 text-center"
+          className="rounded-xl border border-dashed border-border bg-card/30 px-6 py-10 text-center"
         >
           <p className="text-sm font-medium text-foreground">
             {vagas.length === 0 ? 'Nenhuma vaga cadastrada.' : 'Nenhuma vaga encontrada.'}

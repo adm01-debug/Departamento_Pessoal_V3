@@ -11,12 +11,16 @@ vi.mock('react-router-dom', () => ({
 }));
 
 function fireSwipe(startX: number, endX: number, startY = 200, endY = 200) {
-  window.dispatchEvent(new TouchEvent('touchstart', {
-    touches: [{ clientX: startX, clientY: startY } as Touch],
-  }));
-  window.dispatchEvent(new TouchEvent('touchend', {
-    changedTouches: [{ clientX: endX, clientY: endY } as Touch],
-  }));
+  window.dispatchEvent(
+    new TouchEvent('touchstart', {
+      touches: [{ clientX: startX, clientY: startY } as Touch],
+    })
+  );
+  window.dispatchEvent(
+    new TouchEvent('touchend', {
+      changedTouches: [{ clientX: endX, clientY: endY } as Touch],
+    })
+  );
 }
 
 describe('useBackGesture', () => {

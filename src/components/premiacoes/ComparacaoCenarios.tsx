@@ -51,7 +51,7 @@ export function ComparacaoCenarios({ linhas, cenarios }: ComparacaoCenariosProps
           ))}
         </colgroup>
         <thead>
-          <motion.tr {...entradaSimulador(0)} className="border-b border-border/40 text-muted-foreground">
+          <motion.tr {...entradaSimulador(0)} className="border-b border-border text-muted-foreground">
             <th className="text-left font-medium uppercase tracking-wide">Indicador</th>
             <th className="text-right font-medium uppercase tracking-wide">Cenário base</th>
             {cenarios.map((c) => (
@@ -71,7 +71,7 @@ export function ComparacaoCenarios({ linhas, cenarios }: ComparacaoCenariosProps
             <motion.tr
               key={linha.chave}
               {...entradaSimulador(indice + 1)}
-              className={indice < linhas.length - 1 ? 'border-b border-border/20' : undefined}
+              className={indice < linhas.length - 1 ? 'border-b border-border' : undefined}
             >
               <td className="break-words leading-snug text-muted-foreground">{linha.rotulo}</td>
               <td className="text-numeric whitespace-nowrap text-right font-medium tabular-nums">{linha.base}</td>

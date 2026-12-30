@@ -49,7 +49,7 @@ export function SSTNRsTab() {
       <p className="text-xs text-muted-foreground font-body flex items-center gap-2 flex-wrap">
         <span>O selo mostra o que o sistema sabe desta empresa — não o texto da norma.</span>
         {data && (
-          <span className="text-[11px] text-muted-foreground/80">
+          <span className="text-[11px] text-muted-foreground">
             ({data.colaboradoresAtivos ?? 0} colaborador(es) ativo(s) · {data.epis ?? 0} EPI(s) ·{' '}
             {data.categoriasRisco.length} risco(s) no inventário)
           </span>
@@ -57,7 +57,7 @@ export function SSTNRsTab() {
       </p>
 
       {isLoading && (
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="rounded-2xl">
           <CardContent className="p-4 text-sm text-muted-foreground font-body">Lendo os dados da empresa…</CardContent>
         </Card>
       )}
@@ -88,7 +88,7 @@ export function SSTNRsTab() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.05 }}
           >
-            <Card className="border-border/30 rounded-2xl hover:shadow-elevated transition-all">
+            <Card className="rounded-2xl hover:shadow-elevated transition-all">
               <CardContent className="p-4 flex items-center gap-4">
                 <div className="p-2.5 rounded-xl bg-gradient-to-br from-primary to-primary-glow">
                   <FileText className="h-4 w-4 text-primary-foreground" />
@@ -99,7 +99,7 @@ export function SSTNRsTab() {
                     <p className="font-display font-semibold text-sm">— {nr.titulo}</p>
                   </div>
                   <p className="text-xs text-muted-foreground font-body">{nr.descricao}</p>
-                  {avaliacao && <p className="text-[11px] text-muted-foreground/80 font-body">{avaliacao.motivo}</p>}
+                  {avaliacao && <p className="text-[11px] text-muted-foreground font-body">{avaliacao.motivo}</p>}
                 </div>
                 {estilo ? (
                   <Badge className={cn('font-body text-[10px]', estilo.classe)}>{estilo.texto}</Badge>

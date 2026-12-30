@@ -143,7 +143,7 @@ export function ColaboradorViewSwitcher({ value, onChange }: ColaboradorViewSwit
         role="group"
         aria-label="Modo de visualização"
         data-grupo-visualizacao={escopo}
-        className="flex items-center gap-1 p-1 rounded-xl border border-border/40 bg-card/50"
+        className="flex items-center gap-1 p-1 rounded-xl border border-border bg-card/50"
       >
         {OPCOES.map(({ value: modo, label, Icon }) => {
           const ativo = value === modo;

@@ -53,7 +53,7 @@ export function EditarJornadaDialog({
       {/* max-h/overflow: com jornada contratual E escala do dia o conteudo passa
           da altura de um notebook, e o DialogContent e `fixed` centrado, sem
           rolagem propria — os botoes de salvar/remover saiam da tela. */}
-      <DialogContent className="max-w-sm max-h-[85vh] overflow-y-auto">
+      <DialogContent size="sm" className="max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Editar Jornada</DialogTitle>
         </DialogHeader>
@@ -213,7 +213,7 @@ function EscalaDoDiaSection({ colaboradorId, empresaId }: { colaboradorId: strin
   });
 
   return (
-    <section className="space-y-3 border-t border-border/50 pt-4">
+    <section className="space-y-3 border-t border-border pt-4">
       <h3 className="text-sm font-semibold">Escala do dia</h3>
 
       <div>

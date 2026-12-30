@@ -20,6 +20,12 @@ import {
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
+import {
+  beginIdempotency,
+  completeIdempotency,
+  extractIdempotencyKey,
+  failIdempotency,
+} from '../_shared/idempotency.ts';
 import { erroDaRpc } from './rpcErrors.ts';
 
 const BodySchema = z
@@ -27,6 +33,12 @@ const BodySchema = z
     empresaId: z.string().uuid(),
     desligamentoId: z.string().uuid(),
     comprovanteUrl: z.string().url().max(2048).nullish(),
+    // O schema é `.strict()`: sem declarar os dois nomes, a chave enviada no
+    // corpo seria recusada com 400 antes de chegar ao helper. O front manda
+    // no corpo quando o preflight não aceita header custom (ver
+    // _shared/idempotency.ts: extractIdempotencyKey).
+    idempotency_key: z.string().optional(),
+    idempotencyKey: z.string().optional(),
   })
   .strict();
 
@@ -83,18 +95,39 @@ serve(async (req: Request): Promise<Response> => {
     if (dErr) return createErrorResponse('Erro interno', 500, 'INTERNAL_SERVER_ERROR', undefined, req);
     if (!deslig) return createErrorResponse('Desligamento não encontrado', 404, 'NOT_FOUND', undefined, req);
 
+    // Idempotência imediatamente antes do efeito financeiro, e só depois de
+    // autenticação, autorização, rate limit e validação determinística: pedido
+    // recusado não pode deixar chave `in_progress` para trás (mesma ordem de
+    // cnab-remessa e fechar-folha). Sem chave, `beginIdempotency` devolve
+    // `skipped` e o fluxo segue igual ao de antes — a mudança é compatível
+    // com qualquer cliente que ainda não envie a chave.
+    const idemKey = extractIdempotencyKey(req, body);
+    const idem = await beginIdempotency(admin, {
+      endpoint: 'pagar-desligamento',
+      key: idemKey,
+      requestBody: { empresaId, desligamentoId, comprovanteUrl: comprovanteUrl ?? null },
+      empresaId,
+      userId: user.id,
+      request: req,
+    });
+    if (idem.replay) return idem.replay;
+    if (idem.conflict) return idem.conflict;
+
     const { data, error } = await admin.rpc('pagar_desligamento', {
       _desligamento_id: desligamentoId,
       _comprovante_url: comprovanteUrl ?? null,
       _actor_id: user.id,
     });
     if (error) {
+      await failIdempotency(admin, idem.id);
       const e = erroDaRpc(error as { code?: string; message?: string });
       if (e.status >= 500) captureException(error, { fn: 'pagar-desligamento' });
       return createErrorResponse(e.message, e.status, e.code, undefined, req);
     }
 
-    return new Response(JSON.stringify({ ok: true, desligamento: Array.isArray(data) ? data[0] : data }), {
+    const responseBody = { ok: true, desligamento: Array.isArray(data) ? data[0] : data };
+    await completeIdempotency(admin, idem.id, 200, responseBody);
+    return new Response(JSON.stringify(responseBody), {
       status: 200,
       headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
     });

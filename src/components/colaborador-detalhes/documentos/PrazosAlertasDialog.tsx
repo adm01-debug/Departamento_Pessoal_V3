@@ -39,7 +39,7 @@ export function PrazosAlertasDialog({ open, onOpenChange, alertas, diasAlerta }:
           agendar a renovação para não ficarem irregulares.
         </p>,
         ...alertas.map((a) => (
-          <div key={a.id} className="rounded-xl border border-border/30 p-3.5 space-y-1.5">
+          <div key={a.id} className="rounded-xl border border-border p-3.5 space-y-1.5">
             <div className="flex items-center gap-3">
               <AlertTriangle
                 className={`h-4 w-4 shrink-0 ${a.tone === 'destructive' ? 'text-destructive' : 'text-warning'}`}

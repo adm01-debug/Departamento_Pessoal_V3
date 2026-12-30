@@ -181,14 +181,11 @@ export function MetricCard({
         animate="visible"
         whileHover={{ y: -2, transition: { duration: 0.2 } }}
         className={cn(
-          'group relative h-full min-h-[62px] overflow-hidden border border-border/60 hover:border-primary/40',
+          'group relative h-full min-h-[62px] overflow-hidden border border-border hover:border-primary/40',
           'transition-all duration-500 rounded-xl',
-          target && 'cursor-pointer',
+          target && 'cursor-pointer focus-within:ring-2 focus-within:ring-ring',
           className
         )}
-        onClick={() => {
-          if (target) window.location.assign(target);
-        }}
       >
         <CardContent className="relative flex h-full items-center gap-2 px-2.5 py-2">
           {/* Ícone no chip do tom — bloco de 36 px, raio pequeno: em 62 px de
@@ -207,10 +204,10 @@ export function MetricCard({
                 direito sem `absolute` e sem reserva de padding — o título não
                 passa por baixo dele, apenas trunca. */}
             <div className="flex items-center gap-1">
-              <p className="flex min-w-0 items-center gap-1 text-[10.5px] leading-tight tracking-wide text-muted-foreground normal-case">
-                <span className="truncate">{title}</span>
+              <p className="flex min-w-0 items-center gap-1 text-caption leading-tight text-muted-foreground normal-case">
+                <span className="truncate">{title}</span>{' '}
                 {tooltip && (
-                  <span className="shrink-0" onClick={(e) => e.stopPropagation()}>
+                  <span className="relative z-10 shrink-0">
                     <InfoTooltip content={tooltip} />
                   </span>
                 )}
@@ -218,7 +215,7 @@ export function MetricCard({
               {trend && (
                 <span
                   className={cn(
-                    'ml-auto inline-flex shrink-0 items-center rounded-full px-1.5 py-px text-[9.5px] font-semibold tabular-nums',
+                    'ml-auto inline-flex shrink-0 items-center rounded-full px-1.5 py-px text-body text-numeric tabular-nums',
                     isPositive ? 'bg-success/15 text-success' : `bg-destructive/15 ${red}`
                   )}
                 >
@@ -227,9 +224,9 @@ export function MetricCard({
                 </span>
               )}
             </div>
-            {/* Valor em destaque (21 px) em UMA linha: `leading-none` mantém a
-                faixa em 62 px mesmo com o selo ao lado do título. */}
-            <div className="mt-0.5 text-[21px] leading-none font-semibold tracking-tight text-foreground tabular-nums">
+            {/* Valor em destaque pelo token `text-data` (24 px, leading-none) em
+                UMA linha: a faixa fica estável mesmo com o selo ao lado do título. */}
+            <div className="mt-0.5 text-data">
               {rawValue !== undefined ? (
                 <AnimatedNumber
                   value={rawValue}
@@ -262,16 +259,13 @@ export function MetricCard({
       animate="visible"
       whileHover={{ y: -2, transition: { duration: 0.2 } }}
       className={cn(
-        'group relative h-full overflow-hidden border border-border/60 hover:border-primary/40',
+        'group relative h-full overflow-hidden border border-border hover:border-primary/40',
         'transition-all duration-500 rounded-xl',
-        target && 'cursor-pointer',
+        target && 'cursor-pointer focus-within:ring-2 focus-within:ring-ring',
         className
       )}
-      onClick={() => {
-        if (target) window.location.assign(target);
-      }}
     >
-      <CardContent className="relative flex h-full items-center gap-2.5 p-3">
+      <CardContent className="relative flex h-full items-center gap-2.5 p-4">
         <div
           className={cn(
             'grid h-9 w-9 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:scale-105',
@@ -286,9 +280,15 @@ export function MetricCard({
               de frase, não versalete — e a versão maiúscula+tracking largo
               cortava títulos como "Colaboradores Ativos" antes do fim. */}
           <p className="flex items-center gap-1 text-xs font-normal tracking-wide leading-snug text-muted-foreground normal-case truncate">
-            <span className="truncate">{title}</span>
+            {target ? (
+              <a href={target} className="truncate outline-hidden after:absolute after:inset-0" title={title}>
+                {title}
+              </a>
+            ) : (
+              <span className="truncate">{title}</span>
+            )}
             {tooltip && (
-              <span onClick={(e) => e.stopPropagation()}>
+              <span className="relative z-10">
                 <InfoTooltip content={tooltip} />
               </span>
             )}
@@ -336,7 +336,7 @@ export function MetricCard({
                 // quebra em duas linhas e o card fica mais alto que os KPIs do
                 // Dashboard Executivo (que também usam uma linha de apoio pequena).
                 <span
-                  className={`inline-flex items-center ${dense ? 'gap-0 text-[10px]' : 'gap-0.5 text-xs'} font-medium tracking-normal leading-snug shrink-0 ${isPositive ? 'text-success' : red}`}
+                  className={`inline-flex items-center ${dense ? 'gap-0 text-caption' : 'gap-0.5 text-xs'} font-medium tracking-normal leading-snug shrink-0 ${isPositive ? 'text-success' : red}`}
                 >
                   {isPositive ? (
                     <ArrowUpRight className={dense ? 'h-2.5 w-2.5' : 'h-3 w-3'} />
@@ -354,7 +354,7 @@ export function MetricCard({
               <span
                 className={cn(
                   'text-pretty font-normal tracking-wide leading-snug text-muted-foreground normal-case',
-                  dense ? 'text-[10px]' : 'text-xs'
+                  dense ? 'text-caption' : 'text-xs'
                 )}
               >
                 {description || trend?.label}

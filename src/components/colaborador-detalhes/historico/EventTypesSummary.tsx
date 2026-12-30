@@ -22,9 +22,9 @@ export function EventTypesSummary({ events }: EventTypesSummaryProps) {
     .map(([type, value]) => ({ label: EVENT_TYPE_CONFIG[type].label, value, color: colorByType[type]! }));
 
   return (
-    <Card className="rounded-xl border-border/30">
+    <Card className="rounded-xl">
       <CardHeader className="pt-4 pb-1.5">
-        <CardTitle className="flex items-center gap-2.5 text-base font-semibold">
+        <CardTitle className="text-heading flex items-center gap-2.5">
           <PieChart className="h-5 w-5 text-primary" /> Tipos de eventos
         </CardTitle>
       </CardHeader>

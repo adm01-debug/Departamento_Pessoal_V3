@@ -5,6 +5,7 @@ import {
   formatDateTime,
   formatDateLong,
   formatCompetencia,
+  competenciaTexto,
   formatCurrency,
   formatNumber,
   formatPercent,
@@ -52,6 +53,14 @@ describe('format — datas', () => {
 
   it('formatDateLong por extenso em pt-BR', () => {
     expect(formatDateLong('2026-07-15')).toContain('julho');
+  });
+
+  // E140: ha tela que recebe a competencia ja exibida (MM/AAAA) e a crua
+  // (AAAA-MM). A primeira nao pode virar "—".
+  it('competenciaTexto preserva MM/AAAA e converte AAAA-MM', () => {
+    expect(competenciaTexto('2026-12')).toBe('12/2026');
+    expect(competenciaTexto('12/2026')).toBe('12/2026');
+    expect(competenciaTexto(null)).toBe('—');
   });
 
   it('formatCompetencia aceita YYYY-MM', () => {

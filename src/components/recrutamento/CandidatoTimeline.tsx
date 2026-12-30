@@ -61,7 +61,7 @@ export function CandidatoTimeline({ candidaturaId }: CandidatoTimelineProps) {
           <History className="h-4 w-4 shrink-0 text-primary" aria-hidden />
           Histórico do processo
         </h3>
-        <span className="shrink-0 rounded-full border border-border/40 bg-muted/30 px-2 py-0.5 text-[10px] font-medium leading-none tabular-nums text-muted-foreground">
+        <span className="shrink-0 rounded-full border border-border bg-muted/30 px-2 py-0.5 text-[10px] font-medium leading-none tabular-nums text-muted-foreground">
           {temEventos ? timeline!.length : 0} {temEventos && timeline!.length === 1 ? 'registro' : 'registros'}
         </span>
       </div>
@@ -96,7 +96,7 @@ export function CandidatoTimeline({ candidaturaId }: CandidatoTimelineProps) {
                 {item.type === 'anotacao' && <MessageSquare className="h-4 w-4" />}
               </div>
 
-              <Card className="border-border/40 shadow-xs overflow-hidden bg-card/50">
+              <Card className="shadow-xs overflow-hidden bg-card/50">
                 <CardContent className="p-4">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
@@ -115,7 +115,7 @@ export function CandidatoTimeline({ candidaturaId }: CandidatoTimelineProps) {
                             item.status === 'realizada' || item.status === 'entregue'
                               ? 'bg-success/10 text-success border-success/20'
                               : item.status === 'agendada' || item.status === 'enviado'
-                                ? 'bg-blue-50 text-blue-500 border-blue-200'
+                                ? 'bg-info/10 text-info border-info/20'
                                 : 'bg-muted text-muted-foreground'
                           )}
                         >
@@ -167,7 +167,7 @@ export function CandidatoTimeline({ candidaturaId }: CandidatoTimelineProps) {
             </div>
           ))
         ) : (
-          <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-border/40 bg-background/30 px-3.5 py-3">
+          <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-border bg-background/30 px-3.5 py-3">
             <Clock className="h-4 w-4 shrink-0 text-muted-foreground/50" aria-hidden />
             <p className="text-[12px] leading-snug text-muted-foreground">
               Inicie o processo para ver o histórico aqui.
