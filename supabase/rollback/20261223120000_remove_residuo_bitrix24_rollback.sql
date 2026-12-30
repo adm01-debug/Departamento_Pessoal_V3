@@ -32,7 +32,10 @@ CREATE TEMP TABLE _dp_fora ON COMMIT DROP AS
 -- citam colaboradores na condicao (60 hoje). A definicao delas sobrevive ao
 -- DROP no catalogo, mas a lista de nomes nao: guardar aqui.
 CREATE TEMP TABLE _dp_idx ON COMMIT DROP AS
-SELECT indexdef FROM pg_indexes WHERE schemaname = 'public' AND tablename = 'colaboradores';
+SELECT indexdef FROM pg_indexes
+ WHERE schemaname = 'public' AND tablename = 'colaboradores'
+   AND indexname NOT IN (SELECT conindid::regclass::text FROM pg_constraint
+                          WHERE conrelid = 'public.colaboradores'::regclass AND conindid <> 0);
 
 -- Gatilhos da tabela: tambem somem no DROP TABLE.
 CREATE TEMP TABLE _dp_trg ON COMMIT DROP AS
@@ -41,7 +44,23 @@ SELECT t.tgname, pg_get_triggerdef(t.oid) AS def, t.tgenabled
  WHERE t.tgrelid = 'public.colaboradores'::regclass AND NOT t.tgisinternal;
 
 -- Acessos da tabela que volta.
-CREATE TEMP TABLE _dp_acl_tab ON COMMIT DROP ASSELECT a.grantee, a.privilege_type
+-- Constraints da propria tabela (CHECK e chaves) somem junto com ela.
+CREATE TEMP TABLE _dp_cons ON COMMIT DROP AS
+SELECT c.conname, pg_get_constraintdef(c.oid) AS def, c.contype
+  FROM pg_constraint c
+ WHERE c.conrelid = 'public.colaboradores'::regclass
+   AND c.contype NOT IN ('p', 't')
+ ORDER BY c.contype = 'f', c.conname;
+
+-- Chaves estrangeiras das outras tabelas: o DROP TABLE CASCADE leva junto.
+CREATE TEMP TABLE _dp_fk ON COMMIT DROP AS
+SELECT c.conrelid::regclass::text AS tabela, c.conname, pg_get_constraintdef(c.oid) AS def
+  FROM pg_constraint c
+ WHERE c.contype = 'f' AND c.confrelid = 'public.colaboradores'::regclass
+   AND c.conrelid <> 'public.colaboradores'::regclass;
+
+CREATE TEMP TABLE _dp_acl_tab ON COMMIT DROP AS
+SELECT a.grantee, a.privilege_type
   FROM pg_class c
  CROSS JOIN LATERAL aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a
  WHERE c.oid = 'public.colaboradores'::regclass
@@ -170,11 +189,26 @@ BEGIN
     DROP TABLE public.colaboradores CASCADE;
     EXECUTE 'CREATE TABLE public.colaboradores (' || v_cols || ')';
     FOR v_dep IN SELECT indexdef FROM _dp_idx LOOP
-      EXECUTE v_dep.indexdef;
+      BEGIN
+        EXECUTE v_dep.indexdef;
+      EXCEPTION WHEN duplicate_table OR duplicate_object THEN
+        RAISE NOTICE 'indice ja existe: %', v_dep.indexdef;
+      END;
+    END LOOP;
+    FOR v_dep IN SELECT conname, def FROM _dp_cons LOOP
+      IF NOT EXISTS (SELECT 1 FROM pg_constraint
+                      WHERE conrelid = 'public.colaboradores'::regclass AND conname = v_dep.conname) THEN
+        EXECUTE format('ALTER TABLE public.colaboradores ADD CONSTRAINT %I %s',
+                       v_dep.conname, v_dep.def);
+      END IF;
     END LOOP;
     FOR v_dep IN SELECT a.grantee, a.privilege_type FROM _dp_acl_tab a LOOP
       EXECUTE format('GRANT %s ON public.colaboradores TO %I',
                      v_dep.privilege_type, pg_get_userbyid(v_dep.grantee));
+    END LOOP;
+    FOR v_dep IN SELECT tabela, conname, def FROM _dp_fk ORDER BY tabela, conname LOOP
+      EXECUTE format('ALTER TABLE public.%I ADD CONSTRAINT %I %s',
+                     v_dep.tabela, v_dep.conname, v_dep.def);
     END LOOP;
 
     -- Funcoes primeiro: as views dependem delas.
@@ -241,11 +275,12 @@ BEGIN
     -- Gatilhos por ultimo: dependem das funcoes recriadas acima.
     FOR v_dep IN SELECT tgname, def, tgenabled FROM _dp_trg ORDER BY tgname LOOP
       EXECUTE v_dep.def;
-      IF v_dep.tgenabled <> 'O' THEN
-        EXECUTE format('ALTER TABLE public.colaboradores %s TRIGGER %I',
-                       CASE v_dep.tgenabled WHEN 'D' THEN 'DISABLE'
-                                            WHEN 'R' THEN 'ENABLE REPLICA'
-                                            ELSE 'ENABLE ALWAYS' END, v_dep.tgname);
+      IF v_dep.tgenabled = 'D' THEN
+        EXECUTE format('ALTER TABLE public.colaboradores DISABLE TRIGGER %I', v_dep.tgname);
+      ELSIF v_dep.tgenabled = 'R' THEN
+        EXECUTE format('ALTER TABLE public.colaboradores ENABLE REPLICA TRIGGER %I', v_dep.tgname);
+      ELSIF v_dep.tgenabled = 'A' THEN
+        EXECUTE format('ALTER TABLE public.colaboradores ENABLE ALWAYS TRIGGER %I', v_dep.tgname);
       END IF;
     END LOOP;
 
