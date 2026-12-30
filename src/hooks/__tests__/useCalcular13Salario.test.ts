@@ -31,15 +31,16 @@ const dados = {
   pensaoAlimenticia: 0,
 };
 
+// Formato REAL da resposta da edge (snake_case).
 const resultado = {
-  colaboradorId: 'c1',
-  anoReferencia: 2026,
-  parcela: 1,
+  colaborador_id: 'c1',
+  competencia: '2026-12',
+  parcela: '1',
   avos: 12,
-  proventos: { salarioBase: 3000, mediaVariaveis: 0, valorBruto: 3000, valorParcela: 1500 },
-  descontos: { inss: 300, irrf: 0, pensaoAlimenticia: 0, adiantamento1Parcela: 0, totalDescontos: 300 },
-  liquido: 1200,
-  dataLimitePagamento: '2026-11-30',
+  proventos: { salario_base: 3000, media_variaveis: 0, valor_bruto_integral: 3000, valor_parcela: 1500 },
+  descontos: { inss: 0, irrf: 0, pensao_alimenticia: 0, adiantamento_1_parcela: 0, total: 0 },
+  liquido: 1500,
+  data_limite_pagamento: '2026-11-30',
 };
 
 describe('useCalcular13Salario', () => {
@@ -62,7 +63,17 @@ describe('useCalcular13Salario', () => {
       await result.current.calcular(dados);
     });
 
-    expect(result.current.resultado).toEqual(resultado);
+    expect(result.current.resultado).toEqual({
+      colaboradorId: 'c1',
+      anoReferencia: 2026,
+      parcela: 1,
+      avos: 12,
+      proventos: { salarioBase: 3000, mediaVariaveis: 0, valorBruto: 3000, valorParcela: 1500 },
+      descontos: { inss: 0, irrf: 0, pensaoAlimenticia: 0, adiantamento1Parcela: 0, totalDescontos: 0 },
+      liquido: 1500,
+      dataLimitePagamento: '2026-11-30',
+      tabelasProvisorias: [],
+    });
   });
 
   it('calls supabase.functions.invoke with calcular-13-salario', async () => {

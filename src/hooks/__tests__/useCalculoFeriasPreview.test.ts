@@ -1,3 +1,4 @@
+import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook } from '@testing-library/react';
 
@@ -55,7 +56,7 @@ describe('useCalculoFeriasPreview', () => {
       diasAbono: 10,
       dependentesIrrf: 2,
       emDobra: false,
-      ano: new Date().getFullYear(),
+      competencia: currentCompetenciaLocal(),
     });
   });
 

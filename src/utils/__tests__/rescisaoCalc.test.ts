@@ -16,6 +16,9 @@ describe('calcINSS — Tabela Progressiva 2026', () => {
   const FAIXA3_TETO = 4354.27;
   const FAIXA4_TETO = 8475.55;
 
+  // O eSocial corta os centavos em cada faixa (Manual S-1.3, S-5001, item 2.13).
+  const c = (v: number) => Math.floor(Math.round(v * 1e6) / 1e4) / 100;
+
   describe('edge cases', () => {
     it('salary = 0 → INSS = 0', () => expect(calcINSS(0)).toBe(0));
     it('salary = -100 → INSS = 0', () => expect(calcINSS(-100)).toBe(0));
@@ -41,18 +44,19 @@ describe('calcINSS — Tabela Progressiva 2026', () => {
       expect(calcINSS(2000)).toBeCloseTo(expected, 2);
     });
     it('R$ 2.793,88 (teto)', () => {
-      const expected = FAIXA1_TETO * 0.075 + (FAIXA2_TETO - FAIXA1_TETO) * 0.09;
+      const expected = c(FAIXA1_TETO * 0.075) + c((FAIXA2_TETO - FAIXA1_TETO) * 0.09);
       expect(calcINSS(FAIXA2_TETO)).toBeCloseTo(expected, 2);
     });
   });
 
   describe('faixa 3 — 12% de R$ 2.902,85 a R$ 4.354,27', () => {
     it('R$ 3.500', () => {
-      // IN RFB 2110/2022 trunca centavos: 308.5998… → 308.59
-      expect(calcINSS(3500)).toBe(308.59);
+      // 121,57 + 115,36 + 597,16 × 12% = 71,6592 → 71,65
+      expect(calcINSS(3500)).toBe(308.58);
     });
     it('R$ 4.190,83 (teto)', () => {
-      const expected = FAIXA1_TETO * 0.075 + (FAIXA2_TETO - FAIXA1_TETO) * 0.09 + (FAIXA3_TETO - FAIXA2_TETO) * 0.12;
+      const expected =
+        c(FAIXA1_TETO * 0.075) + c((FAIXA2_TETO - FAIXA1_TETO) * 0.09) + c((FAIXA3_TETO - FAIXA2_TETO) * 0.12);
       expect(calcINSS(FAIXA3_TETO)).toBeCloseTo(expected, 2);
     });
   });
@@ -60,19 +64,19 @@ describe('calcINSS — Tabela Progressiva 2026', () => {
   describe('faixa 4 — 14% de R$ 4.354,28 a R$ 8.475,55', () => {
     it('R$ 5.000', () => {
       const expected =
-        FAIXA1_TETO * 0.075 +
-        (FAIXA2_TETO - FAIXA1_TETO) * 0.09 +
-        (FAIXA3_TETO - FAIXA2_TETO) * 0.12 +
-        (5000 - FAIXA3_TETO) * 0.14;
+        c(FAIXA1_TETO * 0.075) +
+        c((FAIXA2_TETO - FAIXA1_TETO) * 0.09) +
+        c((FAIXA3_TETO - FAIXA2_TETO) * 0.12) +
+        c((5000 - FAIXA3_TETO) * 0.14);
       expect(calcINSS(5000)).toBeCloseTo(expected, 2);
     });
     it('R$ 8.157,41 (teto)', () => {
       const r = calcINSS(FAIXA4_TETO);
       const expected =
-        FAIXA1_TETO * 0.075 +
-        (FAIXA2_TETO - FAIXA1_TETO) * 0.09 +
-        (FAIXA3_TETO - FAIXA2_TETO) * 0.12 +
-        (FAIXA4_TETO - FAIXA3_TETO) * 0.14;
+        c(FAIXA1_TETO * 0.075) +
+        c((FAIXA2_TETO - FAIXA1_TETO) * 0.09) +
+        c((FAIXA3_TETO - FAIXA2_TETO) * 0.12) +
+        c((FAIXA4_TETO - FAIXA3_TETO) * 0.14);
       expect(r).toBeCloseTo(expected, 2);
     });
   });
