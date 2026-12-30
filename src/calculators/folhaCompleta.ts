@@ -1,5 +1,6 @@
 // Cálculo completo de folha e salário líquido
 import { calcularINSS, calcularIRRF, calcularFGTS } from './impostos';
+import { divisorSemDia, type Referencia } from './tabelas';
 import {
   calcularHorasExtrasComDsr,
   calcularAdicionalNoturno,
@@ -26,8 +27,10 @@ export interface ParamsFolhaCompleta {
   outrosProventos?: number;
   diasUteis?: number;
   domingosEFeriados?: number;
-  /** Exercício da competência — seleciona salário mínimo e tabelas de INSS/IRRF. */
-  ano: number;
+  /** Competência ('AAAA-MM') — seleciona salário mínimo, tabelas de INSS/IRRF e divisor da hora. */
+  competencia: Referencia;
+  /** Horas do mês para o valor da hora. Omitido: o da competência. */
+  divisor?: number;
 }
 
 export function calcularFolhaCompleta(params: ParamsFolhaCompleta) {
@@ -46,18 +49,26 @@ export function calcularFolhaCompleta(params: ParamsFolhaCompleta) {
     outrosProventos = 0,
     diasUteis = 26,
     domingosEFeriados = 4,
-    ano,
+    competencia,
   } = params;
 
-  const he = calcularHorasExtrasComDsr(salarioBase, horasExtras50, horasExtras100, 220, diasUteis, domingosEFeriados);
+  const divisor = params.divisor ?? divisorSemDia(competencia);
+  const he = calcularHorasExtrasComDsr(
+    salarioBase,
+    horasExtras50,
+    horasExtras100,
+    divisor,
+    diasUteis,
+    domingosEFeriados
+  );
   const adNoturno =
-    horasNoturnas > 0 ? calcularAdicionalNoturno(salarioBase, horasNoturnas, 220, adicionalNoturnoPerc) : 0;
+    horasNoturnas > 0 ? calcularAdicionalNoturno(salarioBase, horasNoturnas, divisor, adicionalNoturnoPerc) : 0;
 
   // Cálculo de DSR sobre Adicional Noturno (o DSR das HE já vem no objeto he)
   const dsrAdNoturno = calcularDSR(adNoturno, diasUteis, domingosEFeriados);
   const dsrTotal = Math.trunc((he.dsr + dsrAdNoturno) * 100) / 100;
 
-  const adInsalubridade = insalubridade ? calcularInsalubridade(insalubridade, ano) : 0;
+  const adInsalubridade = insalubridade ? calcularInsalubridade(insalubridade, competencia) : 0;
   const adPericulosidade = periculosidade ? calcularPericulosidade(salarioBase) : 0;
 
   const totalProventos =
@@ -65,7 +76,7 @@ export function calcularFolhaCompleta(params: ParamsFolhaCompleta) {
       (salarioBase + he.total + adNoturno + dsrTotal + adInsalubridade + adPericulosidade + outrosProventos) * 100
     ) / 100;
 
-  const inss = calcularINSS(totalProventos, ano);
+  const inss = calcularINSS(totalProventos, competencia);
   const fgts = calcularFGTS(totalProventos);
   const descontoVT = valeTransporte > 0 ? calcularDescontoVT(salarioBase, valeTransporte) : 0;
 
@@ -76,14 +87,14 @@ export function calcularFolhaCompleta(params: ParamsFolhaCompleta) {
   if (pensaoPercentual > 0) {
     let pensaoEstimada = 0;
     for (let i = 0; i < 10; i++) {
-      irrf = calcularIRRF(totalProventos, dependentes, pensaoEstimada, false, ano);
+      irrf = calcularIRRF(totalProventos, dependentes, pensaoEstimada, false, competencia);
       const baseParaPensao = totalProventos - inss - irrf - descontoVT - outrosDescontos;
       pensao = calcularPensaoAlimenticia(baseParaPensao, pensaoPercentual);
       if (Math.abs(pensao - pensaoEstimada) < 0.01) break;
       pensaoEstimada = pensao;
     }
   } else {
-    irrf = calcularIRRF(totalProventos, dependentes, 0, false, ano);
+    irrf = calcularIRRF(totalProventos, dependentes, 0, false, competencia);
   }
 
   const totalDescontos = Math.trunc((inss + irrf + descontoVT + pensao + outrosDescontos) * 100) / 100;
@@ -135,11 +146,11 @@ export function calcularSalarioLiquido(params: {
   dependentes?: number;
   outrasDeducoes?: number;
   valeTransporte?: number;
-  ano: number;
+  competencia: Referencia;
 }) {
-  const { salarioBruto, dependentes = 0, outrasDeducoes = 0, valeTransporte = 0, ano } = params;
-  const inss = calcularINSS(salarioBruto, ano);
-  const irrf = calcularIRRF(salarioBruto, dependentes, outrasDeducoes, false, ano);
+  const { salarioBruto, dependentes = 0, outrasDeducoes = 0, valeTransporte = 0, competencia } = params;
+  const inss = calcularINSS(salarioBruto, competencia);
+  const irrf = calcularIRRF(salarioBruto, dependentes, outrasDeducoes, false, competencia);
   const fgts = calcularFGTS(salarioBruto);
   const descontoVT = valeTransporte > 0 ? calcularDescontoVT(salarioBruto, valeTransporte) : 0;
   const totalDescontos = inss + irrf + descontoVT;

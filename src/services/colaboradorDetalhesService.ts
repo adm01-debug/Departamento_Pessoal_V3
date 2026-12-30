@@ -1,3 +1,4 @@
+import { tabelasProvisoriasDe } from '@/utils/folha/folhaProvisoria';
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables, Insertable, Updatable } from '@/integrations/supabase/database.types';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
@@ -472,6 +473,8 @@ export interface HoleriteResumoColaborador {
   valor_inss: number | null;
   valor_irrf: number | null;
   valor_fgts: number | null;
+  /** Tabelas que faltavam no cálculo: o holerite sai marcado como provisório. */
+  tabelas_provisorias: string[];
 }
 
 // `holerites` não tem `empresa_id`: o isolamento fica na RLS da tabela
@@ -488,9 +491,10 @@ export async function listarHoleritesColaborador(
       `id, liquido, total_proventos, total_descontos, assinado, created_at,
        colaborador_nome, colaborador_cpf, colaborador_cargo,
        salario_base, valor_inss, valor_irrf, valor_fgts,
-       folha:folhas_pagamento!holerites_folha_id_fkey(competencia)`
+       folha:folhas_pagamento!holerites_folha_id_fkey(competencia, folha_itens(detalhes))`
     )
     .eq('colaborador_id', colaboradorId)
+    .eq('folha.folha_itens.colaborador_id', colaboradorId)
     .order('created_at', { ascending: false })
     .limit(limite);
   if (error) throw error;
@@ -509,6 +513,7 @@ export async function listarHoleritesColaborador(
     valor_inss: h.valor_inss,
     valor_irrf: h.valor_irrf,
     valor_fgts: h.valor_fgts,
+    tabelas_provisorias: tabelasProvisoriasDe(h.folha?.folha_itens?.[0]?.detalhes),
   }));
 }
 

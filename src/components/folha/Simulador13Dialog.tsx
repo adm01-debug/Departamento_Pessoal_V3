@@ -8,28 +8,41 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Gift, Calculator, Loader2 } from 'lucide-react';
 import { useCalcular13Salario } from '@/hooks/useCalcular13Salario';
 import { dataLocal } from '@/utils/dateLocal';
+import { avisoProvisorio } from '@/calculators/tabelas';
 
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 }).format(value);
 }
 
-export function Simulador13Dialog() {
+export function Simulador13Dialog({ empresaId }: { empresaId?: string }) {
   const { calcular, loading, resultado } = useCalcular13Salario();
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ salario: '', dataAdmissao: '', parcela: '1' as '1' | '2', dependentes: '0' });
+  const [form, setForm] = useState({
+    salario: '',
+    dataAdmissao: '',
+    parcela: '1' as '1' | '2',
+    dependentes: '0',
+    mediaVariaveis: '',
+    primeiraParcelaPaga: '',
+  });
 
   const handleCalc = async () => {
-    await calcular({
-      colaboradorId: 'simulacao',
-      salario: parseFloat(form.salario) || 0,
-      mediaVariaveis: 0,
-      dataAdmissao: form.dataAdmissao,
-      anoReferencia: new Date().getFullYear(),
-      parcela: parseInt(form.parcela) as 1 | 2,
-      mesesAfastamento: 0,
-      dependentesIRRF: parseInt(form.dependentes) || 0,
-      pensaoAlimenticia: 0,
-    });
+    await calcular(
+      {
+        colaboradorId: 'simulacao',
+        salario: parseFloat(form.salario) || 0,
+        mediaVariaveis: parseFloat(form.mediaVariaveis) || 0,
+        dataAdmissao: form.dataAdmissao,
+        anoReferencia: new Date().getFullYear(),
+        parcela: parseInt(form.parcela) as 1 | 2,
+        mesesAfastamento: 0,
+        dependentesIRRF: parseInt(form.dependentes) || 0,
+        pensaoAlimenticia: 0,
+        primeiraParcelaPaga:
+          form.parcela === '2' && form.primeiraParcelaPaga !== '' ? parseFloat(form.primeiraParcelaPaga) : undefined,
+      },
+      empresaId
+    );
   };
 
   return (
@@ -90,6 +103,33 @@ export function Simulador13Dialog() {
               />
             </div>
           </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="sim13-media-variaveis">Média das variáveis (R$)</Label>
+              <Input
+                id="sim13-media-variaveis"
+                type="number"
+                min="0"
+                placeholder="0.00"
+                value={form.mediaVariaveis}
+                onChange={(e) => setForm((p) => ({ ...p, mediaVariaveis: e.target.value }))}
+              />
+              <p className="text-xs text-muted-foreground">Soma de janeiro a novembro dividida por 11.</p>
+            </div>
+            {form.parcela === '2' && (
+              <div className="space-y-2">
+                <Label htmlFor="sim13-primeira-paga">1ª parcela já paga (R$)</Label>
+                <Input
+                  id="sim13-primeira-paga"
+                  type="number"
+                  min="0"
+                  placeholder="Metade"
+                  value={form.primeiraParcelaPaga}
+                  onChange={(e) => setForm((p) => ({ ...p, primeiraParcelaPaga: e.target.value }))}
+                />
+              </div>
+            )}
+          </div>
           <Button
             onClick={handleCalc}
             disabled={loading || !form.salario || !form.dataAdmissao}
@@ -101,6 +141,9 @@ export function Simulador13Dialog() {
           {resultado && (
             <Card className="border rounded-xl">
               <CardContent className="p-4 space-y-2 text-sm">
+                {resultado.tabelasProvisorias.length > 0 && (
+                  <p className="text-warning font-medium">{avisoProvisorio(resultado.tabelasProvisorias)}</p>
+                )}
                 <div className="flex justify-between">
                   <span>Avos:</span>
                   <span className="font-bold">{resultado.avos}/12</span>
@@ -129,9 +172,11 @@ export function Simulador13Dialog() {
                   <span>Líquido:</span>
                   <span className="text-primary">{formatCurrency(resultado.liquido)}</span>
                 </div>
-                <p className="text-xs text-muted-foreground">
-                  Pagamento até: {dataLocal(resultado.dataLimitePagamento).toLocaleDateString('pt-BR')}
-                </p>
+                {resultado.dataLimitePagamento && (
+                  <p className="text-xs text-muted-foreground">
+                    Pagamento até: {dataLocal(resultado.dataLimitePagamento).toLocaleDateString('pt-BR')}
+                  </p>
+                )}
               </CardContent>
             </Card>
           )}
