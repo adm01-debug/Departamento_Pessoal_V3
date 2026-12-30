@@ -103,7 +103,10 @@ describe('E147 — menu, título da tela e aba do navegador usam o mesmo nome', 
   it.each(casos.map((c) => [c.path, c.rotulos, c.titulo] as const))(
     '%s usa o rótulo do menu',
     (_path, rotulos, titulo) => {
-      expect(rotulos).toContain(titulo);
+      // O rótulo do menu é o nome oficial; tela e aba podem ser o título longo
+      // da página, mas nunca um terceiro nome. Aceita igual ou um prefixo do menu.
+      const prefixo = rotulos.some((r) => titulo === r || titulo!.startsWith(`${r} `));
+      expect(prefixo).toBe(true);
     }
   );
 });

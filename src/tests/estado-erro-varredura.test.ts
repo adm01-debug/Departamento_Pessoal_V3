@@ -18,7 +18,7 @@ function arquivosDe(dir: string): string[] {
   return readdirSync(dir).flatMap((nome) => {
     const caminho = join(dir, nome);
     if (statSync(caminho).isDirectory()) return nome === '__tests__' ? [] : arquivosDe(caminho);
-    return nome.endsWith('.tsx') ? [caminho] : [];
+    return nome.endsWith('.tsx') && !nome.endsWith('.test.tsx') ? [caminho] : [];
   });
 }
 
@@ -35,8 +35,7 @@ describe('varredura de estado de erro (etapa 078)', () => {
       })
       .sort();
 
-    expect(pendentes.length).toBeLessThanOrEqual(COTA_PENDENTES);
-    expect(pendentes.length).toBe(45);
+    expect(pendentes.length).toBe(COTA_PENDENTES);
   });
 
   it('as telas concluídas nas etapas 076 e 077 não voltam a perder o ramo de erro', () => {
