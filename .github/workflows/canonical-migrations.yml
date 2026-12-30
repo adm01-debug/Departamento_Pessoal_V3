@@ -731,6 +731,7 @@ jobs:
           20261229102000_leitura_de_registro_de_pessoa.sql \
           20261229103000_paineis_e_funcoes_por_papel.sql \
           20261226220000_empresas_cnae.sql \
+          20261228093000_rubricas_de_ferias.sql \
           20261229130000_situacao_de_acesso.sql
           do
             version="${migration%%_*}"
