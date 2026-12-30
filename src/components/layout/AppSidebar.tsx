@@ -1,11 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import {
-<<<<<<< HEAD
   ListChecks,
-||||||| 451674af61
-=======
   ArchiveRestore,
->>>>>>> origin/claude/feat-exclusao-logica-261226
   Database,
   Repeat,
   ServerCog,
