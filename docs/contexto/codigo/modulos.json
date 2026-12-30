@@ -35,7 +35,7 @@
    "modulo": "calculators",
    "arquivos": 11,
    "testes": 23,
-   "linhas": 1017,
+   "linhas": 1019,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2038,13 +2038,13 @@
   },
   {
    "modulo": "components/colaboradores",
-   "arquivos": 10,
+   "arquivos": 11,
    "testes": 1,
-   "linhas": 1486,
+   "linhas": 1574,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 9,
+   "componentes": 10,
    "hooks_locais": [
     "useAuth",
     "useCargos",
@@ -2069,7 +2069,8 @@
     "empresas",
     "notificacoes",
     "push_subscriptions",
-    "v_colaboradores_pii_projetada"
+    "v_colaboradores_pii_projetada",
+    "vw_colaboradores_situacao_cadastro"
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
@@ -2110,7 +2111,9 @@
    ],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "vw_colaboradores_situacao_cadastro"
+    ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
@@ -2122,6 +2125,7 @@
     "components/forms",
     "components/ui",
     "hooks",
+    "integrations/supabase",
     "lib",
     "services",
     "types",
@@ -2781,13 +2785,13 @@
   },
   {
    "modulo": "components/departamentos",
-   "arquivos": 1,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 129,
+   "linhas": 215,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [
     "useAuth",
     "useDepartamentos",
@@ -2831,6 +2835,7 @@
    "papeis": [
     "alertdialog",
     "dialog",
+    "group",
     "user"
    ],
    "diretos": {
@@ -3373,13 +3378,13 @@
   },
   {
    "modulo": "components/ferias",
-   "arquivos": 23,
-   "testes": 1,
-   "linhas": 3959,
+   "arquivos": 24,
+   "testes": 2,
+   "linhas": 4046,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 22,
+   "componentes": 23,
    "hooks_locais": [
     "useAlertasCriticosFerias",
     "useAlertasPagamentoD2",
@@ -3727,13 +3732,13 @@
   },
   {
    "modulo": "components/folha",
-   "arquivos": 29,
-   "testes": 6,
-   "linhas": 5322,
+   "arquivos": 31,
+   "testes": 7,
+   "linhas": 5495,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 24,
+   "componentes": 26,
    "hooks_locais": [
     "useASOs",
     "useAdmissaoWorkflow",
@@ -4104,11 +4109,13 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "definir_divisor_hora",
+    "definir_jornada_padrao",
     "editar_feedback_seguro",
     "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
+    "folha_liquidos_negativos",
     "get_audit_trail",
     "get_empresa_admin_ids",
     "get_my_user_empresas",
@@ -4131,6 +4138,7 @@
     "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
+    "registrar_liquido_negativo",
     "rejeitar_despesa",
     "rpc_colaboradores_rh",
     "set_own_default_empresa",
@@ -4174,6 +4182,7 @@
     ],
     "tabelas": [
      "colaboradores",
+     "ferias",
      "folha_auditoria",
      "folha_itens",
      "folhas_pagamento",
@@ -4215,6 +4224,7 @@
     "date-fns",
     "framer-motion",
     "lucide-react",
+    "react-router-dom",
     "recharts",
     "sonner"
    ]
@@ -5880,13 +5890,13 @@
   },
   {
    "modulo": "components/ponto",
-   "arquivos": 64,
-   "testes": 6,
-   "linhas": 15490,
+   "arquivos": 65,
+   "testes": 7,
+   "linhas": 15543,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 54,
+   "componentes": 55,
    "hooks_locais": [
     "useASOs",
     "useAdmissaoWorkflow",
@@ -7340,13 +7350,13 @@
   },
   {
    "modulo": "components/settings",
-   "arquivos": 14,
-   "testes": 2,
-   "linhas": 4330,
+   "arquivos": 15,
+   "testes": 3,
+   "linhas": 4454,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 14,
+   "componentes": 15,
    "hooks_locais": [
     "useASOs",
     "useAdmissaoWorkflow",
@@ -7449,6 +7459,7 @@
     "useIncidentesColaborador",
     "useIsMobile",
     "useJornadaHorarios",
+    "useJornadaPadrao",
     "useLocaisTrabalho",
     "useMediaQuery",
     "useMedidasDisciplinares",
@@ -7713,6 +7724,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "definir_divisor_hora",
+    "definir_jornada_padrao",
     "editar_feedback_seguro",
     "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
@@ -9019,9 +9031,9 @@
   },
   {
    "modulo": "constants",
-   "arquivos": 7,
+   "arquivos": 9,
    "testes": 6,
-   "linhas": 983,
+   "linhas": 1006,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9235,9 +9247,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 133,
+   "arquivos": 134,
    "testes": 0,
-   "linhas": 14194,
+   "linhas": 14211,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9395,6 +9407,7 @@
     "useIntegrarFolhaPonto",
     "useIsMobile",
     "useJornadaHorarios",
+    "useJornadaPadrao",
     "useJornadas",
     "useKits",
     "useLocaisTrabalho",
@@ -9792,6 +9805,7 @@
     "useExcluirTarefaJornada",
     "useJornadas",
     "useKits",
+    "useJornadaPadrao",
     "useJornadas",
     "useLocaisTrabalho",
     "useLocalStorage",
@@ -10190,6 +10204,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "definir_divisor_hora",
+    "definir_jornada_padrao",
     "editar_feedback_seguro",
     "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
@@ -10693,6 +10708,7 @@
     "components/beneficios",
     "components/clinicas",
     "components/colaborador-detalhes",
+    "components/colaboradores",
     "components/comissoes",
     "components/contratacao",
     "components/dashboard",
@@ -10964,7 +10980,7 @@
    "modulo": "pages",
    "arquivos": 126,
    "testes": 0,
-   "linhas": 57204,
+   "linhas": 57210,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11372,6 +11388,7 @@
     "useIntegrarFolhaPonto",
     "useIsMobile",
     "useJornadaHorarios",
+    "useJornadaPadrao",
     "useJornadas",
     "useKits",
     "useLocaisTrabalho",
@@ -11905,6 +11922,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "definir_divisor_hora",
+    "definir_jornada_padrao",
     "definir_tipo_dia_justificativa_relogio",
     "desvincular_funcionario_relogio",
     "dp_telemetria_listar",
@@ -12548,9 +12566,9 @@
   },
   {
    "modulo": "services",
-   "arquivos": 91,
+   "arquivos": 92,
    "testes": 0,
-   "linhas": 19123,
+   "linhas": 19167,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13244,7 +13262,7 @@
   {
    "modulo": "services/__tests__",
    "arquivos": 0,
-   "testes": 112,
+   "testes": 113,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -13275,9 +13293,9 @@
   },
   {
    "modulo": "services/folha",
-   "arquivos": 4,
+   "arquivos": 5,
    "testes": 5,
-   "linhas": 1063,
+   "linhas": 1118,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13310,8 +13328,11 @@
    ],
    "rpcs": [
     "definir_divisor_hora",
+    "definir_jornada_padrao",
+    "folha_liquidos_negativos",
     "log_frontend_error",
     "registrar_auditoria",
+    "registrar_liquido_negativo",
     "rpc_colaboradores_rh"
    ],
    "buckets": [],
@@ -13352,6 +13373,9 @@
     ],
     "rpcs": [
      "definir_divisor_hora",
+     "definir_jornada_padrao",
+     "folha_liquidos_negativos",
+     "registrar_liquido_negativo",
      "rpc_colaboradores_rh"
     ]
    },
@@ -14014,9 +14038,9 @@
   },
   {
    "modulo": "utils",
-   "arquivos": 39,
+   "arquivos": 40,
    "testes": 0,
-   "linhas": 5419,
+   "linhas": 5430,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

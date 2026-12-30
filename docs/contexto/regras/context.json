@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b5756b24786972966a3d9d675e1714f297afac0c",
+  "sha": "37248b6dac8d9309ac9272184c9f8b73bbb04975",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-30 13:34 UTC",
-  "files_total": 5751,
-  "code_files": 4994,
-  "code_lines": 736200
+  "generated_at": "2026-12-30 14:52 UTC",
+  "files_total": 5769,
+  "code_files": 5012,
+  "code_lines": 737291
  },
  "version": "1.3.2",
- "facts_hash": "a965fa5fdc91c172",
+ "facts_hash": "b96abdce44de8224",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,8 +422,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1802,
-   ".ts": 1510,
-   ".tsx": 1352,
+   ".ts": 1517,
+   ".tsx": 1363,
    ".mjs": 297,
    ".js": 15,
    ".cjs": 12,
@@ -110845,6 +110845,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "definir_divisor_hora",
+     "definir_jornada_padrao",
      "editar_feedback_seguro",
      "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
@@ -113739,6 +113740,7 @@
      "comissao_pode_ver",
      "complete_admission_esocial_event",
      "definir_divisor_hora",
+     "definir_jornada_padrao",
      "fail_admission_esocial_event",
      "get_my_user_empresas",
      "get_security_alerts_summary",
@@ -113804,6 +113806,7 @@
      "admin_associar_usuario_empresa",
      "comissao_pode_ver",
      "definir_divisor_hora",
+     "definir_jornada_padrao",
      "get_my_user_empresas",
      "get_security_alerts_summary",
      "get_user_roles",
@@ -114206,6 +114209,7 @@
      "batidas_ponto",
      "colaboradores",
      "colaboradores_publicos",
+     "configuracoes",
      "configuracoes_ponto",
      "empresas",
      "epis",
@@ -114220,6 +114224,7 @@
      "medidas_disciplinares_integracao",
      "medidas_disciplinares_workflow_log",
      "notificacoes",
+     "parametros_fiscais",
      "periodos_aquisitivos",
      "periodos_ponto",
      "permissions",
@@ -114238,6 +114243,8 @@
      "aplicar_medida_folha_ponto",
      "comissao_pode_ver",
      "corrigir_batida_ponto",
+     "definir_divisor_hora",
+     "definir_jornada_padrao",
      "enfileirar_esocial_medida_disciplinar",
      "get_my_user_empresas",
      "get_security_alerts_summary",
@@ -114255,7 +114262,7 @@
      "set_own_default_empresa",
      "sugerir_proxima_medida"
     ],
-    "deps_count": 118
+    "deps_count": 125
    },
    {
     "path": "",
@@ -122659,7 +122666,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1357,
+  "components_count": 1368,
   "hooks": [
    {
     "name": "useContacts",
@@ -123300,6 +123307,10 @@
    {
     "name": "useAtualizarKit",
     "file": "src/hooks/useJornadaOnboarding.ts"
+   },
+   {
+    "name": "useJornadaPadrao",
+    "file": "src/hooks/useJornadaPadrao.ts"
    },
    {
     "name": "useJornadas",
@@ -124536,7 +124547,7 @@
   {
    "module": "src/calculators",
    "files": 34,
-   "lines": 3523,
+   "lines": 3525,
    "tables": [],
    "exports": [
     "adicionalNoturno.ts: HORA_NOTURNA_INICIO_MIN, HORA_NOTURNA_FIM_MIN, FATOR_HORA_REDUZIDA, horaParaMinutos, minutosNoturnos, ResultadoAdicionalNoturno",
@@ -124608,8 +124619,8 @@
   },
   {
    "module": "src/components",
-   "files": 1357,
-   "lines": 260966,
+   "files": 1368,
+   "lines": 261817,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -124673,6 +124684,7 @@
     "user_mfa",
     "v_colaboradores_pii_projetada",
     "v_system_health",
+    "vw_colaboradores_situacao_cadastro",
     "webhooks_config",
     "webhooks_logs"
    ],
@@ -124854,8 +124866,8 @@
   },
   {
    "module": "src/constants",
-   "files": 13,
-   "lines": 1386,
+   "files": 15,
+   "lines": 1409,
    "tables": [],
    "exports": [
     "estadosCivis.ts: ESTADOS_CIVIS, EstadoCivil, ESTADOS_CIVIS_VALORES, ESTADOS_CIVIS_OPCOES, rotuloEstadoCivil",
@@ -124864,6 +124876,8 @@
     "rubricas.ts: TipoRubrica, RubricaPadrao, RUBRICAS_PADRAO",
     "tiposAfastamento.ts: TipoAfastamentoDef, TIPOS_AFASTAMENTO, TIPOS_AFASTAMENTO_VALORES, TIPOS_AFASTAMENTO_OPCOES, rotuloTipoAfastamento, rotuloCompactoTipoAfastamento",
     "tooltips.ts: dashboardTooltips",
+    "ufs.ts: UFS",
+    "vinculos.ts: VINCULOS, Vinculo, VINCULO_LABEL, OPCOES_VINCULO, semRegistro",
     "workflow-status.ts: FERIAS_STATUS, FeriasStatus, FERIAS_STATUS_LABELS, CICLO_AVALIACAO_STATUS, CicloAvaliacaoStatus, CICLO_AVALIACAO_TIPO"
    ],
    "docs": [
@@ -124888,6 +124902,8 @@
     "src/constants/rubricas.ts",
     "src/constants/tiposAfastamento.ts",
     "src/constants/tooltips.ts",
+    "src/constants/ufs.ts",
+    "src/constants/vinculos.ts",
     "src/constants/workflow-status.ts",
     "src/constants/__tests__/estadosCivis.test.ts",
     "src/constants/__tests__/regimes.test.ts",
@@ -124969,8 +124985,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 274,
-   "lines": 33944,
+   "files": 275,
+   "lines": 33961,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -125183,13 +125199,13 @@
     "src/hooks/useImportacaoColaboradores.ts",
     "src/hooks/useIndicadoresPessoal.ts",
     "src/hooks/useJornadaOnboarding.ts",
+    "src/hooks/useJornadaPadrao.ts",
     "src/hooks/useJornadas.ts",
     "src/hooks/useLocaisTrabalho.ts",
     "src/hooks/useLocalStorage.ts",
     "src/hooks/useManutencaoRotinas.ts",
     "src/hooks/useMcpConfig.ts",
-    "src/hooks/useMediaQuery.ts",
-    "src/hooks/useMedidaIntegracoes.ts"
+    "src/hooks/useMediaQuery.ts"
    ]
   },
   {
@@ -125433,7 +125449,7 @@
   {
    "module": "src/pages",
    "files": 199,
-   "lines": 68465,
+   "lines": 68471,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -125830,8 +125846,8 @@
   },
   {
    "module": "src/services",
-   "files": 255,
-   "lines": 53218,
+   "files": 258,
+   "lines": 53354,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -126227,9 +126243,9 @@
     "src/services/premiacoesService.ts",
     "src/services/provisaoService.ts",
     "src/services/pushNotificationService.ts",
+    "src/services/reciboFeriasService.ts",
     "src/services/recrutamentoService.ts",
-    "src/services/rescisaoService.ts",
-    "src/services/securityService.ts"
+    "src/services/rescisaoService.ts"
    ]
   },
   {
@@ -126346,8 +126362,8 @@
   },
   {
    "module": "src/utils",
-   "files": 100,
-   "lines": 12466,
+   "files": 101,
+   "lines": 12477,
    "tables": [
     "asos",
     "colaboradores",
@@ -126377,6 +126393,7 @@
     "format.ts: parseDateSafe, formatDate, formatDateTime, formatDateLong, competenciaTexto, formatCompetencia",
     "hashSeguro.ts: sha256Hex, sha256HexDeBytes, base64EmBytes, bytesEmBase64",
     "holeritePDF.ts: gerarPDFHolerite",
+    "jornadaPorExtenso.ts: jornadaPorExtenso",
     "md5Legado.ts: md5",
     "passwordPolicy.ts: PasswordValidation, validatePassword, checkPasswordBreach, validatePasswordFull",
     "pgInterval.ts: parsePgIntervalToHours",
@@ -126395,8 +126412,7 @@
     "sanitizeHtml.ts: SanitizeOptions, sanitizeHtml, sanitizeContractHtml, sanitizePlainText",
     "secureJson.ts: secureJsonParse",
     "toError.ts: toError, toErrorMessage",
-    "uploadValidation.ts: validateUploadFile, sanitizeFileName",
-    "divisorHora.ts: divisoresUsados, descreverDivisor"
+    "uploadValidation.ts: validateUploadFile, sanitizeFileName"
    ],
    "docs": [
     "cofreLocal.ts: Criptografia AES da fila local de ponto, sem `crypto-js`. O formato é byte a byte o mesmo do `CryptoJS.AES.encrypt(texto, senha)`, então filas já gravadas no navegador continuam legíveis e nada precisa ser migrado: `OpenSSL` + `Salted__` + 8 bytes de sal + corpo `AES-256-CBC`. A chave sai de EVP_Byt …",
@@ -126452,6 +126468,7 @@
     "src/utils/format.ts",
     "src/utils/hashSeguro.ts",
     "src/utils/holeritePDF.ts",
+    "src/utils/jornadaPorExtenso.ts",
     "src/utils/md5Legado.ts",
     "src/utils/passwordPolicy.ts",
     "src/utils/pgInterval.ts",
@@ -126510,8 +126527,7 @@
     "src/utils/__tests__/safeError.test.ts",
     "src/utils/__tests__/safeUrl.test.ts",
     "src/utils/__tests__/sanitizeHtml.test.ts",
-    "src/utils/__tests__/secureJson.test.ts",
-    "src/utils/__tests__/toError.test.ts"
+    "src/utils/__tests__/secureJson.test.ts"
    ]
   },
   {
@@ -126552,7 +126568,7 @@
   {
    "module": "supabase/functions",
    "files": 401,
-   "lines": 50322,
+   "lines": 50367,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -128623,6 +128639,7 @@
     ],
     "select": [
      "src/components/dashboard/useMorningBriefing.ts",
+     "src/components/folha/FeriasSemAprovacaoAviso.tsx",
      "src/hooks/useExecutiveDashboard.ts",
      "src/hooks/useNotificacoes.ts",
      "src/pages/DashboardPage.tsx",
@@ -130718,6 +130735,7 @@
    },
    "vw_colaboradores_situacao_cadastro": {
     "select": [
+     "src/components/colaboradores/CadastrosPendentesCard.tsx",
      "src/services/conferenciaCadastroService.ts"
     ]
    },
@@ -132725,7 +132743,12 @@
     "data"
    ],
    "vw_colaboradores_situacao_cadastro": [
-    "empresa_id"
+    "colaborador_id",
+    "empresa_id",
+    "falta_completar",
+    "falta_para_ativar",
+    "nome_completo",
+    "status"
    ],
    "vw_feedbacks_360_versao": [
     "ciclo_id",
@@ -134145,6 +134168,9 @@
    "definir_divisor_hora": [
     "src/services/folha/parametrosFolhaService.ts"
    ],
+   "definir_jornada_padrao": [
+    "src/services/folha/parametrosFolhaService.ts"
+   ],
    "definir_tipo_dia_justificativa_relogio": [
     "src/services/relogio/vinculosService.ts"
    ],
@@ -134226,6 +134252,9 @@
    ],
    "folha_conflict_stats": [
     "src/pages/AdminOperacaoPage.tsx"
+   ],
+   "folha_liquidos_negativos": [
+    "src/services/folha/liquidoNegativoService.ts"
    ],
    "foo": [
     "eslint.config.js"
@@ -134465,6 +134494,9 @@
    ],
    "registrar_comunicado_ferias_coletivas": [
     "src/hooks/ferias/useGerarComunicadoColetivas.ts"
+   ],
+   "registrar_liquido_negativo": [
+    "src/services/folha/liquidoNegativoService.ts"
    ],
    "registrar_pagamento_ferias": [
     "src/hooks/ferias/useAlertasPagamentoD2.ts"
@@ -137386,6 +137418,11 @@
     "rules": "type=date"
    },
    {
+    "file": "src/components/departamentos/ExpedienteDoDepartamento.tsx",
+    "field": "dep-almoco",
+    "rules": "type=number, min=0, max=240"
+   },
+   {
     "file": "src/components/descontos/EditarEmprestimoDialog.tsx",
     "field": "edit-emprestimo-valor-total-r",
     "rules": "type=number, min=0.01, step=0.01"
@@ -137529,6 +137566,11 @@
     "file": "src/components/ferias/programacao/NovaProgramacaoDialog.tsx",
     "field": "nova-prog-dias",
     "rules": "type=number, min=5, max=30"
+   },
+   {
+    "file": "src/components/folha/LiquidoNegativoCard.tsx",
+    "field": "id",
+    "rules": "max"
    },
    {
     "file": "src/components/folha/Simulador13Dialog.tsx",
@@ -138941,6 +138983,11 @@
     "file": "src/constants/rubricas.ts",
     "name": "TipoRubrica",
     "values": "provento | desconto | informativa"
+   },
+   {
+    "file": "src/constants/vinculos.ts",
+    "name": "VINCULOS",
+    "values": "'clt', 'pj', 'estagiario', 'temporario', 'intermitente', 'aprendiz', 'representante'"
    },
    {
     "file": "src/constants/workflow-status.ts",
@@ -140587,6 +140634,10 @@
     "msg": "Salário deve ser maior que zero"
    },
    {
+    "file": "src/components/colaboradores/CadastrosPendentesCard.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/comissoes/ComissaoRegrasCard.tsx",
     "msg": " className="
    },
@@ -140735,6 +140786,10 @@
     "msg": "Selecione ao menos um canal"
    },
    {
+    "file": "src/components/folha/FeriasSemAprovacaoAviso.tsx",
+    "msg": ";\nimport { supabase } from "
+   },
+   {
     "file": "src/components/folha/ForaDaFolhaAviso.tsx",
     "msg": ";\nimport { supabase } from "
    },
@@ -140745,6 +140800,10 @@
    {
     "file": "src/components/folha/LancamentosDialog.tsx",
     "msg": "Referência deve ser numérica (ex.: 10 para 10 horas)."
+   },
+   {
+    "file": "src/components/folha/LiquidoNegativoCard.tsx",
+    "msg": ";\nimport { Button } from "
    },
    {
     "file": "src/components/folha/RecalculoProvisorioCard.tsx",
@@ -141197,6 +141256,10 @@
    {
     "file": "src/components/settings/InlineTabs.tsx",
     "msg": "Nenhuma empresa selecionada"
+   },
+   {
+    "file": "src/components/settings/JornadaPadraoCard.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/settings/SystemHealthTab.tsx",
@@ -143837,6 +143900,10 @@
    {
     "file": "supabase/functions/_shared/tabelasLegais.ts",
     "msg": "Divisor da hora inválido a partir de ${l.vigencia_inicio}: ${l.valor_fixo}"
+   },
+   {
+    "file": "supabase/functions/_shared/tabelasLegais.ts",
+    "msg": "Jornada semanal inválida a partir de ${l.vigencia_inicio}: ${l.valor_fixo}"
    },
    {
     "file": "supabase/functions/_shared/webPush.ts",
@@ -149347,6 +149414,10 @@
     "text": "que tela e teste leiam a MESMA regra."
    },
    {
+    "file": "src/pages/JornadasPage.tsx",
+    "text": "A regra do banco pode ter chegado depois de a tela abrir."
+   },
+   {
     "file": "src/pages/LoginPage.tsx",
     "text": "O limite autoritativo é aplicado pelo endpoint de Auth. A antiga RPC"
    },
@@ -150283,6 +150354,10 @@
     "text": "Cadastros → eventos (mesma regra da edge calcular-folha):"
    },
    {
+    "file": "src/services/folha/liquidoNegativoService.ts",
+    "text": "* Guarda a decisão com quem decidiu, quando, o valor e os descontos. O banco confere a permissão. */"
+   },
+   {
     "file": "src/services/folha/parametrosFolhaService.ts",
     "text": "Falha de leitura não pode travar a folha: cai no piso legal."
    },
@@ -150961,6 +151036,10 @@
    {
     "file": "supabase/functions/_shared/tabelasLegais.ts",
     "text": "* Regra de uso: o cálculo pede a tabela da COMPETÊNCIA da folha, nunca a de"
+   },
+   {
+    "file": "supabase/functions/_shared/tabelasLegais.ts",
+    "text": "* Linhas de `parametros_fiscais` → uma regra por data. Valor fora de 1 a 44 é erro. */"
    },
    {
     "file": "supabase/functions/_shared/webPush.ts",
@@ -181041,6 +181120,11 @@
     "value": "'divisor_hora'"
    },
    {
+    "file": "src/services/folha/parametrosFolhaService.ts",
+    "name": "TIPO_JORNADA_SEMANAL",
+    "value": "'jornada_semanal'"
+   },
+   {
     "file": "src/services/folha/provisoesService.ts",
     "name": "ALIQUOTA_ENCARGOS_PROVISAO",
     "value": "0.348"
@@ -183873,6 +183957,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/colaboradores/CadastrosPendentesCard.tsx",
+    "field": "status",
+    "value": "desligado",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/colaboradores/ColaboradorViewSwitcher.tsx",
     "field": "type",
     "value": "spring",
@@ -185329,6 +185419,12 @@
     "field": "status",
     "value": "paga",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/folha/FeriasSemAprovacaoAviso.tsx",
+    "field": "status",
+    "value": "solicitada",
+    "kind": "filtra"
    },
    {
     "file": "src/components/folha/FolhaDashboard.tsx",
@@ -225233,6 +225329,22 @@
     "name": "mostra o estado de envio e trava o submit enquanto o certificado sobe"
    },
    {
+    "file": "src/components/ferias/__tests__/HorasSemPontoDialog.test.tsx",
+    "name": "HorasSemPontoDialog"
+   },
+   {
+    "file": "src/components/ferias/__tests__/HorasSemPontoDialog.test.tsx",
+    "name": "explica o que falta e não aceita campo vazio"
+   },
+   {
+    "file": "src/components/ferias/__tests__/HorasSemPontoDialog.test.tsx",
+    "name": "zero vale como resposta e as horas seguem como número"
+   },
+   {
+    "file": "src/components/ferias/__tests__/HorasSemPontoDialog.test.tsx",
+    "name": "recusa hora negativa ou acima do limite"
+   },
+   {
     "file": "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts",
     "name": "ferias.status: o app fala a lingua do ciclo de vida"
    },
@@ -225367,6 +225479,34 @@
    {
     "file": "src/components/folha/__tests__/alertaCalculoFolha.test.tsx",
     "name": "sem alerta do banco a folha permanece com score cheio"
+   },
+   {
+    "file": "src/components/folha/__tests__/avisosDaFolha.test.tsx",
+    "name": "FeriasSemAprovacaoAviso"
+   },
+   {
+    "file": "src/components/folha/__tests__/avisosDaFolha.test.tsx",
+    "name": "mostra quem pediu e as datas, e leva para Férias"
+   },
+   {
+    "file": "src/components/folha/__tests__/avisosDaFolha.test.tsx",
+    "name": "falha de leitura não passa por "
+   },
+   {
+    "file": "src/components/folha/__tests__/avisosDaFolha.test.tsx",
+    "name": "LiquidoNegativoCard"
+   },
+   {
+    "file": "src/components/folha/__tests__/avisosDaFolha.test.tsx",
+    "name": "mostra quem, quanto e a causa, e registra a decisão"
+   },
+   {
+    "file": "src/components/folha/__tests__/avisosDaFolha.test.tsx",
+    "name": "já decidido mostra a decisão e não pede outra"
+   },
+   {
+    "file": "src/components/folha/__tests__/avisosDaFolha.test.tsx",
+    "name": "sem ninguém negativo nem consulta o banco; com erro, avisa que a folha não fecha"
    },
    {
     "file": "src/components/folha/__tests__/descontosDisciplinares.test.tsx",
@@ -226871,6 +227011,14 @@
    {
     "file": "src/components/ponto/__tests__/ArquivosFiscaisPanel.test.tsx",
     "name": "informa lista vazia quando a empresa não emitiu AFD"
+   },
+   {
+    "file": "src/components/ponto/__tests__/ComoTirarAFDDialog.test.tsx",
+    "name": "ComoTirarAFDDialog"
+   },
+   {
+    "file": "src/components/ponto/__tests__/ComoTirarAFDDialog.test.tsx",
+    "name": "orienta a tirar o AFD do relógio, sem gerar nem baixar arquivo"
    },
    {
     "file": "src/components/ponto/__tests__/DicaFluxoEntradas.test.tsx",
@@ -228427,6 +228575,22 @@
    {
     "file": "src/components/settings/__tests__/DivisorHoraCard.test.tsx",
     "name": "recusa do banco aparece como erro"
+   },
+   {
+    "file": "src/components/settings/__tests__/JornadaPadraoCard.test.tsx",
+    "name": "JornadaPadraoCard"
+   },
+   {
+    "file": "src/components/settings/__tests__/JornadaPadraoCard.test.tsx",
+    "name": "sem linha no banco mostra 44 horas; com linha, as duas datas"
+   },
+   {
+    "file": "src/components/settings/__tests__/JornadaPadraoCard.test.tsx",
+    "name": "muda pela função do banco, com motivo; acima de 44 não salva"
+   },
+   {
+    "file": "src/components/settings/__tests__/JornadaPadraoCard.test.tsx",
+    "name": "gestor vê, mas não muda"
    },
    {
     "file": "src/components/sst/__tests__/GerarLtcatOsButton.test.tsx",
@@ -248859,6 +249023,22 @@
    {
     "file": "src/services/__tests__/pushNotificationService.test.ts",
     "name": "returns false on error"
+   },
+   {
+    "file": "src/services/__tests__/reciboFeriasService.test.ts",
+    "name": "recibo de férias"
+   },
+   {
+    "file": "src/services/__tests__/reciboFeriasService.test.ts",
+    "name": "manda as horas informadas pelo RH e devolve os dias sem aprovação"
+   },
+   {
+    "file": "src/services/__tests__/reciboFeriasService.test.ts",
+    "name": "sem horas informadas, o campo nem vai"
+   },
+   {
+    "file": "src/services/__tests__/reciboFeriasService.test.ts",
+    "name": "falha do servidor chega a quem chamou"
    },
    {
     "file": "src/services/__tests__/recrutamentoService.test.ts",
@@ -295618,6 +295798,7 @@
       "escreve:src/pages/TreinamentosPage.tsx"
      ],
      "desligado": [
+      "compara:src/components/colaboradores/CadastrosPendentesCard.tsx",
       "compara:src/components/colaboradores/RecontratarColaboradorDialog.tsx",
       "compara:src/components/ferias/FeriasForm.tsx",
       "compara:src/mocks/colaboradoresMock.ts",
@@ -295767,6 +295948,7 @@
       "compara:src/components/ferias/CalendarioFerias.tsx",
       "compara:src/components/ferias/FeriasRelatorioDialog.tsx",
       "compara:src/pages/FeriasPage.tsx",
+      "filtra:src/components/folha/FeriasSemAprovacaoAviso.tsx",
       "filtra:src/hooks/useExecutiveDashboard.ts",
       "filtra:src/pages/DashboardPage.tsx"
      ],
@@ -328493,6 +328675,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `definir_jornada_padrao` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/services/folha/parametrosFolhaService.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `editar_feedback_seguro` chamada mas não definida nas migrations/types",
     "where": [
      "src/services/avaliacaoService.ts"
@@ -328503,6 +328692,13 @@
     "msg": "RPC `enviar_avaliacao_ao_gestor` chamada mas não definida nas migrations/types",
     "where": [
      "src/services/avaliacaoService.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `folha_liquidos_negativos` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/services/folha/liquidoNegativoService.ts"
     ]
    },
    {
@@ -328524,6 +328720,13 @@
     "msg": "RPC `pode_aprovar_colaborador` chamada mas não definida nas migrations/types",
     "where": [
      "src/services/avaliacaoService.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `registrar_liquido_negativo` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/services/folha/liquidoNegativoService.ts"
     ]
    },
    {
@@ -339694,7 +339897,7 @@
   },
   "src/calculators/tabelas.ts": {
    "path": "src/calculators/tabelas.ts",
-   "lines": 87,
+   "lines": 89,
    "exports": [
     "const SALARIO_MINIMO_POR_ANO",
     "const SALARIO_MINIMO_2026",
@@ -354953,6 +355156,39 @@
     "classNames de antes, nenhuma regra de posicionamento/animação própria."
    ]
   },
+  "src/components/colaboradores/CadastrosPendentesCard.tsx": {
+   "path": "src/components/colaboradores/CadastrosPendentesCard.tsx",
+   "lines": 88,
+   "exports": [
+    "function CadastrosPendentesCard"
+   ],
+   "tables": [
+    {
+     "table": "vw_colaboradores_situacao_cadastro",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "vw_colaboradores_situacao_cadastro": [
+     "colaborador_id",
+     "empresa_id",
+     "falta_completar",
+     "falta_para_ativar",
+     "nome_completo",
+     "status"
+    ]
+   },
+   "errors": [
+    " className="
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "desligado",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/colaboradores/ColaboradorActiveFilterChips.tsx": {
    "path": "src/components/colaboradores/ColaboradorActiveFilterChips.tsx",
    "lines": 55,
@@ -356450,6 +356686,20 @@
     "if (value >= maxValue * 0.8) return 'from-destructive to-destructive/70';",
     "transition={{ delay: i * 0.05 }}",
     "transition={{ delay: index * 0.1 }}"
+   ]
+  },
+  "src/components/departamentos/ExpedienteDoDepartamento.tsx": {
+   "path": "src/components/departamentos/ExpedienteDoDepartamento.tsx",
+   "lines": 86,
+   "exports": [
+    "interface Expediente",
+    "function ExpedienteDoDepartamento"
+   ],
+   "html_constraints": [
+    {
+     "field": "dep-almoco",
+     "rules": "type=number, min=0, max=240"
+    }
    ]
   },
   "src/components/departamentos/NovoDepartamentoDialog.tsx": {
@@ -358675,9 +358925,27 @@
     "rh"
    ]
   },
+  "src/components/ferias/HorasSemPontoDialog.tsx": {
+   "path": "src/components/ferias/HorasSemPontoDialog.tsx",
+   "lines": 87,
+   "exports": [
+    "function HorasSemPontoDialog"
+   ]
+  },
   "src/components/ferias/index.ts": {
    "path": "src/components/ferias/index.ts",
    "lines": 17
+  },
+  "src/components/ferias/__tests__/HorasSemPontoDialog.test.tsx": {
+   "path": "src/components/ferias/__tests__/HorasSemPontoDialog.test.tsx",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "HorasSemPontoDialog",
+    "explica o que falta e não aceita campo vazio",
+    "zero vale como resposta e as horas seguem como número",
+    "recusa hora negativa ou acima do limite"
+   ]
   },
   "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts": {
    "path": "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts",
@@ -359001,6 +359269,39 @@
    "rule_comments": [
     "tabela) e resume a competência selecionada: status/vencimento da guia GFD,",
     "Data pura (vencimento) vem como `AAAA-MM-DD`: `new Date` deslocaria um dia"
+   ]
+  },
+  "src/components/folha/FeriasSemAprovacaoAviso.tsx": {
+   "path": "src/components/folha/FeriasSemAprovacaoAviso.tsx",
+   "lines": 69,
+   "exports": [
+    "function FeriasSemAprovacaoAviso"
+   ],
+   "tables": [
+    {
+     "table": "ferias",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "ferias": [
+     "cancelado",
+     "data_fim",
+     "data_inicio",
+     "empresa_id",
+     "id",
+     "status"
+    ]
+   },
+   "errors": [
+    ";\nimport { supabase } from "
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "solicitada",
+     "kind": "filtra"
+    }
    ]
   },
   "src/components/folha/FolhaAuditTimeline.tsx": {
@@ -359428,6 +359729,22 @@
     "* Lançamento manual de eventos variáveis (comissão, bônus, adicionais e"
    ]
   },
+  "src/components/folha/LiquidoNegativoCard.tsx": {
+   "path": "src/components/folha/LiquidoNegativoCard.tsx",
+   "lines": 104,
+   "exports": [
+    "function LiquidoNegativoCard"
+   ],
+   "errors": [
+    ";\nimport { Button } from "
+   ],
+   "html_constraints": [
+    {
+     "field": "id",
+     "rules": "max"
+    }
+   ]
+  },
   "src/components/folha/MetricasFolhaDashboard.tsx": {
    "path": "src/components/folha/MetricasFolhaDashboard.tsx",
    "lines": 170,
@@ -359793,6 +360110,20 @@
     "FolhaValidationAlerts com alerta do banco",
     "mostra a divergência registrada pelo gatilho e derruba o score",
     "sem alerta do banco a folha permanece com score cheio"
+   ]
+  },
+  "src/components/folha/__tests__/avisosDaFolha.test.tsx": {
+   "path": "src/components/folha/__tests__/avisosDaFolha.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "FeriasSemAprovacaoAviso",
+    "mostra quem pediu e as datas, e leva para Férias",
+    "falha de leitura não passa por ",
+    "LiquidoNegativoCard",
+    "mostra quem, quanto e a causa, e registra a decisão",
+    "já decidido mostra a decisão e não pede outra",
+    "sem ninguém negativo nem consulta o banco; com erro, avisa que a folha não fecha"
    ]
   },
   "src/components/folha/__tests__/descontosDisciplinares.test.tsx": {
@@ -362737,6 +363068,13 @@
     "* Somente os eventos da PÁGINA atual, já filtrados. */"
    ]
   },
+  "src/components/ponto/ComoTirarAFDDialog.tsx": {
+   "path": "src/components/ponto/ComoTirarAFDDialog.tsx",
+   "lines": 53,
+   "exports": [
+    "function ComoTirarAFDDialog"
+   ]
+  },
   "src/components/ponto/DefinirPinQuiosqueDialog.tsx": {
    "path": "src/components/ponto/DefinirPinQuiosqueDialog.tsx",
    "lines": 102,
@@ -363978,6 +364316,15 @@
     "mostra período, hash e responsável do AFD emitido",
     "não afirma ",
     "informa lista vazia quando a empresa não emitiu AFD"
+   ]
+  },
+  "src/components/ponto/__tests__/ComoTirarAFDDialog.test.tsx": {
+   "path": "src/components/ponto/__tests__/ComoTirarAFDDialog.test.tsx",
+   "lines": 16,
+   "is_test": true,
+   "tests": [
+    "ComoTirarAFDDialog",
+    "orienta a tirar o AFD do relógio, sem gerar nem baixar arquivo"
    ]
   },
   "src/components/ponto/__tests__/DicaFluxoEntradas.test.tsx": {
@@ -368131,6 +368478,16 @@
     "50"
    ]
   },
+  "src/components/settings/JornadaPadraoCard.tsx": {
+   "path": "src/components/settings/JornadaPadraoCard.tsx",
+   "lines": 124,
+   "exports": [
+    "function JornadaPadraoCard"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/components/settings/LogsIntegracoesTab.tsx": {
    "path": "src/components/settings/LogsIntegracoesTab.tsx",
    "lines": 85,
@@ -368318,6 +368675,17 @@
     "%s vê, mas não muda",
     "não salva com %s horas e motivo ",
     "recusa do banco aparece como erro"
+   ]
+  },
+  "src/components/settings/__tests__/JornadaPadraoCard.test.tsx": {
+   "path": "src/components/settings/__tests__/JornadaPadraoCard.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "tests": [
+    "JornadaPadraoCard",
+    "sem linha no banco mostra 44 horas; com linha, as duas datas",
+    "muda pela função do banco, com motivo; acima de 44 não salva",
+    "gestor vê, mas não muda"
    ]
   },
   "src/components/sst/GerarLtcatOsButton.tsx": {
@@ -372837,6 +373205,32 @@
    ],
    "doc": "Textos de todos os tooltips informativos do dashboard, centralizados para facilitar manutenção/tradução."
   },
+  "src/constants/ufs.ts": {
+   "path": "src/constants/ufs.ts",
+   "lines": 3,
+   "exports": [
+    "const UFS"
+   ],
+   "doc": "Siglas dos estados, em ordem alfabética."
+  },
+  "src/constants/vinculos.ts": {
+   "path": "src/constants/vinculos.ts",
+   "lines": 20,
+   "exports": [
+    "const VINCULOS",
+    "type Vinculo",
+    "const VINCULO_LABEL",
+    "const OPCOES_VINCULO",
+    "const semRegistro"
+   ],
+   "enums": [
+    {
+     "name": "VINCULOS",
+     "values": "'clt', 'pj', 'estagiario', 'temporario', 'intermitente', 'aprendiz', 'representante'"
+    }
+   ],
+   "doc": "Vínculos de trabalho, na ordem do enum `tipo_contrato` do banco."
+  },
   "src/constants/workflow-status.ts": {
    "path": "src/constants/workflow-status.ts",
    "lines": 249,
@@ -375581,6 +375975,17 @@
     "useKits",
     "useCriarKit",
     "useAtualizarKit"
+   ]
+  },
+  "src/hooks/useJornadaPadrao.ts": {
+   "path": "src/hooks/useJornadaPadrao.ts",
+   "lines": 17,
+   "exports": [
+    "const CHAVE_JORNADA_PADRAO",
+    "function useJornadaPadrao"
+   ],
+   "hooks": [
+    "useJornadaPadrao"
    ]
   },
   "src/hooks/useJornadas.ts": {
@@ -388520,7 +388925,7 @@
   },
   "src/pages/JornadasPage.tsx": {
    "path": "src/pages/JornadasPage.tsx",
-   "lines": 348,
+   "lines": 354,
    "exports": [
     "function JornadasPage"
    ],
@@ -388535,6 +388940,9 @@
      "value": "padrao",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "A regra do banco pode ter chegado depois de a tela abrir."
    ]
   },
   "src/pages/LGPDPage.tsx": {
@@ -399733,6 +400141,16 @@
     "invoke("
    ]
   },
+  "src/services/reciboFeriasService.ts": {
+   "path": "src/services/reciboFeriasService.ts",
+   "lines": 44,
+   "exports": [
+    "type HorasSemPonto",
+    "interface ReciboFerias",
+    "function gravarReciboFerias",
+    "const ehPontoIncompleto"
+   ]
+  },
   "src/services/recrutamentoService.ts": {
    "path": "src/services/recrutamentoService.ts",
    "lines": 203,
@@ -403663,6 +404081,17 @@
     "returns false on error"
    ]
   },
+  "src/services/__tests__/reciboFeriasService.test.ts": {
+   "path": "src/services/__tests__/reciboFeriasService.test.ts",
+   "lines": 37,
+   "is_test": true,
+   "tests": [
+    "recibo de férias",
+    "manda as horas informadas pelo RH e devolve os dias sem aprovação",
+    "sem horas informadas, o campo nem vai",
+    "falha do servidor chega a quem chamou"
+   ]
+  },
   "src/services/__tests__/recrutamentoService.test.ts": {
    "path": "src/services/__tests__/recrutamentoService.test.ts",
    "lines": 347,
@@ -404512,19 +404941,39 @@
     "const descontoMaximoVT = salarioDoMes * 0.06;"
    ]
   },
+  "src/services/folha/liquidoNegativoService.ts": {
+   "path": "src/services/folha/liquidoNegativoService.ts",
+   "lines": 31,
+   "exports": [
+    "interface LiquidoNegativo",
+    "const liquidoNegativoService"
+   ],
+   "rpc": [
+    "folha_liquidos_negativos",
+    "registrar_liquido_negativo"
+   ],
+   "rule_comments": [
+    "* Guarda a decisão com quem decidiu, quando, o valor e os descontos. O banco confere a permissão. */"
+   ]
+  },
   "src/services/folha/parametrosFolhaService.ts": {
    "path": "src/services/folha/parametrosFolhaService.ts",
-   "lines": 61,
+   "lines": 85,
    "exports": [
     "const CHAVE_PERCENTUAL_NOTURNO",
     "const PERCENTUAL_NOTURNO_PADRAO",
     "const TIPO_DIVISOR_HORA",
+    "const TIPO_JORNADA_SEMANAL",
     "function normalizarPercentualNoturno",
     "const parametrosFolhaService"
    ],
    "tables": [
     {
      "table": "configuracoes",
+     "op": "select"
+    },
+    {
+     "table": "parametros_fiscais",
      "op": "select"
     },
     {
@@ -404545,7 +404994,8 @@
     ]
    },
    "rpc": [
-    "definir_divisor_hora"
+    "definir_divisor_hora",
+    "definir_jornada_padrao"
    ],
    "params": [
     {
@@ -404559,6 +405009,10 @@
     {
      "name": "TIPO_DIVISOR_HORA",
      "value": "'divisor_hora'"
+    },
+    {
+     "name": "TIPO_JORNADA_SEMANAL",
+     "value": "'jornada_semanal'"
     }
    ],
    "rule_comments": [
@@ -407720,6 +408174,13 @@
      "params": "h: HoleriteData",
      "body": "const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' }); const pw = doc.internal.pageSize.getWidth(); let y: number; // Header doc.setFillColor(30, 58, 138); doc.rect(0, 0, pw, 30, 'F'); doc.setTextColor(255, 255, 255); doc.setFontSize(16); doc.setFont('helvetica', 'bold'); doc.text('DEMONSTRATIVO DE PAGAMENTO', pw / 2, 12, { align: 'center' }); doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.text(`Competência: ${h.competencia || 'N/A'}`, pw / 2, 22, { align: 'c …"
     }
+   ]
+  },
+  "src/utils/jornadaPorExtenso.ts": {
+   "path": "src/utils/jornadaPorExtenso.ts",
+   "lines": 11,
+   "exports": [
+    "function jornadaPorExtenso"
    ]
   },
   "src/utils/md5Legado.ts": {
@@ -411924,7 +412385,7 @@
   },
   "supabase/functions/_shared/tabelasLegais.ts": {
    "path": "supabase/functions/_shared/tabelasLegais.ts",
-   "lines": 520,
+   "lines": 555,
    "exports": [
     "type Referencia",
     "type PoliticaSemTabela",
@@ -411963,11 +412424,16 @@
     "function divisorSemDia",
     "type NomeTabela",
     "function conferirTabelas",
-    "function avisoProvisorio"
+    "function avisoProvisorio",
+    "interface JornadaPorData",
+    "const JORNADA_PADRAO",
+    "function lerJornadas",
+    "function jornadaPadrao"
    ],
    "errors": [
     "Competência inválida: ${texto}",
-    "Divisor da hora inválido a partir de ${l.vigencia_inicio}: ${l.valor_fixo}"
+    "Divisor da hora inválido a partir de ${l.vigencia_inicio}: ${l.valor_fixo}",
+    "Jornada semanal inválida a partir de ${l.vigencia_inicio}: ${l.valor_fixo}"
    ],
    "enums": [
     {
@@ -411990,7 +412456,8 @@
     }
    ],
    "rule_comments": [
-    "* Regra de uso: o cálculo pede a tabela da COMPETÊNCIA da folha, nunca a de"
+    "* Regra de uso: o cálculo pede a tabela da COMPETÊNCIA da folha, nunca a de",
+    "* Linhas de `parametros_fiscais` → uma regra por data. Valor fora de 1 a 44 é erro. */"
    ],
    "doc": "FONTE ÚNICA das tabelas legais da folha, por vigência. Tela (`src/calculators`) e Edge Functions leem daqui. Nenhum outro arquivo repete estes números: `src/calculators/__tests__/fonte-unica-tabelas.test.ts` reprova a cópia. Mora em `_shared/` porque a Edge não importa de `src/`, e mudar aqui já rep …"
   },
@@ -418503,7 +418970,7 @@
   },
   "supabase/functions/external-db-bridge/validation.test.ts": {
    "path": "supabase/functions/external-db-bridge/validation.test.ts",
-   "lines": 531,
+   "lines": 535,
    "is_test": true,
    "errors": [
     "FALHOU: ",
@@ -418523,8 +418990,8 @@
     "consumir_pendencias_medida_no_holerite (leva ao holerite o desconto",
     "de comissao (20261215140000_comissao_percentual_parametro.sql -- leitura",
     "justificar a RPC nova. 143 -> 148: comissao por cargo e pessoa",
-    "nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist",
-    "11. P1-013: body.single — validação de tipos e bounds"
+    "checagem por dentro e 42501 para quem não pode.",
+    "nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist"
    ],
    "doc": "Bateria adversarial da camada de validação do external-db-bridge. Roda com: deno test validation.test.ts Objetivo: provar que injeção/bypass são rejeitados e que os identificadores legítimos do PostgREST continuam aceitos. Centenas de cenários.",
    "tests": [
@@ -418565,7 +419032,7 @@
   },
   "supabase/functions/external-db-bridge/validation.ts": {
    "path": "supabase/functions/external-db-bridge/validation.ts",
-   "lines": 522,
+   "lines": 528,
    "exports": [
     "const IDENTIFIER_RE",
     "const COLUMNS_RE",
@@ -432709,10 +433176,43 @@
   }
  },
  "git": {
-  "sha": "b5756b24786972966a3d9d675e1714f297afac0c",
+  "sha": "37248b6dac8d9309ac9272184c9f8b73bbb04975",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "37248b6",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(jornadas): tela da jornada semanal por data, ligada de ponta a ponta (#2194)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/calculators/tabelas.ts",
+     "src/components/colaboradores/CadastrosPendentesCard.tsx",
+     "src/components/departamentos/ExpedienteDoDepartamento.tsx",
+     "src/components/ferias/HorasSemPontoDialog.tsx",
+     "src/components/ferias/__tests__/HorasSemPontoDialog.test.tsx",
+     "src/components/folha/FeriasSemAprovacaoAviso.tsx",
+     "src/components/folha/LiquidoNegativoCard.tsx",
+     "src/components/folha/__tests__/avisosDaFolha.test.tsx",
+     "src/components/ponto/ComoTirarAFDDialog.tsx",
+     "src/components/ponto/__tests__/ComoTirarAFDDialog.test.tsx",
+     "src/components/settings/JornadaPadraoCard.tsx",
+     "src/components/settings/__tests__/JornadaPadraoCard.test.tsx",
+     "src/constants/ufs.ts",
+     "src/constants/vinculos.ts",
+     "src/hooks/useJornadaPadrao.ts",
+     "src/pages/JornadasPage.tsx",
+     "src/services/__tests__/reciboFeriasService.test.ts",
+     "src/services/folha/liquidoNegativoService.ts",
+     "src/services/folha/parametrosFolhaService.ts",
+     "src/services/reciboFeriasService.ts",
+     "src/utils/jornadaPorExtenso.ts",
+     "supabase/functions/_shared/tabelasLegais.ts",
+     "supabase/functions/external-db-bridge/validation.test.ts",
+     "supabase/functions/external-db-bridge/validation.ts"
+    ]
+   },
    {
     "sha": "b5756b2",
     "date": "2026-12-30",
@@ -433383,16 +433883,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "ba22eb9",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(deps): bump the minor-patch group across 1 directory with 16 updates (#2148)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -433421,6 +433911,10 @@
     5
    ],
    [
+    "supabase/functions/external-db-bridge/validation.test.ts",
+    4
+   ],
+   [
     "src/components/ferias/FeriasDashboard.tsx",
     4
    ],
@@ -433445,7 +433939,7 @@
     4
    ],
    [
-    "supabase/functions/external-db-bridge/validation.test.ts",
+    "supabase/functions/external-db-bridge/validation.ts",
     3
    ],
    [
@@ -433470,10 +433964,6 @@
    ],
    [
     "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
-    3
-   ],
-   [
-    "package-lock.json",
     3
    ]
   ]

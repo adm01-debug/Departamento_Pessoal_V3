@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1926,
- "arestas": 9053,
+ "nos": 1939,
+ "arestas": 9096,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 460
+   "importado_por": 466
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 345
+   "importado_por": 348
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 342
+   "importado_por": 344
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -26,19 +26,19 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 218
+   "importado_por": 221
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 199
+   "importado_por": 203
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 192
+   "importado_por": 194
   },
   {
    "arquivo": "src/utils/safeError.ts",
-   "importado_por": 192
+   "importado_por": 194
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -49,12 +49,12 @@
    "importado_por": 159
   },
   {
-   "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 151
+   "arquivo": "src/utils/dateLocal.ts",
+   "importado_por": 153
   },
   {
-   "arquivo": "src/utils/dateLocal.ts",
-   "importado_por": 151
+   "arquivo": "src/components/ui/spinner.tsx",
+   "importado_por": 152
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -66,19 +66,19 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 119
+   "importado_por": 120
   },
   {
    "arquivo": "src/components/layout/index.ts",
    "importado_por": 105
   },
   {
-   "arquivo": "src/components/ui/estado-erro-consulta.tsx",
-   "importado_por": 103
+   "arquivo": "src/utils/format.ts",
+   "importado_por": 104
   },
   {
-   "arquivo": "src/utils/format.ts",
-   "importado_por": 101
+   "arquivo": "src/components/ui/estado-erro-consulta.tsx",
+   "importado_por": 103
   },
   {
    "arquivo": "src/integrations/supabase/database.types.ts",
@@ -106,7 +106,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 68
+   "importado_por": 70
   },
   {
    "arquivo": "src/hooks/index.ts",
@@ -161,8 +161,8 @@
    "importado_por": 45
   },
   {
-   "arquivo": "src/components/ui/dropdown-menu.tsx",
-   "importado_por": 42
+   "arquivo": "src/hooks/useAuth.ts",
+   "importado_por": 43
   }
  ],
  "ciclos": {
@@ -201,9 +201,17 @@
   "src/assets/index.ts",
   "src/calculators/folhaCompleta.ts",
   "src/components/auth/index.ts",
+  "src/components/colaboradores/CadastrosPendentesCard.tsx",
   "src/components/colaboradores/index.ts",
+  "src/components/departamentos/ExpedienteDoDepartamento.tsx",
+  "src/components/ferias/HorasSemPontoDialog.tsx",
+  "src/components/folha/FeriasSemAprovacaoAviso.tsx",
+  "src/components/folha/LiquidoNegativoCard.tsx",
   "src/components/index.ts",
   "src/components/notifications/index.ts",
+  "src/components/ponto/ComoTirarAFDDialog.tsx",
+  "src/constants/ufs.ts",
+  "src/constants/vinculos.ts",
   "src/hooks/useActionStateHelper.ts",
   "src/integrations/supabase/index.ts",
   "src/lib/tracedService.ts",
@@ -213,6 +221,7 @@
   "src/services/encryptionService.ts",
   "src/setupTests.ts",
   "src/utils/cursorPagination.ts",
+  "src/utils/jornadaPorExtenso.ts",
   "supabase/functions/admin-retencao-auditoria/contract_test.ts",
   "supabase/functions/admissao-publica/contract_test.ts",
   "supabase/functions/backup-automatico/config.ts",
@@ -277,7 +286,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 4,
-   "importado_por": 52
+   "importado_por": 53
   },
   {
    "modulo": "lib",

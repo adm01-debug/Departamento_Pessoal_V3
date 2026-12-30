@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b5756b24786972966a3d9d675e1714f297afac0c",
+  "commit": "37248b6dac8d9309ac9272184c9f8b73bbb04975",
   "branch": "main",
-  "data_commit": "2026-12-30T10:33:26-03:00",
+  "data_commit": "2026-12-30T11:47:33-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "37248b6",
+    "data": "2026-12-30",
+    "assunto": "feat(jornadas): tela da jornada semanal por data, ligada de ponta a ponta (#2194)"
+   },
    {
     "sha": "b5756b2",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "451674a",
     "data": "2026-12-29",
     "assunto": "fix(telas): abas do cadastro de pessoa, da empresa e do eSocial voltam a abrir (#2153)"
-   },
-   {
-    "sha": "5eb96d8",
-    "data": "2026-12-29",
-    "assunto": "feat(folha): lote da folha de janeiro, abas que não abriam e guardas da main (DDL, não mergear sem o dono) (#2093)"
    }
   ],
-  "arquivos_mudados_7d": 1444,
+  "arquivos_mudados_7d": 1462,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 213
+    "mudancas": 215
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 166
+    "mudancas": 167
    },
    {
     "pasta": "src/components/avaliacao",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 150
+    "mudancas": 151
    },
    {
     "pasta": "src/components/treinamentos",
@@ -185,11 +185,11 @@
    },
    {
     "pasta": "src/components/folha",
-    "mudancas": 99
+    "mudancas": 102
    },
    {
     "pasta": "src/components/ferias",
-    "mudancas": 86
+    "mudancas": 88
    },
    {
     "pasta": "src/components/turnos",
@@ -239,11 +239,11 @@
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5733,
-  "arquivos_codigo": 3194,
-  "linhas_codigo": 609522,
+  "arquivos_total": 5751,
+  "arquivos_codigo": 3212,
+  "linhas_codigo": 610613,
   "rotas": 127,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 112,
   "modulos": 103,
-  "componentes": 777,
-  "hooks": 161,
+  "componentes": 784,
+  "hooks": 162,
   "edge_functions": 80,
   "tabelas": 462,
   "migrations": 1690,
   "cron_jobs": 46,
-  "testes": 1270,
+  "testes": 1275,
   "workflows": 24,
   "scripts": 310,
   "docs_md": 472
@@ -1332,15 +1332,15 @@
   },
   "src/calculators": {
    "arquivos": 34,
-   "linhas": 3523
+   "linhas": 3525
   },
   "src/components": {
-   "arquivos": 1357,
-   "linhas": 260966
+   "arquivos": 1368,
+   "linhas": 261817
   },
   "src/constants": {
-   "arquivos": 13,
-   "linhas": 1386
+   "arquivos": 15,
+   "linhas": 1409
   },
   "src/contexts": {
    "arquivos": 7,
@@ -1351,8 +1351,8 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 274,
-   "linhas": 33944
+   "arquivos": 275,
+   "linhas": 33961
   },
   "src/integrations": {
    "arquivos": 12,
@@ -1372,7 +1372,7 @@
   },
   "src/pages": {
    "arquivos": 199,
-   "linhas": 68465
+   "linhas": 68471
   },
   "src/providers": {
    "arquivos": 6,
@@ -1383,8 +1383,8 @@
    "linhas": 10792
   },
   "src/services": {
-   "arquivos": 255,
-   "linhas": 53218
+   "arquivos": 258,
+   "linhas": 53354
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1403,8 +1403,8 @@
    "linhas": 1103
   },
   "src/utils": {
-   "arquivos": 100,
-   "linhas": 12466
+   "arquivos": 101,
+   "linhas": 12477
   },
   "stylelint.config.js": {
    "arquivos": 1,
@@ -1412,7 +1412,7 @@
   },
   "supabase/functions": {
    "arquivos": 401,
-   "linhas": 50322
+   "linhas": 50367
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1884,7 +1884,14 @@
    "tarefas_api_listar",
    "tarefas_processar_evento"
   ],
-  "componentes_orfaos": [],
+  "componentes_orfaos": [
+   "src/components/colaboradores/CadastrosPendentesCard.tsx",
+   "src/components/departamentos/ExpedienteDoDepartamento.tsx",
+   "src/components/ferias/HorasSemPontoDialog.tsx",
+   "src/components/folha/FeriasSemAprovacaoAviso.tsx",
+   "src/components/folha/LiquidoNegativoCard.tsx",
+   "src/components/ponto/ComoTirarAFDDialog.tsx"
+  ],
   "componentes_com_nome_duplicado": [
    "AlertasRHWidget",
    "CadastroIncompletoWidget",

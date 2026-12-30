@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b5756b2478` · branch `main` · 2026-12-30 13:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37248b6dac` · branch `main` · 2026-12-30 14:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1943,6 +1943,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ESTADOS_CIVIS | { value: 'solteiro', label: 'Solteiro(a)' }, { value: 'casado', label: 'Casado(a)' }, { value: 'divorciado', label: 'Divorciado(a)' }, { value: 'viuvo', label: 'Viúvo(a)' }, { value: 'separado', label: 'Separado(a)' }, { value: 'uniao_estavel', label: 'União estável' }, | `src/constants/estadosCivis.ts` |
 | RegimeTributario | simples_nacional \| lucro_presumido \| lucro_real \| mei | `src/constants/regimes.ts` |
 | TipoRubrica | provento \| desconto \| informativa | `src/constants/rubricas.ts` |
+| VINCULOS | 'clt', 'pj', 'estagiario', 'temporario', 'intermitente', 'aprendiz', 'representante' | `src/constants/vinculos.ts` |
 | FERIAS_STATUS | 'solicitada', 'em_analise', 'aprovada', 'rejeitada', 'cancelada', 'agendada', 'em_gozo', 'concluida', 'pendente_aprovacao', 'vencida', | `src/constants/workflow-status.ts` |
 | CICLO_AVALIACAO_STATUS | 'rascunho', 'ativo', 'em_andamento', 'concluido', 'cancelado', 'arquivado', | `src/constants/workflow-status.ts` |
 | CICLO_AVALIACAO_TIPO | 'desempenho', '360', 'competencias', 'okr', 'pdi', 'experiencia', 'anual', 'semestral', 'trimestral', | `src/constants/workflow-status.ts` |
@@ -2040,8 +2041,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PcsSituacao | abaixo_faixa \| dentro_faixa \| acima_faixa | `src/types/pcs.ts` |
 | PCS_STATUS | 'rascunho', 'em_avaliacao', 'ativo', 'arquivado' | `src/types/pcs.ts` |
 | TimelineEventType | vinculo \| salario \| contrato \| cargo \| promocao \| transferencia \| ferias \| afastamento \| treinamento \| avaliacao \| onboarding \| medida_disciplinar \| desligamento \| auditoria | `src/types/timelineEvent.ts` |
-| DocFileKind | pdf \| image \| word \| excel \| archive \| unknown | `src/utils/documentFileType.ts` |
-| … +40 linhas — lista completa em `context.json` | | |
+| … +41 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2796,6 +2796,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `horario-capacidade` | type=number, min=1 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
 | `id` | accept=accept, disabled=disabled | `src/components/colaborador-detalhes/documentos/FileUploadField.tsx` |
 | `prorrogar-nova-data` | type=date | `src/components/contratos/ProrrogarContratoDialog.tsx` |
+| `dep-almoco` | type=number, min=0, max=240 | `src/components/departamentos/ExpedienteDoDepartamento.tsx` |
 | `edit-emprestimo-valor-total-r` | type=number, min=0.01, step=0.01 | `src/components/descontos/EditarEmprestimoDialog.tsx` |
 | `edit-emprestimo-numero-de-parcelas` | type=number, min=1, step=1 | `src/components/descontos/EditarEmprestimoDialog.tsx` |
 | `edit-emprestimo-data-de-inicio` | type=date | `src/components/descontos/EditarEmprestimoDialog.tsx` |
@@ -2825,6 +2826,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ger-periodos-data-fim` | type=date | `src/components/ferias/GerenciamentoPeriodos.tsx` |
 | `ger-periodos-dias-de-direito` | type=number | `src/components/ferias/GerenciamentoPeriodos.tsx` |
 | `nova-prog-dias` | type=number, min=5, max=30 | `src/components/ferias/programacao/NovaProgramacaoDialog.tsx` |
+| `id` | max | `src/components/folha/LiquidoNegativoCard.tsx` |
 | `sim13-salario-base-r` | type=number | `src/components/folha/Simulador13Dialog.tsx` |
 | `sim13-data-de-admissao` | type=date | `src/components/folha/Simulador13Dialog.tsx` |
 | `sim13-dependentes-irrf` | type=number, min=0 | `src/components/folha/Simulador13Dialog.tsx` |
@@ -5564,7 +5566,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `JANELA_COMPARACAO_DIAS` | `45` | `src/components/recrutamento/analyticsComum.ts` |
 | `DIAS_ALERTA_ETAPA` | `21` | `src/components/recrutamento/analyticsComum.ts` |
 | `DIAS_ALERTA_VAGA` | `15` | `src/components/recrutamento/analyticsComum.ts` |
-| … +505 linhas — lista completa em `context.json` | | |
+| … +506 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6230,6 +6232,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Erro ao registrar alteração | `src/components/colaborador-detalhes/historico/HistoryCreateSalaryDialog.tsx` |
 | Motivo é obrigatório | `src/components/colaborador-detalhes/historico/HistoryCreateSalaryDialog.tsx` |
 | Salário deve ser maior que zero | `src/components/colaborador-detalhes/historico/HistoryCreateSalaryDialog.tsx` |
+|  className= | `src/components/colaboradores/CadastrosPendentesCard.tsx` |
 |  className= | `src/components/comissoes/ComissaoRegrasCard.tsx` |
 | A regra não pode começar antes do primeiro dia deste mês. | `src/components/comissoes/ComissaoRegrasCard.tsx` |
 | Informe o início da vigência. | `src/components/comissoes/ComissaoRegrasCard.tsx` |
@@ -6267,9 +6270,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Feche a folha antes de distribuir: o colaborador só consegue abrir o holerite depois do fechamento. | `src/components/folha/DistribuirHoleritesButton.tsx` |
 | Folha não encontrada para essa competência | `src/components/folha/DistribuirHoleritesButton.tsx` |
 | Selecione ao menos um canal | `src/components/folha/DistribuirHoleritesButton.tsx` |
+| ; import { supabase } from  | `src/components/folha/FeriasSemAprovacaoAviso.tsx` |
 | ; import { supabase } from  | `src/components/folha/ForaDaFolhaAviso.tsx` |
 | Colaborador, rubrica e valor positivo são obrigatórios. | `src/components/folha/LancamentosDialog.tsx` |
 | Referência deve ser numérica (ex.: 10 para 10 horas). | `src/components/folha/LancamentosDialog.tsx` |
+| ; import { Button } from  | `src/components/folha/LiquidoNegativoCard.tsx` |
 | ; import { Badge } from  | `src/components/folha/RecalculoProvisorioCard.tsx` |
 | Apenas administradores podem exportar o relatório contábil (contém CPF integral). | `src/components/folha/RelatorioContabilDialog.tsx` |
 | Nenhum dado encontrado para esta folha. | `src/components/folha/RelatorioContabilDialog.tsx` |
@@ -6289,10 +6294,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ; import { Badge } from  | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
 | ; import { Badge } from  | `src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx` |
 | Transição inválida: ${origem} → ${alvo} | `src/components/medidas-disciplinares/MedidasKanban.tsx` |
-| HTTP ${res.status}: ${body} | `src/components/metabase/MetabaseEmbed.tsx` |
-| Informe pelo menos um débito com código de receita, descrição e valor. | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
-| Selecione uma empresa | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
-| … +951 linhas — lista completa em `context.json` | |
+| … +956 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6385,7 +6387,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `admin` | `supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql` |
 
-## K. Testes como especificação (13591 testes em 1219 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13612 testes em 1224 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6689,7 +6691,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx` | 13 | resumirSelos · soma selados e divergentes de todas as tabelas · devolve zeros para lista vazia · ordenarSelos … |
 | `src/components/treinamentos/__tests__/AgendaSemanal.test.tsx` | 13 | AgendaSemanal — minicards · renderiza o evento da semana como minicard com horário e local · mostra os dias sem turma com texto discreto e não cria navegação fictícia · abre o calendário no mês correspondente ao evento da semana exibida … |
 | `src/hooks/__tests__/useProximosEventos.test.ts` | 13 | useProximosEventos · returns an empty list when nothing is upcoming · includes a future ASO expiration and a future document expiration, sorted by date · ignores expired/past dates … |
-| … +919 linhas — lista completa em `context.json` | | |
+| … +924 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7064,4 +7066,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * As faixas intermediárias apenas repetem o mesmo acabamento (par | `src/components/avaliacao/desempenhoComum.ts` |
 | * Regra do módulo: TODOS os controles executam a ação que prometem, nos DOIS | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | arquivos de mock — as fixtures continuam intocadas e são apenas a BASE. | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1590 linhas — lista completa em `context.json` | |
+| … +1593 linhas — lista completa em `context.json` | |

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 247,
+ "total": 250,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -9,8 +9,8 @@
   "providers": 1,
   "python": 5,
   "schemas": 30,
-  "services": 121,
-  "utils": 50
+  "services": 123,
+  "utils": 51
  },
  "arquivos": [
   {
@@ -354,7 +354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 308,
+   "usado_por": 311,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -364,6 +364,7 @@
     "components/beneficios",
     "components/clinicas",
     "components/colaborador-detalhes",
+    "components/colaboradores",
     "components/comissoes",
     "components/contratacao",
     "components/dashboard",
@@ -523,7 +524,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 106,
+   "usado_por": 107,
    "usado_por_modulos": [
     "components/admin",
     "components/admissoes",
@@ -3912,7 +3913,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "usado_por_modulos": [
     "components/convenios",
     "components/dashboard",
@@ -4271,23 +4272,18 @@
    "orfao": false
   },
   {
-   "arquivo": "src/services/folha/parametrosFolhaService.ts",
+   "arquivo": "src/services/folha/liquidoNegativoService.ts",
    "camada": "services",
    "exports": [
-    "CHAVE_PERCENTUAL_NOTURNO",
-    "PERCENTUAL_NOTURNO_PADRAO",
-    "TIPO_DIVISOR_HORA",
-    "normalizarPercentualNoturno",
-    "parametrosFolhaService"
+    "LiquidoNegativo",
+    "liquidoNegativoService"
    ],
    "export_default": null,
-   "linhas": 61,
-   "tabelas": [
-    "configuracoes",
-    "parametros_fiscais"
-   ],
+   "linhas": 31,
+   "tabelas": [],
    "rpcs": [
-    "definir_divisor_hora"
+    "folha_liquidos_negativos",
+    "registrar_liquido_negativo"
    ],
    "edges": [],
    "env": [],
@@ -4295,7 +4291,41 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/folha"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/folha/parametrosFolhaService.ts",
+   "camada": "services",
+   "exports": [
+    "CHAVE_PERCENTUAL_NOTURNO",
+    "PERCENTUAL_NOTURNO_PADRAO",
+    "TIPO_DIVISOR_HORA",
+    "TIPO_JORNADA_SEMANAL",
+    "normalizarPercentualNoturno",
+    "parametrosFolhaService"
+   ],
+   "export_default": null,
+   "linhas": 85,
+   "tabelas": [
+    "configuracoes",
+    "parametros_fiscais"
+   ],
+   "rpcs": [
+    "definir_divisor_hora",
+    "definir_jornada_padrao"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/settings",
     "hooks",
@@ -5379,6 +5409,32 @@
    "usado_por_modulos": [
     "contexts",
     "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/reciboFeriasService.ts",
+   "camada": "services",
+   "exports": [
+    "HorasSemPonto",
+    "ReciboFerias",
+    "ehPontoIncompleto",
+    "gravarReciboFerias"
+   ],
+   "export_default": null,
+   "linhas": 44,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/ferias"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -6932,7 +6988,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 137,
+   "usado_por": 139,
    "usado_por_modulos": [
     "calculators",
     "components/admin",
@@ -7350,7 +7406,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 98,
+   "usado_por": 101,
    "usado_por_modulos": [
     "components/admissoes",
     "components/afastamentos",
@@ -7373,6 +7429,7 @@
     "components/premiacoes",
     "components/recrutamento",
     "components/seguranca",
+    "components/settings",
     "components/usuarios",
     "pages",
     "utils/folha"
@@ -7602,6 +7659,27 @@
    ],
    "coberto_por_testes": 2,
    "orfao": false
+  },
+  {
+   "arquivo": "src/utils/jornadaPorExtenso.ts",
+   "camada": "utils",
+   "exports": [
+    "jornadaPorExtenso"
+   ],
+   "export_default": null,
+   "linhas": 11,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/utils/md5Legado.ts",
@@ -8008,7 +8086,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 191,
+   "usado_por": 193,
    "usado_por_modulos": [
     "components/admissoes",
     "components/avaliacao",

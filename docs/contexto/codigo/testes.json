@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1270,
+ "total": 1275,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1220
+  "unit": 1225
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 1013
+   "arquivos": 1018
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4967,6 +4967,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/ferias/__tests__/HorasSemPontoDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "src/components/ferias/HorasSemPontoDialog.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/filtros/__tests__/SavedFiltersDropdown.test.tsx",
    "tipo": "unit",
    "linhas": 168,
@@ -4985,6 +4994,16 @@
     "src/pages/folhaResumo.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/components/folha/__tests__/avisosDaFolha.test.tsx",
+   "tipo": "unit",
+   "linhas": 107,
+   "testa": [
+    "src/components/folha/FeriasSemAprovacaoAviso.tsx",
+    "src/components/folha/LiquidoNegativoCard.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/folha/__tests__/descontosDisciplinares.test.tsx",
@@ -5379,6 +5398,15 @@
     "src/services/relogio/arquivosFiscaisService.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/ponto/__tests__/ComoTirarAFDDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 16,
+   "testa": [
+    "src/components/ponto/ComoTirarAFDDialog.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/components/ponto/__tests__/DicaFluxoEntradas.test.tsx",
@@ -5792,6 +5820,15 @@
     "src/components/settings/DivisorHoraCard.tsx"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/settings/__tests__/JornadaPadraoCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/components/settings/JornadaPadraoCard.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/sst/__tests__/GerarLtcatOsButton.test.tsx",
@@ -9611,6 +9648,15 @@
    "casos": 22
   },
   {
+   "arquivo": "src/services/__tests__/reciboFeriasService.test.ts",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [
+    "src/services/reciboFeriasService.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/services/__tests__/recrutamentoService.test.ts",
    "tipo": "unit",
    "linhas": 347,
@@ -11295,7 +11341,7 @@
   {
    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
    "tipo": "unit",
-   "linhas": 531,
+   "linhas": 535,
    "testa": [
     "supabase/functions/external-db-bridge/access.ts",
     "supabase/functions/external-db-bridge/request-schema.ts",
@@ -12128,6 +12174,7 @@
   "src/components/ferias/FeriasTable.tsx": 1,
   "src/components/ferias/FeriasWorkflowStepper.tsx": 1,
   "src/components/ferias/GerenciamentoPeriodos.tsx": 1,
+  "src/components/ferias/HorasSemPontoDialog.tsx": 1,
   "src/components/ferias/programacao/CardProgramacao.tsx": 1,
   "src/components/ferias/programacao/NovaProgramacaoDialog.tsx": 1,
   "src/components/ferias/programacao/RejeitarDialog.tsx": 1,
@@ -12137,6 +12184,7 @@
   "src/components/folha/DescontosDisciplinaresPendentesCard.tsx": 1,
   "src/components/folha/DistribuirHoleritesButton.tsx": 1,
   "src/components/folha/FGTSDigitalDashboard.tsx": 1,
+  "src/components/folha/FeriasSemAprovacaoAviso.tsx": 1,
   "src/components/folha/FolhaAuditTimeline.tsx": 2,
   "src/components/folha/FolhaAuditoriaTable.tsx": 1,
   "src/components/folha/FolhaComposicao.tsx": 1,
@@ -12147,6 +12195,7 @@
   "src/components/folha/FolhaValidationAlerts.tsx": 2,
   "src/components/folha/ForaDaFolhaAviso.tsx": 1,
   "src/components/folha/HistoricoSimulacoesDialog.tsx": 1,
+  "src/components/folha/LiquidoNegativoCard.tsx": 1,
   "src/components/folha/MetricasFolhaDashboard.tsx": 1,
   "src/components/folha/PagamentoBancarioWizard.tsx": 1,
   "src/components/folha/ReabrirFolhaDialog.tsx": 1,
@@ -12235,6 +12284,7 @@
   "src/components/ponto/CentralAjustesFiltros.tsx": 1,
   "src/components/ponto/CentralAjustesPainel.tsx": 1,
   "src/components/ponto/CentralAjustesTabela.tsx": 1,
+  "src/components/ponto/ComoTirarAFDDialog.tsx": 1,
   "src/components/ponto/EditarEscalaDialog.tsx": 1,
   "src/components/ponto/EspelhosAssinadosPanel.tsx": 1,
   "src/components/ponto/EspelhosPapelPanel.tsx": 1,
@@ -12343,6 +12393,7 @@
   "src/components/settings/GlobalAuditLogTab.tsx": 2,
   "src/components/settings/IPBlockingTab.tsx": 1,
   "src/components/settings/InlineTabs.tsx": 1,
+  "src/components/settings/JornadaPadraoCard.tsx": 1,
   "src/components/settings/LogsIntegracoesTab.tsx": 1,
   "src/components/settings/MFASetup.tsx": 1,
   "src/components/settings/PreferenciasNotificacao.tsx": 1,
@@ -12767,6 +12818,7 @@
   "src/services/premiacoesService.ts": 5,
   "src/services/provisaoService.ts": 1,
   "src/services/pushNotificationService.ts": 1,
+  "src/services/reciboFeriasService.ts": 1,
   "src/services/recrutamentoService.ts": 1,
   "src/services/relogio/arquivosFiscaisService.ts": 2,
   "src/services/relogio/espelhosPapelService.ts": 1,
@@ -13068,6 +13120,7 @@
    "src/hooks/useEntradaCardConcluida.ts",
    "src/hooks/useESocialPendencias.ts",
    "src/hooks/useJornadaOnboarding.ts",
+   "src/hooks/useJornadaPadrao.ts",
    "src/hooks/useJornadas.ts",
    "src/hooks/usePontoGeofencing.ts",
    "src/hooks/usePreferenciasNotificacao.ts",
@@ -13109,6 +13162,7 @@
    "whatsapp-send"
   ],
   "servicos": [
+   "src/services/folha/liquidoNegativoService.ts",
    "src/services/folha/parametrosFolhaService.ts",
    "src/services/jornadaService.ts",
    "src/services/relogio/coletoresService.ts",

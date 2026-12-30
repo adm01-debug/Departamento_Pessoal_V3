@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2862)",
+   "TypeScript (2880)",
    "SQL (1802)",
    "Markdown (472)",
    "JavaScript (324)",
@@ -2565,11 +2565,11 @@
    },
    {
     "papel": "rh",
-    "ocorrencias": 50
+    "ocorrencias": 51
    },
    {
     "papel": "alert",
-    "ocorrencias": 38
+    "ocorrencias": 40
    },
    {
     "papel": "tablist",
@@ -2585,18 +2585,18 @@
    },
    {
     "papel": "gestor",
-    "ocorrencias": 23
+    "ocorrencias": 24
    },
    {
     "papel": "user",
     "ocorrencias": 22
    },
    {
-    "papel": "combobox",
-    "ocorrencias": 16
+    "papel": "group",
+    "ocorrencias": 17
    },
    {
-    "papel": "group",
+    "papel": "combobox",
     "ocorrencias": 16
    },
    {

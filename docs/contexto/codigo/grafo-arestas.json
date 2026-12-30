@@ -2096,6 +2096,11 @@
    "src/components/ui/animated-tabs.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/colaboradores/CadastrosPendentesCard.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/components/colaboradores/ColaboradorActiveFilterChips.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx"
@@ -2507,6 +2512,11 @@
   ],
   "src/components/dashboard/useMorningBriefing.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/components/departamentos/ExpedienteDoDepartamento.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx"
   ],
   "src/components/departamentos/NovoDepartamentoDialog.tsx": [
    "src/components/ui/button.tsx",
@@ -3147,6 +3157,13 @@
    "src/services/index.ts",
    "src/utils/dateLocal.ts"
   ],
+  "src/components/ferias/HorasSemPontoDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/services/reciboFeriasService.ts"
+  ],
   "src/components/ferias/index.ts": [
    "src/components/ferias/CalendarioFerias.tsx",
    "src/components/ferias/FeriasActions.tsx",
@@ -3269,6 +3286,12 @@
    "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
+  "src/components/folha/FeriasSemAprovacaoAviso.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/utils/dateLocal.ts",
+   "src/utils/format.ts"
+  ],
   "src/components/folha/FolhaAuditTimeline.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -3350,6 +3373,15 @@
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
    "src/services/tabelas/folhaService.ts",
+   "src/utils/safeError.ts"
+  ],
+  "src/components/folha/LiquidoNegativoCard.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/services/folha/liquidoNegativoService.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/components/folha/MetricasFolhaDashboard.tsx": [
@@ -4241,6 +4273,10 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/lib/utils.ts"
+  ],
+  "src/components/ponto/ComoTirarAFDDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx"
   ],
   "src/components/ponto/DefinirPinQuiosqueDialog.tsx": [
    "src/components/ui/button.tsx",
@@ -5369,6 +5405,19 @@
    "src/integrations/supabase/client.ts",
    "src/providers/ThemeProvider.tsx",
    "src/schemas/validate.ts",
+   "src/utils/safeError.ts"
+  ],
+  "src/components/settings/JornadaPadraoCard.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useAuth.ts",
+   "src/hooks/useJornadaPadrao.ts",
+   "src/services/folha/parametrosFolhaService.ts",
+   "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
   "src/components/settings/LogsIntegracoesTab.tsx": [
@@ -6926,6 +6975,11 @@
   "src/hooks/useJornadaOnboarding.ts": [
    "src/components/admissoes/onboardingDerivacoes.ts",
    "src/services/onboardingJornadaService.ts"
+  ],
+  "src/hooks/useJornadaPadrao.ts": [
+   "src/calculators/tabelas.ts",
+   "src/services/folha/parametrosFolhaService.ts",
+   "src/utils/dateLocal.ts"
   ],
   "src/hooks/useJornadas.ts": [
    "src/hooks/useEmpresas.ts",
@@ -8894,6 +8948,7 @@
   "src/pages/JornadasPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
+   "src/components/settings/JornadaPadraoCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8906,6 +8961,7 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/constants/rotulos.ts",
+   "src/hooks/useJornadaPadrao.ts",
    "src/hooks/useJornadas.ts",
    "src/hooks/useNovasTabelas.ts",
    "src/integrations/supabase/types.ts",
@@ -10339,6 +10395,9 @@
    "supabase/functions/_shared/contratosNaFolha.ts",
    "supabase/functions/_shared/feriasNaFolha.ts"
   ],
+  "src/services/folha/liquidoNegativoService.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/services/folha/parametrosFolhaService.ts": [
    "src/calculators/tabelas.ts",
    "src/integrations/supabase/client.ts"
@@ -10547,6 +10606,10 @@
    "src/integrations/supabase/database.types.ts",
    "src/schemas/validate.ts",
    "src/services/loggerService.ts"
+  ],
+  "src/services/reciboFeriasService.ts": [
+   "src/integrations/supabase/types.ts",
+   "src/services/edgeFunctionsService.ts"
   ],
   "src/services/recrutamentoService.ts": [
    "src/integrations/supabase/client.ts",

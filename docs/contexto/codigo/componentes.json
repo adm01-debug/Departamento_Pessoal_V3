@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 777,
- "orfaos": 0,
+ "total": 784,
+ "orfaos": 6,
  "nomes_duplicados": {
   "AlertasRHWidget": [
    "src/components/dashboard/analytics/widgets.tsx",
@@ -2713,6 +2713,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/colaboradores/CadastrosPendentesCard.tsx",
+   "exports": [
+    "CadastrosPendentesCard"
+   ],
+   "export_default": null,
+   "linhas": 88,
+   "dominio": "components/colaboradores",
+   "hooks_locais": [],
+   "tabelas": [
+    "vw_colaboradores_situacao_cadastro"
+   ],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "src/components/colaboradores/ColaboradorActiveFilterChips.tsx",
    "exports": [
     "ActiveFilter",
@@ -3427,6 +3443,21 @@
    "edges": [],
    "usado_por": 2,
    "orfao": false
+  },
+  {
+   "arquivo": "src/components/departamentos/ExpedienteDoDepartamento.tsx",
+   "exports": [
+    "Expediente",
+    "ExpedienteDoDepartamento"
+   ],
+   "export_default": null,
+   "linhas": 86,
+   "dominio": "components/departamentos",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/departamentos/NovoDepartamentoDialog.tsx",
@@ -4487,6 +4518,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/ferias/HorasSemPontoDialog.tsx",
+   "exports": [
+    "HorasSemPontoDialog"
+   ],
+   "export_default": null,
+   "linhas": 87,
+   "dominio": "components/ferias",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "src/components/ferias/programacao/CardProgramacao.tsx",
    "exports": [
     "CardProgramacao"
@@ -4639,6 +4684,22 @@
    ],
    "usado_por": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/components/folha/FeriasSemAprovacaoAviso.tsx",
+   "exports": [
+    "FeriasSemAprovacaoAviso"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "dominio": "components/folha",
+   "hooks_locais": [],
+   "tabelas": [
+    "ferias"
+   ],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/folha/FGTSDigitalDashboard.tsx",
@@ -4823,6 +4884,20 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/components/folha/LiquidoNegativoCard.tsx",
+   "exports": [
+    "LiquidoNegativoCard"
+   ],
+   "export_default": null,
+   "linhas": 104,
+   "dominio": "components/folha",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/folha/MetricasFolhaDashboard.tsx",
@@ -6403,6 +6478,20 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/components/ponto/ComoTirarAFDDialog.tsx",
+   "exports": [
+    "ComoTirarAFDDialog"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "dominio": "components/ponto",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/ponto/DefinirPinQuiosqueDialog.tsx",
@@ -8077,6 +8166,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/settings/JornadaPadraoCard.tsx",
+   "exports": [
+    "JornadaPadraoCard"
+   ],
+   "export_default": null,
+   "linhas": 124,
+   "dominio": "components/settings",
+   "hooks_locais": [
+    "useAuth",
+    "useJornadaPadrao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/settings/LogsIntegracoesTab.tsx",
    "exports": [
     "LogsIntegracoesTab"
@@ -9261,7 +9367,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 20,
    "orfao": false
   },
   {
@@ -9355,7 +9461,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 459,
+   "usado_por": 465,
    "orfao": false
   },
   {
@@ -9390,7 +9496,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 342,
+   "usado_por": 344,
    "orfao": false
   },
   {
@@ -9642,7 +9748,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 191,
+   "usado_por": 193,
    "orfao": false
   },
   {
@@ -9778,7 +9884,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 218,
+   "usado_por": 221,
    "orfao": false
   },
   {
@@ -9792,7 +9898,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 199,
+   "usado_por": 203,
    "orfao": false
   },
   {
@@ -10099,7 +10205,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 151,
+   "usado_por": 152,
    "orfao": false
   },
   {
@@ -10211,7 +10317,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 68,
+   "usado_por": 70,
    "orfao": false
   },
   {
@@ -11856,10 +11962,11 @@
     "JornadasPage"
    ],
    "export_default": "JornadasPage",
-   "linhas": 348,
+   "linhas": 354,
    "dominio": "pages",
    "hooks_locais": [
     "useJornadaHorarios",
+    "useJornadaPadrao",
     "useJornadas",
     "useSalvarGradeHorarios"
    ],

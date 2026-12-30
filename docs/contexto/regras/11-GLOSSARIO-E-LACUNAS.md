@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b5756b2478` · branch `main` · 2026-12-30 13:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37248b6dac` · branch `main` · 2026-12-30 14:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `migration_naming_audit` | [P1-023] Auditoria do padrão de naming YYYYMMDDHHMMSS_description. | 4 colunas | migration |
 | `motivos_afastamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `mv_refresh_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| … +563 linhas — lista completa em `context.json` | | | |
+| … +564 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -441,11 +441,14 @@
 | rls | `ponto_rep_lotes`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/relogio/coletoresService.ts` |
 | rls | `provisoes_competencia_tributaria`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `report_dispatch_attempts`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rpc | RPC `definir_jornada_padrao` chamada mas não definida nas migrations/types | `src/services/folha/parametrosFolhaService.ts` |
 | rpc | RPC `editar_feedback_seguro` chamada mas não definida nas migrations/types | `src/services/avaliacaoService.ts` |
 | rpc | RPC `enviar_avaliacao_ao_gestor` chamada mas não definida nas migrations/types | `src/services/avaliacaoService.ts` |
+| rpc | RPC `folha_liquidos_negativos` chamada mas não definida nas migrations/types | `src/services/folha/liquidoNegativoService.ts` |
 | rpc | RPC `foo` chamada mas não definida nas migrations/types | `eslint.config.js` |
 | rpc | RPC `listar_historico_feedback` chamada mas não definida nas migrations/types | `src/services/avaliacaoService.ts` |
 | rpc | RPC `pode_aprovar_colaborador` chamada mas não definida nas migrations/types | `src/services/avaliacaoService.ts` |
+| rpc | RPC `registrar_liquido_negativo` chamada mas não definida nas migrations/types | `src/services/folha/liquidoNegativoService.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/admissoes/ArquivosAdmissaoLista.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/portal/PortalDocumentosTab.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/sst/SSTProgramasTab.tsx` |
@@ -644,10 +647,7 @@
 | segurança | função `verificar_espelho_ponto` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `create_entity_version` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20240101000000_crud_improvements.sql` |
 | segurança | função `get_default_filter` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20240101000000_crud_improvements.sql` |
-| segurança | função `check_login_lock` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `record_failed_login` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `detectar_fraude_ponto` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +26 linhas — lista completa em `context.json` | | |
+| … +29 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
