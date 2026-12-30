@@ -118,7 +118,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-6 w-6"
+                    className="w-6"
                     disabled={isAtualizando}
                     onClick={(e) => {
                       e.stopPropagation();
@@ -139,7 +139,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-6 w-6"
+                    className="w-6"
                     disabled={!temFiltroAtivo || isAtualizando}
                     onClick={(e) => {
                       e.stopPropagation();
@@ -153,7 +153,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-6 w-6 text-destructive hover:text-destructive"
+                    className="w-6 text-destructive hover:text-destructive"
                     onClick={(e) => {
                       e.stopPropagation();
                       excluirFiltro(filtro.id);
@@ -170,7 +170,7 @@ export const SavedFiltersDropdown = memo(function SavedFiltersDropdown({
       </DropdownMenu>
 
       <Dialog open={dialogAberto} onOpenChange={setDialogAberto}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent size="sm">
           <DialogHeader>
             <DialogTitle>Salvar filtro</DialogTitle>
             <DialogDescription>Salve a combinação atual de filtros para reutilizar depois.</DialogDescription>

@@ -90,7 +90,7 @@ export function HistoricoFeedbackDialog({
       open={aberto}
       onOpenChange={onOpenChange}
       blocks={6}
-      className="max-w-2xl border-border rounded-none sm:rounded-lg"
+      className="max-w-2xl border-border sm:rounded-lg"
       contentClassName="max-h-[86vh] overflow-y-auto p-5 space-y-4"
     >
       <motion.div variants={cascadeItemVariants}>
@@ -100,7 +100,7 @@ export function HistoricoFeedbackDialog({
               <History className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <DialogTitle className="font-display text-base">Histórico da avaliação</DialogTitle>
+              <DialogTitle>Histórico da avaliação</DialogTitle>
               <DialogDescription className="truncate text-[11px]">
                 {item.avaliado} · {item.cicloNome.estado === 'informado' ? item.cicloNome.valor : 'Ciclo não informado'}
               </DialogDescription>
@@ -141,7 +141,7 @@ export function HistoricoFeedbackDialog({
                   {indice < eventos.length - 1 && <span aria-hidden className="mt-1 w-px flex-1 bg-border/50" />}
                 </div>
 
-                <div className="min-w-0 flex-1 rounded-lg border border-border/50 bg-background/50 px-3 py-2">
+                <div className="min-w-0 flex-1 rounded-lg border border-border bg-background/50 px-3 py-2">
                   <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                     <div className="min-w-0">
                       <p className="text-[12px] font-semibold leading-tight">{ROTULO_EVENTO[evento.tipo]}</p>
@@ -153,7 +153,7 @@ export function HistoricoFeedbackDialog({
                     {status.length > 0 && (
                       <Badge
                         variant="outline"
-                        className="h-5 max-w-full rounded-md border-border/60 bg-muted/40 px-1.5 text-[10px] font-medium text-muted-foreground"
+                        className="h-5 max-w-full rounded-md border-border bg-muted/40 px-1.5 text-[10px] font-medium text-muted-foreground"
                       >
                         <span className="truncate">
                           {status.length > 1
@@ -172,7 +172,7 @@ export function HistoricoFeedbackDialog({
                   </div>
 
                   {evento.justificativa && (
-                    <div className="mt-2 rounded-md border border-border/40 bg-muted/20 px-2 py-1.5">
+                    <div className="mt-2 rounded-md border border-border bg-muted/20 px-2 py-1.5">
                       <p className="mb-0.5 text-[9px] font-medium uppercase tracking-wider text-muted-foreground">
                         Justificativa
                       </p>

@@ -12,17 +12,20 @@
  *   3. conclusão por evento só mexe em tarefa aberta → o segundo "efetuado" não reabre nem duplica.
  */
 import type { BancoTarefas } from './banco.ts';
-import { json, lerPostAssinado } from './http.ts';
+import type { ModoAssinatura } from './assinatura.ts';
+import { json, lerPostAssinado, type LogErro, motivoDoErro, registradorDe } from './http.ts';
 import { lerEnvelope } from './eventos.ts';
 
 export function criarHandlerInbox(opts: {
   segredos: string[];
+  /** 'transicao' aceita também o dialeto sem carimbo (ver assinatura.ts); padrão 'estrito'. */
+  modoAssinatura?: ModoAssinatura;
   banco: BancoTarefas;
   agoraMs?: () => number;
-  logErro?: (...args: unknown[]) => void;
+  logErro?: LogErro;
 }): (req: Request) => Promise<Response> {
   return async (req) => {
-    const lido = await lerPostAssinado(req, opts.segredos, opts.agoraMs?.());
+    const lido = await lerPostAssinado(req, opts.segredos, opts.agoraMs?.(), opts.modoAssinatura);
     if ('resposta' in lido) return lido.resposta;
     const lidoEnvelope = lerEnvelope(lido.corpo);
     if ('erro' in lidoEnvelope) return json({ erro: lidoEnvelope.erro }, 400);
@@ -38,7 +41,7 @@ export function criarHandlerInbox(opts: {
       return json({ ok: true, ...resultado });
     } catch (erro) {
       // 500 = o remetente tenta de novo; a trava 1 garante que a nova tentativa não duplica.
-      (opts.logErro ?? console.error)('tarefas-inbox: falha ao processar', evento_id, erro);
+      registradorDe(opts.logErro)('tarefas-inbox: falha ao processar', tipo, evento_id, motivoDoErro(erro));
       return json({ erro: 'falha_ao_processar' }, 500);
     }
   };

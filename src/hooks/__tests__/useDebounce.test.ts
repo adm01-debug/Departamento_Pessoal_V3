@@ -22,7 +22,9 @@ describe('useDebounce', () => {
     });
 
     rerender({ value: 'updated', delay: 300 });
-    act(() => { vi.advanceTimersByTime(200); });
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
 
     expect(result.current).toBe('initial');
   });
@@ -33,7 +35,9 @@ describe('useDebounce', () => {
     });
 
     rerender({ value: 'updated', delay: 300 });
-    act(() => { vi.advanceTimersByTime(300); });
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
 
     expect(result.current).toBe('updated');
   });
@@ -44,15 +48,21 @@ describe('useDebounce', () => {
     });
 
     rerender({ value: 'b', delay: 300 });
-    act(() => { vi.advanceTimersByTime(200); });
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
 
     rerender({ value: 'c', delay: 300 });
-    act(() => { vi.advanceTimersByTime(200); });
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
 
     // Only 200ms since last change — still should not have updated
     expect(result.current).toBe('a');
 
-    act(() => { vi.advanceTimersByTime(100); });
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
     expect(result.current).toBe('c');
   });
 
@@ -62,7 +72,9 @@ describe('useDebounce', () => {
     });
 
     rerender({ value: 42, delay: 500 });
-    act(() => { vi.advanceTimersByTime(500); });
+    act(() => {
+      vi.advanceTimersByTime(500);
+    });
 
     expect(result.current).toBe(42);
   });
@@ -76,7 +88,9 @@ describe('useDebounce', () => {
     });
 
     rerender({ value: updated, delay: 200 });
-    act(() => { vi.advanceTimersByTime(200); });
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
 
     expect(result.current).toEqual({ a: 2 });
   });
@@ -87,14 +101,20 @@ describe('useDebounce', () => {
     });
 
     rerender({ value: 'b', delay: 100 });
-    act(() => { vi.advanceTimersByTime(100); });
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
     expect(result.current).toBe('b');
 
     rerender({ value: 'c', delay: 1000 });
-    act(() => { vi.advanceTimersByTime(999); });
+    act(() => {
+      vi.advanceTimersByTime(999);
+    });
     expect(result.current).toBe('b');
 
-    act(() => { vi.advanceTimersByTime(1); });
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
     expect(result.current).toBe('c');
   });
 

@@ -1,7 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { AlertTriangle, CheckCircle, Info, Shield, AlertCircle, Percent } from 'lucide-react';
+import { AlertTriangle, CheckCircle, Info, Shield, AlertCircle, Percent, TrendingUp } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { descreverAlertaCalculo, type AlertaCalculoFolha } from './alertaCalculoFolha';
+import { avaliarVariacaoProventos, LIMITE_VARIACAO_PROVENTOS } from './variacaoProventos';
 
 interface FolhaResumo {
   colaboradores: number;
@@ -11,11 +13,31 @@ interface FolhaResumo {
   inss: number;
   fgts: number;
   irrf: number;
+  /** Alerta gravado pelo banco em folhas_pagamento.alerta_calculo. */
+  alertaCalculo?: AlertaCalculoFolha | null;
 }
 
-export function FolhaValidationAlerts({ resumo, competencia }: { resumo: FolhaResumo; competencia?: string }) {
+export function FolhaValidationAlerts({
+  resumo,
+  competencia,
+  proventosAnteriores = [],
+}: {
+  resumo: FolhaResumo;
+  competencia?: string;
+  /** Totais de proventos das competências finalizadas, da mais recente para a mais antiga. */
+  proventosAnteriores?: readonly number[];
+}) {
   const alerts: { type: 'warning' | 'info' | 'success' | 'critical'; msg: string; icon?: React.ElementType }[] = [];
   let score = 100;
+
+  // O banco é a fonte da verdade: o gatilho trigger_alerta_divergencia compara
+  // a folha com as últimas fechadas, o que o cálculo no cliente não enxerga.
+  // 'warning' e não 'critical': divergência não bloqueia o encerramento da
+  // folha, e o cartão de 'critical' afirma que bloqueia.
+  if (resumo.alertaCalculo) {
+    alerts.push({ type: 'warning', msg: descreverAlertaCalculo(resumo.alertaCalculo), icon: AlertCircle });
+    score -= 30;
+  }
 
   if (resumo.colaboradores === 0) {
     alerts.push({ type: 'warning', msg: 'Nenhum colaborador processado nesta competência.' });
@@ -52,6 +74,18 @@ export function FolhaValidationAlerts({ resumo, competencia }: { resumo: FolhaRe
     score -= 5;
   }
 
+  // Variação atípica de proventos contra as competências anteriores (30%).
+  const variacao = avaliarVariacaoProventos(resumo.totalProventos, proventosAnteriores);
+  if (variacao.excedeLimite && variacao.variacaoPercentual !== null) {
+    const sinal = variacao.variacaoPercentual > 0 ? 'acima' : 'abaixo';
+    alerts.push({
+      type: 'warning',
+      msg: `Variação de proventos de ${Math.abs(variacao.variacaoPercentual).toFixed(1)}% ${sinal} da média das últimas competências (limite ${LIMITE_VARIACAO_PROVENTOS * 100}%).`,
+      icon: TrendingUp,
+    });
+    score -= 15;
+  }
+
   const finalScore = Math.max(0, score);
 
   const getScoreColor = (s: number) => {
@@ -62,10 +96,10 @@ export function FolhaValidationAlerts({ resumo, competencia }: { resumo: FolhaRe
   };
 
   return (
-    <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-xs">
-      <CardHeader className="pb-3 border-b border-border/10 bg-muted/20">
+    <Card className="border rounded-2xl overflow-hidden shadow-xs">
+      <CardHeader className="pb-3 border-b border-border bg-muted/20">
         <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
+          <CardTitle className="text-heading flex items-center gap-2.5 font-display">
             <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
               <Shield className="h-4 w-4 text-primary-foreground" />
             </div>
@@ -81,7 +115,7 @@ export function FolhaValidationAlerts({ resumo, competencia }: { resumo: FolhaRe
           </div>
         </div>
       </CardHeader>
-      <CardContent className="pt-4">
+      <CardContent className="p-4">
         <div className="space-y-3">
           {alerts.map((a, i) => (
             <motion.div
@@ -110,11 +144,7 @@ export function FolhaValidationAlerts({ resumo, competencia }: { resumo: FolhaRe
               </div>
               <div className="flex-1">
                 <p className="text-xs leading-tight">{a.msg}</p>
-                {a.type === 'critical' && (
-                  <p className="text-[10px] opacity-70 mt-1 uppercase tracking-wider font-bold">
-                    Bloqueia Encerramento
-                  </p>
-                )}
+                {a.type === 'critical' && <p className="text-overline opacity-70 mt-1 r ">Bloqueia Encerramento</p>}
               </div>
             </motion.div>
           ))}
@@ -127,7 +157,7 @@ export function FolhaValidationAlerts({ resumo, competencia }: { resumo: FolhaRe
             >
               <CheckCircle className="h-8 w-8 text-success mx-auto mb-2" />
               <p className="font-display font-bold text-success text-sm">Folha de Excelência!</p>
-              <p className="text-[11px] text-success/80">Todos os critérios de auditoria foram atendidos.</p>
+              <p className="text-caption text-success/80">Todos os critérios de auditoria foram atendidos.</p>
             </motion.div>
           )}
         </div>

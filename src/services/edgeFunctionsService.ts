@@ -1,5 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
-import { bitrixBreaker, resendBreaker, genericBreaker } from '@/lib/circuitBreaker';
+import { resendBreaker, genericBreaker } from '@/lib/circuitBreaker';
 import { retryWithIdempotency } from '@/lib/retry';
 import { CSRF_HEADER_NAME, getCsrfToken } from '@/lib/csrf';
 import { loggerService } from '@/services/loggerService';
@@ -19,16 +19,44 @@ interface InvokeOptions {
   method?: string;
 }
 
+/** Item de `error.fields[]` do contrato 422 (_shared/contract.ts). */
+export interface EdgeFunctionErrorField {
+  field: string;
+  message: string;
+}
+
 export class EdgeFunctionInvokeError extends Error {
   readonly status?: number;
   readonly code?: string;
+  /**
+   * Lista de campos do 422 `VALIDATION_ERROR`. Sem ela o formulário recebia só
+   * a mensagem genérica e não tinha como destacar o campo que o servidor
+   * recusou (`useServerValidation` nunca entrava no ramo de validação).
+   */
+  readonly fields?: EdgeFunctionErrorField[];
 
-  constructor(message: string, options: { status?: number; code?: string; cause?: unknown } = {}) {
+  constructor(
+    message: string,
+    options: { status?: number; code?: string; cause?: unknown; fields?: EdgeFunctionErrorField[] } = {}
+  ) {
     super(message, { cause: options.cause });
     this.name = 'EdgeFunctionInvokeError';
     this.status = options.status;
     this.code = options.code;
+    this.fields = options.fields;
   }
+}
+
+/** Só aceita o formato do contrato: array de `{ field, message }` não vazios. */
+export function lerCamposDoErro(valor: unknown): EdgeFunctionErrorField[] | undefined {
+  if (!Array.isArray(valor)) return undefined;
+  const campos = valor.flatMap((item) => {
+    if (typeof item !== 'object' || item === null) return [];
+    const { field, message } = item as Record<string, unknown>;
+    if (typeof field !== 'string' || !field || typeof message !== 'string' || !message) return [];
+    return [{ field, message }];
+  });
+  return campos.length > 0 ? campos : undefined;
 }
 
 export function isDefinitiveIdempotencyFailure(error: unknown): boolean {
@@ -71,7 +99,7 @@ const handleInvoke = async <T>(name: string, options: InvokeOptions, breaker = g
           }
         }
         const record = typeof payload === 'object' && payload !== null ? (payload as Record<string, unknown>) : null;
-        // createErrorResponse (_shared/contract.ts) responde `{ error: { code, message } }`.
+        // createErrorResponse (_shared/contract.ts) responde `{ error: { code, message, fields? } }`.
         const nested =
           record && typeof record.error === 'object' && record.error !== null
             ? (record.error as Record<string, unknown>)
@@ -90,6 +118,7 @@ const handleInvoke = async <T>(name: string, options: InvokeOptions, breaker = g
                   ? nested.code
                   : undefined,
             cause: error,
+            fields: nested ? lerCamposDoErro(nested.fields) : undefined,
           }
         );
         if (isClientRejection(invokeError.status)) {
@@ -372,6 +401,15 @@ export const edgeFunctionsService = {
     taxaJurosMensal: number;
     prazoMeses: number;
     observacoes?: string;
+    /**
+     * Chave estável por INTENÇÃO (ver `useIdempotencyKey`). A RPC
+     * `qa145_criar_consignado_com_margem` serializa pedidos simultâneos do
+     * mesmo colaborador por advisory lock, mas NÃO protege o retry que chega
+     * depois do commit — e `emprestimos_consignados` só tem PK(id), sem
+     * índice único que barre a duplicata. Com a chave, a edge reapresenta a
+     * resposta anterior em vez de contratar um segundo empréstimo.
+     */
+    idempotencyKey?: string;
   }) =>
     handleInvoke<{
       success: boolean;
@@ -379,6 +417,7 @@ export const edgeFunctionsService = {
       parcela_centavos: number;
       valor_total_centavos: number;
     }>('emprestimo-consignado', {
+      ...(params.idempotencyKey ? { headers: { 'Idempotency-Key': params.idempotencyKey } } : {}),
       body: {
         empresa_id: params.empresaId,
         colaborador_id: params.colaboradorId,
@@ -567,6 +606,10 @@ export const edgeFunctionsService = {
     dependentes_irrf?: number;
     colaborador_id?: string;
     periodo_aquisitivo_id?: string;
+    /** Com o id, a função grava o resultado na solicitação de férias. */
+    ferias_id?: string;
+    /** AAAA-MM do gozo: define a tabela de INSS e IRRF. */
+    competencia?: string;
   }) => {
     const idemKey = `calcular-ferias:${params.colaborador_id ?? 'anon'}:${Date.now()}`;
     return retryWithIdempotency({
@@ -711,6 +754,8 @@ export const edgeFunctionsService = {
   assinaturaDigital: async (params: {
     action: 'verificar' | 'assinar' | 'listar';
     tokenId?: string;
+    /** Token do link de admissão: obrigatório em verificar e assinar. */
+    token?: string;
     admissaoId?: string;
     assinaturaBase64?: string;
     ipAddress?: string;
@@ -741,13 +786,6 @@ export const edgeFunctionsService = {
     dados?: unknown;
     empresaId?: string;
   }) => handleInvoke('importacao', { body: params }),
-
-  /** Sincronizar Bitrix24 */
-  sincronizarBitrix: async (params: {
-    action: 'sync_departamentos' | 'sync_colaboradores' | 'sync_cargos' | 'sync_all' | 'status';
-    /** Etapa 213: obrigatório — a Edge recusa sem ele (EMPRESA_OBRIGATORIA). */
-    empresaId: string;
-  }) => handleInvoke('sincronizar-bitrix', { body: params }, bitrixBreaker),
 
   /** Verifica rate limit */
   checkRateLimit: async (key: string, limit = 100, windowSeconds = 60) =>

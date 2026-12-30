@@ -73,7 +73,6 @@ describe('cnabService — fluxo criar/aprovar/liberar (QA-070)', () => {
       QueryBuilderType: class {},
     }));
     vi.doMock('@/lib/circuitBreaker', () => ({
-      bitrixBreaker: { execute: vi.fn() },
       resendBreaker: { execute: vi.fn() },
       genericBreaker: { execute: (fn: (v?: unknown) => unknown) => fn() },
     }));

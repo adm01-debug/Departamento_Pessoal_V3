@@ -309,15 +309,26 @@ describe('premiacoesService.reconciliarFolha', () => {
     const updated = { id: 'pg1', status: 'pago', status_conciliacao: 'conciliado' };
     const fetchMock = makeFetchSingleMock(original);
     const updateMock = makeUpdateSingleMock(updated);
-    const auditChain = makeChain({ error: null });
-    const auditInsertFn = auditChain.insert;
     mockFrom.mockReturnValueOnce(fetchMock.chain);
     mockFrom.mockReturnValueOnce(updateMock.chain);
-    mockFrom.mockReturnValueOnce(auditChain);
 
     const result = await premiacoesService.reconciliarFolha('pg1', 1000, EMPRESA_ID);
     expect(result).toEqual(updated);
-    expect(auditInsertFn).toHaveBeenCalled();
+  });
+
+  /* A trilha deste evento é do SERVIDOR: o gatilho
+     `tr_auditoria_premiacoes_pagamentos` grava em `premiacoes_auditoria` no
+     mesmo UPDATE. O insert que existia aqui nunca gravou -- `authenticated`
+     não tem GRANT de INSERT nessa tabela (append-only) -- e o teste anterior
+     afirmava justamente essa escrita impossível. */
+  it('não escreve em premiacoes_auditoria pelo cliente (quem audita é o gatilho)', async () => {
+    const original = { id: 'pg1', valor_aprovado: 1000, historico_mudancas: [] };
+    const updated = { id: 'pg1', status: 'pago', status_conciliacao: 'conciliado' };
+    mockFrom.mockReturnValueOnce(makeFetchSingleMock(original).chain);
+    mockFrom.mockReturnValueOnce(makeUpdateSingleMock(updated).chain);
+
+    await premiacoesService.reconciliarFolha('pg1', 1000, EMPRESA_ID);
+    expect(mockFrom.mock.calls.flat()).not.toContain('premiacoes_auditoria');
   });
 
   it('throws when fetch fails', async () => {

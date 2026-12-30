@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Spinner } from '@/components/ui/spinner';
 import { viewsService } from '@/services/tabelas';
+import { rotulo } from '@/constants/rotulos';
 import { formatCurrency } from '@/utils/format';
 
 /**
@@ -32,20 +33,8 @@ interface CustoBeneficiosPorTipoProps {
   empresaId?: string;
 }
 
-const ROTULO_TIPO: Record<string, string> = {
-  auxilio_creche: 'Auxílio creche',
-  cesta_basica: 'Cesta básica',
-  plano_odonto: 'Plano odontológico',
-  plano_saude: 'Plano de saúde',
-  seguro_vida: 'Seguro de vida',
-  vale_alimentacao: 'Vale alimentação',
-  vale_refeicao: 'Vale refeição',
-  vale_transporte: 'Vale transporte',
-};
-
 function rotular(tipo: string | null): string {
-  if (!tipo) return 'Outros';
-  return ROTULO_TIPO[tipo] ?? tipo.replace(/_/g, ' ');
+  return rotulo(tipo, 'Outros');
 }
 
 function somar(linhas: LinhaCusto[], campo: keyof LinhaCusto): number {
@@ -62,9 +51,9 @@ export function CustoBeneficiosPorTipo({ empresaId }: CustoBeneficiosPorTipoProp
   const linhas = data ?? [];
 
   return (
-    <Card className="border-border/30 shadow-none" data-testid="custo-beneficios-tipo">
+    <Card className="shadow-none" data-testid="custo-beneficios-tipo">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 font-display text-sm">
+        <CardTitle className="text-heading flex items-center gap-2 font-display">
           <HandCoins className="h-4 w-4 text-primary" aria-hidden />
           Custo por tipo de benefício
         </CardTitle>
@@ -82,7 +71,7 @@ export function CustoBeneficiosPorTipo({ empresaId }: CustoBeneficiosPorTipoProp
             Não foi possível carregar o custo por tipo de benefício.
           </p>
         ) : linhas.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-border/40 p-4 text-sm text-muted-foreground">
+          <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
             Nenhum benefício com custo registrado nesta empresa.
           </p>
         ) : (

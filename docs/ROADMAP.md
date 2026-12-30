@@ -10,7 +10,7 @@
 - [ ] App mobile (React Native)
 - [ ] Relatórios avançados
 - [ ] Dashboard analytics
-- [ ] Integração Bitrix24
+- [x] Substituição da integração Bitrix24 — descontinuada por RB-206 (DEC-02, 06/12/2026): colaboradores, cargos e departamentos são cadastrados no próprio DP ou importados em massa (`/importacao`); `sincronizar-bitrix` responde 410 e as tabelas `bitrix24_*` ficam só como histórico
 
 ## Q3 2025
 - [ ] Ponto eletrônico

@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -9,8 +10,8 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Badge } from '@/components/ui/badge';
 import { FileText, Loader2, Download, ShieldCheck } from 'lucide-react';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface Programa {
   id: string;
@@ -77,12 +78,12 @@ export function GerarPgrButton() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="default">
+        <Button variant="outline">
           <FileText className="h-4 w-4 mr-2" />
           Gerar PGR (NR-01)
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-2xl">
+      <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5" />
@@ -134,13 +135,13 @@ export function GerarPgrButton() {
                   <div>
                     <div className="font-medium">
                       Versão {p.versao}{' '}
-                      <Badge variant={p.status === 'ativo' ? 'default' : 'outline'} className="ml-2">
-                        {p.status}
-                      </Badge>
+                      <span className="ml-2 inline-flex">
+                        <StatusBadge status={p.status} size="sm" />
+                      </span>
                     </div>
                     <div className="text-xs text-muted-foreground">
-                      Emitido: {new Date(p.data_emissao).toLocaleDateString('pt-BR')} · Validade:{' '}
-                      {new Date(p.data_validade).toLocaleDateString('pt-BR')}
+                      Emitido: {dataLocal(p.data_emissao).toLocaleDateString('pt-BR')} · Validade:{' '}
+                      {dataLocal(p.data_validade).toLocaleDateString('pt-BR')}
                     </div>
                     {p.hash_sha256 && (
                       <div className="text-[10px] font-mono text-muted-foreground truncate max-w-md">

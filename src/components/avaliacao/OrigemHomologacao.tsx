@@ -98,7 +98,7 @@ export function OrigemHomologacao({
         <div className="mt-2 max-h-[52vh] space-y-1.5 overflow-auto pr-1">
           {linhas.length === 0 && <p className="py-2 text-muted-foreground">Nenhum feedback neste ciclo.</p>}
           {linhas.map((l) => (
-            <div key={l.id} className="rounded border border-border/70 bg-card/60 p-1.5">
+            <div key={l.id} className="rounded border border-border bg-card/60 p-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span
                   className={

@@ -28,10 +28,5 @@ export {
   onboardingService,
   treinamentoParticipantesService,
 } from './rhService';
-export {
-  logEnvioRelatoriosService,
-  relatoriosAgendadosService,
-  savedFiltersService,
-  bitrix24Service,
-} from './adminService';
+export { logEnvioRelatoriosService, relatoriosAgendadosService, savedFiltersService } from './adminService';
 export { viewsService } from './viewsService';

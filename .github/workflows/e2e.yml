@@ -69,7 +69,7 @@ jobs:
           test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo '::error::Repository variable VITE_SUPABASE_PUBLISHABLE_KEY is missing'; exit 1; }
           test "$VITE_SUPABASE_URL" = 'https://frjbfeamybqsejlvmqbl.supabase.co' || { echo '::error::Public E2E target is not canonical'; exit 1; }
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: 'npm'
@@ -205,7 +205,7 @@ jobs:
           fi
           test "$VITE_SUPABASE_URL" = 'https://frjbfeamybqsejlvmqbl.supabase.co' || { echo '::error::Authenticated E2E target is not canonical'; exit 1; }
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: 'npm'
@@ -214,13 +214,10 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
 
-      # Codex review (P2, PR #238): o projeto `cleanup` (W60) apaga
-      # colaboradores/folha da empresa sintética em TODO run completo da
-      # suíte autenticada; sem recriá-los antes do próximo run, a suíte
-      # testaria contra uma empresa vazia a partir da segunda execução.
+      # Só cria o que falta na empresa sintética; nada é apagado no fim.
       # scripts/e2e/ensure-fixtures.mjs não precisa de
       # SUPABASE_SERVICE_ROLE_KEY (não provisionado como secret aqui) —
-      # só recria colaboradores/folha via a própria sessão autenticada do
+      # só confere colaboradores/folha pela própria sessão autenticada do
       # admin E2E (RLS real), reaproveitando o vínculo usuário↔empresa já
       # permanente (W58/W59). Roda em todo evento deste job (push/dispatch),
       # antes de qualquer teste.

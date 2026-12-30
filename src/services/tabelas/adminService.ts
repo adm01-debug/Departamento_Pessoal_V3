@@ -96,26 +96,3 @@ export const savedFiltersService = {
     if (error) throw error;
   },
 };
-
-export const bitrix24Service = {
-  getConfig: async (): Promise<Tables<'bitrix24_config'> | null> => {
-    const { data, error } = await supabase.from('bitrix24_config').select('*').limit(1).maybeSingle();
-    if (error) throw error;
-    return data;
-  },
-  saveConfig: async (d: Insertable<'bitrix24_config'>) => {
-    const { error } = await supabase
-      .from('bitrix24_config')
-      .upsert(validateTablePayload('bitrix24_config', d, 'adminService:bitrix24_config'));
-    if (error) throw error;
-  },
-  getLogs: async (): Promise<Tables<'bitrix24_sync_logs'>[]> => {
-    const { data, error } = await supabase
-      .from('bitrix24_sync_logs')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .limit(50);
-    if (error) throw error;
-    return data || [];
-  },
-};

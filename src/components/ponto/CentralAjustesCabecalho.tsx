@@ -41,15 +41,15 @@ export function CentralAjustesCabecalho({ index = 0 }: CentralAjustesCabecalhoPr
       <motion.header {...entradaCard(index)} className="flex min-h-[36px] min-w-0 items-center gap-[11px]">
         {/* Ícone do módulo — o mesmo do item "Central de Ajustes" da navegação
             lateral, no bloco de 34 px do cabeçalho compacto do sistema. */}
-        <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[11px] bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow-sm">
+        <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[11px] bg-gradient-to-br from-primary to-primary-glow text-primary-foreground shadow-glow">
           <ClipboardCheck className="h-[18px] w-[18px]" aria-hidden />
         </span>
         {/* Título e subtítulo colados: `leading-tight` nos dois e 1 px entre
             eles. A faixa é a primeira coisa da aba — respiro grande aqui
             empurra KPIs, filtros e tabela para baixo sem informar nada. */}
         <div className="min-w-0">
-          <h1 className="text-2xl font-display font-medium leading-tight tracking-tight">Central de Ajustes</h1>
-          <p className="mt-[1px] truncate text-[11px] leading-tight text-muted-foreground">
+          <h1 className="text-h1">Central de Ajustes</h1>
+          <p className="mt-[1px] truncate text-caption leading-tight text-muted-foreground">
             Revisão e gerenciamento de solicitações de ajuste de ponto
           </p>
         </div>

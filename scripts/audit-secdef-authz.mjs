@@ -39,6 +39,9 @@
 import { execFileSync } from 'node:child_process';
 import { semAlvo } from './lib/audit-alvo.mjs';
 
+/** `--warn-only`: em PR o achado vira aviso (ver saída do main()). */
+const WARN_ONLY = process.argv.includes('--warn-only');
+
 /** Profundidade máxima ao seguir chamadas função→função. */
 const MAX_DEPTH = 4;
 
@@ -282,6 +285,17 @@ function main() {
       '    3. Se a autorização é um token opaco validado no corpo, registre a\n' +
       '       função na ALLOWLIST de scripts/audit-secdef-authz.mjs COM justificativa.\n'
   );
+  // Em pull_request o achado é aviso: a correção de uma função insegura é
+  // justamente uma migration, e `canonical-migrations.yml` só aceita `apply`
+  // a partir de `main`. O gate lê o banco AO VIVO, então a PR traria a função
+  // já corrigida no código e ainda assim reprovaria — bloqueio por construção,
+  // que empurraria o time a desligar o gate. Mesmo contrato do
+  // audit-schema-drift (ci.yml, "Contrato do gate de drift"). Em push na main
+  // reprova de verdade, depois do lote canônico ter aplicado as migrations.
+  if (WARN_ONLY) {
+    console.error('\n  [secdef-authz] --warn-only: aviso, não reprova (este é um pull_request).');
+    return 0;
+  }
   return 1;
 }
 

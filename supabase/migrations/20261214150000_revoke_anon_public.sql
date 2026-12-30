@@ -21,7 +21,6 @@
 --   token, e o restante exige sessao. Medido: `git grep` em `src/**` nao tem
 --   acesso anonimo a tabela de `public`.
 -- =============================================================================
-BEGIN;
 
 DO $do$
 DECLARE
@@ -42,5 +41,3 @@ BEGIN
   RAISE NOTICE 'revogados privilegios de anon em % relacoes de public', n_tab;
 END
 $do$;
-
-COMMIT;

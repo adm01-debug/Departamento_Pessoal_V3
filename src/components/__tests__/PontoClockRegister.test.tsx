@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { beforeEach, afterEach, describe, it, expect, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Tables } from '@/integrations/supabase/types';
 
 const state = vi.hoisted(() => ({
@@ -49,6 +49,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 vi.mock('@/services/pontoOfflineService', () => ({
   pontoOfflineService: {
     getQueueSize: vi.fn(async () => state.queueSize),
+    getRecusadas: vi.fn(async () => []),
     sync: vi.fn().mockResolvedValue(undefined),
     syncOfflineQueue: vi.fn(async () => ({
       synced: 0,
@@ -230,6 +231,20 @@ describe('PontoClockRegister', () => {
       timeout: 5000,
     });
     expect(screen.queryByText(/Identidade Confirmada/)).not.toBeInTheDocument();
+  }, 10000);
+
+  it('registro recusado (onRegistrar devolve undefined): não comemora nem afirma ponto registrado', async () => {
+    // A página devolve `undefined` quando a batida NÃO foi gravada (o erro
+    // já saiu em toast). Antes a tela mostrava "Ponto Confirmado!" mesmo assim.
+    onRegistrar.mockResolvedValueOnce(undefined);
+    renderClock();
+    fireEvent.click(screen.getByRole('button', { name: /Entrada/i }));
+    await waitFor(() => expect(onRegistrar).toHaveBeenCalled(), { timeout: 5000 });
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    });
+    expect(screen.queryByText('Ponto Confirmado!')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Ponto registrado/)).not.toBeInTheDocument();
   }, 10000);
 
   it('câmera negada mostra toast.error e não registra', async () => {

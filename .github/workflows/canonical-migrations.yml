@@ -527,17 +527,28 @@ jobs:
           #    batidas_ponto ligado ? assinatura. Testado em PG16 (8 cen?rios,
           #    incluindo o caso sem usu?rio autenticado).
           #
-          # 15/12/2026: lote isolado da 20261215120000 (auditoria guardada para sempre)
-          # e da 20261215121000 (permissao que deixa o gate live vermelho).
-          # Sairam desta lista, ainda NAO aplicadas, e voltam no lote seguinte:
-          # 20261211190000, 20261214140000, 20261214150000 e 20261214160000.
+          # 15/12/2026: 20261215120000 e 20261215121000 aplicadas em lote isolado (run
+          # 49592123917). As quatro que sairam da lista para isso estao de volta, ainda
+          # NAO aplicadas: o proximo apply as inclui.
+          # LOTE CNAE: so empresas.cnae. As 4 pendentes da #2027 (20261225110000,
+          # ...120000, ...130000 e 20261226210000) saem so durante este apply e
+          # voltam na PR seguinte: aplica-las e decisao de quem as preparou.
           for migration in \
+                      20260912141000_versiona_orfas_dp_tabelas_views.sql \
+                      20261124090000_pagar_desligamento_etapa_concluido.sql \
+                      20261126085900_storage_buckets_do_sistema.sql \
+                      20261128130000_ponto_compliance_usa_config.sql \
+                      20261128140000_folha_automatica_parametros.sql \
+                      20261129140000_fecha_escalada_role_display_lockout.sql \
+                      20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
+                      20261203090000_webhook_entrada_webhook_id.sql \
+                      20261203100000_adiantamento_status_cancelado.sql \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
+                      20261203160000_admissao_documento_upload_rh.sql \
                       20261203170000_storage_ponto_biometria_escopo.sql \
                       20261203180000_storage_reconciliar_policies_documentos.sql \
                       20261203190000_storage_contratacao_curriculos_escopo.sql \
-                      20261126085900_storage_buckets_do_sistema.sql \
                       20261203200000_storage_higiene_buckets.sql \
                       20261203200500_versiona_colunas_orfas.sql \
                       20261203210000_esocial_transmissao_logs_rls_por_empresa.sql \
@@ -557,87 +568,170 @@ jobs:
                       20261203270000_esocial_eventos_check_tipo.sql \
                       20261203280000_admissao_tokens_hash_uso_unico.sql \
                       20261203290000_whatsapp_config_api_key_cifrada.sql \
-                      20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
-                      20261128130000_ponto_compliance_usa_config.sql \
-                      20261128140000_folha_automatica_parametros.sql \
+                      20261203300000_auditoria_logs_mascarar_pii.sql \
+                      20261203310000_revoke_execute_purge_old_records.sql \
                       20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql \
                       20261203330000_colaboradores_projecao_pii_por_papel.sql \
                       20261203340000_colaboradores_leitura_por_papel.sql \
-                      20261203300000_auditoria_logs_mascarar_pii.sql \
-                      20261203310000_revoke_execute_purge_old_records.sql \
-                      20261124090000_pagar_desligamento_etapa_concluido.sql \
                       20261204090000_admin_remove_user_role.sql \
-                      20261205090000_pdi_progresso.sql \
-                      20261205091000_medida_ciencia_ip_do_gateway.sql \
-                      20261129140000_fecha_escalada_role_display_lockout.sql \
-                      20261203100000_adiantamento_status_cancelado.sql \
                       20261204100000_cron_desduplicacao.sql \
                       20261204101000_empresa_id_backfill.sql \
                       20261204102000_guias_unique_competencia.sql \
+                      20261205090000_pdi_progresso.sql \
+                      20261205091000_medida_ciencia_ip_do_gateway.sql \
                       20261205092000_audit_log_acao_envio_ia.sql \
                       20261206050000_admin_list_pii_access.sql \
                       20261206051000_colaboradores_pii_access_no_servidor.sql \
                       20261206230000_banco_horas_config_empresa_unica.sql \
                       20261207090000_rpc_pode_aprovar_colaboradores_lote.sql \
-                      20261207120000_calendario_dias_e_horas_uteis.sql \
-                      20261207130000_promo_eventos_kit.sql \
-                      20261207130100_colaborador_eventos_e_leitura.sql \
+                      20261207100000_indices_fks_sem_indice.sql \
                       20261207101000_drop_indices_duplicados_ponto_folha.sql \
                       20261207102000_drop_indices_duplicados_cadastro.sql \
                       20261207103000_drop_indices_duplicados_sistema.sql \
                       20261207104000_fix_purge_old_records_row_count.sql \
                       20261207105000_retencao_logs_ampliar_config.sql \
+                      20261207120000_calendario_dias_e_horas_uteis.sql \
+                      20261207130000_promo_eventos_kit.sql \
+                      20261207130100_colaborador_eventos_e_leitura.sql \
                       20261207130200_calendario_feriado_eventos.sql \
                       20261209080000_folha_itens_bloquear_escrita_paga.sql \
                       20261209120000_reparo_documentos_afastamento_validacao.sql \
+                      20261209125900_colaboradores_pii_access_no_servidor.sql \
                       20261209130000_rls_roles_public_para_authenticated.sql \
-                      20261209131500_indices_fks_sem_indice.sql \
                       20261209130100_drop_indices_duplicados.sql \
+                      20261209131500_indices_fks_sem_indice.sql \
                       20261209140000_rubricas_catalogo_canonico.sql \
                       20261209141000_drop_indices_duplicados_complemento.sql \
                       20261209200000_versiona_funcoes_orfas.sql \
+                      20261209200100_versiona_mcp_query_sql.sql \
                       20261209210000_dp_autorizacao_por_papel.sql \
                       20261209220000_revoke_truncate_anon_authenticated.sql \
                       20261209230000_dp_mcp_config_segredo_no_vault.sql \
                       20261209235000_dp_governanca_dados_escrita_dpo.sql \
                       20261210003000_dp_mcp_config_view_segura.sql \
                       20261210010000_rls_dropa_policies_legadas_sem_escopo.sql \
+                      20261210011000_pagar_desligamento_grava_trct_grrf.sql \
                       20261210020000_drop_indices_duplicados_de_unique.sql \
                       20261210030000_grant_authenticated_policy_sem_privilegio.sql \
                       20261210040000_telemetria_rpc_admin.sql \
+                      20261210050000_remove_funcoes_orfas_auditoria.sql \
+                      20261210051000_trigger_detectar_fraude_ponto.sql \
+                      20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql \
                       20261210060000_medidas_analytics_reincidencia_tenant_scope.sql \
                       20261210090000_banco_horas_percentual_adicional.sql \
                       20261210233000_mcp_query_sql_somente_leitura.sql \
-                      20261210050000_remove_funcoes_orfas_auditoria.sql \
-                      20261210052000_revoke_config_retencao_lgpd_purge_log_naming_audit.sql \
                       20261211080000_ferias_exigir_vinculo_ativo.sql \
                       20261211100000_ferias_regulariza_status_pendente_legado.sql \
                       20261211160000_fix_rpc_colaboradores_rh_volatile.sql \
                       20261211170000_fix_indices_ordenacao_dropados_por_engano.sql \
+                      20261211190000_replay_atomic_rate_limit_rpc.sql \
                       20261211190500_replay_admissao_documento_upload_rh.sql \
                       20261211200000_ci_auditor_leitura_cron.sql \
                       20261211210000_trct_grrf_criar_tabelas.sql \
-                      20261210011000_pagar_desligamento_grava_trct_grrf.sql \
                       20261211230000_filtros_salvos_regra_do_padrao.sql \
-                      20261210051000_trigger_detectar_fraude_ponto.sql \
                       20261211240000_login_anomalies_security_invoker.sql \
-                      20260912141000_versiona_orfas_dp_tabelas_views.sql \
-                      20261212021500_revoke_execute_trigger_profiles.sql \
                       20261212010000_premiacoes_auditoria_rls_tenant.sql \
                       20261212020000_premiacoes_regras_auditoria_trigger.sql \
+                      20261212021500_revoke_execute_trigger_profiles.sql \
+                      20261212030000_fila_processamento_status_grafia.sql \
+                      20261212040000_folhas_pagamento_transicao_status.sql \
+                      20261212050000_colaboradores_adicionais_risco.sql \
+                      20261212070000_espelho_ponto_revogacao_automatica.sql \
+                      20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql \
+                      20261213090000_process_audit_log_empresa_id.sql \
                       20261213100000_revoke_execute_folha_itens_trigger.sql \
                       20261214090000_realtime_publicar_tabelas_assinadas.sql \
                       20261214120000_rls_selfservice_holerite_exames.sql \
                       20261214130000_profiles_guard_invoker.sql \
-                      20261212190000_ninebox_pode_aprovar_sem_conta_fixa.sql \
-                      20261213090000_process_audit_log_empresa_id.sql \
-                      20261212070000_espelho_ponto_revogacao_automatica.sql \
-                      20261212040000_folhas_pagamento_transicao_status.sql \
-                      20261212030000_fila_processamento_status_grafia.sql \
-                      20261203090000_webhook_entrada_webhook_id.sql \
-                      20261212050000_colaboradores_adicionais_risco.sql \
+                      20261214140000_rls_escopo_authenticated.sql \
+                      20261214150000_revoke_anon_public.sql \
+                      20261214160000_folha_recursao_policies.sql \
+                      20261214170000_revoke_execute_refresh_passivo_trabalhista.sql \
+                      20261214170500_qa133_rubricas_ferias_catalogo.sql \
+                      20261214200000_catalogo_cbo_cnae.sql \
+                      20261214210000_catalogo_faixas_inss_irrf.sql \
+                      20261215090000_colaboradores_publicos_view.sql \
+                      20261215093000_status_checks_lote1.sql \
+                      20261215110000_promo_eventos_kit_0155.sql \
                       20261215120000_auditoria_guardada_para_sempre.sql \
-                      20261215121000_refresh_passivo_so_rotina_interna.sql
+                      20261215121000_refresh_passivo_so_rotina_interna.sql \
+                      20261215130000_canal_mensagem_zapp.sql \
+                      20261215131000_canal_mensagem_rpc.sql \
+                      20261215140000_comissao_percentual_parametro.sql \
+                      20261215150000_colaborador_cargo_e_ferias_eventos.sql \
+                      20261215160000_refresh_passivo_revoke_api.sql \
+                      20261215170000_eventos_destino_estoki_status.sql \
+                      20261215180000_ponto_geofence_no_servidor.sql \
+                      20261215190000_faltas_rls_por_papel.sql \
+                      20261215200000_audit_log_unified_rls_por_empresa.sql \
+                      20261216090000_fila_processamento_rls_por_empresa.sql \
+                      20261216091000_query_telemetry_rls_admin_da_empresa.sql \
+                      20261216092000_user_empresas_rls_por_empresa.sql \
+                      20261216093000_v_audit_events_unified_no_fim_do_lote.sql \
+                      20261217021000_fix_medida_verificar_ciencia_hash.sql \
+                      20261217025000_revoke_execute_run_rls_tests.sql \
+                      20261217030000_fix_alerta_divergencia_folha.sql \
+                      20261217033000_backfill_holerites_espelho.sql \
+                      20261217040000_admin_list_pii_alerts.sql \
+                      20261217043000_cron_dashboard_mvs_funcao_certa.sql \
+                      20261217045000_passivo_trabalhista_sem_fanout.sql \
+                      20261217051000_auditoria_colaboradores_sem_duplicata.sql \
+                      20261217052000_clinicas_partners_rls_escrita.sql \
+                      20261217053500_ambientes_dr_rls_admin.sql \
+                      20261217054500_lancamentos_contabeis_insert_policy.sql \
+                      20261217060000_configuracoes_delete_policy.sql \
+                      20261217074000_dashboard_refresh_status_join.sql \
+                      20261217081000_ponto_rep_grant_select_authenticated.sql \
+                      20261217100000_cron_aso_e_backup_stale.sql \
+                      20261223190000_cron_aso_backup_logs_sistema_colunas.sql \
+                      20261217180000_comissao_vigente_authz.sql \
+                      20261218080000_logs_sistema_fecha_escape_empresa_null.sql \
+                      20261218090000_admissao_tokens_policy_digest_schema.sql \
+                      20261218110000_fix_trigger_provisao_nivel_holerite.sql \
+                      20261219100000_rubrica_1004_descricao_sem_percentual_fixo.sql \
+                      20261219110000_auditoria_rls_pela_matriz_de_permissoes.sql \
+                      20261219120000_colaboradores_check_valores.sql \
+                      20261219130000_afastamentos_empresa_id_not_null.sql \
+                      20261219140000_adiantamentos_unique_competencia.sql \
+                      20261219140100_consignado_margem_rpc.sql \
+          20261219150000_rpc_substituir_folha_transacional.sql \
+          20261219170000_encerramento_empresa_lgpd.sql \
+          20261220170000_fix_chave_evento_colaborador_atualizado.sql \
+          20261220180000_fix_ferias_evento_sem_coluna_tipo.sql \
+          20261221110000_secdef_rpc_prova_autorizacao.sql \
+          20261222153000_rls_audit_delete_triggers_tenants.sql \
+          20261224200000_promo_eventos_kit_0201.sql \
+          20261225110000_comissao_regras_cargo_pessoa.sql \
+          20261225120000_folha_ponto_restritos_rh.sql \
+          20261225130000_carga_colaboradores_bitrix.sql \
+          20261225200000_acesso_por_papel_tabelas_abertas.sql \
+          20261226210000_pausa_rotinas_de_expurgo.sql \
+          20261227090000_base_carga_unica_pessoas.sql \
+          20261227093000_relogio_pessoa_em_duas_sedes.sql \
+          20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql \
+          20261227110000_comissao_percentual_definido_evento.sql \
+          20261227130000_guardar_tudo_expurgos_recusam.sql \
+          20261227135000_vinculos_voltam_e_arquivo_nao_se_apaga.sql \
+          20261227140000_comissao_cargo_na_data.sql \
+          20261227150000_avisos_exame_backup_ip_e_cargos.sql \
+          20261227160000_gravacoes_que_falhavam.sql \
+          20261227170000_editar_feriado_volta_a_gravar.sql \
+          20261227181000_decisao_so_por_outra_pessoa.sql \
+          20261227182000_decisao_exige_login_ligado.sql \
+          20261228090000_folha_provisoria_nao_fecha.sql \
+          20261228091000_adiantamento_13_ferias_metade_do_salario.sql \
+          20261228092000_divisor_da_hora_por_data.sql \
+          20261228120000_funcoes_que_falhavam_ao_ler.sql \
+          20261228125000_contrato_limite_de_tentativas.sql \
+          20261228140000_jornada_padrao_por_data.sql \
+          20261228150000_aviso_ferias_sem_aprovacao.sql \
+          20261228160000_folha_liquido_negativo_com_decisao.sql \
+          20261229100000_regra_da_empresa_pelo_registro_pai.sql \
+          20261229101000_quem_grava_cadastros_e_registros.sql \
+          20261229102000_leitura_de_registro_de_pessoa.sql \
+          20261229103000_paineis_e_funcoes_por_papel.sql \
+          20261226220000_empresas_cnae.sql \
+          20261229130000_situacao_de_acesso.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
@@ -727,6 +821,7 @@ jobs:
           sidecar_out="$(mktemp)"
           {
             echo 'BEGIN;'
+            echo "SET LOCAL lock_timeout = '15s';"
             for migration in "${sim_migrations[@]}"; do
               printf '\\i %s\n' "$migration"
             done
@@ -747,7 +842,7 @@ jobs:
               echo '\o'
             fi
             echo 'ROLLBACK;'
-          } | psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -t -A
+          } | scripts/db/psql-lote.sh "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -t -A
           if [ "${#sidecars[@]}" -gt 0 ]; then
             # O command tag `DO` de um bloco DO $$...$$ nao e uma assercao: com
             # `\o`, o psql manda o tag para o arquivo junto do resultado dos
@@ -818,6 +913,7 @@ jobs:
           fi
           {
             echo 'BEGIN;'
+            echo "SET LOCAL lock_timeout = '15s';"
             for migration in "${apply_migrations[@]}"; do
               filename="$(basename "$migration")"
               version="${filename%%_*}"
@@ -831,7 +927,7 @@ jobs:
               printf "\n\$dp_mig_stmt\$]::text[]) ON CONFLICT (version) DO NOTHING;\n"
             done
             echo 'COMMIT;'
-          } | psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1
+          } | scripts/db/psql-lote.sh "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1
 
       - name: Verificar sidecars das migrações
         if: inputs.mode == 'apply'
@@ -890,7 +986,8 @@ jobs:
               r.elr_metric_insert_ok === true &&
               r.d5_fn_uses_contexto === true &&
               r.auto_purge_allowed === true &&
-              Number(r.onda3b_jobs_ok) === 15 &&
+              Number(r.onda3b_jobs_ok) === 12 &&
+              r.auditoria_sem_expurgo === true &&
               r.onda3b_dupes_gone === true &&
               Number(r.cron_fix_fns_ok) === 4 &&
               r.ferias_daily_no_direct_concluida === true &&

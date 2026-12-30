@@ -23,6 +23,7 @@ import { folhaPagamentoService } from '@/services/folhaPagamentoService';
 import { PageLayout } from '@/components/layout';
 import { LancamentosDialog } from '@/components/folha/LancamentosDialog';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { COMPETENCIAS_COMPARADAS } from '@/components/folha/variacaoProventos';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -52,8 +53,15 @@ import {
   FolhaDashboard,
   FolhaESocialSync,
 } from '@/components/folha';
-import { buildFolhaResumo, type FolhaCabecalhoResumo, type FolhaResumo } from './folhaResumo';
+import {
+  buildFolhaResumo,
+  podeEncerrarFolha,
+  podeReabrirFolha,
+  type FolhaCabecalhoResumo,
+  type FolhaResumo,
+} from './folhaResumo';
 import { ReabrirFolhaDialog } from '@/components/folha/ReabrirFolhaDialog';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /* ─── Helpers ─── */
 function gerarCompetencias(): string[] {
@@ -90,6 +98,7 @@ function useFolhaResumo(competencia: string, empresaId?: string, encargos?: Enca
           `
           id,
           status,
+          alerta_calculo,
           folha_itens(
             folha_id,
             total_proventos,
@@ -114,13 +123,49 @@ function useFolhaResumo(competencia: string, empresaId?: string, encargos?: Enca
   });
 }
 
+/**
+ * Totais de proventos das competências anteriores já finalizadas (`fechada` ou
+ * `paga`), da mais recente para a mais antiga. Alimenta o alerta de variação
+ * atípica em FolhaValidationAlerts.
+ */
+function useProventosAnteriores(competencia: string, empresaId?: string) {
+  return useQuery<number[]>({
+    queryKey: ['folha-proventos-anteriores', competencia, empresaId],
+    queryFn: async () => {
+      const [mes, ano] = competencia.split('/');
+      const competenciaDB = `${ano}-${mes}`;
+
+      const { data, error } = await supabase
+        .from('folhas_pagamento')
+        .select('competencia, total_proventos')
+        .eq('empresa_id', empresaId!)
+        .eq('tipo', 'mensal')
+        .in('status', ['fechada', 'paga'])
+        .lt('competencia', competenciaDB)
+        .order('competencia', { ascending: false })
+        .limit(COMPETENCIAS_COMPARADAS);
+
+      if (error) throw error;
+      return (data ?? []).map((f) => Number(f.total_proventos ?? 0)).filter((v) => Number.isFinite(v) && v > 0);
+    },
+    enabled: !!empresaId,
+    staleTime: 5 * 60 * 1000,
+  });
+}
+
 /* ─── Main Page ─── */
 export default function FolhaPagamentoPage() {
   const { empresaAtual } = useEmpresas();
   const navigate = useNavigate();
   const competencias = useMemo(() => gerarCompetencias(), []);
   const [competencia, setCompetencia] = useState(getCompetenciaAtual());
-  const { data: resumo, isLoading, refetch } = useFolhaResumo(competencia, empresaAtual?.id, empresaAtual);
+  const {
+    data: resumo,
+    isLoading,
+    refetch,
+    isError: erroResumo,
+  } = useFolhaResumo(competencia, empresaAtual?.id, empresaAtual);
+  const { data: proventosAnteriores } = useProventosAnteriores(competencia, empresaAtual?.id);
   const queryClient = useQueryClient();
   const [calcServidor, setCalcServidor] = useState(false);
 
@@ -202,101 +247,110 @@ export default function FolhaPagamentoPage() {
         description={`Competência ${competencia}`}
         icon={<Banknote className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-primary-glow"
-        actions={
-          <div className="flex items-center gap-2 flex-wrap">
-            <Select value={competencia} onValueChange={setCompetencia}>
-              <SelectTrigger className="w-[130px] rounded-xl" aria-label="Selecionar competência">
-                <SelectValue placeholder="Mês/Ano" />
-              </SelectTrigger>
-              <SelectContent>
-                {competencias.map((c) => (
-                  <SelectItem key={c} value={c}>
-                    {c}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => refetch()}
-              className="rounded-xl"
-              aria-label="Atualizar dados"
-            >
-              <RefreshCw className={cn('h-4 w-4', isLoading && 'animate-spin')} />
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="rounded-xl gap-1.5 font-body"
-              onClick={() => navigate('/importacao')}
-            >
-              <Upload className="h-4 w-4" />
-              <span className="hidden sm:inline">Importar Ponto</span>
-            </Button>
-            <CalculoFolhaWizard competencia={competencia} />
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={calcularFolhaServidor}
-              disabled={calcServidor || !empresaAtual?.id}
-              className="rounded-xl gap-1.5 font-body"
-            >
-              {calcServidor ? <Loader2 className="h-4 w-4 animate-spin" /> : <Shield className="h-4 w-4" />}
-              <span className="hidden sm:inline">Servidor</span>
-            </Button>
-            <RubricasDialog />
-            <LancamentosDialog empresaId={empresaAtual?.id} competencia={competenciaDB} />
-            <Simulador13Dialog />
-            <SimuladorWhatIf />
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={encerrarFolha.isPending || resumo?.status?.fechamento === 'fechado'}
-                  className="rounded-xl gap-1.5 font-body border-destructive/30 text-destructive hover:bg-destructive/10"
-                >
-                  {encerrarFolha.isPending ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Lock className="h-4 w-4" />
-                  )}
-                  <span className="hidden sm:inline">Encerrar</span>
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>Encerrar folha de {competencia}?</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    Total líquido: {formatCurrency(resumo?.liquido ?? 0)}. Após o encerramento, alterações exigem
-                    reabertura com motivo e auditoria. A folha só fecha se não houver alertas críticos pendentes.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                  <AlertDialogAction onClick={() => encerrarFolha.mutate()}>Confirmar encerramento</AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
-            {resumo?.id && resumo.status?.fechamento === 'fechado' && (
-              <ReabrirFolhaDialog folhaId={resumo.id} competencia={competencia} empresaId={empresaAtual?.id} />
-            )}
-            {resumo?.id && <PagamentoBancarioWizard folhaId={resumo.id} />}
-            {resumo?.id && <CNABDialog folhaId={resumo.id} />}
-            {resumo?.id && <RelatorioContabilDialog folhaId={resumo.id} />}
-          </div>
-        }
       >
+        {/* Barra de acoes em largura total abaixo do titulo: como prop `actions`
+            ela era empurrada para fora da tela pelo `lg:shrink-0` do PageLayout. */}
+        <div className="flex flex-wrap items-center gap-2 [&>button]:h-9">
+          <Select value={competencia} onValueChange={setCompetencia}>
+            <SelectTrigger className="w-[130px] rounded-xl" aria-label="Selecionar competência">
+              <SelectValue placeholder="Mês/Ano" />
+            </SelectTrigger>
+            <SelectContent>
+              {competencias.map((c) => (
+                <SelectItem key={c} value={c}>
+                  {c}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => refetch()}
+            className="rounded-xl"
+            aria-label="Atualizar dados"
+          >
+            <RefreshCw className={cn('h-4 w-4', isLoading && 'animate-spin')} />
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            className="rounded-xl gap-1.5 font-body"
+            onClick={() => navigate('/importacao')}
+          >
+            <Upload className="h-4 w-4" />
+            <span className="hidden sm:inline">Importar Ponto</span>
+          </Button>
+          <CalculoFolhaWizard competencia={competencia} />
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={calcularFolhaServidor}
+            disabled={calcServidor || !empresaAtual?.id}
+            className="rounded-xl gap-1.5 font-body"
+          >
+            {calcServidor ? <Loader2 className="h-4 w-4 animate-spin" /> : <Shield className="h-4 w-4" />}
+            <span className="hidden sm:inline">Servidor</span>
+          </Button>
+          <RubricasDialog />
+          <LancamentosDialog empresaId={empresaAtual?.id} competencia={competenciaDB} />
+          <Simulador13Dialog />
+          <SimuladorWhatIf />
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={encerrarFolha.isPending || !podeEncerrarFolha(resumo?.status?.fechamento)}
+                className="rounded-xl gap-1.5 font-body border-destructive/30 text-destructive hover:bg-destructive/10"
+              >
+                {encerrarFolha.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
+                <span className="hidden sm:inline">Encerrar</span>
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Encerrar folha de {competencia}?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Total líquido: {formatCurrency(resumo?.liquido ?? 0)}. Após o encerramento, alterações exigem
+                  reabertura com motivo e auditoria. A folha só fecha se não houver alertas críticos pendentes.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                <AlertDialogAction onClick={() => encerrarFolha.mutate()}>Confirmar encerramento</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+          {resumo?.id && podeReabrirFolha(resumo.status?.fechamento) && (
+            <ReabrirFolhaDialog folhaId={resumo.id} competencia={competencia} empresaId={empresaAtual?.id} />
+          )}
+          {resumo?.id && <PagamentoBancarioWizard folhaId={resumo.id} />}
+          {resumo?.id && <CNABDialog folhaId={resumo.id} />}
+          {resumo?.id && <RelatorioContabilDialog folhaId={resumo.id} />}
+        </div>
+
         <FolhaKPIs resumo={resumo} isLoading={isLoading} />
 
-        {!isLoading && <FolhaDashboard competencia={competencia} empresaId={empresaAtual?.id} resumo={resumo} />}
+        {!isLoading && erroResumo && (
+          <EstadoErroConsulta titulo="Não foi possível carregar a folha" onTentarNovamente={() => void refetch()} />
+        )}
+
+        {!isLoading && !erroResumo && (
+          <FolhaDashboard competencia={competencia} empresaId={empresaAtual?.id} resumo={resumo} />
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 space-y-6">
             {resumo && <FolhaPipeline status={resumo.status} competencia={competencia} />}
 
-            {!isLoading && resumo && <FolhaValidationAlerts resumo={resumo} competencia={competencia} />}
+            {!isLoading && resumo && (
+              <FolhaValidationAlerts
+                resumo={resumo}
+                competencia={competencia}
+                proventosAnteriores={proventosAnteriores ?? []}
+              />
+            )}
 
             {!isLoading && resumo && resumo.colaboradores > 0 && (
               <FolhaComposicao
@@ -314,12 +368,12 @@ export default function FolhaPagamentoPage() {
           <div className="space-y-6">
             <FolhaESocialSync competencia={competencia} />
             <FolhaAuditTimeline competencia={competencia} empresaId={empresaAtual?.id} />
-            <Card className="border border-border/30 rounded-2xl bg-primary/5">
+            <Card className="border rounded-2xl bg-primary/5">
               <CardContent className="p-4 flex items-center gap-3">
                 <Shield className="h-5 w-5 text-primary" />
                 <div>
                   <p className="text-xs font-bold">Cálculo Auditado</p>
-                  <p className="text-[10px] text-muted-foreground">Motor de cálculo validado pela Portaria 671 MTP.</p>
+                  <p className="text-caption text-muted-foreground">Motor de cálculo validado pela Portaria 671 MTP.</p>
                 </div>
               </CardContent>
             </Card>

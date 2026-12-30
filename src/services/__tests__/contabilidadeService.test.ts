@@ -30,6 +30,17 @@ function setupSelectEq(data: unknown, error: { message: string; code?: string } 
   return { selectFn, eqFn };
 }
 
+// A `empresas` é lida por `.eq('id', ...).single()` — devolve CNPJ formatado de propósito,
+// para provar que o 0000 sai só com dígitos.
+const EMPRESA = { cnpj: '12.345.678/0001-99', razao_social: 'EMPRESA TESTE LTDA' };
+function setupEmpresa() {
+  const singleFn = vi.fn().mockResolvedValue({ data: EMPRESA, error: null });
+  const eqFn = vi.fn().mockReturnValue({ single: singleFn });
+  const selectFn = vi.fn().mockReturnValue({ eq: eqFn });
+  mockFrom.mockImplementation((tabela: string) => ({ select: selectFn, tabela }));
+  return { selectFn, eqFn, singleFn };
+}
+
 // ─── listLancamentos ──────────────────────────────────────────────────────────
 
 describe('contabilidadeService.listLancamentos', () => {
@@ -151,6 +162,10 @@ describe('contabilidadeService.gerarLancamentosFolha', () => {
 
 describe('contabilidadeService.exportarSPED', () => {
   let listSpy: ReturnType<typeof vi.spyOn>;
+  beforeEach(() => {
+    vi.clearAllMocks();
+    setupEmpresa();
+  });
   afterEach(() => {
     listSpy?.mockRestore();
   });
@@ -169,7 +184,7 @@ describe('contabilidadeService.exportarSPED', () => {
     const sped = await contabilidadeService.exportarSPED('emp-1');
     expect(sped).toContain('|0000|LECD|');
     expect(sped).toContain('|9999|');
-    expect(sped).toContain('|I200|l1|');
+    expect(sped).toContain('|I200|00001|');
   });
 
   it('returns SPED with only header and footer when no lancamentos', async () => {
@@ -183,5 +198,69 @@ describe('contabilidadeService.exportarSPED', () => {
   it('throws wrapped error on DB failure', async () => {
     listSpy = vi.spyOn(contabilidadeService, 'listLancamentos').mockRejectedValue(new Error('DB fail'));
     await expect(contabilidadeService.exportarSPED('emp-1')).rejects.toThrow('Falha ao exportar SPED');
+  });
+
+  it('nao emite reticencias literais em campo obrigatorio', async () => {
+    const records = [
+      {
+        id: 'l1',
+        data_lancamento: '2026-07-01',
+        valor: 1000,
+        descricao: 'Provisao de Folha',
+        conta_debito: { codigo: '3.1.01.001', nome: 'Despesa' },
+        conta_credito: { codigo: '2.1.01.001', nome: 'Salarios a pagar' },
+      },
+    ] as unknown as LancamentoComContas[];
+    listSpy = vi.spyOn(contabilidadeService, 'listLancamentos').mockResolvedValue(records);
+
+    const sped = await contabilidadeService.exportarSPED('emp-1');
+
+    expect(sped).not.toContain('...');
+  });
+
+  it('fecha o 9999 com a contagem total de linhas do arquivo', async () => {
+    const records = [
+      {
+        id: 'l1',
+        data_lancamento: '2026-07-01',
+        valor: 1000,
+        descricao: 'Provisao de Folha',
+        conta_debito: { codigo: '3.1.01.001', nome: 'Despesa' },
+        conta_credito: { codigo: '2.1.01.001', nome: 'Salarios a pagar' },
+      },
+    ] as unknown as LancamentoComContas[];
+    listSpy = vi.spyOn(contabilidadeService, 'listLancamentos').mockResolvedValue(records);
+
+    const sped = await contabilidadeService.exportarSPED('emp-1');
+    const linhas = sped.trimEnd().split('\r\n');
+
+    // O 9999 declarou o total e nenhuma linha ficou de fora do fechamento.
+    const fechamento = linhas[linhas.length - 1];
+    expect(fechamento).toBe(`|9999|${linhas.length}|`);
+    expect(linhas.every((l) => l.startsWith('|') && l.endsWith('|'))).toBe(true);
+  });
+
+  it('emite 0000 com CNPJ so de digitos e o periodo derivado dos lancamentos', async () => {
+    const records = [
+      {
+        id: 'l1',
+        data_lancamento: '2026-03-15',
+        valor: 500,
+        descricao: 'x',
+        conta_debito: { codigo: '3.1', nome: 'A' },
+        conta_credito: { codigo: '2.1', nome: 'B' },
+      },
+    ] as unknown as LancamentoComContas[];
+    listSpy = vi.spyOn(contabilidadeService, 'listLancamentos').mockResolvedValue(records);
+
+    const sped = await contabilidadeService.exportarSPED('emp-1');
+    const abertura = sped.split('\r\n')[0].split('|');
+
+    expect(abertura[1]).toBe('0000');
+    expect(abertura[2]).toBe('LECD');
+    expect(abertura[3]).toBe('20260315');
+    expect(abertura[4]).toBe('20260315');
+    expect(abertura[5]).toBe('EMPRESA TESTE LTDA');
+    expect(abertura[6]).toBe('12345678000199'); // CNPJ formatado vira digito puro
   });
 });

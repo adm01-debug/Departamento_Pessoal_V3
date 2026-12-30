@@ -7,6 +7,7 @@
 
 import { supabase } from '@/integrations/supabase/client';
 import { loggerService } from './loggerService';
+import { buscarCbo, buscarCnae } from './catalogoReferenciaService';
 
 export type DomainType = 'cbo' | 'cnae' | 'irrf' | 'inss' | 'feriados' | 'rubricas';
 
@@ -23,52 +24,59 @@ export interface CNAERow {
 }
 
 export interface IRRFTable {
+  ano: number | null;
   faixa: string;
+  limite: number | null;
   aliquota: number;
   deducao: number;
 }
 
 export interface INSSTable {
+  ano: number | null;
   faixa: string;
+  limite: number | null;
   aliquota: number;
   teto: number;
 }
 
 export interface FeriadoRow {
   data: string;
-  nome: string;
+  descricao: string;
   tipo: string;
-  municipio: string | null;
-  estado: string | null;
+  cidade: string | null;
+  uf: string | null;
 }
 
 export interface RubricaRow {
   codigo: string;
   descricao: string;
   tipo: 'provento' | 'desconto' | 'informativo';
-  natureza: string;
+  natureza_rubrica: string | null;
 }
 
 // Cache local em memória (para uso no frontend)
-const localCache = new Map<DomainType, { data: unknown; expiresAt: number }>();
+const localCache = new Map<string, { data: unknown; expiresAt: number }>();
 const LOCAL_CACHE_TTL_MS = 60_000; // 1 minuto no frontend
 
 /**
  * Busca dados de tabela de domínio via edge function
  * Com cache local em memória para evitar chamadas repetidas
  */
-async function fetchDomainData<T>(type: DomainType): Promise<T[]> {
+async function fetchDomainData<T>(type: DomainType, ano?: number): Promise<T[]> {
   const now = Date.now();
+  // Faixas de INSS/IRRF existem por exercicio: sem o ano na chave, 2025 e 2026
+  // se sobrescreviam no cache local.
+  const chave = ano === undefined ? type : `${type}:${ano}`;
 
   // Verifica cache local primeiro
-  const cached = localCache.get(type);
+  const cached = localCache.get(chave);
   if (cached && cached.expiresAt > now) {
     return cached.data as T[];
   }
 
   // Busca do backend (que tem cachedFetch)
   const { data, error } = await supabase.functions.invoke('tabelas-dominio', {
-    body: { type },
+    body: { type, ano },
   });
 
   if (error) {
@@ -80,10 +88,17 @@ async function fetchDomainData<T>(type: DomainType): Promise<T[]> {
     throw error;
   }
 
-  const result = (data as { data: T[] })?.data ?? [];
+  let result = (data as { data: T[] })?.data ?? [];
+
+  // A edge já filtra por ano, mas uma versão antiga (ou um cache quente) pode
+  // devolver todos os exercícios. Filtrar aqui garante que 2025 nunca entre na
+  // tabela de 2026, que é o que causa recolhimento errado na folha.
+  if (ano !== undefined) {
+    result = result.filter((linha) => (linha as { ano?: number }).ano === ano);
+  }
 
   // Armazena no cache local
-  localCache.set(type, {
+  localCache.set(chave, {
     data: result,
     expiresAt: now + LOCAL_CACHE_TTL_MS,
   });
@@ -97,10 +112,10 @@ async function fetchDomainData<T>(type: DomainType): Promise<T[]> {
 export async function buscarCBO(termo: string): Promise<CBORow[]> {
   if (!termo || termo.length < 2) return [];
 
-  const todos = await fetchDomainData<CBORow>('cbo');
-  const termoLower = termo.toLowerCase();
-
-  return todos.filter((c) => c.codigo.includes(termo) || c.descricao.toLowerCase().includes(termoLower)).slice(0, 20);
+  // Consulta a tabela direto (servidor filtra e pagina): baixar o catálogo
+  // inteiro pela edge para filtrar em memória custava 2694 linhas por minuto.
+  const linhas = await buscarCbo(termo, 20);
+  return linhas.map((l) => ({ codigo: l.codigo, descricao: l.descricao, grupo: l.complemento }));
 }
 
 /**
@@ -109,24 +124,23 @@ export async function buscarCBO(termo: string): Promise<CBORow[]> {
 export async function buscarCNAE(termo: string): Promise<CNAERow[]> {
   if (!termo || termo.length < 2) return [];
 
-  const todos = await fetchDomainData<CNAERow>('cnae');
-  const termoLower = termo.toLowerCase();
-
-  return todos.filter((c) => c.codigo.includes(termo) || c.descricao.toLowerCase().includes(termoLower)).slice(0, 20);
+  const linhas = await buscarCnae(termo, 20);
+  return linhas.map((l) => ({ codigo: l.codigo, descricao: l.descricao, subclasse: l.complemento }));
 }
 
 /**
- * Retorna tabela de IRRF completa
+ * Retorna tabela de IRRF do exercício (padrão: ano corrente)
  */
-export async function getIRRFTable(): Promise<IRRFTable[]> {
-  return fetchDomainData<IRRFTable>('irrf');
+export async function getIRRFTable(ano?: number): Promise<IRRFTable[]> {
+  // Padrao: ano corrente (mesma semantica de antes). O filtro roda no servidor.
+  return fetchDomainData<IRRFTable>('irrf', ano ?? new Date().getFullYear());
 }
 
 /**
- * Retorna tabela de INSS completa
+ * Retorna tabela de INSS do exercício (padrão: ano corrente)
  */
-export async function getINSSTable(): Promise<INSSTable[]> {
-  return fetchDomainData<INSSTable>('inss');
+export async function getINSSTable(ano?: number): Promise<INSSTable[]> {
+  return fetchDomainData<INSSTable>('inss', ano ?? new Date().getFullYear());
 }
 
 /**
@@ -151,7 +165,11 @@ export async function getRubricas(): Promise<RubricaRow[]> {
  */
 export function invalidateDomainCache(type?: DomainType): void {
   if (type) {
-    localCache.delete(type);
+    // Limpa também as chaves por exercício (`inss:2026`): invalidar o tipo
+    // tem que valer para todas as faixas dele, não só para a entrada sem ano.
+    for (const chave of Array.from(localCache.keys())) {
+      if (chave === type || chave.startsWith(`${type}:`)) localCache.delete(chave);
+    }
   } else {
     localCache.clear();
   }

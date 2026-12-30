@@ -9,12 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Plug, ExternalLink, CheckCircle, XCircle, Settings, Zap, RefreshCw } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import {
-  Bitrix24ConfigPanel,
-  CnabConfigPanel,
-  WebhookConfigPanel,
-  WhatsAppConfigPanel,
-} from '@/components/integracoes/ConfigPanels';
+import { CnabConfigPanel, WebhookConfigPanel, WhatsAppConfigPanel } from '@/components/integracoes/ConfigPanels';
 import { RelogiosPanel } from '@/components/ponto/relogio/RelogiosPanel';
 import { useEmpresas } from '@/hooks/useEmpresas';
 
@@ -65,7 +60,6 @@ const statusConfig: Record<string, { label: string; color: string; icon: React.E
 };
 
 export default function IntegracoesPage() {
-  const [bitrixOpen, setBitrixOpen] = useState(false);
   const [cnabOpen, setCnabOpen] = useState(false);
   const [webhookOpen, setWebhookOpen] = useState(false);
   const [whatsappOpen, setWhatsappOpen] = useState(false);
@@ -82,54 +76,47 @@ export default function IntegracoesPage() {
       >
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
-            <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
+            <Card className="group border rounded-2xl hover:shadow-elevated hover: transition-all overflow-hidden relative">
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-success to-success/60" />
               <CardHeader className="pb-2">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl">🔗</span>
-                    <CardTitle className="font-display text-base">Bitrix24</CardTitle>
+                    <span className="text-2xl">👥</span>
+                    <CardTitle className="text-heading font-display">Cadastro Interno de Pessoas</CardTitle>
                   </div>
-                  <Badge variant="outline" className="text-[10px] gap-1 bg-muted text-muted-foreground">
-                    <Settings className="h-3 w-3" />
-                    Configurável
+                  <Badge variant="outline" className="text-[10px] gap-1 bg-success/10 text-success">
+                    <CheckCircle className="h-3 w-3" />
+                    Pronto
                   </Badge>
                 </div>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground font-body mb-4">
-                  Sincronização de colaboradores, cargos e departamentos com o CRM
+                  O DP é a origem de colaboradores, cargos e departamentos — cadastro direto ou importação em massa
                 </p>
-                <Dialog open={bitrixOpen} onOpenChange={setBitrixOpen}>
-                  <DialogTrigger asChild>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="w-full rounded-xl font-body gap-2 group-hover:border-primary/30"
-                    >
-                      <Settings className="h-3.5 w-3.5" />
-                      Configurar
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
-                    <DialogHeader>
-                      <DialogTitle>Bitrix24 — Configuração</DialogTitle>
-                    </DialogHeader>
-                    <Bitrix24ConfigPanel />
-                  </DialogContent>
-                </Dialog>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="w-full rounded-xl font-body gap-2 group-hover:border-primary/30"
+                >
+                  <Link to="/importacao">
+                    <Settings className="h-3.5 w-3.5" />
+                    Importar Dados
+                  </Link>
+                </Button>
               </CardContent>
             </Card>
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-            <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
+            <Card className="group border rounded-2xl hover:shadow-elevated hover: transition-all overflow-hidden relative">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-success to-success/60" />
               <CardHeader className="pb-2">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">💬</span>
-                    <CardTitle className="font-display text-base">WhatsApp (Evolution)</CardTitle>
+                    <CardTitle className="text-heading font-display">WhatsApp (Evolution)</CardTitle>
                   </div>
                   <Badge variant="outline" className="text-[10px] gap-1 bg-muted text-muted-foreground">
                     <Settings className="h-3 w-3" />
@@ -145,13 +132,13 @@ export default function IntegracoesPage() {
                   <DialogTrigger asChild>
                     <Button
                       variant="outline"
-                      className="w-full rounded-xl border-border/40 hover:bg-muted font-body transition-colors"
+                      className="w-full rounded-xl border-border hover:bg-muted font-body transition-colors"
                     >
                       Configurar Integração
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="sm:max-w-[600px] p-0 overflow-hidden rounded-2xl">
-                    <DialogHeader className="p-6 bg-muted/20 border-b border-border/10">
+                    <DialogHeader className="p-6 bg-muted/20 border-b border-border">
                       <DialogTitle className="font-display">Integração WhatsApp — Evolution API</DialogTitle>
                     </DialogHeader>
                     <WhatsAppConfigPanel />
@@ -162,13 +149,13 @@ export default function IntegracoesPage() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-            <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
+            <Card className="group border rounded-2xl hover:shadow-elevated hover: transition-all overflow-hidden relative">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
               <CardHeader className="pb-2">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">🏦</span>
-                    <CardTitle className="font-display text-base">Bancos (CNAB)</CardTitle>
+                    <CardTitle className="text-heading font-display">Bancos (CNAB)</CardTitle>
                   </div>
                   <Badge variant="outline" className="text-[10px] gap-1 bg-success/10 text-success">
                     <CheckCircle className="h-3 w-3" />
@@ -191,7 +178,7 @@ export default function IntegracoesPage() {
                       Configurar
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="max-w-4xl max-h-[85vh] overflow-hidden flex flex-col p-0">
+                  <DialogContent size="xl" className="max-h-[85vh] overflow-hidden flex flex-col p-0">
                     <DialogHeader className="p-6 pb-2">
                       <DialogTitle>Bancos (CNAB) — Configuração & Remessas</DialogTitle>
                     </DialogHeader>
@@ -203,13 +190,13 @@ export default function IntegracoesPage() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-            <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
+            <Card className="group border rounded-2xl hover:shadow-elevated hover: transition-all overflow-hidden relative">
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary/80 to-primary" />
               <CardHeader className="pb-2">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">🔔</span>
-                    <CardTitle className="font-display text-base">Webhooks</CardTitle>
+                    <CardTitle className="text-heading font-display">Webhooks</CardTitle>
                   </div>
                   <Badge variant="outline" className="text-[10px] gap-1" data-testid="webhooks-selo">
                     <Zap className="h-3 w-3" />
@@ -232,7 +219,7 @@ export default function IntegracoesPage() {
                       Configurar
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="max-w-4xl max-h-[85vh] overflow-hidden flex flex-col p-0">
+                  <DialogContent size="xl" className="max-h-[85vh] overflow-hidden flex flex-col p-0">
                     <DialogHeader className="p-6 pb-2">
                       <DialogTitle>Webhooks — Notificações Externas</DialogTitle>
                     </DialogHeader>
@@ -253,13 +240,13 @@ export default function IntegracoesPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: (i + 1) * 0.08 }}
               >
-                <Card className="group border border-border/30 rounded-2xl hover:shadow-elevated hover:border-border/60 transition-all overflow-hidden relative">
+                <Card className="group border rounded-2xl hover:shadow-elevated hover: transition-all overflow-hidden relative">
                   <div className={cn('absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r', integ.gradient)} />
                   <CardHeader className="pb-2">
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
                         <span className="text-2xl">{integ.icon}</span>
-                        <CardTitle className="font-display text-base">{integ.nome}</CardTitle>
+                        <CardTitle className="text-heading font-display">{integ.nome}</CardTitle>
                       </div>
                       <Badge variant="outline" className={cn('text-[10px] gap-1', statusInfo.color)}>
                         <StatusIcon className="h-3 w-3" />

@@ -14,11 +14,12 @@ import { useStaggerCards } from '@/hooks/use-stagger-cards';
 
 // Core pages with optimized pre-loading
 import LoginPage from '@/pages/LoginPage';
-import DashboardPage from '@/pages/DashboardPage';
 import AuthCallbackPage from '@/pages/AuthCallbackPage';
 import RedefinirSenhaPage from '@/pages/RedefinirSenhaPage';
 
 // Lazy-loaded pages
+// O dashboard puxa gráficos (recharts): fora da entrada, o login não baixa isso.
+const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
 const ColaboradoresPage = lazy(() => import('@/pages/ColaboradoresPage'));
 const ColaboradorFormPage = lazy(() => import('@/pages/ColaboradorFormPage'));
 const ColaboradorDetalhesPage = lazy(() => import('@/pages/ColaboradorDetalhesPage'));
@@ -35,6 +36,7 @@ const BeneficioFormPage = lazy(() => import('@/pages/BeneficioFormPage'));
 const RelatoriosPage = lazy(() => import('@/pages/RelatoriosPage'));
 const ESocialPage = lazy(() => import('@/pages/ESocialPage'));
 const ConfiguracoesPage = lazy(() => import('@/pages/ConfiguracoesPage'));
+const ComissoesPage = lazy(() => import('@/pages/ComissoesPage'));
 const DesignSystemPage = lazy(() => import('@/pages/DesignSystemPage'));
 const AdmissoesPage = lazy(() => import('@/pages/AdmissoesPage'));
 const AfastamentosPage = lazy(() => import('@/pages/AfastamentosPage'));
@@ -60,6 +62,7 @@ const ContratacaoPage = lazy(() => import('@/pages/ContratacaoPage'));
 const AssinarContratoPage = lazy(() => import('@/pages/AssinarContratoPage'));
 const VerificarContratoPage = lazy(() => import('@/pages/VerificarContratoPage'));
 const CienciaMedidaPage = lazy(() => import('@/pages/CienciaMedidaPage'));
+const VerificarCienciaPage = lazy(() => import('@/pages/VerificarCienciaPage'));
 
 const OnboardingPage = lazy(() => import('@/pages/OnboardingPage'));
 const AssinaturasPage = lazy(() => import('@/pages/AssinaturasPage'));
@@ -100,6 +103,7 @@ const SSTPage = lazy(() => import('@/pages/SSTPage'));
 const EPIsPage = lazy(() => import('@/pages/EPIsPage'));
 const CalculadoraRescisaoPage = lazy(() => import('@/pages/CalculadoraRescisaoPage'));
 const ImportacaoPage = lazy(() => import('@/pages/ImportacaoPage'));
+const ConferenciaCadastroPage = lazy(() => import('@/pages/ConferenciaCadastroPage'));
 const DashboardExecutivoPage = lazy(() => import('@/pages/DashboardExecutivoPage'));
 const IndicadoresPessoalPage = lazy(() => import('@/pages/IndicadoresPessoalPage'));
 const AdminTelemetriaPage = lazy(() => import('@/pages/AdminTelemetriaPage'));
@@ -139,7 +143,7 @@ function PageLoader() {
     <div className="flex flex-col space-y-6 p-6 animate-in fade-in duration-500">
       <div className="flex justify-between items-center mb-6">
         <div className="space-y-3">
-          <Skeleton className="h-9 w-64 rounded-xl bg-muted/50" />
+          <Skeleton className="w-64 rounded-xl bg-muted/50" />
           <Skeleton className="h-4 w-40 rounded-lg bg-muted/30" />
         </div>
         <div className="flex gap-3">
@@ -150,7 +154,7 @@ function PageLoader() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="p-4 rounded-2xl border border-border/20 bg-card/30 space-y-3">
+          <div key={i} className="p-4 rounded-2xl border border-border bg-card/30 space-y-3">
             <Skeleton className="h-4 w-24 bg-muted/40" />
             <Skeleton className="h-8 w-16 bg-muted/60" />
             <Skeleton className="h-3 w-32 bg-muted/20" />
@@ -163,7 +167,7 @@ function PageLoader() {
           <Skeleton className="h-8 w-32 rounded-lg bg-muted/40" />
           <Skeleton className="h-8 w-32 rounded-lg bg-muted/20" />
         </div>
-        <Skeleton className="h-[400px] w-full rounded-2xl border border-border/10 bg-card/20" />
+        <Skeleton className="h-[400px] w-full rounded-2xl border border-border bg-card/20" />
       </div>
     </div>
   );
@@ -218,6 +222,8 @@ export default function App() {
       <Route path="/verificar-contrato" element={<LazyPage Component={VerificarContratoPage} />} />
       <Route path="/verificar-contrato/:hash" element={<LazyPage Component={VerificarContratoPage} />} />
       <Route path="/ciencia-medida/:token" element={<LazyPage Component={CienciaMedidaPage} />} />
+      <Route path="/verificar-ciencia" element={<LazyPage Component={VerificarCienciaPage} />} />
+      <Route path="/verificar-ciencia/:hash" element={<LazyPage Component={VerificarCienciaPage} />} />
 
       <Route
         path="/"
@@ -228,7 +234,7 @@ export default function App() {
         }
       >
         <Route index element={<Navigate to="dashboard" replace />} />
-        <Route path="dashboard" element={<DashboardPage />} />
+        <Route path="dashboard" element={<LazyPage Component={DashboardPage} />} />
         <Route path="dashboard-executivo" element={<LazyPage Component={DashboardExecutivoPage} />} />
         <Route path="indicadores-pessoal" element={<LazyPage Component={IndicadoresPessoalPage} />} />
 
@@ -269,9 +275,23 @@ export default function App() {
         />
 
         {/* Operacional */}
-        <Route path="admissoes" element={<LazyPage Component={AdmissoesPage} />} />
+        <Route
+          path="admissoes"
+          element={
+            <PermissionRoute permission="admissoes.read" exigirMfa={false}>
+              <LazyPage Component={AdmissoesPage} />
+            </PermissionRoute>
+          }
+        />
         <Route path="afastamentos" element={<LazyPage Component={AfastamentosPage} />} />
-        <Route path="desligamentos" element={<LazyPage Component={DesligamentosPage} />} />
+        <Route
+          path="desligamentos"
+          element={
+            <PermissionRoute permission="desligamentos.read" exigirMfa={false}>
+              <LazyPage Component={DesligamentosPage} />
+            </PermissionRoute>
+          }
+        />
         <Route path="ferias" element={<LazyPage Component={FeriasPage} />} />
         <Route path="ferias/programacao" element={<LazyPage Component={FeriasProgramacaoPage} />} />
         <Route path="ponto" element={<LazyPage Component={PontoPage} />} />
@@ -281,20 +301,107 @@ export default function App() {
         <Route path="beneficios/:id/editar" element={<LazyPage Component={BeneficioFormPage} />} />
 
         {/* Folha e Financeiro */}
-        <Route path="folha" element={<LazyPage Component={FolhaPage} />} />
-        <Route path="folha/calcular" element={<LazyPage Component={FolhaPagamentoPage} />} />
-        <Route path="folha/compliance" element={<LazyPage Component={FolhaCompliancePage} />} />
-        <Route path="rubricas" element={<LazyPage Component={RubricasPage} />} />
-        <Route path="provisoes" element={<LazyPage Component={ProvisoesPage} />} />
-        <Route path="passivo-trabalhista" element={<LazyPage Component={PassivoTrabalhistaPage} />} />
-        <Route path="financeiro-bancario" element={<LazyPage Component={FinanceiroBancarioPage} />} />
-        <Route path="contabilidade" element={<LazyPage Component={ContabilidadePage} />} />
-        <Route path="contabilidade/canal" element={<LazyPage Component={CanalContabilidadePage} />} />
+        {/* `auditoria.read` e a permissao que so admin, gestor e rh tem (mesmo
+            criterio de holerites e despesas). `folha.read` ainda esta liberada
+            ao papel comum na matriz de producao. */}
+        <Route
+          path="folha"
+          element={
+            <PermissionRoute permission="folha.read" exigirMfa={false}>
+              <LazyPage Component={FolhaPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="folha/calcular"
+          element={
+            <PermissionRoute permission="folha.read" exigirMfa={false}>
+              <LazyPage Component={FolhaPagamentoPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="folha/compliance"
+          element={
+            <PermissionRoute permission="folha.read" exigirMfa={false}>
+              <LazyPage Component={FolhaCompliancePage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="rubricas"
+          element={
+            <PermissionRoute permission="folha.read" exigirMfa={false}>
+              <LazyPage Component={RubricasPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="provisoes"
+          element={
+            <PermissionRoute permission="folha.read" exigirMfa={false}>
+              <LazyPage Component={ProvisoesPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="passivo-trabalhista"
+          element={
+            <PermissionRoute permission="folha.read" exigirMfa={false}>
+              <LazyPage Component={PassivoTrabalhistaPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="financeiro-bancario"
+          element={
+            <PermissionRoute permission="folha.read" exigirMfa={false}>
+              <LazyPage Component={FinanceiroBancarioPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="contabilidade"
+          element={
+            <PermissionRoute permission="folha.read" exigirMfa={false}>
+              <LazyPage Component={ContabilidadePage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="contabilidade/canal"
+          element={
+            <PermissionRoute permission="folha.read" exigirMfa={false}>
+              <LazyPage Component={CanalContabilidadePage} />
+            </PermissionRoute>
+          }
+        />
 
         {/* Estrutura */}
-        <Route path="empresas" element={<LazyPage Component={EmpresasPage} />} />
-        <Route path="empresas/novo" element={<LazyPage Component={EmpresaFormPage} />} />
-        <Route path="empresas/editar/:id" element={<LazyPage Component={EmpresaFormPage} />} />
+        <Route
+          path="empresas"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={EmpresasPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="empresas/novo"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={EmpresaFormPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="empresas/editar/:id"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={EmpresaFormPage} />
+            </PermissionRoute>
+          }
+        />
         <Route path="cargos" element={<LazyPage Component={CargosPage} />} />
         <Route path="cargos-salarios" element={<LazyPage Component={PlanoCargosSalariosPage} />} />
 
@@ -313,16 +420,44 @@ export default function App() {
           <Route path="avaliacao/ninebox-preview" element={<LazyPage Component={NineBoxPreviewPage} />} />
         )}
         <Route path="treinamentos" element={<LazyPage Component={TreinamentosPage} />} />
-        <Route path="recrutamento" element={<LazyPage Component={RecrutamentoPage} />} />
-        <Route path="onboarding" element={<LazyPage Component={OnboardingPage} />} />
+        <Route
+          path="recrutamento"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={RecrutamentoPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="onboarding"
+          element={
+            <PermissionRoute permission="auditoria.read" exigirMfa={false}>
+              <LazyPage Component={OnboardingPage} />
+            </PermissionRoute>
+          }
+        />
         <Route path="pesquisas-clima" element={<LazyPage Component={PesquisasClimaPage} />} />
 
         {/* Documentos e Compliance */}
         <Route path="documentos" element={<LazyPage Component={DocumentosPage} />} />
         <Route path="gerador-documentos" element={<LazyPage Component={GeradorDocumentosPage} />} />
         <Route path="assinaturas" element={<LazyPage Component={AssinaturasPage} />} />
-        <Route path="esocial" element={<LazyPage Component={ESocialPage} />} />
-        <Route path="obrigacoes-fiscais" element={<LazyPage Component={ObrigacoesFiscaisPage} />} />
+        <Route
+          path="esocial"
+          element={
+            <PermissionRoute permission="folha.read" exigirMfa={false}>
+              <LazyPage Component={ESocialPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="obrigacoes-fiscais"
+          element={
+            <PermissionRoute permission="folha.read" exigirMfa={false}>
+              <LazyPage Component={ObrigacoesFiscaisPage} />
+            </PermissionRoute>
+          }
+        />
         <Route path="sst" element={<LazyPage Component={SSTPage} />} />
         <Route path="epis" element={<LazyPage Component={EPIsPage} />} />
         {/*
@@ -366,8 +501,32 @@ export default function App() {
 
         {/* Utilitários */}
         <Route path="assistente-ia" element={<LazyPage Component={AssistenteIAPage} />} />
-        <Route path="calculadora-rescisao" element={<LazyPage Component={CalculadoraRescisaoPage} />} />
-        <Route path="importacao" element={<LazyPage Component={ImportacaoPage} />} />
+        <Route
+          path="calculadora-rescisao"
+          element={
+            <PermissionRoute permission="desligamentos.read" exigirMfa={false}>
+              <LazyPage Component={CalculadoraRescisaoPage} />
+            </PermissionRoute>
+          }
+        />
+        {/* So administrador e RH tem colaboradores.create; o gestor nao abre.
+            Muda CPF, salario e situacao: pede o segundo fator, como a ficha. */}
+        <Route
+          path="conferencia-cadastro"
+          element={
+            <PermissionRoute permission="colaboradores.create">
+              <LazyPage Component={ConferenciaCadastroPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="importacao"
+          element={
+            <PermissionRoute permission="colaboradores.create" exigirMfa={false}>
+              <LazyPage Component={ImportacaoPage} />
+            </PermissionRoute>
+          }
+        />
         <Route
           path="backup"
           element={
@@ -386,6 +545,8 @@ export default function App() {
           }
         />
         <Route path="perfil" element={<LazyPage Component={PerfilPage} />} />
+        {/* Acesso decidido no banco (comissao_pode_ajustar) + MFA, dentro da pagina. */}
+        <Route path="comissoes" element={<LazyPage Component={ComissoesPage} />} />
         <Route
           path="configuracoes"
           element={

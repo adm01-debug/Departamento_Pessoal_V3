@@ -214,18 +214,18 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
           )}
 
           {historicoRecente.length > 0 && (
-            <div className="mt-2 p-3 bg-blue-50/50 border border-blue-100 rounded-lg animate-in fade-in slide-in-from-top-1">
-              <div className="flex items-center gap-2 mb-2 text-blue-700">
+            <div className="mt-2 p-3 bg-info/10 border border-info/20 rounded-lg animate-in fade-in slide-in-from-top-1">
+              <div className="flex items-center gap-2 mb-2 text-info">
                 <HistoryIcon className="h-3 w-3" />
                 <span className="text-[10px] font-bold uppercase tracking-wider">Afastamentos Recentes (60 dias)</span>
               </div>
               <div className="space-y-1.5">
                 {historicoRecente.map((h) => (
-                  <div key={h.id} className="text-[11px] flex justify-between items-center text-blue-800">
+                  <div key={h.id} className="text-[11px] flex justify-between items-center text-foreground">
                     <span>
                       {formatDate(h.data_inicio)} - {h.dias_total} dias
                     </span>
-                    <Badge variant="outline" className="h-4 text-[9px] bg-white/50 border-blue-200">
+                    <Badge variant="outline" className="h-4 text-[9px] bg-background/50 border-info/25">
                       CID: {h.cid || 'N/A'}
                     </Badge>
                   </div>
@@ -276,16 +276,11 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
       </div>
 
       {diasInfo.total > 0 && (
-        <Card
-          className={cn(
-            'border-l-4',
-            diasInfo.inss > 0 ? 'border-l-warning bg-warning/5' : 'border-l-primary bg-primary/5'
-          )}
-        >
+        <Card className={cn(diasInfo.inss > 0 ? 'bg-warning/5' : 'bg-primary/5')}>
           <CardContent className="p-4">
             <div className="flex justify-between items-center">
               <div className="space-y-1">
-                <p className="text-xs font-semibold text-muted-foreground uppercase">Resumo de Pagamento</p>
+                <p className="text-overline text-muted-foreground">Resumo de Pagamento</p>
                 <p className="text-sm">
                   <span className="font-bold">{diasInfo.total} dias</span> de afastamento no total.
                 </p>
@@ -302,8 +297,8 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
               </div>
             </div>
             {diasInfo.inss > 0 && (
-              <div className="mt-3 flex items-start gap-2 text-xs text-warning-foreground font-medium">
-                <AlertTriangle className="h-3 w-3 mt-0.5" />
+              <div className="mt-3 flex items-start gap-2 text-xs text-foreground font-medium">
+                <AlertTriangle className="h-3 w-3 mt-0.5 text-warning" />
                 <span>Excede 15 dias: Requer perícia e encaminhamento ao INSS.</span>
               </div>
             )}
@@ -321,7 +316,7 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
           <Label htmlFor={idCid}>CID-10</Label>
           <Popover>
             <PopoverTrigger asChild>
-              <Button id={idCid} variant="outline" className="w-full justify-between font-normal h-auto py-2.5">
+              <Button id={idCid} variant="outline" className="h-auto min-h-9 w-full justify-between py-1.5 font-normal">
                 {selectedCid ? (
                   <div className="flex flex-col items-start">
                     <span className="font-bold text-primary">{selectedCid.codigo}</span>
@@ -436,7 +431,7 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
         <Textarea id={idObservacoes} placeholder="Histórico, observações importantes..." {...register('observacoes')} />
       </div>
 
-      <div className="sticky bottom-0 bg-background pt-2 border-t">
+      <div className="sticky -bottom-[var(--espaco-janela)] z-10 -mb-[var(--espaco-janela)] border-t bg-background pb-[var(--espaco-janela)] pt-2">
         <Button type="submit" className="w-full" disabled={isCriando || isAtualizando}>
           {isCriando || isAtualizando ? 'Processando...' : initialData ? 'Salvar Alterações' : 'Concluir Registro'}
         </Button>

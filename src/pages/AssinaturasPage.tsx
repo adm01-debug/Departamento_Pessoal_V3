@@ -22,11 +22,13 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import { cn } from '@/lib/utils';
 import { useAssinaturas } from '@/hooks/useAssinaturas';
 import { useAdmissoes } from '@/hooks/useAdmissoes';
 import type { Tables } from '@/integrations/supabase/types';
 import { DetalhesAdmissaoDialog } from '@/components/admissoes/DetalhesAdmissaoDialog';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const statusConfig: Record<string, { label: string; color: string; icon: LucideIcon }> = {
   pendente: { label: 'Pendente', color: 'bg-warning/10 text-warning border-warning/30', icon: Clock },
@@ -38,7 +40,7 @@ const statusConfig: Record<string, { label: string; color: string; icon: LucideI
 export default function AssinaturasPage(): React.ReactElement {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<string>('todos');
-  const { documentos, stats, isLoading, refetch } = useAssinaturas();
+  const { documentos, stats, isLoading, isError, refetch } = useAssinaturas();
   const navigate = useNavigate();
   // Admissões da empresa atual (tenant-scoped): o token de assinatura pertence a
   // uma admissão, e o detalhe dela (dados, contrato, link de assinatura) já
@@ -67,11 +69,11 @@ export default function AssinaturasPage(): React.ReactElement {
     <>
       <PageTitle title="Assinaturas" description="Gestão de assinaturas digitais" />
       <PageLayout
-        title="Assinaturas Digitais"
+        title="Assinaturas"
         description="Gerencie documentos para assinatura eletrônica"
         icon={<PenTool className="w-6 h-6 text-primary" />}
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="icon" onClick={() => refetch()} aria-label="Atualizar">
               <RefreshCw className="w-4 h-4" />
             </Button>
@@ -94,7 +96,7 @@ export default function AssinaturasPage(): React.ReactElement {
                 <s.icon className={cn('w-8 h-8', s.color)} />
                 <div>
                   {isLoading ? (
-                    <Skeleton className="h-7 w-10" />
+                    <Skeleton className="w-10" />
                   ) : (
                     <p className="text-2xl font-bold text-foreground">{s.value}</p>
                   )}
@@ -157,13 +159,15 @@ export default function AssinaturasPage(): React.ReactElement {
               const StatusIcon = sc.icon;
               return (
                 <Card key={doc.id} className="hover:shadow-md transition-shadow">
-                  <CardContent className="p-4 flex items-center gap-4">
+                  <CardContent className="p-4 flex flex-wrap items-center gap-4 sm:flex-nowrap">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                       <FileText className="w-5 h-5 text-primary" />
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-medium text-foreground truncate">{doc.titulo}</h3>
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="flex-1 min-w-0 basis-[calc(100%-3.5rem)] sm:basis-0">
+                      <h3 className="font-medium text-foreground truncate" title={doc.titulo}>
+                        {doc.titulo}
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                         <Users className="w-3 h-3" />
                         <span>{doc.colaborador}</span>
                         <span>·</span>
@@ -203,11 +207,31 @@ export default function AssinaturasPage(): React.ReactElement {
           </div>
         )}
 
-        {!isLoading && filtered.length === 0 && (
-          <div className="text-center py-12 text-muted-foreground">
-            <PenTool className="w-12 h-12 mx-auto mb-3 opacity-30" />
-            <p>Nenhum documento encontrado</p>
-          </div>
+        {!isLoading && isError && (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar os documentos de assinatura"
+            onTentarNovamente={() => void refetch()}
+          />
+        )}
+        {!isLoading && !isError && filtered.length === 0 && (
+          <EmptyState
+            className="py-12"
+            icon={PenTool}
+            title="Nenhum documento encontrado"
+            description="Os documentos aparecem aqui quando uma admissão é enviada para assinatura."
+            action={
+              filter !== 'todos' || search
+                ? {
+                    label: 'Limpar filtro',
+                    onClick: () => {
+                      setFilter('todos');
+                      setSearch('');
+                    },
+                    icon: null,
+                  }
+                : undefined
+            }
+          />
         )}
       </PageLayout>
 

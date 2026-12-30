@@ -108,12 +108,7 @@ async function cpfsPorColaborador(ids: string[]): Promise<Map<string, string>> {
   return mapa;
 }
 
-async function jaExiste(
-  empresaId: string,
-  tipoEvento: string,
-  competencia: string,
-  cpfTrab: string
-): Promise<boolean> {
+async function jaExiste(empresaId: string, tipoEvento: string, competencia: string, cpfTrab: string): Promise<boolean> {
   const { data } = await supabase
     .from('esocial_eventos')
     .select('id')
@@ -150,10 +145,7 @@ export async function gerarEventosSSTDaCompetencia(
     if (asoErro) throw asoErro;
 
     const ids = [
-      ...new Set([
-        ...(incidentes || []).map((i) => i.colaborador_id),
-        ...(asos || []).map((a) => a.colaborador_id),
-      ]),
+      ...new Set([...(incidentes || []).map((i) => i.colaborador_id), ...(asos || []).map((a) => a.colaborador_id)]),
     ].filter((id): id is string => !!id);
     const cpfs = await cpfsPorColaborador(ids);
 
@@ -220,7 +212,10 @@ export async function gerarEventosSSTDaCompetencia(
         }
 
         const crm = (aso.medico_crm || '').replace(/\D/g, '');
-        const ufCRM = (aso.medico_crm || '').replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 2);
+        const ufCRM = (aso.medico_crm || '')
+          .replace(/[^A-Za-z]/g, '')
+          .toUpperCase()
+          .slice(0, 2);
 
         const dados: Record<string, unknown> = {
           cpfTrab,
@@ -230,9 +225,7 @@ export async function gerarEventosSSTDaCompetencia(
             ? { resAso: RES_ASO_POR_RESULTADO[aso.resultado] }
             : {}),
           // O CRM só entra quando tem UF: o validador exige as duas partes.
-          ...(crm && ufCRM.length === 2
-            ? { medico: { nmMed: aso.medico_nome ?? '', nrCRM: crm, ufCRM } }
-            : {}),
+          ...(crm && ufCRM.length === 2 ? { medico: { nmMed: aso.medico_nome ?? '', nrCRM: crm, ufCRM } } : {}),
         };
 
         const validacao = validarEvento('S-2220', dados);

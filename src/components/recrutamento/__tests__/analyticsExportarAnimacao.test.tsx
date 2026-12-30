@@ -57,7 +57,7 @@ const IDENTIDADE_DO_EXPORTAR = [
   'font-medium',
   'leading-none',
   'bg-card',
-  'border-border/60',
+  'border-border',
   'text-foreground/85',
   'transition-colors',
   'focus:outline-hidden',
@@ -135,9 +135,9 @@ describe('Exportar (Analytics) × Sincronizar (Dashboard)', () => {
       expect(classes(exportar)).toContain(classe);
     }
 
-    // Do Sincronizar veio só o movimento: `h-10`, `rounded-xl` e o `font-body`
-    // dele continuam sendo dele.
-    for (const classe of ['h-10', 'rounded-xl', 'font-body', 'shadow-xs', 'bg-background']) {
+    // Do Sincronizar veio só o movimento: `h-9`, `rounded-xl` e o `font-body`
+    // dele continuam sendo dele (E084: o botão saiu de `h-10` para `h-9`).
+    for (const classe of ['h-9', 'rounded-xl', 'font-body', 'shadow-xs', 'bg-background']) {
       expect(classes(sincronizar)).toContain(classe);
       expect(classes(exportar)).not.toContain(classe);
     }

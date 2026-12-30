@@ -172,3 +172,14 @@ test('helper de folha correlaciona com o solicitante (folha_do_colaborador)', ()
   // nome do helper dentro de literal de string nao correlaciona
   assert.equal(irrestrito("(descricao = 'folha_do_colaborador')"), true);
 });
+
+// Predicado VIVO de `comissao_percentual_autorizados.comissao_percentual_autz_select`
+// e `comissao_percentual_historico.comissao_percentual_hist_select` depois que
+// o lote canonico aplicou a 20261215140000 (17/12/2026). O helper amarra em
+// auth.uid() DENTRO da funcao; o gate so ve o nome dela.
+test('helper de comissao correlaciona com o solicitante (comissao_pode_ajustar)', () => {
+  assert.equal(irrestrito('public.comissao_pode_ajustar(empresa_id)'), false);
+  assert.equal(irrestrito('(public.comissao_pode_ajustar(empresa_id))'), false);
+  assert.equal(irrestrito('(public.comissao_pode_ajustar(empresa_id)) OR true'), true);
+  assert.equal(irrestrito("(descricao = 'comissao_pode_ajustar')"), true);
+});

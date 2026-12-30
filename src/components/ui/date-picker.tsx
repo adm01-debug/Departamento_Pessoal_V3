@@ -21,6 +21,8 @@ export interface DatePickerProps {
   id?: string;
   name?: string;
   'aria-label'?: string;
+  'aria-invalid'?: React.AriaAttributes['aria-invalid'];
+  'aria-describedby'?: string;
   /** Espelha `min`/`max` de `<input type="date">` — mesmas strings `YYYY-MM-DD`. */
   min?: string;
   max?: string;
@@ -57,7 +59,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
             variant="outline"
             disabled={disabled}
             className={cn(
-              'h-9 w-full justify-start gap-2 rounded-lg border-input bg-background px-3 text-left text-[13px] font-normal hover:bg-background',
+              'h-9 w-full justify-start gap-2 rounded-lg border-input bg-background px-3 text-left text-[13px] font-normal hover:bg-background aria-invalid:border-destructive-vivid aria-invalid:focus-visible:ring-destructive-vivid',
               !selected && 'text-muted-foreground',
               className
             )}
@@ -80,7 +82,7 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
               setOpen(false);
             }}
           />
-          <div className="flex items-center justify-between gap-2 border-t border-border/50 px-3 py-2">
+          <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-2">
             <button
               type="button"
               onClick={() => {

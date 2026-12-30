@@ -9,17 +9,19 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Spinner } from '@/components/ui/spinner';
 import { supabase } from '@/integrations/supabase/client';
-import { Plus, Trash2, Save, Database, Pencil } from 'lucide-react';
+import { Plus, Trash2, Save, Database, Pencil, Moon } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
+import { CHAVE_PERCENTUAL_NOTURNO, normalizarPercentualNoturno } from '@/services/folha/parametrosFolhaService';
 
 export function ConfiguracoesGeraisTab() {
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampoValorEditado = useId();
+  const idCampoNoturno = useId();
 
   const qc = useQueryClient();
   const [openNew, setOpenNew] = useState(false);
@@ -95,14 +97,109 @@ export function ConfiguracoesGeraisTab() {
     },
   });
 
+  // Adicional noturno: o percentual é global (a tabela `configuracoes` em
+  // produção é chave/valor sem coluna de empresa).
+  const [percentualNoturnoForm, setPercentualNoturnoForm] = useState('');
+  const percentualNoturnoAtual = normalizarPercentualNoturno(
+    configs.find((c) => c.chave === CHAVE_PERCENTUAL_NOTURNO)?.valor
+  );
+  const percentualNoturnoNum = Number(percentualNoturnoForm.replace(',', '.'));
+  const percentualNoturnoValido =
+    percentualNoturnoForm.trim() !== '' &&
+    Number.isFinite(percentualNoturnoNum) &&
+    percentualNoturnoNum > 0 &&
+    percentualNoturnoNum <= 100;
+
+  const salvarPercentualNoturno = useMutation({
+    mutationFn: async (valor: string) => {
+      const n = Number(valor.replace(',', '.'));
+      if (!Number.isFinite(n) || n <= 0 || n > 100) throw new Error('Percentual deve estar entre 1 e 100.');
+
+      const { error } = await supabase.from('configuracoes').upsert(
+        validateTablePayload(
+          'configuracoes',
+          {
+            chave: CHAVE_PERCENTUAL_NOTURNO,
+            valor: String(n),
+          },
+          'ConfiguracoesGeraisTab:percentual_noturno'
+        ),
+        { onConflict: 'chave' }
+      );
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ['configuracoes'] });
+      toast.success('Percentual do adicional noturno atualizado.');
+    },
+    onError: (error: Error) => toast.error(safeErrorMessage(error, 'Falha ao salvar o percentual.')),
+  });
+
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
+        <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
+        <CardHeader className="pb-4 px-6 pt-6">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
+            <Moon className="h-5 w-5 text-primary" /> Adicional Noturno
+          </CardTitle>
+          <CardDescription className="font-body text-sm mt-1">
+            Percentual aplicado sobre a hora noturna (22h–05h) no cálculo da folha. A CLT fixa 20%; use este campo
+            quando a convenção coletiva da categoria previr 30%, 40% ou mais.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="px-6 pb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end gap-3 max-w-md">
+            <div className="space-y-2 flex-1">
+              <Label
+                htmlFor={idCampoNoturno}
+                className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
+              >
+                Percentual (%)
+              </Label>
+              <Input
+                id={idCampoNoturno}
+                type="number"
+                min={1}
+                max={100}
+                step="0.5"
+                inputMode="decimal"
+                value={percentualNoturnoForm || String(percentualNoturnoAtual)}
+                onChange={(e) => setPercentualNoturnoForm(e.target.value)}
+                className="rounded-xl border-border"
+              />
+            </div>
+            <Button
+              onClick={() => salvarPercentualNoturno.mutate(percentualNoturnoForm)}
+              disabled={
+                !percentualNoturnoValido ||
+                salvarPercentualNoturno.isPending ||
+                percentualNoturnoNum === percentualNoturnoAtual
+              }
+              className="rounded-xl shadow-glow h-10 gap-2"
+            >
+              {salvarPercentualNoturno.isPending ? <Spinner size="sm" /> : <Save className="h-4 w-4" />}
+              Salvar
+            </Button>
+          </div>
+          {percentualNoturnoForm.trim() !== '' && !percentualNoturnoValido && (
+            <p className="text-[11px] text-destructive mt-2 font-body">
+              Informe um número entre 1 e 100 (sem o sinal de %). Ex: 20, 30, 40.
+            </p>
+          )}
+          <p className="text-[11px] text-muted-foreground mt-2 font-body">
+            Em uso hoje: <strong>{percentualNoturnoAtual}%</strong>. Mudar afeta apenas cálculos futuros; folhas já
+            fechadas não são recalculadas.
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-4 px-6 pt-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <CardTitle className="font-display flex items-center gap-2 text-xl">
+              <CardTitle className="text-heading font-display flex items-center gap-2">
                 <Database className="h-5 w-5 text-primary" /> Parâmetros de Backend
               </CardTitle>
               <CardDescription className="font-body text-sm mt-1">
@@ -115,9 +212,9 @@ export function ConfiguracoesGeraisTab() {
                   <Plus className="h-4 w-4" /> Nova Config
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl max-w-md">
+              <DialogContent className="max-w-md">
                 <DialogHeader>
-                  <DialogTitle className="font-display">Nova Chave de Configuração</DialogTitle>
+                  <DialogTitle>Nova Chave de Configuração</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4 pt-4">
                   <div className="space-y-2">
@@ -131,7 +228,7 @@ export function ConfiguracoesGeraisTab() {
                       value={form.chave}
                       onChange={(e) => setForm((p) => ({ ...p, chave: e.target.value }))}
                       placeholder="E: app.timezone"
-                      className="rounded-xl border-border/40"
+                      className="rounded-xl border-border"
                       id={idCampo1}
                     />
                   </div>
@@ -146,14 +243,14 @@ export function ConfiguracoesGeraisTab() {
                       value={form.valor}
                       onChange={(e) => setForm((p) => ({ ...p, valor: e.target.value }))}
                       placeholder="E: America/Sao_Paulo"
-                      className="rounded-xl border-border/40"
+                      className="rounded-xl border-border"
                       id={idCampo2}
                     />
                   </div>
                   <Button
                     onClick={() => criar.mutate(form)}
                     disabled={!form.chave || !form.valor || criar.isPending}
-                    className="w-full rounded-xl shadow-glow h-11 mt-2"
+                    className="w-full rounded-xl shadow-glow  h-9  mt-2"
                   >
                     {criar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
                     Salvar Parâmetro
@@ -173,8 +270,8 @@ export function ConfiguracoesGeraisTab() {
             ) : (
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-muted/30 border-b border-border/20">
-                    <TableHead className="font-display font-semibold py-4 pl-6">Chave</TableHead>
+                  <TableRow className="bg-muted/30 border-b border-border">
+                    <TableHead className="font-display font-semibold pl-6">Chave</TableHead>
                     <TableHead className="font-display font-semibold">Valor</TableHead>
                     <TableHead className="font-display font-semibold hidden sm:table-cell">Atualizado em</TableHead>
                     <TableHead className="w-[80px] text-right pr-6"></TableHead>
@@ -183,13 +280,13 @@ export function ConfiguracoesGeraisTab() {
                 <TableBody>
                   {configs.map((c) => (
                     <TableRow key={c.id} className="hover:bg-accent/10 transition-colors group">
-                      <TableCell className="font-mono text-[11px] font-bold text-primary pl-6 py-4">
+                      <TableCell className="font-mono text-[11px] font-semibold text-primary pl-6 py-4">
                         {c.chave}
                       </TableCell>
                       <TableCell>
                         <Badge
                           variant="secondary"
-                          className="font-mono text-[10px] bg-muted/50 border-border/40 px-2 py-0.5 rounded-lg font-medium"
+                          className="font-mono text-[10px] bg-muted/50 border-border px-2 py-0.5 rounded-lg font-medium"
                         >
                           {c.valor == null
                             ? '-'
@@ -206,7 +303,7 @@ export function ConfiguracoesGeraisTab() {
                           variant="ghost"
                           size="icon"
                           aria-label={`Editar ${c.chave}`}
-                          className="h-8 w-8 rounded-lg text-primary hover:bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="h-8 w-8 rounded-lg text-primary hover:bg-primary/10 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 transition-opacity"
                           onClick={() =>
                             setEditando({
                               id: c.id,
@@ -228,7 +325,7 @@ export function ConfiguracoesGeraisTab() {
                               variant="ghost"
                               size="icon"
                               aria-label="Excluir"
-                              className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 transition-opacity"
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
@@ -259,9 +356,9 @@ export function ConfiguracoesGeraisTab() {
       </Card>
 
       <Dialog open={editando !== null} onOpenChange={(aberto) => !aberto && setEditando(null)}>
-        <DialogContent className="rounded-2xl max-w-md">
+        <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle className="font-display">Editar {editando?.chave}</DialogTitle>
+            <DialogTitle>Editar {editando?.chave}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 pt-4">
             <div className="space-y-2">
@@ -275,13 +372,13 @@ export function ConfiguracoesGeraisTab() {
                 id={idCampoValorEditado}
                 value={editando?.valor ?? ''}
                 onChange={(e) => setEditando((prev) => (prev ? { ...prev, valor: e.target.value } : prev))}
-                className="rounded-xl border-border/40"
+                className="rounded-xl border-border"
               />
             </div>
             <Button
               onClick={() => editando && editar.mutate({ id: editando.id, valor: editando.valor })}
               disabled={!editando || !editando.valor.trim() || editar.isPending}
-              className="w-full rounded-xl shadow-glow h-11"
+              className="w-full rounded-xl shadow-glow  h-9"
             >
               {editar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
               Salvar Alteração

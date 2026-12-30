@@ -74,9 +74,12 @@ export function ColaboradorKpiCards({
             onClick={() => onToggle(opt.value)}
             className={cn(
               'rounded-2xl border overflow-hidden text-left h-full transition-colors',
+              // E085: no celular a grade é de 2 colunas e o 5º indicador
+              // (i === 4) ficaria sozinho na última linha.
+              i === 4 && 'col-span-2 md:col-span-1',
               isActive
                 ? 'border-primary bg-primary/5 shadow-xs'
-                : 'border-border/30 bg-card/50 hover:border-primary/20 hover:bg-card'
+                : 'border-border bg-card/50 hover:border-primary/20 hover:bg-card'
             )}
           >
             <div className="flex h-full items-center gap-2.5 p-3">

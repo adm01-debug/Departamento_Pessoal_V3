@@ -100,7 +100,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-warning" />
@@ -127,7 +127,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
         )}
 
         {/* Descrição da medida */}
-        <div className="rounded-md border border-border/40 bg-muted/20 p-3">
+        <div className="rounded-md border border-border bg-muted/20 p-3">
           <p className="text-xs text-muted-foreground mb-1">Descrição da ocorrência</p>
           <p className="text-sm">{medida.descricao}</p>
         </div>
@@ -201,7 +201,7 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
                 <button
                   key={a.id}
                   onClick={() => baixarAnexo(a.storage_path)}
-                  className="w-full flex items-center gap-2 rounded-md border border-border/40 hover:bg-muted/30 px-2 py-1.5 text-left transition-colors"
+                  className="w-full flex items-center gap-2 rounded-md border border-border hover:bg-muted/30 px-2 py-1.5 text-left transition-colors"
                 >
                   <FileText className="h-4 w-4 text-muted-foreground" />
                   <span className="text-sm flex-1 truncate">{a.nome_arquivo}</span>
@@ -273,7 +273,6 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
               <Button
                 onClick={() => responderMut.mutate(true)}
                 disabled={resposta.trim().length < 10 || responderMut.isPending}
-                className="bg-success text-success-foreground hover:bg-success/90"
               >
                 <Check className="h-4 w-4 mr-1.5" /> Aceitar (Arquivar)
               </Button>

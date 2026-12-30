@@ -226,6 +226,14 @@ export default function CienciaMedidaPage() {
               <p className="text-xs text-muted-foreground">
                 Guarde este código. Ele comprova a integridade do registro nos termos da MP 2.200-2/2001.
               </p>
+              {registrado.hash && (
+                <a
+                  className="text-xs text-primary underline underline-offset-2"
+                  href={`/verificar-ciencia/${registrado.hash}`}
+                >
+                  Conferir este comprovante na página pública de verificação
+                </a>
+              )}
             </CardContent>
           </Card>
         )}

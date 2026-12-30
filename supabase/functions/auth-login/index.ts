@@ -8,18 +8,19 @@
 //  1. IP-level rate limit (30 req / 5 min) via _shared/rateLimit — anonymous
 //  2. Account lockout check (5 failures / 15 min) via SECURITY DEFINER RPC
 //  3. Forward email+password to Supabase Auth REST API
-//  4. Record attempt outcome in public.login_attempts
-//  5. Return token on success / 429 or 401 on failure
+//  4. Record attempt outcome in public.login_attempts (only credential refusals count as failures)
+//  5. Return token on success / 429 or 401 on failure / 503 when Auth itself fails
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
-import { getCorsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { getCorsHeaders, createErrorResponse, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 import { safeFetch } from '../_shared/safe-fetch.ts';
 import { checkRateLimit, rateLimitResponse, exigirBancoDePie } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { parseLockoutState } from './lockoutContract.ts';
+import { ehRecusaDeCredencial } from './falhaDoAuth.ts';
 
 const BodySchema = z.object({
   email: z.string().email().max(254).toLowerCase(),
@@ -70,9 +71,7 @@ serve(async (req: Request): Promise<Response> => {
     const { body: pb, errorResponse } = await parseJsonBody(req);
     if (errorResponse) return errorResponse;
     const parsed = BodySchema.safeParse(pb ?? {});
-    if (!parsed.success) {
-      return createErrorResponse('Dados de login inválidos', 400, 'VALIDATION_ERROR', undefined, req);
-    }
+    if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
     const { email, password, turnstileToken } = parsed.data;
 
     // Turnstile (CAPTCHA) — verificação server-side. Só ativa quando a
@@ -166,6 +165,22 @@ serve(async (req: Request): Promise<Response> => {
       password,
     });
     const success = !authErr && !!authData?.session?.access_token;
+
+    // Falha do serviço de login: 503, sem gravar tentativa.
+    if (!success && !ehRecusaDeCredencial(authErr)) {
+      console.error('[auth-login] serviço de login falhou:', authErr?.status, authErr?.code, authErr?.name);
+      await captureException(new Error(`serviço de login falhou: ${authErr?.status ?? 'sem status'} ${authErr?.code ?? ''}`), {
+        function: 'auth-login',
+      });
+      return createErrorResponse(
+        'Login temporariamente indisponível. Tente novamente em instantes.',
+        503,
+        'LOGIN_SERVICE_UNAVAILABLE',
+        undefined,
+        req,
+      );
+    }
+
     // Nunca repassar authErr.message ao cliente — mensagens distintas
     // revelam se o e-mail existe (enumeração de usuários).
     const errorMessage = 'Credenciais inválidas';

@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { rotulo } from '@/constants/rotulos';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Spinner } from '@/components/ui/spinner';
@@ -6,13 +7,15 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, PieCha
 import { cn } from '@/lib/utils';
 import type { AsoResumo } from '@/types/entities';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const CHART_COLORS = [
   'hsl(var(--success))',
   'hsl(var(--warning))',
-  'hsl(var(--destructive))',
+  'hsl(var(--destructive-vivid))',
   'hsl(var(--info))',
-  'hsl(var(--primary))',
+  'hsl(var(--chart-1))',
 ];
 
 interface SSTExamesTabProps {
@@ -20,16 +23,38 @@ interface SSTExamesTabProps {
   porTipo: { name: string; value: number }[];
   porDepartamento: { name: string; value: number }[];
   isLoading: boolean;
+  isError?: boolean;
+  onTentarNovamente?: () => void;
 }
 
-export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTExamesTabProps) {
+/**
+ * `data_validade` e data pura (`YYYY-MM-DD`). `new Date('2027-01-15')` e lida
+ * como meia-noite UTC, que no Brasil ainda e o DIA ANTERIOR as 21h: um ASO que
+ * vence hoje aparecia como vencido desde a noite anterior. Ancorar na meia-noite
+ * local compara dia com dia. Mesma convencao de `rescisaoCalc.ts`.
+ */
+function dataLocal(data: string | null | undefined): Date | null {
+  if (!data) return null;
+  const d = new Date(`${data}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+export function SSTExamesTab({
+  asos,
+  porTipo,
+  porDepartamento,
+  isLoading,
+  isError = false,
+  onTentarNovamente,
+}: SSTExamesTabProps) {
   const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
   const em30dias = new Date(hoje.getTime() + 30 * 24 * 60 * 60 * 1000);
 
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="border-border rounded-2xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-display">ASOs por Tipo</CardTitle>
           </CardHeader>
@@ -56,7 +81,7 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
             </ResponsiveContainer>
           </CardContent>
         </Card>
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="border-border rounded-2xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-display">ASOs por Departamento</CardTitle>
           </CardHeader>
@@ -64,8 +89,8 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={porDepartamento.slice(0, 6)} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-                <XAxis type="number" tick={{ fontSize: 11 }} />
-                <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 10 }} />
+                <XAxis type="number" tick={{ fontSize: 12 }} />
+                <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 12 }} />
                 <TooltipGrafico />
                 <Bar dataKey="value" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
               </BarChart>
@@ -78,8 +103,10 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
         <div className="flex justify-center p-8">
           <Spinner size="lg" />
         </div>
+      ) : isError ? (
+        <EstadoErroConsulta titulo="Não foi possível carregar os exames (ASO)" onTentarNovamente={onTentarNovamente} />
       ) : (
-        <Card className="rounded-2xl border-border/30 overflow-hidden">
+        <Card className="rounded-2xl border-border overflow-hidden">
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/30">
@@ -100,21 +127,26 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
                 </TableRow>
               ) : (
                 asos.slice(0, 50).map((aso) => {
-                  const vencido = aso.data_validade && new Date(aso.data_validade) < hoje;
-                  const vencendoBreve = aso.data_validade && !vencido && new Date(aso.data_validade) <= em30dias;
+                  const validade = dataLocal(aso.data_validade);
+                  const vencido = validade !== null && validade < hoje;
+                  const vencendoBreve = validade !== null && !vencido && validade <= em30dias;
                   return (
                     <TableRow key={aso.id} className="hover:bg-accent/30 transition-colors">
                       <TableCell className="font-body font-medium">{aso.colaborador?.nome_completo || '—'}</TableCell>
                       <TableCell>
                         <Badge variant="outline" className="font-body text-xs">
-                          {aso.tipo}
+                          {rotulo(aso.tipo)}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-sm font-body">
-                        {aso.data_exame ? new Date(aso.data_exame).toLocaleDateString('pt-BR') : '—'}
+                        {aso.data_exame
+                          ? (dataLocal(aso.data_exame) ?? new Date(aso.data_exame)).toLocaleDateString('pt-BR')
+                          : '—'}
                       </TableCell>
                       <TableCell className="text-sm font-body">
-                        {aso.data_validade ? new Date(aso.data_validade).toLocaleDateString('pt-BR') : '—'}
+                        {aso.data_validade
+                          ? (dataLocal(aso.data_validade) ?? new Date(aso.data_validade)).toLocaleDateString('pt-BR')
+                          : '—'}
                       </TableCell>
                       <TableCell>
                         <Badge

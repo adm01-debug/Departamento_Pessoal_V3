@@ -147,8 +147,8 @@ describe('AuditoriaChips — a cor da categoria vale mesmo SEM seleção', () =>
 
     for (const caso of CASOS) {
       const chip = botao(caso.rotulo);
-      // O antigo "apagado" era `border-border/40 bg-muted/20 text-muted-foreground`.
-      naoTem(chip, 'border-border/40');
+      // O antigo "apagado" era `border-border bg-muted/20 text-muted-foreground`.
+      naoTem(chip, 'border-border');
       naoTem(chip, 'bg-muted/20');
       naoTem(chip, 'text-muted-foreground');
     }

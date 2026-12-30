@@ -58,6 +58,12 @@ function ultimoRascunhoDeSessao(): { rota: string; quando: number } | null {
   }
 }
 
+/** Respostas em que a senha não chegou a ser conferida e que pedem aviso próprio. */
+const AVISO_SEM_CONFERENCIA: Record<string, string> = {
+  RATE_LIMIT_EXCEEDED: 'Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.',
+  VALIDATION_ERROR: 'Email ou senha inválidos.',
+};
+
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -145,14 +151,19 @@ export default function LoginPage() {
         return;
       }
       const msg = typeof errObj.message === 'string' ? errObj.message : undefined;
-      if (msg && msg.includes('bloqueada')) {
+      if (errObj.code === 'ACCOUNT_LOCKED' || msg?.includes('bloqueada')) {
         // Bloqueio decidido pelo servidor (auth-login): reflete na UI em vez de
         // tratar como mais uma falha de senha.
         applyServerLock(email, 0);
-        setError(msg);
-      } else {
+        setError(msg ?? 'Conta temporariamente bloqueada por excesso de tentativas.');
+      } else if (errObj.code === 'INVALID_CREDENTIALS') {
         await recordFailedAttempt(email);
         setError('Email ou senha inválidos.');
+      } else {
+        // O servidor não chegou a conferir a senha: avisa, sem contar como falha dela.
+        setError(
+          AVISO_SEM_CONFERENCIA[String(errObj.code)] ?? 'Não foi possível entrar agora. Tente de novo em instantes.'
+        );
       }
     } finally {
       setLoading(false);
@@ -211,12 +222,12 @@ export default function LoginPage() {
       <PageTitle title="Login" description="Acesse o Sistema de Departamento Pessoal" />
       <div className="min-h-screen flex bg-background">
         {/* Left Panel - Dark branding */}
-        <div className="hidden lg:flex lg:w-[55%] relative overflow-hidden bg-[hsl(240,24%,5%)]">
+        <div className="hidden lg:flex lg:w-[55%] relative overflow-hidden bg-[hsl(240,24%,5%)] dark">
+          {' '}
           {/* Subtle gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-transparent to-primary/4" />
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-bl from-primary/10 to-transparent rounded-full -translate-y-1/4 translate-x-1/4" />
           <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-primary/6 to-transparent rounded-full translate-y-1/3 -translate-x-1/4" />
-
           <div className="relative z-10 flex flex-col justify-between p-12 w-full">
             {/* Top - Logo */}
             <motion.div
@@ -225,7 +236,7 @@ export default function LoginPage() {
               transition={{ duration: 0.4 }}
               className="flex items-center gap-3"
             >
-              <div className="h-11 w-11 rounded-xl bg-primary flex items-center justify-center shadow-glow-lime">
+              <div className="h-11 w-11 rounded-xl bg-primary flex items-center justify-center shadow-glow">
                 <Zap className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
@@ -261,7 +272,7 @@ export default function LoginPage() {
                     transition={{ delay: 0.3 + i * 0.1 }}
                     className="p-4 rounded-xl bg-white/[0.04] border border-white/[0.06] hover:border-primary/20 transition-colors"
                   >
-                    <div className="h-9 w-9 rounded-lg bg-primary/15 flex items-center justify-center mb-3">
+                    <div className="w-9 rounded-lg bg-primary/15 flex items-center justify-center mb-3">
                       <Icon className="h-4 w-4 text-primary" />
                     </div>
                     <p className="text-sm font-semibold text-white/90 font-body mb-1">{label}</p>
@@ -308,7 +319,7 @@ export default function LoginPage() {
               <h1 className="text-xl font-display font-bold">Sistema DP</h1>
             </div>
 
-            <Card className="border border-border/30 shadow-elevated rounded-xl overflow-hidden">
+            <Card className="border shadow-elevated rounded-xl overflow-hidden">
               <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
               <CardHeader className="text-center pb-2 pt-8">
                 <CardTitle className="text-2xl font-display">
@@ -327,7 +338,7 @@ export default function LoginPage() {
                   <form onSubmit={handleMfaSubmit} className="space-y-5">
                     <div className="flex justify-center mb-2">
                       <div className="h-14 w-14 rounded-full bg-primary/15 flex items-center justify-center">
-                        <ShieldCheck className="h-7 w-7 text-primary" />
+                        <ShieldCheck className="w-7 text-primary" />
                       </div>
                     </div>
                     <div className="space-y-2">
@@ -346,7 +357,7 @@ export default function LoginPage() {
                         placeholder="000 000"
                         required
                         autoFocus
-                        className="h-11 text-center text-lg tracking-widest rounded-lg border-border/50 focus:border-primary/50 font-mono"
+                        className="text-center text-lg tracking-widest rounded-lg border-border focus:border-primary/50 font-mono"
                       />
                     </div>
                     {error && (
@@ -362,7 +373,7 @@ export default function LoginPage() {
                     )}
                     <Button
                       type="submit"
-                      className="w-full h-11 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
+                      className="w-full  h-9  rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                       disabled={loading || totpCode.replace(/\s/g, '').length !== 6}
                     >
                       {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -407,7 +418,7 @@ export default function LoginPage() {
                           className="text-center space-y-4 py-4"
                         >
                           <div className="h-14 w-14 rounded-full bg-primary/15 flex items-center justify-center mx-auto">
-                            <Mail className="h-7 w-7 text-primary" />
+                            <Mail className="w-7 text-primary" />
                           </div>
                           <div>
                             <p className="font-display font-semibold text-lg">Email enviado!</p>
@@ -441,7 +452,7 @@ export default function LoginPage() {
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder="ti@promobrindes.com.br"
                                 required
-                                className="h-11 pl-10 rounded-lg border-border/50 focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                                className="h-11 pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                               />
                             </div>
                           </div>
@@ -458,7 +469,7 @@ export default function LoginPage() {
                           )}
                           <Button
                             type="submit"
-                            className="w-full h-11 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
+                            className="w-full  h-9  rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                             disabled={loading}
                           >
                             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -493,7 +504,7 @@ export default function LoginPage() {
                               placeholder="ti@promobrindes.com.br"
                               required
                               autoComplete="username"
-                              className="h-11 pl-10 rounded-lg border-border/50 focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                              className="h-11 pl-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                             />
                           </div>
                         </div>
@@ -523,11 +534,13 @@ export default function LoginPage() {
                               placeholder="••••••••"
                               required
                               autoComplete="current-password"
-                              className="h-11 pl-10 pr-10 rounded-lg border-border/50 focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
+                              className="h-11 pl-10 pr-10 rounded-lg border-border focus:border-primary/50 font-body campo-login placeholder:text-muted-foreground/90"
                             />
                             <button
                               type="button"
                               className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                              aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                              aria-pressed={showPassword}
                               onClick={() => setShowPassword(!showPassword)}
                             >
                               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -548,7 +561,7 @@ export default function LoginPage() {
                         )}
                         <Button
                           type="submit"
-                          className="w-full h-11 rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
+                          className="w-full  h-9  rounded-lg font-body font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-glow"
                           disabled={loading || authLoading || lockState.isLocked}
                         >
                           {(loading || authLoading) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -557,7 +570,7 @@ export default function LoginPage() {
 
                         <div className="relative my-2">
                           <div className="absolute inset-0 flex items-center">
-                            <span className="w-full border-t border-border/50" />
+                            <span className="w-full border-t border-border" />
                           </div>
                           <div className="relative flex justify-center text-xs uppercase">
                             <span className="bg-card px-2 text-muted-foreground font-body">ou</span>
@@ -569,7 +582,7 @@ export default function LoginPage() {
                             <Button
                               type="button"
                               variant="outline"
-                              className="h-11 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2"
+                              className="h-9  rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2"
                               onClick={handleGoogleSignIn}
                               disabled={googleLoading}
                             >
@@ -604,7 +617,7 @@ export default function LoginPage() {
                           <Button
                             type="button"
                             variant="outline"
-                            className="h-11 rounded-lg font-body font-medium gap-2 border-border/50 hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
+                            className="h-9  rounded-lg font-body font-medium gap-2 border-border hover:bg-accent/50 text-xs px-2 overflow-hidden group relative"
                             onClick={handleGovBrSignIn}
                             disabled={govBrLoading}
                           >
@@ -631,7 +644,7 @@ export default function LoginPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="mt-6 flex items-center justify-center gap-2 text-muted-foreground/50"
+              className="mt-6 flex items-center justify-center gap-2 text-muted-foreground"
             >
               <Shield className="h-3.5 w-3.5" />
               <span className="text-xs font-body">Protegido por criptografia ponta-a-ponta • LGPD Compliant</span>

@@ -24,7 +24,9 @@ function wrapper({ children }: { children: React.ReactNode }) {
 }
 
 describe('useLocaisTrabalho', () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it('returns locais array', async () => {
     const { result } = renderHook(() => useLocaisTrabalho(), { wrapper });

@@ -44,7 +44,8 @@ import {
   ShieldCheck,
   Briefcase,
 } from 'lucide-react';
-import { exportPortaria671PDF, exportPontoCSV, type Portaria671Solicitacao } from '@/services/exportService';
+import { toast } from 'sonner';
+import type { Portaria671Solicitacao } from '@/services/exportService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import type { Pendencia } from '@/hooks/usePendencias';
@@ -112,11 +113,11 @@ export function PendenciasDetailDialog({
   const { empresaAtual } = useEmpresas();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col p-0 gap-0 rounded-2xl border-border/40 shadow-2xl glass">
-        <DialogHeader className="p-6 pb-4 border-b border-border/10 bg-gradient-to-r from-primary/5 via-transparent to-transparent">
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col p-0 gap-0 rounded-2xl border-border shadow-2xl glass">
+        <DialogHeader className="p-6 pb-4 border-b border-border bg-gradient-to-r from-primary/5 via-transparent to-transparent">
           <div className="flex items-center justify-between">
             <div>
-              <DialogTitle className="text-2xl font-display font-bold bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+              <DialogTitle className="bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
                 Lista de Pendências
               </DialogTitle>
               <DialogDescription className="text-muted-foreground">
@@ -130,7 +131,7 @@ export function PendenciasDetailDialog({
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
               <Input
                 placeholder="Buscar por título ou descrição..."
-                className="pl-10 h-11 rounded-xl bg-muted/40 border-border/20 focus:bg-background transition-all"
+                className="pl-10 rounded-xl bg-muted/40 border-border focus:bg-background transition-all"
                 value={searchQuery}
                 onChange={(e) => onSearchQueryChange(e.target.value)}
               />
@@ -142,8 +143,8 @@ export function PendenciasDetailDialog({
                   variant={filterType === type ? 'default' : 'outline'}
                   size="sm"
                   className={cn(
-                    'rounded-lg h-11 px-4 font-medium transition-all text-xs whitespace-nowrap',
-                    filterType === type ? 'shadow-lg shadow-primary/20' : 'bg-muted/20 border-border/10'
+                    'rounded-lg  h-9  px-4 font-medium transition-all text-xs whitespace-nowrap',
+                    filterType === type ? 'shadow-lg shadow-primary/20' : 'bg-muted/20 border-border'
                   )}
                   onClick={() => onFilterTypeChange(type)}
                 >
@@ -169,7 +170,7 @@ export function PendenciasDetailDialog({
                   <Button
                     size="sm"
                     variant="gradient-success"
-                    className="h-9 px-4 gap-2 rounded-lg"
+                    className="px-4 gap-2 rounded-lg"
                     onClick={() => onBatchAction('aprovado')}
                   >
                     <CheckCircle className="h-3.5 w-3.5" /> Aprovar
@@ -177,7 +178,7 @@ export function PendenciasDetailDialog({
                   <Button
                     size="sm"
                     variant="destructive"
-                    className="h-9 px-4 gap-2 rounded-lg"
+                    className="px-4 gap-2 rounded-lg"
                     onClick={() => onBatchAction('recusado')}
                   >
                     <AlertOctagon className="h-3.5 w-3.5" /> Recusar
@@ -222,7 +223,7 @@ export function PendenciasDetailDialog({
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95, y: -10 }}
                     transition={{ duration: 0.2, delay: idx * 0.05 }}
-                    className="group p-5 rounded-2xl glass border border-border/30 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all relative overflow-hidden"
+                    className="group p-5 rounded-2xl glass border border-border hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all relative overflow-hidden"
                   >
                     <div className="absolute top-0 left-0 w-1 h-full bg-primary/20 group-hover:bg-primary transition-colors" />
 
@@ -233,6 +234,7 @@ export function PendenciasDetailDialog({
                             <Checkbox
                               checked={selectedIds.includes(item.id)}
                               onCheckedChange={() => onToggleSelect(item.id)}
+                              aria-label={`Selecionar ${item.titulo ?? 'pendência'}`}
                               className="rounded-md border-primary/50"
                             />
                           </div>
@@ -261,15 +263,10 @@ export function PendenciasDetailDialog({
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 mb-1 flex-wrap">
                               <h4 className="font-display font-bold text-lg leading-tight">{item.titulo}</h4>
-                              <Badge
-                                className={cn(
-                                  'text-[10px] font-bold uppercase tracking-wider py-0.5',
-                                  getPriorityColor(item.prioridade)
-                                )}
-                              >
+                              <Badge className={cn('text-overline r py-0.5', getPriorityColor(item.prioridade))}>
                                 {item.prioridade}
                               </Badge>
-                              <Badge variant="outline" className="text-[10px] opacity-70">
+                              <Badge variant="outline" className="text-badge opacity-70">
                                 {format(new Date(item.criado_at), "dd 'de' MMM, HH:mm", { locale: ptBR })}
                               </Badge>
                             </div>
@@ -305,7 +302,7 @@ export function PendenciasDetailDialog({
                             </DropdownMenuTrigger>
                             <DropdownMenuContent
                               align="end"
-                              className="w-48 rounded-xl p-1 border-border/40 shadow-xl glass"
+                              className="w-48 rounded-xl p-1 border-border shadow-xl glass"
                             >
                               <DropdownMenuItem
                                 className="rounded-lg gap-2 cursor-pointer focus:bg-primary/10 focus:text-primary"
@@ -346,10 +343,10 @@ export function PendenciasDetailDialog({
                         <div className="mt-2 space-y-4">
                           <Tabs defaultValue="highlights" className="w-full">
                             <TabsList className="grid grid-cols-2 h-8 mb-3 bg-muted/50 p-1">
-                              <TabsTrigger value="highlights" className="text-[10px] py-1">
+                              <TabsTrigger value="highlights" className="text-control py-1">
                                 Destaques Críticos
                               </TabsTrigger>
-                              <TabsTrigger value="history" className="text-[10px] py-1">
+                              <TabsTrigger value="history" className="text-control py-1">
                                 Histórico de Alterações
                               </TabsTrigger>
                             </TabsList>
@@ -358,7 +355,7 @@ export function PendenciasDetailDialog({
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                 <div className="p-3 rounded-xl bg-primary/5 border border-primary/10 flex items-center gap-2 group/card">
                                   <MapPin className="h-4 w-4 text-primary opacity-70 group-hover/card:scale-110 transition-transform" />
-                                  <div className="text-[10px]">
+                                  <div className="text-caption">
                                     <p className="text-muted-foreground font-bold uppercase">Timezone</p>
                                     <p className="font-semibold text-foreground">
                                       {item.raw.relatorio_conformidade?.timezone || 'America/Sao_Paulo'}
@@ -367,7 +364,7 @@ export function PendenciasDetailDialog({
                                 </div>
                                 <div className="p-3 rounded-xl bg-warning/5 border border-warning/10 flex items-center gap-2 group/card">
                                   <History className="h-4 w-4 text-warning opacity-70 group-hover/card:rotate-[-45deg] transition-transform" />
-                                  <div className="text-[10px]">
+                                  <div className="text-caption">
                                     <p className="text-muted-foreground font-bold uppercase">Hora Original</p>
                                     <p className="font-semibold text-foreground">
                                       {item.raw.hora_original?.substring(0, 5) || 'Não registrada'}
@@ -376,7 +373,7 @@ export function PendenciasDetailDialog({
                                 </div>
                                 <div className="p-3 rounded-xl bg-success/5 border border-success/10 flex items-center gap-2 group/card">
                                   <Shield className="h-4 w-4 text-success opacity-70 group-hover/card:scale-110 transition-transform" />
-                                  <div className="text-[10px]">
+                                  <div className="text-caption">
                                     <p className="text-muted-foreground font-bold uppercase">Geofencing</p>
                                     <p
                                       className={cn(
@@ -396,15 +393,15 @@ export function PendenciasDetailDialog({
                             </TabsContent>
 
                             <TabsContent value="history" className="mt-0">
-                              <div className="p-4 rounded-xl bg-muted/20 border border-border/10">
-                                <div className="flex items-center justify-between text-[10px] mb-3 pb-2 border-b border-border/5">
+                              <div className="p-4 rounded-xl bg-muted/20 border border-border">
+                                <div className="flex items-center justify-between text-[10px] mb-3 pb-2 border-b border-border">
                                   <span className="font-bold text-muted-foreground uppercase">Campo</span>
                                   <span className="font-bold text-muted-foreground uppercase text-right">
                                     Comparação (De → Para)
                                   </span>
                                 </div>
                                 <div className="space-y-2">
-                                  <div className="flex justify-between text-[11px]">
+                                  <div className="flex justify-between text-caption">
                                     <span className="text-muted-foreground">Hora do Ponto</span>
                                     <span className="font-medium">
                                       <span className="text-destructive line-through opacity-70 mr-2">
@@ -416,15 +413,18 @@ export function PendenciasDetailDialog({
                                       </span>
                                     </span>
                                   </div>
-                                  <div className="flex justify-between text-[11px]">
+                                  <div className="flex justify-between text-caption">
                                     <span className="text-muted-foreground">Minutos de Divergência</span>
                                     <span className="font-medium text-warning">
                                       {item.raw.relatorio_conformidade?.divergencia_minutos || 0} min
                                     </span>
                                   </div>
-                                  <div className="flex justify-between text-[11px]">
+                                  <div className="flex justify-between text-caption">
                                     <span className="text-muted-foreground">Integridade (SHA256)</span>
-                                    <span className="font-mono text-[9px] truncate max-w-[120px] text-muted-foreground">
+                                    <span
+                                      className="font-mono text-caption truncate max-w-[120px] text-muted-foreground"
+                                      title={item.raw.relatorio_conformidade?.sha256_integridade}
+                                    >
                                       {item.raw.relatorio_conformidade?.sha256_integridade?.slice(0, 12)}...
                                     </span>
                                   </div>
@@ -437,13 +437,15 @@ export function PendenciasDetailDialog({
                             <Button
                               variant="outline"
                               size="sm"
-                              className="h-8 text-[10px] gap-2 rounded-lg hover:bg-primary/5 transition-colors"
+                              className="h-8 text-caption gap-2 rounded-lg hover:bg-primary/5 transition-colors"
                               onClick={() => {
                                 void registrarAcessoPII('ponto_registros', 'export', {
                                   empresaId: empresaAtual?.id,
                                   registroId: item.id,
                                 });
-                                exportPortaria671PDF(item.raw!);
+                                void import('@/services/exportService')
+                                  .then(({ exportPortaria671PDF }) => exportPortaria671PDF(item.raw!))
+                                  .catch(() => toast.error('Não foi possível gerar o PDF. Tente de novo.'));
                               }}
                             >
                               <Download className="h-3 w-3" /> Exportar PDF (Portaria 671)
@@ -451,16 +453,20 @@ export function PendenciasDetailDialog({
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-8 text-[10px] gap-2 rounded-lg"
+                              className="h-8 text-caption gap-2 rounded-lg"
                               onClick={() => {
                                 void registrarAcessoPII('ponto_registros', 'export', {
                                   empresaId: empresaAtual?.id,
                                   registroId: item.id,
                                 });
-                                exportPontoCSV(
-                                  [item.raw as unknown as Record<string, unknown>],
-                                  `conformidade-${item.id.slice(0, 8)}.csv`
-                                );
+                                void import('@/services/exportService')
+                                  .then(({ exportPontoCSV }) =>
+                                    exportPontoCSV(
+                                      [item.raw as unknown as Record<string, unknown>],
+                                      `conformidade-${item.id.slice(0, 8)}.csv`
+                                    )
+                                  )
+                                  .catch(() => toast.error('Não foi possível gerar o CSV. Tente de novo.'));
                               }}
                             >
                               <FileJson className="h-3 w-3" /> Exportar CSV
@@ -475,7 +481,7 @@ export function PendenciasDetailDialog({
 
               {/* Pagination Controls */}
               {totalPages > 1 && (
-                <div className="flex items-center justify-between mt-6 p-4 bg-muted/20 rounded-2xl border border-border/10">
+                <div className="flex items-center justify-between mt-6 p-4 bg-muted/20 rounded-2xl border border-border">
                   <p className="text-xs text-muted-foreground">
                     Mostrando {Math.min(filteredCount, (page - 1) * itemsPerPage + 1)}-
                     {Math.min(filteredCount, page * itemsPerPage)} de {filteredCount}
@@ -488,7 +494,7 @@ export function PendenciasDetailDialog({
                       size="sm"
                       disabled={page === 1}
                       onClick={() => onPageChange(Math.max(1, page - 1))}
-                      className="h-9 w-9 p-0 rounded-lg"
+                      className="w-9 p-0 rounded-lg"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </Button>
@@ -496,6 +502,9 @@ export function PendenciasDetailDialog({
                       {Array.from({ length: totalPages }).map((_, i) => (
                         <button
                           key={i}
+                          type="button"
+                          aria-label={`Página ${i + 1}`}
+                          aria-current={page === i + 1 ? 'page' : undefined}
                           onClick={() => onPageChange(i + 1)}
                           className={cn(
                             'w-2 h-2 rounded-full transition-all',
@@ -511,7 +520,7 @@ export function PendenciasDetailDialog({
                       size="sm"
                       disabled={page === totalPages}
                       onClick={() => onPageChange(Math.min(totalPages, page + 1))}
-                      className="h-9 w-9 p-0 rounded-lg"
+                      className="w-9 p-0 rounded-lg"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </Button>
@@ -521,7 +530,7 @@ export function PendenciasDetailDialog({
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center py-20 text-center">
-              <div className="p-6 rounded-3xl bg-muted/20 mb-4 border border-border/10">
+              <div className="p-6 rounded-3xl bg-muted/20 mb-4 border border-border">
                 <X className="h-12 w-12 text-muted-foreground/30" />
               </div>
               <h3 className="text-xl font-display font-bold">Nenhuma pendência</h3>
@@ -542,7 +551,7 @@ export function PendenciasDetailDialog({
           )}
         </div>
 
-        <DialogFooter className="p-6 border-t border-border/10 bg-muted/5">
+        <DialogFooter className="p-6 border-t border-border bg-muted/5">
           <Button variant="outline" className="rounded-xl px-8" onClick={() => onOpenChange(false)}>
             Fechar
           </Button>

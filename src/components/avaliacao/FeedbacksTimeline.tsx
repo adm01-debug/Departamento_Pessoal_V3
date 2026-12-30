@@ -124,7 +124,7 @@ export function FeedbacksTimeline({
         initial={reduzirMovimento ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border/40 px-6 py-12 text-center"
+        className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border px-6 py-12 text-center"
       >
         <MessageSquare className="h-6 w-6 text-muted-foreground" />
         <p className="text-[13px] font-medium">Nenhum feedback encontrado</p>

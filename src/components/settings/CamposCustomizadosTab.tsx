@@ -158,7 +158,7 @@ export function CamposCustomizadosTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary to-info" />
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="font-display">Campos Customizados</CardTitle>
@@ -173,14 +173,14 @@ export function CamposCustomizadosTab() {
             }}
           >
             <DialogTrigger asChild>
-              <Button size="sm" className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body">
+              <Button size="sm" className="rounded-xl font-body">
                 <Plus className="h-4 w-4 mr-1" />
                 Novo Campo
               </Button>
             </DialogTrigger>
             <DialogContent className="rounded-2xl">
               <DialogHeader>
-                <DialogTitle className="font-display">{editId ? 'Editar Campo' : 'Novo Campo Customizado'}</DialogTitle>
+                <DialogTitle>{editId ? 'Editar Campo' : 'Novo Campo Customizado'}</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
@@ -256,7 +256,7 @@ export function CamposCustomizadosTab() {
                   />
                 </div>
                 <Button
-                  className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
+                  className="w-full rounded-xl "
                   onClick={() => salvar.mutate()}
                   disabled={!form.nome || salvar.isPending}
                 >
@@ -300,13 +300,15 @@ export function CamposCustomizadosTab() {
                       {c.obrigatorio ? (
                         <CheckCircle className="h-4 w-4 text-success" />
                       ) : (
-                        <XCircle className="h-4 w-4 text-muted-foreground/40" />
+                        <XCircle className="h-4 w-4 text-muted-foreground" />
                       )}
                     </TableCell>
                     <TableCell>
                       <Switch
                         checked={c.ativo !== false}
                         onCheckedChange={(v) => toggleAtivo.mutate({ id: c.id, ativo: v })}
+                        aria-label={`Campo ${c.nome} ativo`}
+                        disabled={toggleAtivo.isPending && toggleAtivo.variables?.id === c.id}
                       />
                     </TableCell>
                     <TableCell>
@@ -315,19 +317,14 @@ export function CamposCustomizadosTab() {
                           size="icon"
                           variant="ghost"
                           aria-label="Editar"
-                          className="h-7 w-7"
+                          className="w-7"
                           onClick={() => handleEdit(c)}
                         >
                           <Edit2 className="h-3.5 w-3.5" />
                         </Button>
                         <ConfirmDialog
                           trigger={
-                            <Button
-                              size="icon"
-                              variant="ghost"
-                              aria-label="Excluir"
-                              className="h-7 w-7 text-destructive"
-                            >
+                            <Button size="icon" variant="ghost" aria-label="Excluir" className="w-7 text-destructive">
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
                           }

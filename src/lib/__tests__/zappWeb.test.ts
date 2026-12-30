@@ -3,7 +3,7 @@ import { buildZappConversaUrl, normalizarTelefoneZapp, zappBaseUrl } from '@/lib
 
 describe('zappBaseUrl', () => {
   it('cai no endereço de produção sem VITE_ZAPP_URL', () => {
-    expect(zappBaseUrl()).toBe('https://zapp-web-v2.vercel.app');
+    expect(zappBaseUrl()).toBe('https://app.zappweb.app.br');
   });
 });
 

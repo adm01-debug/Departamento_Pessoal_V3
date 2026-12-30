@@ -132,6 +132,11 @@ export const RPC_ALLOWLIST = new Set<string>([
   // tenant) é a mesma da policy pii_access_logs_select_admin, verificada
   // dentro da SECURITY DEFINER. Ver 20261206050000_admin_list_pii_access.sql.
   "admin_list_pii_access",
+  // historico dos alertas de anomalia de PII: pii_access_alerts tambem e
+  // denylisted e nao tem policy nenhuma (RLS ligada, 0 policies), entao a RPC
+  // SECURITY DEFINER e o unico caminho de leitura. Mesma autorizacao de
+  // admin_list_pii_access. Ver 20261217040000_admin_list_pii_alerts.sql.
+  "admin_list_pii_alerts",
   // membership privilegiado da empresa para notificações críticas (user_empresas
   // e user_roles são denylisted; autorização fina dentro da SECURITY DEFINER)
   "get_empresa_admin_ids",
@@ -149,11 +154,33 @@ export const RPC_ALLOWLIST = new Set<string>([
   // (backup_logs_tenant_all) aplicada ao chamador autenticado.
   "alert_stale_backup",
   "get_audit_trail", "listar_auditoria", "registrar_auditoria", "search_audit_unified",
+  // Trilha de auditoria recortada por usuario (aba "Por usuario" de
+  // /auditoria). SECURITY DEFINER, EXECUTE so para authenticated, mesma
+  // familia de get_audit_trail ja admitida; a autorizacao fina fica no
+  // corpo da funcao e a bridge usa o JWT do chamador.
+  "get_audit_trail_by_user",
   "log_frontend_error", "record_pii_access", "sec_audit_policies",
+  // Selos de integridade da trilha de auditoria (/admin/security).
+  // SECURITY DEFINER, EXECUTE so para authenticated e checagem de admin por
+  // dentro -- a bridge executa com o JWT do chamador, nunca com
+  // service_role, entao a entrada nao amplia exposicao.
+  "sec_verify_seals_admin",
   "claim_admission_esocial_event", "complete_admission_esocial_event", "fail_admission_esocial_event",
   // folha / financeiro
-  "get_personnel_cost_projection", "aprovar_despesa", "rejeitar_despesa",
+  "get_personnel_cost_projection", "aprovar_despesa", "rejeitar_despesa", "cancelar_despesa_propria",
   "next_cnab_sequencial", "processar_ajuste_aprovado",
+  // Comissao (DD-32): percentual de 4% ajustavel pela Diretora Financeira.
+  // salvar/ /autorizar_ checam comissao_pode_ajustar() por dentro (admin ou
+  // e-mail autorizado) e gravam historico append-only. Ver
+  // 20261215140000_comissao_percentual_parametro.sql.
+  "comissao_pode_ajustar", "comissao_pode_ver", "comissao_percentual_vigente",
+  "salvar_comissao_percentual", "autorizar_comissao_percentual",
+  // Comissao por cargo e por pessoa (20261225110000): todas checam
+  // comissao_pode_ajustar() por dentro.
+  "comissao_por_colaborador", "comissao_regras_listar",
+  "salvar_comissao_regra", "encerrar_comissao_regra", "arquivar_comissao_regra",
+  // Conferencia de cadastro (20261227090000): so o RH da empresa, checado por dentro.
+  "colaborador_conferencia_resolver",
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",
@@ -162,7 +189,7 @@ export const RPC_ALLOWLIST = new Set<string>([
   "programacao_ferias_aprovar_rh", "programacao_ferias_rejeitar",
   "programacao_ferias_converter",
   // ponto / AFDT / AEJ
-  "registrar_batida_ponto", "assinar_espelho_ponto", "verificar_espelho_ponto",
+  "registrar_batida_ponto", "corrigir_batida_ponto", "assinar_espelho_ponto", "verificar_espelho_ponto",
   // revogação da assinatura do espelho: a RPC valida has_role(uid,'admin') e
   // grava a evidência em ponto_espelhos_revogacoes por dentro. Sem ela na
   // allowlist a tela de espelhos assinados não desfaz uma assinatura errada.
@@ -184,8 +211,25 @@ export const RPC_ALLOWLIST = new Set<string>([
   // medidas disciplinares
   "medida_consultar_por_token", "medida_registrar_ciencia_publica",
   "medida_gerar_link_ciencia", "medida_enviar_aprovacao", "medida_aprovar",
+  // Verificacao publica do comprovante de ciencia por hash
+  // (/verificar-ciencia). SECURITY DEFINER com EXECUTE para anon, lookup
+  // exato pelo hash de assinatura -- nao lista nem pagina nada. Entra junto
+  // em PUBLIC_RPCS (access.ts) porque a pagina roda sem sessao.
+  "medida_verificar_ciencia_hash",
+  // QA-154 -- encerramento de empresa (LGPD/arquivamento): carimba data e
+  // motivo, desativa, revoga os vinculos em `user_empresas` e grava a
+  // auditoria numa transacao. SECURITY DEFINER com guarda is_admin() por
+  // dentro; a empresa nao e apagada (prazo legal de guarda do dado
+  // trabalhista). Chamada so pela tela /empresas, por admin.
+  "qa154_encerrar_empresa",
+  "qa154_reativar_empresa",
   "medida_rejeitar", "medida_arquivar", "medida_contestar",
   "medida_responder_contestacao", "sugerir_proxima_medida",
+  // Consome a pendencia de desconto disciplinar no holerite da competencia
+  // (card de /holerites). SECURITY DEFINER, guarda pode_gerir_rh por dentro;
+  // a bridge executa com o JWT do chamador. Sem a entrada o botao
+  // "Aplicar desconto" recebe 403.
+  "consumir_pendencias_medida_no_holerite",
   // SECURITY DEFINER com checagem de empresa_id do chamador por dentro
   // (get_user_empresas), verificada contra o corpo real em
   // supabase/baseline/20260831_canonical/canonical_schema.sql:3127. Sem

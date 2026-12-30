@@ -99,7 +99,7 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
 
   return (
     <motion.div custom={7} variants={cardVariants} initial="hidden" animate="visible" className="h-full">
-      <Card className="border border-border/40 shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
+      <Card className="border shadow-xs rounded-xl overflow-hidden h-full flex flex-col">
         <CardContent className="p-3.5 flex flex-1 flex-col @container">
           <div className="flex items-center gap-2 min-w-0">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary">
@@ -136,24 +136,21 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
                   ~205px no card largo de 1920px), não pela largura do card —
                   assim o número cresce até 35px reais onde há espaço e nunca
                   encosta nas bordas onde não há. */}
-              <div className="@container flex w-[34%] min-w-0 shrink-0 flex-col items-center justify-center gap-2 rounded-xl border border-border/60 bg-background/60 px-2 py-3 @[25rem]:w-[36%] lg:py-4">
+              <div className="@container flex w-[34%] min-w-0 shrink-0 flex-col items-center justify-center gap-2 rounded-xl border border-border bg-background/60 px-2 py-3 @[25rem]:w-[36%] lg:py-4">
                 <p
                   className={cn(
                     // O saldo nunca quebra nem trunca — é o dado principal.
-                    // 18px escritos = 22,5px reais no card de 390px (mesma medida
-                    // de antes, para a altura do card não mudar); a partir de 5rem
-                    // de largura ÚTIL do painel (a container query mede a caixa de
-                    // conteúdo, já sem o padding) sobe até 28px = 35px reais nos
-                    // cards largos.
-                    'whitespace-nowrap text-center font-display text-[18px] font-semibold leading-none tabular-nums @[5rem]:text-[22px] @[6rem]:text-[25px] @[9rem]:text-[28px]',
+                    // Usa `.text-heading` e não `.text-data`: o saldo precisa manter
+                    // a cor de crédito/débito, e `text-data` traz tinta própria.
+                    // A partir de 6rem de largura útil do painel (a container query
+                    // mede a caixa de conteúdo, já sem o padding) sobe para 24px.
+                    'whitespace-nowrap text-center text-heading leading-none tabular-nums @[6rem]:text-2xl @[6rem]:leading-none',
                     credor ? 'text-success' : VERMELHO_TEXTO
                   )}
                 >
                   {bancoResumo ? `${credor ? '+' : '-'}${bancoResumo.saldo}` : '--:--'}
                 </p>
-                <p className="truncate text-[10px] leading-none text-muted-foreground @[6rem]:text-[11px]">
-                  Saldo atual
-                </p>
+                <p className="truncate text-caption leading-none text-muted-foreground">Saldo atual</p>
               </div>
 
               {/* Grade 2×2 sem caixas internas: valor em cima, rótulo embaixo e
@@ -192,15 +189,13 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
                         // Abaixo de `lg` vale a escada anterior por container
                         // query (12→13→14px escritos), que é o que mantém a altura
                         // do card em 390/768px exatamente como era.
-                        'truncate font-display text-[17px] font-semibold leading-none tabular-nums 2xl:text-[18px] max-lg:text-[12px] max-lg:@[18rem]:text-[13px] max-lg:@[25rem]:text-[14px]',
+                        'truncate text-heading leading-none tabular-nums max-lg:text-[12px] max-lg:@[18rem]:text-[13px] max-lg:@[25rem]:text-[14px]',
                         cor
                       )}
                     >
                       {valor}
                     </p>
-                    <p className="mt-1 text-[10px] leading-snug text-muted-foreground max-lg:text-[7.5px] max-lg:@[18rem]:text-[8px] max-lg:@[25rem]:text-[9px] max-lg:@[32rem]:text-[10px]">
-                      {rotulo}
-                    </p>
+                    <p className="mt-1 text-caption leading-snug text-muted-foreground">{rotulo}</p>
                   </div>
                 ))}
               </div>
@@ -210,7 +205,7 @@ export function PontoBancoHorasCard({ bancoResumo, registrosSemana = [], onVerDe
           {/* Sem legenda de rodapé (a referência não tem, e o espaço dela não é
               reservado). O texto abaixo é estado — só aparece sem lançamento. */}
           {!bancoResumo && (
-            <p className="mt-2.5 truncate text-[9px] font-body leading-snug text-muted-foreground">
+            <p className="mt-2.5 truncate text-caption font-body leading-snug text-muted-foreground">
               Sem lançamento no banco de horas para este colaborador.
             </p>
           )}

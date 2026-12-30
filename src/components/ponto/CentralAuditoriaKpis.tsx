@@ -84,7 +84,7 @@ export function CentralAuditoriaKpis({ resumo, variacoes }: CentralAuditoriaKpis
         <MotionCard
           key={chave}
           {...entradaCard(indice)}
-          className={cn('flex h-full items-center gap-2.5 rounded-xl border border-border/60 p-3', CARD_INTERACAO)}
+          className={cn('flex h-full items-center gap-2.5 rounded-xl border border-border p-3', CARD_INTERACAO)}
         >
           <span
             className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-xl', CARD_INTERACAO_ICONE, TINTA_CHIP[tom])}
@@ -100,12 +100,12 @@ export function CentralAuditoriaKpis({ resumo, variacoes }: CentralAuditoriaKpis
                 direito nos dois casos, e `line-clamp-2` evita que o título vire
                 uma coluna de uma palavra. */}
             <div className="flex flex-wrap items-start gap-x-1 gap-y-0.5">
-              <p className="line-clamp-2 min-w-0 text-[11px] leading-tight font-medium text-muted-foreground">
+              <p className="line-clamp-2 min-w-0 text-caption leading-tight font-medium text-muted-foreground">
                 {titulo}
               </p>
               <SeloVariacao variacao={variacoes[chave]} inverter={inverter} />
             </div>
-            <p className="text-numeric mt-1 text-[22px] leading-none font-semibold">{valor}</p>
+            <p className="text-data mt-1">{valor}</p>
           </div>
         </MotionCard>
       ))}
@@ -127,9 +127,9 @@ function SeloVariacao({ variacao, inverter }: { variacao: number | null; inverte
   return (
     <span
       className={cn(
-        'ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full border px-1.5 py-[1px] text-[10px] leading-none font-semibold tabular-nums',
+        'ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full border px-1.5 py-[1px] text-body text-numeric leading-none font-semibold tabular-nums',
         neutro
-          ? 'border-border/60 bg-muted/40 text-muted-foreground'
+          ? 'border-border bg-muted/40 text-muted-foreground'
           : bom
             ? 'border-success/30 bg-success/10 text-success'
             : 'border-destructive/30 bg-destructive/10 text-destructive-vivid'

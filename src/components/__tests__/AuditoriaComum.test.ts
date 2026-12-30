@@ -115,6 +115,59 @@ describe('auditoriaComum — normalização fiel aos dados', () => {
     expect(agruparEventosAuditoria([evento], AGORA)[0].rotulo).toBe('Data não informada');
   });
 
+  /* Formato REAL do evento de conciliação em produção: quem grava é o gatilho
+     `tr_auditoria_premiacoes_pagamentos`, que põe `acao = TG_OP` ('UPDATE'),
+     `entidade_tipo = TG_TABLE_NAME` e NENHUM texto em `motivo` — a justificativa
+     do usuário fica dentro do snapshot, em `dados_novos.justificativa_divergencia`.
+     Antes desta correção a timeline mostrava "Sem descrição registrada." em toda
+     conciliação, mesmo com a justificativa gravada no banco. */
+  it('mostra a justificativa da conciliação gravada pelo gatilho, não "sem descrição"', () => {
+    const [evento] = normalizarEventosAuditoria(
+      [
+        {
+          id: 'a-gatilho',
+          entidade_tipo: 'premiacoes_pagamentos',
+          entidade_id: 'pag-1',
+          acao: 'UPDATE',
+          motivo: '',
+          created_at: HOJE,
+          dados_anteriores: { valor_aprovado: 1250, status_conciliacao: null },
+          dados_novos: {
+            valor_aprovado: 1250,
+            valor_folha_real: 1180,
+            status_conciliacao: 'divergente',
+            justificativa_divergencia: 'IRRF retido a maior na competência 09/2026.',
+          },
+        },
+      ],
+      [PAGAMENTO],
+      [CAMPANHA],
+      { agora: AGORA }
+    );
+    expect(evento.descricao).toBe('IRRF retido a maior na competência 09/2026.');
+    expect(evento.justificativa).toBe('IRRF retido a maior na competência 09/2026.');
+  });
+
+  it('ainda prefere o motivo próprio da linha quando ele existe', () => {
+    const [evento] = normalizarEventosAuditoria(
+      [
+        {
+          id: 'a-com-motivo',
+          entidade_tipo: 'premiacoes_pagamentos',
+          entidade_id: 'pag-1',
+          acao: 'UPDATE',
+          motivo: 'Motivo gravado na própria coluna.',
+          created_at: HOJE,
+          dados_novos: { justificativa_divergencia: 'Texto do snapshot.' },
+        },
+      ],
+      [PAGAMENTO],
+      [CAMPANHA],
+      { agora: AGORA }
+    );
+    expect(evento.descricao).toBe('Motivo gravado na própria coluna.');
+  });
+
   it('não inventa valor quando não há campo nem citação monetária', () => {
     const [evento] = normalizarEventosAuditoria(
       [

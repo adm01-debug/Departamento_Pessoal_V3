@@ -146,6 +146,16 @@ const CORRELACIONADORES = [
   // `get_user_empresa_ids` (o `_` antes e o `s` depois nao sao fronteira).
   /\buser_empresa_id\b/i,
   /\bget_user_empresa_ids\b/i,
+  // 20261215140000 (RD:17): `comissao_pode_ajustar(_empresa_id)` e
+  // `LANGUAGE sql STABLE SECURITY DEFINER` com `search_path` fixo
+  // (`pg_catalog, public, pg_temp`); corpo conferido na migration: exige
+  // `public.is_admin(auth.uid())` OU linha em `comissao_percentual_autorizados`
+  // com `a.user_id = auth.uid() AND a.revogado_em IS NULL`. Nao le claim do JWT
+  // e so aceita o `empresa_id` da propria linha -- correlaciona como
+  // `sou_o_colaborador`. Sem o padrao, as duas policies corretas que a lote
+  // canonico aplicou em 17/12 reprovam o gate (`comissao_percentual_autz_select`
+  // e `comissao_percentual_hist_select`).
+  /\bcomissao_pode_ajustar\b/i,
 ];
 
 /**

@@ -1,10 +1,11 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { motion } from 'framer-motion';
-import { ArrowRight, Building2, Mail, Phone, Star } from 'lucide-react';
+import { ArrowRight, Building2, Mail, Phone, PhoneCall, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CascadeDialogFrame } from '@/components/ui/cascade-dialog';
 import { cascadeItemVariants } from '@/components/ui/cascade-motion';
 import { usePiiMask } from '@/hooks/usePiiMask';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 import { cn } from '@/lib/utils';
 import type { CandidaturaComRelacoes } from '@/types/recrutamento';
 import { CandidatoTimeline } from './CandidatoTimeline';
@@ -77,6 +78,17 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
   const cargo = limpar(exibida?.vaga?.titulo);
   const departamento = limpar(exibida?.vaga?.departamento);
   const temContato = Boolean(email || telefone);
+  // Ligar sai pela central do Hello (fila, gravação e histórico), não pelo
+  // celular de quem está na tela. O número vai cru para o link — o mascarado
+  // da exibição não disca —, por isso o botão só existe para quem já pode ver
+  // o telefone inteiro (`canViewPii`); `null` também quando o cadastro não traz
+  // telefone brasileiro completo.
+  const urlChamada = pii.canViewPii
+    ? buildHelloChamadaUrl(exibida?.candidato?.telefone, {
+        ref: exibida?.id,
+        nome: exibida?.candidato?.nome,
+      })
+    : null;
 
   return (
     <CascadeDialogFrame
@@ -85,7 +97,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
         if (!aberto) onClose();
       }}
       blocks={BLOCOS_CASCATA}
-      className="flex max-h-[90dvh] w-[calc(100vw-1.25rem)] max-w-[940px] flex-col rounded-3xl border-border/40 bg-card shadow-2xl"
+      className="flex max-h-[90dvh] w-[calc(100vw-1.25rem)] max-w-[940px] flex-col rounded-3xl border-border bg-card shadow-2xl"
       contentClassName="flex min-h-0 flex-col"
     >
       {exibida && (
@@ -94,7 +106,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
           <motion.div
             variants={cascadeItemVariants}
             data-modal-faixa="cabecalho"
-            className="shrink-0 border-b border-border/40 px-5 pb-4 pr-12 pt-5 sm:px-6 sm:pb-5 sm:pr-14 sm:pt-6"
+            className="shrink-0 border-b border-border px-5 pb-4 pr-12 pt-5 sm:px-6 sm:pb-5 sm:pr-14 sm:pt-6"
           >
             <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
               <div className="flex min-w-0 basis-full items-start gap-3.5 sm:flex-1 sm:basis-0">
@@ -106,9 +118,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                   {iniciaisDoNome(nome)}
                 </span>
                 <div className="min-w-0">
-                  <DialogPrimitive.Title className="truncate font-display text-[17px] font-semibold leading-tight tracking-tight text-foreground">
-                    {nome}
-                  </DialogPrimitive.Title>
+                  <DialogPrimitive.Title className="truncate text-foreground">{nome}</DialogPrimitive.Title>
                   <DialogPrimitive.Description className="sr-only">
                     Detalhes do processo seletivo de {nome}
                   </DialogPrimitive.Description>
@@ -152,7 +162,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
             <motion.div
               variants={cascadeItemVariants}
               data-modal-faixa="contato"
-              className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-1.5 border-b border-border/30 bg-background/50 px-5 py-2.5 text-[12.5px] sm:px-6"
+              className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-1.5 border-b border-border bg-background/50 px-5 py-2.5 text-[12.5px] sm:px-6"
             >
               {email && (
                 <span className="inline-flex min-w-0 items-center gap-2">
@@ -166,6 +176,18 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                 <span className="inline-flex items-center gap-2">
                   <Phone className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
                   <span className="tabular-nums text-foreground/85">{telefone}</span>
+                  {urlChamada && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="gap-1 px-2 text-[11px]"
+                      onClick={() => window.open(urlChamada, '_blank', 'noopener,noreferrer')}
+                    >
+                      <PhoneCall className="h-3 w-3" aria-hidden />
+                      Ligar
+                    </Button>
+                  )}
                 </span>
               )}
             </motion.div>
@@ -177,7 +199,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
           <motion.div
             variants={cascadeItemVariants}
             data-modal-faixa="etapas"
-            className="shrink-0 border-b border-border/30 px-5 py-3.5 sm:px-6"
+            className="shrink-0 border-b border-border px-5 py-3.5 sm:px-6"
           >
             <div className="mb-2.5 flex items-center justify-between gap-3">
               <h3 className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
@@ -201,7 +223,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
                     <span
                       className={cn(
                         'mt-1.5 block truncate text-center text-[10px] leading-tight sm:text-[11px]',
-                        atual ? 'font-semibold text-foreground' : 'text-muted-foreground/70'
+                        atual ? 'font-semibold text-foreground' : 'text-muted-foreground'
                       )}
                     >
                       <span className="sm:hidden">{item.id === 'teste' ? 'Teste' : item.label}</span>
@@ -231,7 +253,7 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
           <motion.div
             variants={cascadeItemVariants}
             data-modal-faixa="rodape"
-            className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border/40 bg-muted/20 px-5 py-3 sm:px-6"
+            className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border bg-muted/20 px-5 py-3 sm:px-6"
           >
             <Button variant="outline" size="sm" className="h-8 rounded-lg px-3 font-medium" onClick={onClose}>
               Fechar

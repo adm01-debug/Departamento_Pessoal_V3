@@ -32,7 +32,7 @@
  */
 
 import { calcularINSS, calcularIRRF } from '@/calculators/impostos';
-import { SALARIO_MINIMO_2026, FAIXAS_SEGURO_DESEMPREGO_2026 } from '@/calculators/tabelas';
+import { salarioMinimo, FAIXAS_SEGURO_DESEMPREGO_2026 } from '@/calculators/tabelas';
 import { signCalculation } from '@/calculators/auditHelper';
 import { roundCents, somaCents, truncCents } from '@/lib/money';
 
@@ -47,7 +47,7 @@ const DIA_MS = 1000 * 60 * 60 * 24;
  * Calcula a quantidade de meses (avos) proporcionais entre duas datas.
  * Considera a regra da CLT: fração igual ou superior a 15 dias conta como mês integral.
  */
-function calcularAvos(inicio: Date, fim: Date): number {
+export function calcularAvos(inicio: Date, fim: Date): number {
   if (fim < inicio) return 0;
 
   let meses = (fim.getFullYear() - inicio.getFullYear()) * 12;
@@ -198,15 +198,15 @@ export interface RescisaoParams {
 
 /**
  * Estimativa da parcela de seguro-desemprego (Resolução CODEFAT — tabela
- * FAIXAS_SEGURO_DESEMPREGO_2026, mínimo = salário mínimo 2026).
+ * FAIXAS_SEGURO_DESEMPREGO_2026, mínimo = salário mínimo do ano do desligamento).
  */
-function estimarParcelaSeguro(salarioMedio: number): number {
+function estimarParcelaSeguro(salarioMedio: number, ano: number): number {
   const sd = FAIXAS_SEGURO_DESEMPREGO_2026;
   let valor: number;
   if (salarioMedio <= sd.faixa1Limite) valor = salarioMedio * sd.faixa1Mult;
   else if (salarioMedio <= sd.faixa2Limite) valor = sd.faixa2Base + (salarioMedio - sd.faixa1Limite) * sd.faixa2Mult;
   else valor = sd.teto;
-  return Math.max(SALARIO_MINIMO_2026, round2(valor));
+  return Math.max(salarioMinimo(ano), round2(valor));
 }
 
 /**
@@ -327,10 +327,10 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
       const diasRestantes = Math.ceil((fimPrevisto.getTime() - desligamento.getTime()) / DIA_MS);
       if (diasRestantes > 0) {
         // Art. 479/480: indeniza??o do contrato a prazo fica TRUNCADA de prop?sito ?
-  // ? o teto de responsabilidade civil das partes (o valor entra nos proventos
-  // ou nos descontos conforme a iniciativa) e o truncamento ? o crit?rio j?
-  // fixado pela su?te de rescis?o (etapa 117: esperados n?o mudam).
-  const valor = trunc2((salario / 30) * diasRestantes * 0.5);
+        // ? o teto de responsabilidade civil das partes (o valor entra nos proventos
+        // ou nos descontos conforme a iniciativa) e o truncamento ? o crit?rio j?
+        // fixado pela su?te de rescis?o (etapa 117: esperados n?o mudam).
+        const valor = trunc2((salario / 30) * diasRestantes * 0.5);
         if (terminoIniciativa === 'empregado') {
           // Art. 480: a indenização ao empregador é limitada às perdas
           // apuradas, teto = valor do art. 479 (50% dos dias restantes).
@@ -382,7 +382,7 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
       decimoTerceiro,
       indenizacaoArt479,
       multa477,
-    ]),
+    ])
   );
 
   // Tabela do ano do desligamento — rescisão de ano anterior divergia da
@@ -442,7 +442,7 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
   const seguroDesemprego: SeguroDesempregoInfo = {
     elegivel: seguroElegivel,
     parcelas: seguroElegivel ? (avosServico >= 24 ? 5 : 4) : 0,
-    valorParcela: seguroElegivel ? estimarParcelaSeguro(salario) : 0,
+    valorParcela: seguroElegivel ? estimarParcelaSeguro(salario, anoDesligamento) : 0,
     observacao:
       'Estimativa para 1ª solicitação (≥12 meses de vínculo nos últimos 36). ' +
       'Solicitações seguintes têm requisitos de vínculo menores — confirme no gov.br.',

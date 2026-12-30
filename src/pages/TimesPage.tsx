@@ -10,23 +10,33 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { Plus, Trash2, Edit2 } from 'lucide-react';
+import { Plus, Trash2, Edit2, MessageCircle } from 'lucide-react';
 import type { LooseRow } from '@/types/db';
 import { validateTablePayload } from '@/schemas/validate';
+import { whatsappService } from '@/services/whatsappService';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 export default function TimesPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<LooseRow<'times'> | null>(null);
-  const [form, setForm] = useState({ nome: '', descricao: '' });
+  const [form, setForm] = useState({ nome: '', descricao: '', grupo_key: '' });
+  // Aviso ao grupo de trabalho do time: sai sempre pelo Zapp Web V2.
+  const [grupoTime, setGrupoTime] = useState<LooseRow<'times'> | null>(null);
+  const [grupoTexto, setGrupoTexto] = useState('');
 
-  const { data: times = [], isLoading } = useQuery({
+  const {
+    data: times = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['times', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('times').select('*').order('nome');
@@ -39,7 +49,7 @@ export default function TimesPage() {
   });
 
   const handleSubmit = useMutation({
-    mutationFn: async (d: { nome: string; descricao: string }) => {
+    mutationFn: async (d: { nome: string; descricao: string; grupo_key: string }) => {
       if (editingItem) {
         const { error } = await supabase
           .from('times')
@@ -58,7 +68,7 @@ export default function TimesPage() {
       qc.invalidateQueries({ queryKey: ['times'] });
       setOpen(false);
       setEditingItem(null);
-      setForm({ nome: '', descricao: '' });
+      setForm({ nome: '', descricao: '', grupo_key: '' });
       toast.success(editingItem ? 'Time atualizado!' : 'Time criado!');
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar equipe.')),
@@ -79,7 +89,25 @@ export default function TimesPage() {
     },
   });
 
+  const avisarGrupo = useMutation({
+    mutationFn: async (d: { timeId: string; texto: string }) =>
+      whatsappService.sendTeamMessage({ empresaId: empresaAtual?.id ?? '', timeId: d.timeId, message: d.texto }),
+    onSuccess: () => {
+      toast.success('Mensagem enviada ao grupo do time!');
+      setGrupoTime(null);
+      setGrupoTexto('');
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Não foi possível enviar ao grupo do time.')),
+  });
+
   if (isLoading)
+    return (
+      <PageLayout title="Times">
+        <Spinner />
+      </PageLayout>
+    );
+
+  if (isError)
     return (
       <PageLayout title="Times">
         <Spinner />
@@ -100,7 +128,7 @@ export default function TimesPage() {
                   setOpen(val);
                   if (!val) {
                     setEditingItem(null);
-                    setForm({ nome: '', descricao: '' });
+                    setForm({ nome: '', descricao: '', grupo_key: '' });
                   }
                 }}
               >
@@ -131,6 +159,19 @@ export default function TimesPage() {
                         id={`descri-o-label-${uid}`}
                       />
                     </div>
+                    <div>
+                      <Label htmlFor={`grupo-label-${uid}`}>Grupo de trabalho no Zapp</Label>
+                      <Input
+                        value={form.grupo_key}
+                        onChange={(e) => setForm((p) => ({ ...p, grupo_key: e.target.value }))}
+                        id={`grupo-label-${uid}`}
+                        placeholder="chave do grupo no Zapp"
+                      />
+                      <p className="text-xs text-muted-foreground mt-1">
+                        Chave do grupo que já existe no Zapp (o grupo em si é cadastrado lá). Com ela, os avisos deste
+                        time saem no grupo; sem ela, só no contato individual.
+                      </p>
+                    </div>
                     <Button
                       className="w-full"
                       onClick={() => handleSubmit.mutate(form)}
@@ -148,6 +189,7 @@ export default function TimesPage() {
                 <TableRow>
                   <TableHead>Nome</TableHead>
                   <TableHead>Descrição</TableHead>
+                  <TableHead>Grupo no Zapp</TableHead>
                   <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
@@ -156,6 +198,7 @@ export default function TimesPage() {
                   <TableRow key={t.id}>
                     <TableCell className="font-medium">{t.nome}</TableCell>
                     <TableCell>{t.descricao || '—'}</TableCell>
+                    <TableCell>{t.grupo_key || '—'}</TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-1">
                         <Button
@@ -164,12 +207,25 @@ export default function TimesPage() {
                           aria-label="Editar"
                           onClick={() => {
                             setEditingItem(t);
-                            setForm({ nome: t.nome, descricao: t.descricao || '' });
+                            setForm({ nome: t.nome, descricao: t.descricao || '', grupo_key: t.grupo_key || '' });
                             setOpen(true);
                           }}
                         >
                           <Edit2 className="h-4 w-4 text-muted-foreground" />
                         </Button>
+                        {t.grupo_key && (
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            aria-label={`Avisar grupo de ${t.nome}`}
+                            onClick={() => {
+                              setGrupoTime(t);
+                              setGrupoTexto('');
+                            }}
+                          >
+                            <MessageCircle className="h-4 w-4 text-muted-foreground" />
+                          </Button>
+                        )}
                         <ConfirmDialog
                           trigger={
                             <Button size="icon" variant="ghost" aria-label="Excluir">
@@ -185,17 +241,41 @@ export default function TimesPage() {
                     </TableCell>
                   </TableRow>
                 ))}
-                {times.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={3} className="text-center text-muted-foreground">
-                      Nenhum time cadastrado
-                    </TableCell>
-                  </TableRow>
-                )}
+                {times.length === 0 && <TableEmpty colSpan={4} titulo="Nenhum time cadastrado" />}
               </TableBody>
             </Table>
           </CardContent>
         </Card>
+
+        <Dialog open={!!grupoTime} onOpenChange={(val) => !val && setGrupoTime(null)}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Avisar grupo — {grupoTime?.nome}</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-3">
+              <p className="text-xs text-muted-foreground">
+                A mensagem sai pelo WhatsApp do Zapp Web V2 para o grupo {grupoTime?.grupo_key}.
+              </p>
+              <div>
+                <Label htmlFor={`grupo-texto-${uid}`}>Mensagem</Label>
+                <Textarea
+                  id={`grupo-texto-${uid}`}
+                  value={grupoTexto}
+                  onChange={(e) => setGrupoTexto(e.target.value)}
+                  placeholder="Escreva o aviso para o time"
+                  rows={4}
+                />
+              </div>
+              <Button
+                className="w-full"
+                disabled={!grupoTexto.trim() || avisarGrupo.isPending}
+                onClick={() => grupoTime && avisarGrupo.mutate({ timeId: grupoTime.id!, texto: grupoTexto.trim() })}
+              >
+                {avisarGrupo.isPending ? 'Enviando…' : 'Enviar ao grupo'}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       </PageLayout>
     </>
   );

@@ -12,6 +12,12 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { mustWrite } from '../_shared/db-write.ts';
 import { captureException } from '../_shared/sentry.ts';
+import {
+  beginIdempotency,
+  completeIdempotency,
+  extractIdempotencyKey,
+  failIdempotency,
+} from '../_shared/idempotency.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const MARGEM_CONSIGNAVEL_PCT = 35;
@@ -25,6 +31,10 @@ const bodySchema = z.object({
   taxa_juros_mensal: z.number().min(0).max(15), // %
   prazo_meses: z.number().int().min(1).max(84),
   observacoes: z.string().max(500).optional(),
+  // Declarados porque o helper aceita a chave pelo corpo quando o preflight
+  // não deixa passar header custom (_shared/idempotency.ts).
+  idempotency_key: z.string().optional(),
+  idempotencyKey: z.string().optional(),
 });
 
 /** Tabela Price em centavos com precisão inteira. Retorna parcela arredondada (banker rounding simples). */
@@ -127,46 +137,77 @@ Deno.serve(async (req) => {
       BigInt(p.valor_principal_centavos), p.taxa_juros_mensal, p.prazo_meses,
     );
 
-    // Somar parcelas ativas existentes
-    const { data: ativos } = await service
-      .from('emprestimos_consignados')
-      .select('valor_parcela')
-      .eq('colaborador_id', p.colaborador_id)
-      .eq('status', 'ativo');
-    const parcelasAtivasCentavos = (ativos ?? []).reduce(
-      (acc, e) => acc + BigInt(Math.round(Number(e.valor_parcela ?? 0) * 100)),
-      0n,
-    );
+    // Etapa 145 do QA: verificacao da margem e insert na MESMA transacao, no
+    // banco. Somar por SELECT e inserir depois deixava dois pedidos simultaneos
+    // passarem cada um pela margem isoladamente. A RPC trava a margem do
+    // colaborador (advisory lock) e recusa o que estourar o limite.
+    const valorTotalCentavos = parcelaCentavos * BigInt(p.prazo_meses);
 
-    const margemMaxCentavos =
-      (salarioCentavos * BigInt(MARGEM_CONSIGNAVEL_PCT * 100)) / 10_000n;
-    if (parcelasAtivasCentavos + parcelaCentavos > margemMaxCentavos) {
+    // O advisory lock da RPC serializa pedidos SIMULTÂNEOS do mesmo
+    // colaborador, mas não protege o retry que chega DEPOIS do commit: a
+    // segunda chamada passa pela margem (se couber) e cria um segundo
+    // empréstimo. `emprestimos_consignados` só tem PK(id) — não há índice
+    // único que barre, ao contrário de `adiantamentos_salariais`, que tem
+    // `ux_adiantamentos_ativos_competencia`. Daí a chave de idempotência.
+    // Sem chave, `beginIdempotency` devolve `skipped` e nada muda.
+    const idemKey = extractIdempotencyKey(req, p);
+    const idem = await beginIdempotency(service, {
+      endpoint: 'emprestimo-consignado',
+      key: idemKey,
+      requestBody: {
+        empresa_id: p.empresa_id,
+        colaborador_id: p.colaborador_id,
+        instituicao_financeira: p.instituicao_financeira,
+        valor_principal_centavos: p.valor_principal_centavos,
+        taxa_juros_mensal: p.taxa_juros_mensal,
+        prazo_meses: p.prazo_meses,
+      },
+      empresaId: p.empresa_id,
+      userId,
+      request: req,
+    });
+    if (idem.replay) return idem.replay;
+    if (idem.conflict) return idem.conflict;
+
+    const { data: res, error: rpcErr } = await service.rpc('qa145_criar_consignado_com_margem', {
+      p_empresa_id: p.empresa_id,
+      p_colaborador_id: p.colaborador_id,
+      p_instituicao_financeira: p.instituicao_financeira,
+      p_valor_parcela: Number(parcelaCentavos) / 100,
+      p_numero_parcelas: p.prazo_meses,
+      p_taxa_juros: p.taxa_juros_mensal,
+      p_valor_total: Number(valorTotalCentavos) / 100,
+      p_percentual_margem: MARGEM_CONSIGNAVEL_PCT,
+      p_observacoes: p.observacoes ?? null,
+    });
+    // Toda saída depois do `begin` libera a chave: sem isto ela ficaria
+    // `in_progress` e o usuário não conseguiria repetir a operação nem depois
+    // de corrigir o que estava errado.
+    if (rpcErr) {
+      await failIdempotency(service, idem.id);
+      throw rpcErr;
+    }
+
+    const retorno = (res ?? {}) as {
+      ok?: boolean; codigo?: string; id?: string | null;
+      margem_centavos?: number; comprometido_centavos?: number;
+    };
+    if (retorno.codigo === 'COLABORADOR_NAO_ENCONTRADO') {
+      await failIdempotency(service, idem.id);
+      return createErrorResponse('Colaborador não encontrado', 404, 'NOT_FOUND');
+    }
+    if (retorno.codigo === 'MARGIN_EXCEEDED') {
+      await failIdempotency(service, idem.id);
       return createErrorResponse(
         `Parcela excede a margem consignável de ${MARGEM_CONSIGNAVEL_PCT}% do salário`,
         422, 'MARGIN_EXCEEDED',
       );
     }
-
-    // Insert
-    const valorTotalCentavos = parcelaCentavos * BigInt(p.prazo_meses);
-    const { data: emp, error: insErr } = await service
-      .from('emprestimos_consignados')
-      .insert({
-        empresa_id: p.empresa_id,
-        colaborador_id: p.colaborador_id,
-        instituicao_financeira: p.instituicao_financeira,
-        valor_total: Number(valorTotalCentavos) / 100,
-        valor_parcela: Number(parcelaCentavos) / 100,
-        numero_parcelas: p.prazo_meses,
-        parcelas_pagas: 0,
-        taxa_juros: p.taxa_juros_mensal,
-        data_inicio: new Date().toISOString().slice(0, 10),
-        status: 'ativo',
-        observacoes: p.observacoes ?? null,
-      })
-      .select('id')
-      .single();
-    if (insErr || !emp) throw insErr ?? new Error('Falha ao registrar empréstimo');
+    if (!retorno.ok || !retorno.id) {
+      await failIdempotency(service, idem.id);
+      throw new Error('Falha ao registrar empréstimo');
+    }
+    const emp = { id: retorno.id };
 
     await mustWrite('auditoria:CONSIGNADO_CONTRATADO', service.from('auditoria').insert({
       acao: 'CONSIGNADO_CONTRATADO',
@@ -182,20 +223,21 @@ Deno.serve(async (req) => {
         prazo_meses: p.prazo_meses,
         taxa_mensal: p.taxa_juros_mensal,
         valor_total_centavos: Number(valorTotalCentavos),
-        margem_maxima_centavos: Number(margemMaxCentavos),
-        margem_consumida_centavos: Number(parcelasAtivasCentavos + parcelaCentavos),
+        margem_maxima_centavos: retorno.margem_centavos ?? null,
+        margem_consumida_centavos: retorno.comprometido_centavos ?? null,
       },
     }));
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        id: emp.id,
-        parcela_centavos: Number(parcelaCentavos),
-        valor_total_centavos: Number(valorTotalCentavos),
-      }),
-      { status: 201, headers: noStore },
-    );
+    const responseBody = {
+      success: true,
+      id: emp.id,
+      parcela_centavos: Number(parcelaCentavos),
+      valor_total_centavos: Number(valorTotalCentavos),
+    };
+    // Guardado DEPOIS da auditoria bloqueante: o replay só reapresenta uma
+    // operação que terminou inteira.
+    await completeIdempotency(service, idem.id, 201, responseBody);
+    return new Response(JSON.stringify(responseBody), { status: 201, headers: noStore });
   } catch (err) {
     await captureException(err, { function: 'emprestimo-consignado' });
     return createErrorResponse(

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { CPFInput } from '@/components/ui/cpf-input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
@@ -171,7 +172,7 @@ export function NovaAdmissaoDialog({
       {!controlado && (
         <DialogPrimitive.Trigger asChild>
           {children || (
-            <Button className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body text-primary-foreground">
+            <Button className="rounded-xl hover:opacity-90 shadow-lg font-body text-primary-foreground">
               <Plus className="h-4 w-4 mr-2" />
               Nova Admissão
             </Button>
@@ -197,7 +198,7 @@ export function NovaAdmissaoDialog({
             </DialogPrimitive.Overlay>
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
-                className="fixed left-[50%] top-[50%] z-50 w-full max-w-lg translate-x-[-50%] translate-y-[-50%] overflow-hidden border bg-background shadow-lg sm:rounded-lg"
+                className="fixed left-[50%] top-[50%] z-50 grid w-[calc(100%-2rem)] max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto border bg-background [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem] p-[var(--espaco-janela)] shadow-elevated rounded-2xl"
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
                 initial="closed"
@@ -205,17 +206,18 @@ export function NovaAdmissaoDialog({
                 exit="closed"
               >
                 {/* CONTÊINER da cascata: cabeçalho, corpo e rodapé entram em
-                    sequência (e somem de trás para frente). Carrega o `grid gap-3
-                    p-5` que antes vivia no `DialogContent` — layout idêntico. */}
+                    sequência (e somem de trás para frente). Carrega o `grid gap-3` do miolo;
+                    j? o `p-5` do `DialogContent` virou o padding da casca.
+                    O miolo rola sozinho, igual ao `DialogContent`. — layout idêntico. */}
                 <motion.div
-                  className="grid max-h-[90vh] gap-3 overflow-y-auto p-5"
+                  className="grid gap-3"
                   variants={cascadeContainerVariants}
                   initial="closed"
                   animate="open"
                   exit="closed"
                 >
                   <MotionDialogHeader variants={cascadeItemVariants}>
-                    <DialogTitle className="font-display">{editando ? 'Editar Admissão' : 'Nova Admissão'}</DialogTitle>
+                    <DialogTitle>{editando ? 'Editar Admissão' : 'Nova Admissão'}</DialogTitle>
                   </MotionDialogHeader>
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <motion.div variants={cascadeItemVariants} className="space-y-4">
@@ -299,14 +301,13 @@ export function NovaAdmissaoDialog({
                         </div>
                         <div>
                           <Label htmlFor="cpf">CPF</Label>
-                          <Input
+                          <CPFInput
                             id="cpf"
                             value={form.cpf}
-                            onChange={(e) => {
-                              handleChange('cpf', e.target.value);
+                            onChange={(v) => {
+                              handleChange('cpf', v);
                               if (erroCpf) setErroCpf(null);
                             }}
-                            placeholder="000.000.000-00"
                             aria-invalid={!!erroCpf}
                             aria-describedby={erroCpf ? 'cpf-erro' : undefined}
                             className={erroCpf ? 'border-destructive' : undefined}
@@ -361,22 +362,21 @@ export function NovaAdmissaoDialog({
                     </motion.div>
 
                     {/* RODAPÉ — bloco próprio da cascata (entra por último). */}
-                    <motion.div variants={cascadeItemVariants} className="flex justify-end gap-2 pt-2">
+                    <motion.div
+                      variants={cascadeItemVariants}
+                      className="sticky -bottom-5 z-10 -mx-5 -mb-5 flex justify-end gap-2 border-t border-border bg-background px-5 py-3"
+                    >
                       <Button type="button" variant="outline" onClick={() => setOpen(false)}>
                         Cancelar
                       </Button>
-                      <Button
-                        type="submit"
-                        disabled={loading}
-                        className="bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 text-primary-foreground"
-                      >
+                      <Button type="submit" disabled={loading} className="hover:opacity-90 text-primary-foreground">
                         {loading ? 'Salvando...' : editando ? 'Salvar alterações' : 'Criar Admissão'}
                       </Button>
                     </motion.div>
                   </form>
                 </motion.div>
 
-                <DialogPrimitive.Close className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                <DialogPrimitive.Close className="absolute right-3 top-3 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
                 </DialogPrimitive.Close>

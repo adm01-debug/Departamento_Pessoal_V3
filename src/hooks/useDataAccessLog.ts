@@ -5,18 +5,16 @@ import { useEffect } from 'react';
 // autor de `auth.uid()` no servidor e valida o escopo de empresa.
 import { supabase as supabaseBase } from '@/integrations/supabase/client.base';
 
-export function useDataAccessLog(
-  recurso: string,
-  recursoId: string | undefined,
-  empresaId: string | undefined
-) {
+export function useDataAccessLog(recurso: string, recursoId: string | undefined, empresaId: string | undefined) {
   useEffect(() => {
     if (!recursoId || !empresaId) return;
 
     let cancelled = false;
     const logAccess = async () => {
       try {
-        const { data: { session } } = await supabaseBase.auth.getSession();
+        const {
+          data: { session },
+        } = await supabaseBase.auth.getSession();
         if (!session?.user?.id) return;
 
         const { error } = await supabaseBase.rpc('registrar_auditoria', {
@@ -37,7 +35,8 @@ export function useDataAccessLog(
     };
 
     logAccess();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [recurso, recursoId, empresaId]);
 }
-

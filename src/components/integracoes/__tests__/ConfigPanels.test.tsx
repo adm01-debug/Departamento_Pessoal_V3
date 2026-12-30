@@ -362,4 +362,37 @@ describe('WhatsAppConfigPanel', () => {
     await waitFor(() => expect(wa.saveConfig).toHaveBeenCalled());
     expect(wa.saveConfig.mock.calls[0][0]).toMatchObject({ api_key: 'chave-nova' });
   });
+
+  it('canal de mensagem: lê do banco e devolve no salvar (Zapp com WhatsApp pessoal liberado)', async () => {
+    wa.getConfig.mockResolvedValue({
+      empresa_id: 'empresa-1',
+      instancia_url: 'https://evo.test',
+      instancia_nome: 'rh',
+      chave_configurada: true,
+      canal_mensagem: 'zapp',
+      permitir_whatsapp_pessoal: false,
+    });
+    const user = userEvent.setup();
+    const { wrapper } = createWrapper();
+    render(<WhatsAppConfigPanel />, { wrapper });
+
+    const select = (await screen.findByLabelText('Canal')) as HTMLSelectElement;
+    // o efeito que copia a config da query roda num tick depois da montagem
+    await waitFor(() => expect(select.value).toBe('zapp'));
+    expect(screen.getByLabelText('Permitir WhatsApp pessoal como reserva').getAttribute('aria-checked')).toBe('false');
+
+    await user.click(screen.getByRole('button', { name: /Salvar e Ativar Integração/ }));
+    await waitFor(() => expect(wa.saveConfig).toHaveBeenCalled());
+    expect(wa.saveConfig.mock.calls[0][0]).toMatchObject({ canal_mensagem: 'zapp', permitir_whatsapp_pessoal: false });
+  });
+
+  it('canal de mensagem: sem valor no banco assume Zapp com reserva liberada', async () => {
+    wa.getConfig.mockResolvedValue({ empresa_id: 'empresa-1', chave_configurada: true });
+    const { wrapper } = createWrapper();
+    render(<WhatsAppConfigPanel />, { wrapper });
+
+    const select = (await screen.findByLabelText('Canal')) as HTMLSelectElement;
+    expect(select.value).toBe('auto');
+    expect(screen.getByLabelText('Permitir WhatsApp pessoal como reserva').getAttribute('aria-checked')).toBe('true');
+  });
 });

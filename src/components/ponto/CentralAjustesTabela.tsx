@@ -29,7 +29,7 @@
  * o fundo se move: nada de borda, sombra, escala ou `translate`.
  *
  * ── RÉGUA ENTRE LINHAS ─────────────────────────────────────────────────────
- * Só um fio hairline (`border-border/25`): separa sem desenhar caixas. Nada de
+ * Só um fio hairline (`border-border`): separa sem desenhar caixas. Nada de
  * zebra — as linhas não alternam faixa de fundo, alternam apenas o fio, então
  * não há contraste de degrau entre uma linha e a seguinte nem cara de card
  * independente.
@@ -107,8 +107,7 @@ interface CentralAjustesTabelaProps {
 const CELULA = 'px-2 py-[5px] align-middle';
 
 /** Cabeçalho da tabela — 32 px, compacto, na mesma régua das células. */
-const CABECALHO =
-  'h-[32px] px-2 align-middle text-[10.5px] font-semibold tracking-wide text-muted-foreground uppercase';
+const CABECALHO = 'h-[32px] px-2 align-middle text-overline text-muted-foreground';
 
 /**
  * ── ESTADO DA LINHA — UM só, o hover ───────────────────────────────────────
@@ -147,13 +146,13 @@ export function CentralAjustesTabela({
     // até a altura que o painel de detalhes (vizinho, ocupando as MESMAS linhas)
     // impõe. A tabela fica com o topo ancorado e a área do corpo rola se o
     // conteúdo passar — nada de linha esticada nem de vão entre os registros.
-    <Card className="flex h-full flex-col overflow-hidden rounded-xl border border-border/60 bg-card">
+    <Card className="flex h-full flex-col overflow-hidden rounded-xl border bg-card">
       <CardContent className="flex min-h-0 flex-1 flex-col p-0">
         <div className="min-h-0 flex-1 overflow-auto">
           <TooltipProvider>
             <Table>
               <TableHeader>
-                <TableRow className="border-border/40 hover:bg-transparent">
+                <TableRow className="border-border hover:bg-transparent">
                   {/* Larguras explícitas: a coluna Flexível é "Motivo", que
                     trunca antes de qualquer outra coisa. Sem elas o navegador
                     distribui por conteúdo e a coluna Colaborador — a que mais
@@ -180,11 +179,11 @@ export function CentralAjustesTabela({
                   <TableRow className="hover:bg-transparent">
                     <TableCell colSpan={8} className="px-4 py-10 text-center">
                       <div className="flex flex-col items-center gap-1.5">
-                        <span className="grid h-9 w-9 place-items-center rounded-full bg-muted text-muted-foreground">
+                        <span className="grid w-9 place-items-center rounded-full bg-muted text-muted-foreground">
                           <UserRoundX className="h-4 w-4" aria-hidden="true" />
                         </span>
                         <p className="text-xs font-medium">Nenhuma solicitação encontrada</p>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-caption text-muted-foreground">
                           Ajuste a busca, o status ou o período selecionado.
                         </p>
                       </div>
@@ -258,7 +257,7 @@ function LinhaAjuste({
         }
       }}
       className={cn(
-        'cursor-pointer border-border/25 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-primary/60 focus-visible:outline-hidden',
+        'cursor-pointer border-border focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-primary/60 focus-visible:outline-hidden',
         LINHA_HOVER
       )}
     >
@@ -278,7 +277,7 @@ function LinhaAjuste({
               {nome}
             </p>
             {solicitacao.relatorio_conformidade?.portaria_671_conformidade && (
-              <p className="flex items-center gap-0.5 text-[10px] leading-tight text-success">
+              <p className="flex items-center gap-0.5 text-caption leading-tight text-success">
                 <ShieldCheck className="h-2.5 w-2.5" aria-hidden="true" />
                 Portaria 671
               </p>
@@ -288,21 +287,21 @@ function LinhaAjuste({
       </TableCell>
 
       <TableCell className={CELULA}>
-        <span className="text-[11.5px] whitespace-nowrap tabular-nums">{dataBR(solicitacao.data_ponto)}</span>
+        <span className="text-body text-numeric whitespace-nowrap tabular-nums">{dataBR(solicitacao.data_ponto)}</span>
       </TableCell>
 
       <TableCell className={cn(CELULA, 'hidden xl:table-cell')}>
         <div className="flex items-center gap-1.5">
           <Icone className={cn('h-3.5 w-3.5 shrink-0', tipo.cor)} aria-hidden="true" />
-          <span className="text-[11px] whitespace-nowrap">{tipo.rotulo}</span>
+          <span className="text-caption whitespace-nowrap">{tipo.rotulo}</span>
         </div>
       </TableCell>
 
       <TableCell className={CELULA}>
         <div className="flex flex-col leading-tight">
-          <span className="text-numeric text-[11.5px]">{horaAjuste(solicitacao.hora_sugerida)}</span>
+          <span className="text-body text-numeric">{horaAjuste(solicitacao.hora_sugerida)}</span>
           {solicitacao.hora_original && (
-            <span className="text-[10px] text-muted-foreground line-through">
+            <span className="text-caption text-muted-foreground line-through">
               {horaAjuste(solicitacao.hora_original)}
             </span>
           )}
@@ -310,7 +309,7 @@ function LinhaAjuste({
       </TableCell>
 
       <TableCell className={cn(CELULA, 'hidden xl:table-cell')}>
-        <span className="block max-w-[150px] truncate text-[11px] text-muted-foreground" title={solicitacao.motivo}>
+        <span className="block max-w-[150px] truncate text-caption text-muted-foreground" title={solicitacao.motivo}>
           {solicitacao.motivo}
         </span>
       </TableCell>
@@ -320,22 +319,22 @@ function LinhaAjuste({
           <Tooltip>
             <TooltipTrigger asChild>
               <span className="inline-flex">
-                <Badge variant={RISCOS_AJUSTE[risco.nivel].badge} size="sm" className="h-[19px] px-2 text-[10px]">
+                <Badge variant={RISCOS_AJUSTE[risco.nivel].badge} size="sm" className="text-badge px-2 py-0.5">
                   {RISCOS_AJUSTE[risco.nivel].rotulo}
                 </Badge>
               </span>
             </TooltipTrigger>
-            <TooltipContent className="max-w-[220px] text-[10px]">
+            <TooltipContent className="max-w-[220px] text-caption">
               {risco.resumo ?? 'Parecer da análise de risco não registrado.'}
             </TooltipContent>
           </Tooltip>
         ) : (
-          <span className="text-[11px] text-muted-foreground">—</span>
+          <span className="text-caption text-muted-foreground">—</span>
         )}
       </TableCell>
 
       <TableCell className={cn(CELULA, 'text-center')}>
-        <Badge variant={STATUS_AJUSTE[estado].badge} size="sm" className="h-[19px] px-2 text-[10px]">
+        <Badge variant={STATUS_AJUSTE[estado].badge} size="sm" className="text-badge px-2 py-0.5">
           {STATUS_AJUSTE[estado].rotulo}
         </Badge>
       </TableCell>

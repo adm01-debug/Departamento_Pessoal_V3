@@ -4,6 +4,7 @@ import type { CalculoResultado, CalculoParams } from '@/utils/folhaCalc';
 import { folhaCalc } from '@/utils/folhaCalc';
 import type { BatchProgress } from '@/services/folha/calculoLoteService';
 import { calculoLoteService } from '@/services/folha/calculoLoteService';
+import { parametrosFolhaService } from '@/services/folha/parametrosFolhaService';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -29,12 +30,16 @@ export function useCalculoFolha() {
       empresaId: string;
       competencia: string;
       salarioBase: number;
-      params?: CalculoParams;
+      params?: Omit<CalculoParams, 'ano'>;
     }) => {
       setIsCalculando(true);
 
       try {
-        const res = folhaCalc.processar(salarioBase, params);
+        const res = folhaCalc.processar(salarioBase, {
+          ...params,
+          ano: Number(competencia.slice(0, 4)),
+          percentualNoturno: params?.percentualNoturno ?? (await parametrosFolhaService.percentualNoturno()),
+        });
         setResultado(res);
 
         // 1. Garantir que o header da folha existe

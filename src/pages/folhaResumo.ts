@@ -1,4 +1,5 @@
 import { aliquotasPatronais, type EncargosEmpresa } from '@/lib/encargosPatronais';
+import { parseAlertaCalculo, type AlertaCalculoFolha } from '@/components/folha/alertaCalculoFolha';
 
 export interface FolhaItemResumo {
   folha_id: string;
@@ -12,6 +13,8 @@ export interface FolhaItemResumo {
 export interface FolhaCabecalhoResumo {
   id: string;
   status: string;
+  /** jsonb gravado pelo gatilho trigger_alerta_divergencia. */
+  alerta_calculo?: unknown;
   folha_itens: FolhaItemResumo[] | null;
 }
 
@@ -26,6 +29,7 @@ export interface FolhaResumo {
   irrf: number;
   custoTotalEmpresa: number;
   status: Record<string, string>;
+  alertaCalculo: AlertaCalculoFolha | null;
 }
 
 const sum = (items: FolhaItemResumo[], key: keyof FolhaItemResumo): number =>
@@ -69,5 +73,27 @@ export function buildFolhaResumo(folha: FolhaCabecalhoResumo | null, empresa?: E
       conferencia: 'pendente',
       fechamento: folha?.status ?? 'aberto',
     },
+    alertaCalculo: parseAlertaCalculo(folha?.alerta_calculo),
   };
+}
+
+/**
+ * Estados de `folhas_pagamento.status` (enum `status_folha`) em que a folha
+ * ainda pode ser encerrada. É a mesma regra que `folhaPagamentoService.fecharFolha`
+ * aplica antes de chamar a edge `fechar-folha`; duplicá-la aqui serve só para a
+ * tela não oferecer um botão que o serviço vai recusar.
+ */
+export const STATUS_ENCERRAVEIS = ['aberta', 'calculada'] as const;
+
+/** Único estado em que a edge `reabrir-folha` aceita a reabertura. */
+export const STATUS_REABRIVEL = 'fechada';
+
+/** `true` quando "Encerrar" deve ficar habilitado. */
+export function podeEncerrarFolha(statusFechamento?: string | null): boolean {
+  return (STATUS_ENCERRAVEIS as readonly string[]).includes(statusFechamento ?? '');
+}
+
+/** `true` quando a reabertura deve ser oferecida. */
+export function podeReabrirFolha(statusFechamento?: string | null): boolean {
+  return statusFechamento === STATUS_REABRIVEL;
 }

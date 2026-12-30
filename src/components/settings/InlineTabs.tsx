@@ -3,10 +3,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { Bell, Plug, Plus, RefreshCw, Save, Settings, Trash2, Webhook } from 'lucide-react';
+import { Bell, Plug, Plus, Save, Settings, Trash2, Webhook } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { edgeFunctionsService } from '@/services/edgeFunctionsService';
-import { bitrix24Service } from '@/services/tabelasComplementaresService';
 import { useTheme } from '@/providers/ThemeProvider';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -60,7 +58,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader>
           <CardTitle className="font-display">Preferências de Interface</CardTitle>
@@ -76,7 +74,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
               placeholder="Usuário"
               className="max-w-md"
             />
-            <div className="flex flex-col gap-4 p-4 rounded-2xl bg-muted/30 border border-border/20">
+            <div className="flex flex-col gap-4 p-4 rounded-2xl bg-muted/30 border border-border">
               <FormSwitch
                 label="Modo Escuro"
                 description="Alternar entre tema claro e escuro (aplicado na hora, neste navegador)"
@@ -86,7 +84,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
             </div>
           </div>
           <Button
-            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8 h-11"
+            className="h-11 sm:h-9 rounded-xl bg-gradient-to-r from-primary to-primary-glow hover:opacity-90 shadow-lg font-body px-8"
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending}
           >
@@ -101,7 +99,7 @@ export function PreferenciasTab({ user }: { user: AuthUser }) {
 export function NotificacoesTab() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader>
           <CardTitle className="font-display">Notificações</CardTitle>
@@ -173,7 +171,7 @@ export function FolhaConfigTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
         <CardHeader>
           <CardTitle className="font-display">Parâmetros de Folha</CardTitle>
@@ -198,7 +196,7 @@ export function FolhaConfigTab() {
               }
             />
           </div>
-          <div className="p-4 rounded-2xl bg-muted/30 border border-border/20">
+          <div className="p-4 rounded-2xl bg-muted/30 border border-border">
             <FormSwitch
               label="Cálculo Automático"
               description="Processar rubricas básicas no dia do fechamento"
@@ -209,7 +207,7 @@ export function FolhaConfigTab() {
           <Button
             onClick={() => salvar.mutate()}
             disabled={salvar.isPending || !empresaAtual?.id}
-            className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8 h-11"
+            className="h-11 sm:h-9 rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 shadow-lg font-body px-8"
           >
             {salvar.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Salvar Configurações
@@ -297,7 +295,7 @@ export function PontoConfigTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary/60 to-primary/90" />
         <CardHeader>
           <CardTitle className="font-display">Compliance de Jornada</CardTitle>
@@ -313,7 +311,7 @@ export function PontoConfigTab() {
                 setDraft((d) => ({ ...d, tolerancia_minutos: e.target.value }))
               }
             />
-            <div className="space-y-4 p-4 rounded-2xl bg-muted/30 border border-border/20">
+            <div className="space-y-4 p-4 rounded-2xl bg-muted/30 border border-border">
               <FormSwitch
                 label="Exigir Geolocalização"
                 description="Obriga o uso de GPS para bater ponto"
@@ -351,7 +349,7 @@ export function PontoConfigTab() {
           <Button
             onClick={() => salvarConfig.mutate()}
             disabled={salvarConfig.isPending || !empresaAtual?.id || !podeAlterar}
-            className="rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8 h-11"
+            className="h-11 sm:h-9 rounded-xl bg-gradient-to-r from-primary/60 to-primary/90 hover:opacity-90 shadow-lg font-body px-8"
           >
             {salvarConfig.isPending ? <Spinner size="sm" className="mr-2" /> : null}
             Atualizar Regras
@@ -417,12 +415,12 @@ export function AlertasKpiTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-warning to-destructive" />
         <CardHeader className="pb-4 px-6 pt-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <CardTitle className="font-display text-xl flex items-center gap-2">
+              <CardTitle className="text-heading font-display flex items-center gap-2">
                 <Bell className="h-5 w-5 text-warning" /> Monitoramento de Indicadores
               </CardTitle>
               <CardDescription className="font-body text-sm mt-1">
@@ -435,9 +433,9 @@ export function AlertasKpiTab() {
                   <Plus className="h-4 w-4" /> Novo Alerta
                 </Button>
               </DialogTrigger>
-              <DialogContent className="rounded-2xl max-w-md">
+              <DialogContent className="max-w-md">
                 <DialogHeader>
-                  <DialogTitle className="font-display">Configurar Limite de Indicador</DialogTitle>
+                  <DialogTitle>Configurar Limite de Indicador</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4 pt-4">
                   <div className="space-y-2">
@@ -451,7 +449,7 @@ export function AlertasKpiTab() {
                       value={form.tipo}
                       onChange={(e) => setForm((p) => ({ ...p, tipo: e.target.value }))}
                       placeholder="E: turnover, absenteismo, horas_extras"
-                      className="rounded-xl border-border/40"
+                      className="rounded-xl border-border"
                       id={idCampo1}
                     />
                   </div>
@@ -468,7 +466,7 @@ export function AlertasKpiTab() {
                         value={form.limite_atencao}
                         onChange={(e) => setForm((p) => ({ ...p, limite_atencao: e.target.value }))}
                         placeholder="E: 10"
-                        className="rounded-xl border-border/40"
+                        className="rounded-xl border-border"
                         id={idCampo2}
                       />
                     </div>
@@ -484,7 +482,7 @@ export function AlertasKpiTab() {
                         value={form.limite_critico}
                         onChange={(e) => setForm((p) => ({ ...p, limite_critico: e.target.value }))}
                         placeholder="E: 20"
-                        className="rounded-xl border-border/40"
+                        className="rounded-xl border-border"
                         id={idCampo3}
                       />
                     </div>
@@ -492,7 +490,7 @@ export function AlertasKpiTab() {
                   <Button
                     onClick={() => criar.mutate(form)}
                     disabled={!form.tipo || !form.limite_atencao || !form.limite_critico || criar.isPending}
-                    className="w-full rounded-xl shadow-glow h-11 mt-2"
+                    className="w-full rounded-xl shadow-glow  h-9  mt-2"
                   >
                     {criar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
                     Salvar Configuração
@@ -511,8 +509,8 @@ export function AlertasKpiTab() {
             ) : (
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-muted/30 border-b border-border/20">
-                    <TableHead className="font-display font-semibold py-4 pl-6">Tipo de Indicador</TableHead>
+                  <TableRow className="bg-muted/30 border-b border-border">
+                    <TableHead className="font-display font-semibold pl-6">Tipo de Indicador</TableHead>
                     <TableHead className="font-display font-semibold">Limite Atenção</TableHead>
                     <TableHead className="font-display font-semibold">Limite Crítico</TableHead>
                     <TableHead className="font-display font-semibold hidden sm:table-cell">Última Alteração</TableHead>
@@ -522,7 +520,7 @@ export function AlertasKpiTab() {
                 <TableBody>
                   {alertasConfig.map((a) => (
                     <TableRow key={a.id} className="hover:bg-accent/10 transition-colors group">
-                      <TableCell className="font-body font-bold capitalize pl-6 py-4">
+                      <TableCell className="font-body font-bold capitalize pl-6">
                         {a.tipo?.replace(/_/g, ' ')}
                       </TableCell>
                       <TableCell>
@@ -551,7 +549,7 @@ export function AlertasKpiTab() {
                               variant="ghost"
                               size="icon"
                               aria-label="Excluir"
-                              className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                              className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 transition-opacity"
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
@@ -586,12 +584,6 @@ export function AlertasKpiTab() {
 
 export function IntegracoesTab() {
   const navigate = useNavigate();
-  const { empresaAtual } = useEmpresas();
-  const { data: bitrixConfig } = useQuery({
-    queryKey: ['bitrix24_config'],
-    queryFn: () => bitrix24Service.getConfig(),
-  });
-  const bitrixConectado = !!(bitrixConfig?.habilitado && bitrixConfig.webhook_url);
   const { data: integracoes = [], isLoading } = useQuery({
     queryKey: ['integracoes'],
     queryFn: async () => {
@@ -607,53 +599,49 @@ export function IntegracoesTab() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated bg-card">
-          <div className="h-[2px] bg-[#00AEEF]" />
+        <Card className="border rounded-2xl overflow-hidden shadow-elevated bg-card">
+          <div className="h-[2px] bg-gradient-to-r from-success to-success/60" />
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-display flex items-center gap-2">
-                <div className="w-6 h-6 rounded bg-[#00AEEF]/10 flex items-center justify-center">
-                  <Plug className="w-3.5 h-3.5 text-[#00AEEF]" />
+              <CardTitle className="text-heading font-display flex items-center gap-2">
+                <div className="w-6 h-6 rounded bg-success/10 flex items-center justify-center">
+                  <Plug className="w-3.5 h-3.5 text-success" />
                 </div>
-                Bitrix24 CRM
+                Cadastro Interno de Pessoas
               </CardTitle>
-              {bitrixConectado ? (
-                <Badge
-                  variant="outline"
-                  className="text-success border-success/30 bg-success/5 text-[9px] uppercase font-bold px-2 py-0"
-                >
-                  Conectado
-                </Badge>
-              ) : (
-                <Badge variant="secondary" className="text-[9px] uppercase font-bold px-2 py-0">
-                  Não configurado
-                </Badge>
-              )}
+              <Badge
+                variant="outline"
+                className="text-success border-success/30 bg-success/5 text-[9px] uppercase font-bold px-2 py-0"
+              >
+                Ativo
+              </Badge>
             </div>
-            <CardDescription className="text-[11px]">Sincronização de talentos e estrutura</CardDescription>
+            <CardDescription className="text-[11px]">
+              Colaboradores, cargos e departamentos cadastrados no próprio DP — sem sincronização externa
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 pt-0">
             <div className="flex flex-col gap-2">
               <Button
                 variant="outline"
                 size="sm"
-                className="rounded-xl gap-2 font-body text-xs justify-start h-9 hover:bg-[#00AEEF]/5 hover:border-[#00AEEF]/30 transition-all"
-                onClick={async () => {
-                  try {
-                    if (!empresaAtual?.id) throw new Error('Selecione uma empresa para sincronizar.');
-                    await edgeFunctionsService.sincronizarBitrix({ action: 'sync_all', empresaId: empresaAtual.id });
-                    toast.success('Sincronização Bitrix24 iniciada!');
-                  } catch (err) {
-                    toast.error(safeErrorMessage(err, 'Erro na sincronização.'));
-                  }
-                }}
+                className="rounded-xl gap-2 font-body text-xs justify-start hover:bg-success/5 hover:border-success/30 transition-all"
+                onClick={() => navigate('/colaboradores')}
               >
-                <RefreshCw className="h-3.5 w-3.5" /> Sincronizar Agora
+                <Plug className="h-3.5 w-3.5" /> Abrir Colaboradores
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                className="rounded-xl gap-2 font-body text-xs justify-start h-9"
+                className="rounded-xl gap-2 font-body text-xs justify-start"
+                onClick={() => navigate('/importacao')}
+              >
+                <Settings className="h-3.5 w-3.5" /> Importar Planilha
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="rounded-xl gap-2 font-body text-xs justify-start"
                 onClick={() => navigate('/integracoes')}
               >
                 <Settings className="h-3.5 w-3.5" /> Webhook de Mudanças
@@ -663,10 +651,10 @@ export function IntegracoesTab() {
         </Card>
       </div>
 
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-4 px-6 pt-6">
-          <CardTitle className="font-display text-xl flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Plug className="h-5 w-5 text-primary" /> Atividade de Integração
           </CardTitle>
           <CardDescription className="font-body text-sm mt-1">
@@ -682,8 +670,8 @@ export function IntegracoesTab() {
             ) : (
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-muted/30 border-b border-border/20">
-                    <TableHead className="font-display font-semibold py-4 pl-6">Nome</TableHead>
+                  <TableRow className="bg-muted/30 border-b border-border">
+                    <TableHead className="font-display font-semibold pl-6">Nome</TableHead>
                     <TableHead className="font-display font-semibold">Tipo de Conector</TableHead>
                     <TableHead className="font-display font-semibold text-center">Status</TableHead>
                     <TableHead className="font-display font-semibold hidden sm:table-cell">
@@ -694,7 +682,7 @@ export function IntegracoesTab() {
                 <TableBody>
                   {integracoes.map((i) => (
                     <TableRow key={i.id} className="hover:bg-accent/10 transition-colors group">
-                      <TableCell className="font-body font-bold pl-6 py-4">{i.nome}</TableCell>
+                      <TableCell className="font-body font-bold pl-6">{i.nome}</TableCell>
                       <TableCell className="text-xs text-muted-foreground font-mono">{i.tipo || '-'}</TableCell>
                       <TableCell className="text-center">
                         <Badge
@@ -764,10 +752,10 @@ export function WebhooksLogsTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
         <CardHeader className="pb-4 px-6 pt-6">
-          <CardTitle className="font-display text-xl flex items-center gap-2">
+          <CardTitle className="text-heading font-display flex items-center gap-2">
             <Webhook className="h-5 w-5 text-primary" /> Atividade de Webhooks
           </CardTitle>
           <CardDescription className="font-body text-sm mt-1">
@@ -783,8 +771,8 @@ export function WebhooksLogsTab() {
             ) : (
               <Table>
                 <TableHeader>
-                  <TableRow className="bg-muted/30 border-b border-border/20">
-                    <TableHead className="font-display font-semibold py-4 pl-6">Endpoint/URL</TableHead>
+                  <TableRow className="bg-muted/30 border-b border-border">
+                    <TableHead className="font-display font-semibold pl-6">Endpoint/URL</TableHead>
                     <TableHead className="font-display font-semibold">Evento</TableHead>
                     <TableHead className="font-display font-semibold text-center">Status</TableHead>
                     <TableHead className="font-display font-semibold hidden sm:table-cell pr-6 text-right">
@@ -795,7 +783,7 @@ export function WebhooksLogsTab() {
                 <TableBody>
                   {webhooksLogs.map((w) => (
                     <TableRow key={w.id} className="hover:bg-accent/10 transition-colors">
-                      <TableCell className="font-mono text-[10px] max-w-[200px] truncate pl-6 py-4 text-muted-foreground">
+                      <TableCell className="font-mono text-[10px] max-w-[200px] truncate pl-6 text-muted-foreground">
                         {urlByWebhookId.get(w.webhook_id ?? '') || '-'}
                       </TableCell>
                       <TableCell className="text-xs font-bold text-foreground">{w.evento || '-'}</TableCell>

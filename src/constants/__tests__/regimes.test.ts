@@ -1,18 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import {
-  REGIMES_TRIBUTARIOS,
-  REGIMES_OPTIONS,
-  getRegimeInfo,
-  type RegimeTributario,
-} from '../regimes';
+import { REGIMES_TRIBUTARIOS, REGIMES_OPTIONS, getRegimeInfo, type RegimeTributario } from '../regimes';
 
 describe('REGIMES_TRIBUTARIOS', () => {
-  const regimes: RegimeTributario[] = [
-    'simples_nacional',
-    'lucro_presumido',
-    'lucro_real',
-    'mei',
-  ];
+  const regimes: RegimeTributario[] = ['simples_nacional', 'lucro_presumido', 'lucro_real', 'mei'];
 
   it('defines all 4 regime types', () => {
     expect(Object.keys(REGIMES_TRIBUTARIOS)).toHaveLength(4);
@@ -51,7 +41,7 @@ describe('REGIMES_TRIBUTARIOS', () => {
   });
 
   it('has no duplicate labels', () => {
-    const labels = Object.values(REGIMES_TRIBUTARIOS).map(r => r.label);
+    const labels = Object.values(REGIMES_TRIBUTARIOS).map((r) => r.label);
     expect(new Set(labels).size).toBe(labels.length);
   });
 });

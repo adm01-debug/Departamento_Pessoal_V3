@@ -50,9 +50,16 @@ function iguaisEmTempoConstante(a: string, b: string): boolean {
   return diferenca === 0;
 }
 
+export type MotivoAssinatura =
+  | 'sem_segredo'
+  | 'sem_assinatura'
+  | 'carimbo_invalido'
+  | 'fora_da_janela'
+  | 'assinatura_invalida';
+
 export type ResultadoAssinatura =
   | { ok: true }
-  | { ok: false; motivo: 'sem_segredo' | 'sem_assinatura' | 'carimbo_invalido' | 'fora_da_janela' | 'assinatura_invalida' };
+  | { ok: false; motivo: MotivoAssinatura };
 
 export async function conferirAssinatura(opts: {
   segredos: string[];
@@ -73,6 +80,83 @@ export async function conferirAssinatura(opts: {
   const recebida = opts.assinatura.trim().toLowerCase();
   for (const segredo of segredos) {
     if (iguaisEmTempoConstante(recebida, await assinar(segredo, opts.timestamp, opts.corpo))) return { ok: true };
+  }
+  return { ok: false, motivo: 'assinatura_invalida' };
+}
+
+/**
+ * Dialeto da assinatura recebida:
+ *   'kit'   — HMAC de `${carimbo}.${corpo}` com `x-timestamp` (RB-004, acima);
+ *   'corpo' — HMAC do corpo cru, sem carimbo, como Champions/Gifts/Design/Estoki
+ *             e o receptor do Finance já assinam em produção.
+ * O dialeto 'corpo' NÃO protege contra réplica: só existe para a transição.
+ */
+export type Dialeto = 'kit' | 'corpo';
+
+/** 'estrito' = só o dialeto do kit (padrão); 'transicao' = aceita os dois. */
+export type ModoAssinatura = 'estrito' | 'transicao';
+
+export type ResultadoAssinaturaCompativel =
+  | { ok: true; dialeto: Dialeto }
+  | { ok: false; motivo: MotivoAssinatura };
+
+/** PROMO_EVENTOS_ASSINATURA: `transicao` aceita os dois dialetos; qualquer outra coisa = estrito. */
+export function lerModoAssinatura(valor: string | undefined | null): ModoAssinatura {
+  return valor === 'transicao' ? 'transicao' : 'estrito';
+}
+
+/** Valor do cabeçalho no dialeto 'corpo': HMAC do corpo cru, sem carimbo. */
+export async function assinarCorpo(segredo: string, corpo: string): Promise<string> {
+  return `sha256=${await hmacHex(segredo, corpo)}`;
+}
+
+/** Só o hex do HMAC, com ou sem o prefixo `sha256=`; null se não for hex de 64. */
+function somenteHex(assinatura: string): string | null {
+  const bruta = assinatura.trim().toLowerCase();
+  const hex = bruta.startsWith('sha256=') ? bruta.slice(7) : bruta;
+  return /^[0-9a-f]{64}$/.test(hex) ? hex : null;
+}
+
+/**
+ * Como `conferirAssinatura`, mas diz em que dialeto o evento veio e, no modo
+ * 'transicao', aceita também o dialeto 'corpo' (sem carimbo). Em 'estrito' o
+ * contrato é o de hoje: sem carimbo válido, recusa com `carimbo_invalido`.
+ */
+export async function conferirAssinaturaCompativel(opts: {
+  segredos: string[];
+  assinatura: string | null;
+  timestamp: string | null;
+  corpo: string;
+  agoraMs?: number;
+  janelaSegundos?: number;
+  modo?: ModoAssinatura;
+}): Promise<ResultadoAssinaturaCompativel> {
+  const segredos = opts.segredos.filter((s) => s.length > 0);
+  if (segredos.length === 0) return { ok: false, motivo: 'sem_segredo' };
+  if (!opts.assinatura) return { ok: false, motivo: 'sem_assinatura' };
+  const recebida = somenteHex(opts.assinatura);
+  const carimbo = opts.timestamp?.trim();
+  if (carimbo || (opts.modo ?? 'estrito') === 'estrito') {
+    if (!carimbo || !/^\d{9,11}$/.test(carimbo)) return { ok: false, motivo: 'carimbo_invalido' };
+    const agora = Math.floor((opts.agoraMs ?? Date.now()) / 1000);
+    if (Math.abs(agora - Number(carimbo)) > (opts.janelaSegundos ?? JANELA_SEGUNDOS)) {
+      return { ok: false, motivo: 'fora_da_janela' };
+    }
+    if (recebida) {
+      for (const segredo of segredos) {
+        if (iguaisEmTempoConstante(recebida, await hmacHex(segredo, `${carimbo}.${opts.corpo}`))) {
+          return { ok: true, dialeto: 'kit' };
+        }
+      }
+    }
+    return { ok: false, motivo: 'assinatura_invalida' };
+  }
+  if (recebida) {
+    for (const segredo of segredos) {
+      if (iguaisEmTempoConstante(recebida, await hmacHex(segredo, opts.corpo))) {
+        return { ok: true, dialeto: 'corpo' };
+      }
+    }
   }
   return { ok: false, motivo: 'assinatura_invalida' };
 }

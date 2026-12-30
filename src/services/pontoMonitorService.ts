@@ -1,34 +1,32 @@
-import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { loggerService } from './loggerService';
 import type { Json } from '@/integrations/supabase/database.types';
-import { validateTablePayload } from '@/schemas/validate';
 
 export const pontoMonitorService = {
+  /**
+   * Monitoramento técnico do ponto (falha de geofence, sincronização offline).
+   *
+   * Até 17/12/2026 isto gravava em `ponto_auditoria` — e **nunca** gravou. A
+   * tabela está com RLS ligada e tem uma policy só, de SELECT ("Users can view
+   * their own point audit"); sem policy de INSERT, todo insert vindo do
+   * navegador volta `42501` e cai no `catch`. O único registro que sobrava era
+   * um erro dizendo que o log falhou, sem os detalhes do evento. A tabela segue
+   * com 0 linhas.
+   *
+   * A auditoria de alteração de registro de ponto NÃO depende disto: quem grava
+   * é o gatilho `tr_auditoria_registros_ponto` (SECURITY DEFINER) em
+   * `registros_ponto`, no servidor.
+   *
+   * Agora o evento vai para `logs_sistema` pelo `loggerService`, que persiste
+   * nível `warn` pela RPC SECURITY DEFINER `log_frontend_error` — caminho que já
+   * funciona (a tabela tem policy de INSERT para `authenticated` e de SELECT
+   * para administrador) e que a aba de logs do sistema já lê.
+   */
   logEvent: async (eventName: string, details: Json): Promise<void> => {
     try {
-      // Usando a tabela de auditoria para monitoramento técnico também
-      const { error } = await supabase.from('ponto_auditoria').insert(
-        validateTablePayload(
-          'ponto_auditoria',
-          {
-            tabela_nome: 'SYSTEM_EVENT',
-            registro_id: '00000000-0000-0000-0000-000000000000',
-            acao: eventName,
-            dados_novos: details,
-            usuario_id: (await supabase.auth.getUser()).data.user?.id,
-            user_agent: navigator.userAgent,
-          },
-          'pontoMonitorService:ponto_auditoria'
-        )
-      );
-      if (error) throw error;
-    } catch (err: unknown) {
-      loggerService.error(
-        'Falha ao registrar log de monitoramento',
-        { eventName },
-        err instanceof Error ? err : new Error(String(err))
-      );
+      await loggerService.warn(eventName, { origem: 'ponto_monitor', detalhes: details });
+    } catch {
+      // Monitoramento é infraestrutura: nunca derruba o fluxo que o chamou.
     }
   },
 

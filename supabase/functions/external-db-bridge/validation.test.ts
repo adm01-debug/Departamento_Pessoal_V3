@@ -22,7 +22,10 @@ import {
   PUBLIC_RPCS,
   isPrivilegedSupabaseKey,
   requiresAuthenticatedBridgeSession,
+  informaEndereco,
   requiresCallerScopedExternalClient,
+  RPCS_COM_ENDERECO,
+  semEnderecoDaPagina,
   resolveExternalPublicKey,
 } from './access.ts';
 import { BodySchema, ON_CONFLICT_COLUMNS_RE, toUpsertOptions } from "./request-schema.ts";
@@ -238,6 +241,7 @@ Deno.test("bridge auth: apenas RPCs públicas por token dispensam sessão", () =
     "contrato_verificar_autenticidade_v2",
     "medida_consultar_por_token",
     "medida_registrar_ciencia_publica",
+    "medida_verificar_ciencia_hash",
   ];
   ok(PUBLIC_RPCS.size === expectedPublic.length, "conjunto público deve permanecer mínimo e explícito");
   for (const rpc of expectedPublic) {
@@ -248,6 +252,30 @@ Deno.test("bridge auth: apenas RPCs públicas por token dispensam sessão", () =
   for (const rpc of ["resolve_security_alert", "contrato_revogar_token", "medida_aprovar"]) {
     ok(requiresAuthenticatedBridgeSession("rpc", rpc), `${rpc} continua protegida por sessão`);
   }
+});
+
+Deno.test("contrato por link: só leitura e assinatura informam o endereço, e só no próprio projeto", () => {
+  ok(RPCS_COM_ENDERECO.size === 2, "lista fechada");
+  for (const rpc of RPCS_COM_ENDERECO) {
+    ok(PUBLIC_RPCS.has(rpc), `${rpc} já é pública`);
+    ok(informaEndereco("rpc", rpc, true), `${rpc} informa o endereço`);
+    ok(!informaEndereco("rpc", rpc, false), `${rpc} não leva a chave do servidor a outro projeto`);
+  }
+  for (const action of ["select", "insert", "update", "delete", "upsert"]) {
+    ok(!informaEndereco(action, "contrato_assinar_por_token", true), `${action} nunca usa a chave do servidor`);
+  }
+  for (const rpc of PUBLIC_RPCS) {
+    ok(informaEndereco("rpc", rpc, true) === RPCS_COM_ENDERECO.has(rpc), `${rpc}: só as duas`);
+  }
+  ok(!informaEndereco("rpc", undefined, true), "sem nome, não");
+});
+
+Deno.test("contrato por link: o endereço que a página manda é descartado", () => {
+  const args = { p_token: "t", p_ip: "1.2.3.4" };
+  ok(!("p_ip" in semEnderecoDaPagina("contrato_assinar_por_token", args)), "assinatura descarta p_ip");
+  ok(semEnderecoDaPagina("contrato_assinar_por_token", args).p_token === "t", "o resto segue igual");
+  ok(semEnderecoDaPagina("contrato_verificar_autenticidade_v2", args).p_ip === "1.2.3.4", "as outras não mudam");
+  ok(Object.keys(semEnderecoDaPagina("contrato_assinar_por_token", null)).length === 0, "sem argumentos");
 });
 
 Deno.test("bridge data client: operações genéricas nunca usam credencial privilegiada", () => {
@@ -337,8 +365,32 @@ Deno.test("listas: sanidade e disjunção", () => {
   // CPF/PIS/salário reais). 129 → 133: as 2 RPCs de telemetria da etapa 236
   // (dp_telemetria_listar/purgar, is_admin por dentro + tenant + teto de 2000)
   // e a versão em lote da aprovação da etapa 248 (delega a
-  // pode_aprovar_colaborador). Subir este número exige justificar a RPC nova.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 133, "rpc allowlist com tamanho esperado");
+  // pode_aprovar_colaborador). 134: duas RPCs com o mesmo ciclo de release --
+  // sec_verify_seals_admin (painel de selos de integridade, SECURITY DEFINER
+  // com admin por dentro) e get_audit_trail_by_user (aba "Por usuario" de
+  // /auditoria, mesma familia de get_audit_trail). 135 -> 136:
+  // consumir_pendencias_medida_no_holerite (leva ao holerite o desconto
+  // disciplinar que ficava parado na fila). 136 -> 140: as 4 RPCs do parametro
+  // de comissao (20261215140000_comissao_percentual_parametro.sql -- leitura
+  // vigente, leitura do direito de ajuste, salvar e autorizar; todas checam
+  // comissao_pode_ajustar() por dentro). 140 -> 141: admin_list_pii_alerts
+  // (historico dos alertas de anomalia de PII; pii_access_alerts esta
+  // denylisted e sem policy, entao a RPC SECURITY DEFINER com a mesma
+  // autorizacao de admin_list_pii_access e o unico caminho de leitura). 141 ->
+  // 142: medida_verificar_ciencia_hash (verificacao publica do comprovante de
+  // ciencia por hash, EXECUTE para anon, lookup exato). 142 -> 143:
+  // qa154_encerrar_empresa (etapa 154 — encerra/arquiva a empresa numa
+  // transacao: carimba data e motivo, desativa, revoga os vinculos em
+  // user_empresas e grava a auditoria; SECURITY DEFINER com guarda is_admin()
+  // por dentro). Chamada so pela tela /empresas. Subir este numero exige
+  // justificar a RPC nova. 143 -> 148: comissao por cargo e pessoa
+  // (20261225110000: listar por colaborador e regras, salvar, encerrar e
+  // arquivar; todas checam comissao_pode_ajustar() por dentro). 148 -> 149: reativar empresa
+  // (20261227135000), so administrador. 149 -> 151: colaborador_conferencia_resolver (20261227090000), so RH,
+  // e comissao_pode_ver (20261227140000), que so responde sim ou nao. 151 -> 152:
+  // corrigir_batida_ponto (20261227160000), RH e gestor, sempre com motivo. As quatro conferem por dentro.
+  // 152 -> 153: cancelar_despesa_propria (20261227182000), so a propria despesa e so enquanto pendente.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 153, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

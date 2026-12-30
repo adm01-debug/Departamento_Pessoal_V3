@@ -71,7 +71,7 @@ export interface AcoesDaLinhaProps {
 }
 
 /** Base comum dos DOIS botões: 29 × 29, raio 7 — mesmas dimensões, sempre. */
-const CLASSE_BOTAO_ICONE = 'h-[29px] w-[29px] shrink-0 rounded-[7px] border';
+const CLASSE_BOTAO_ICONE = 'h-8 w-8 shrink-0 rounded-[7px] border';
 
 /**
  * Largura do PAR fixada no CONTÊINER: 29 + 6 (gap) + 29 = 64 px. Fixar aqui (e

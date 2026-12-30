@@ -99,6 +99,7 @@ export default function AdminManutencaoObservabilidadePage() {
         description="Advisors de segurança, consultas lentas, trilha unificada de auditoria e rotinas de manutenção"
       />
       <PageLayout
+        backTo="/configuracoes"
         title="Manutenção e Observabilidade"
         description="Advisors de segurança, consultas lentas, trilhas de auditoria e as rotinas de manutenção do banco"
         icon={<Wrench className="h-5 w-5 text-primary-foreground" />}
@@ -114,7 +115,7 @@ export default function AdminManutencaoObservabilidadePage() {
           {/* (a) Advisors de segurança + efeito do gatilho rls_auto_enable */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
-              <CardTitle className="flex items-center gap-2 text-base">
+              <CardTitle className="text-heading flex items-center gap-2">
                 <ShieldAlert className="h-4 w-4 text-primary" />
                 Advisors de segurança (dp_security_advisors)
               </CardTitle>
@@ -125,7 +126,7 @@ export default function AdminManutencaoObservabilidadePage() {
               </Badge>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="rounded-md border border-border/50 p-3 text-sm" data-testid="gatilho-rls-auto-enable">
+              <div className="rounded-md border border-border p-3 text-sm" data-testid="gatilho-rls-auto-enable">
                 <p className="font-medium">Gatilho de evento rls_auto_enable</p>
                 <p className="text-muted-foreground mt-1">
                   Não se executa: é gatilho de DDL, dispara a cada criação de tabela em <code>public</code> e liga a RLS
@@ -188,7 +189,7 @@ export default function AdminManutencaoObservabilidadePage() {
           {/* (b) Consultas lentas */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
-              <CardTitle className="flex items-center gap-2 text-base">
+              <CardTitle className="text-heading flex items-center gap-2">
                 <Gauge className="h-4 w-4 text-primary" />
                 Consultas lentas (dp_slow_queries)
               </CardTitle>
@@ -241,7 +242,7 @@ export default function AdminManutencaoObservabilidadePage() {
           {/* (c) Trilha unificada de auditoria — somente leitura */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
-              <CardTitle className="flex items-center gap-2 text-base">
+              <CardTitle className="text-heading flex items-center gap-2">
                 <ScrollText className="h-4 w-4 text-primary" />
                 Trilha unificada de auditoria (v_audit_events_unified)
               </CardTitle>
@@ -375,7 +376,7 @@ export default function AdminManutencaoObservabilidadePage() {
           {/* (d) Trilha de acesso a dado bancário */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
-              <CardTitle className="flex items-center gap-2 text-base">
+              <CardTitle className="text-heading flex items-center gap-2">
                 <Banknote className="h-4 w-4 text-primary" />
                 Acesso a dado bancário (auditoria_acesso_bancario)
               </CardTitle>
@@ -452,7 +453,7 @@ export default function AdminManutencaoObservabilidadePage() {
           {/* (d.2) Homologação do Nine Box */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
-              <CardTitle className="flex items-center gap-2 text-base">
+              <CardTitle className="text-heading flex items-center gap-2">
                 <BadgeCheck className="h-4 w-4 text-primary" />
                 Homologação do Nine Box (ninebox_permissoes_homologacao)
               </CardTitle>
@@ -511,7 +512,7 @@ export default function AdminManutencaoObservabilidadePage() {
           {/* (e) Rotinas de manutenção */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
-              <CardTitle className="flex items-center gap-2 text-base">
+              <CardTitle className="text-heading flex items-center gap-2">
                 <Activity className="h-4 w-4 text-primary" />
                 Rotinas de manutenção
               </CardTitle>
@@ -541,7 +542,7 @@ export default function AdminManutencaoObservabilidadePage() {
               )}
               {rotinas.ultimoResultado && (
                 <p
-                  className="rounded-md border border-border/50 bg-muted/40 p-3 text-sm"
+                  className="rounded-md border border-border bg-muted/40 p-3 text-sm"
                   role="status"
                   data-testid="resultado-execucao"
                 >
@@ -556,7 +557,7 @@ export default function AdminManutencaoObservabilidadePage() {
                   {rotinas.rotinas.map(({ definicao, estado }) => (
                     <div
                       key={definicao.id}
-                      className="rounded-md border border-border/50 p-3 space-y-2"
+                      className="rounded-md border border-border p-3 space-y-2"
                       data-testid={`rotina-${definicao.id}`}
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">

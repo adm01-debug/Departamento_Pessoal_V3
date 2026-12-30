@@ -8,6 +8,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { recrutamentoService } from '@/services/recrutamentoService';
 import { useEmpresas } from '@/hooks';
 import { usePiiMask } from '@/hooks/usePiiMask';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import {
   UserSearch,
   Plus,
@@ -24,6 +25,7 @@ import {
   LayoutGrid,
   ListChecks,
 } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
 import {
   AnimatedDossieTabsList as AnimatedTabsList,
   AnimatedDossieTabsTrigger as AnimatedTabsTrigger,
@@ -62,6 +64,7 @@ import { OPCOES_TIPO_CONTRATO, type TipoContratoVaga } from '@/components/recrut
 import { NovaVagaDialog } from '@/components/recrutamento/NovaVagaDialog';
 import { montarPayloadVaga, type RascunhoVaga } from '@/components/recrutamento/novaVagaRascunho';
 import type { CandidaturaComRelacoes, VagaRow, CandidatoRow } from '@/types/recrutamento';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const VAGA_FORM_VAZIO = {
   titulo: '',
@@ -112,7 +115,13 @@ export default function RecrutamentoPage() {
   const { empresaAtual } = useEmpresas();
   const pii = usePiiMask();
   const qc = useQueryClient();
-  const [activeTab, setActiveTab] = useState('pipeline');
+  const [activeTab, setActiveTab] = useAbaNaUrl('pipeline', [
+    'pipeline',
+    'vagas',
+    'candidatos',
+    'processos',
+    'analytics',
+  ]);
   const [selectedVagaId, setSelectedVagaId] = useState<string>('all');
   const [busca, setBusca] = useState('');
   const buscaRef = useRef<HTMLInputElement>(null);
@@ -313,11 +322,7 @@ export default function RecrutamentoPage() {
   const departamentosDaEmpresa = useMemo(
     () =>
       Array.from(
-        new Set(
-          vagas
-            .map((vaga) => (vaga.departamento ?? '').trim())
-            .filter((departamento) => departamento.length > 0)
-        )
+        new Set(vagas.map((vaga) => (vaga.departamento ?? '').trim()).filter((departamento) => departamento.length > 0))
       ).sort((a, b) => a.localeCompare(b, 'pt-BR')),
     [vagas]
   );
@@ -424,6 +429,11 @@ export default function RecrutamentoPage() {
   };
 
   const isLoading = loadVagas || loadCandidaturas || loadCandidatos || loadCandidaturasTodas;
+  const erroListas = erroVagas || erroCandidaturasTodas;
+  const recarregarListas = () => {
+    void recarregarVagas();
+    void recarregarCandidaturasTodas();
+  };
 
   /**
    * Analytics multiplica a MESMA base em funil, conversão, tempo de contratação
@@ -455,12 +465,12 @@ export default function RecrutamentoPage() {
     <MotionConfig reducedMotion={MOTION_REDUCED_MODE}>
       <PageTitle title="Recrutamento" description="Gestão de talentos e processos seletivos" />
       <PageLayout
-        title="Recrutamento & Seleção"
-        description="Gestão de vagas, candidatos e pipeline 10/10"
+        title="Recrutamento"
+        description="Gestão de vagas, candidatos e pipeline"
         icon={<UserSearch className="h-5 w-5 text-primary-foreground" />}
         gradient="from-success to-info"
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Dialog open={vagaDialogOpen && !!vagaEditandoId} onOpenChange={setVagaDialogOpen}>
               <DialogTrigger asChild>
                 <Button className="rounded-xl shadow-lg" onClick={abrirNovaVaga}>
@@ -468,7 +478,7 @@ export default function RecrutamentoPage() {
                   Nova Vaga
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-xl max-h-[85vh] overflow-y-auto">
+              <DialogContent size="md" className="max-h-[85vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>{vagaEditandoId ? 'Editar Vaga' : 'Anunciar Nova Vaga'}</DialogTitle>
                 </DialogHeader>
@@ -617,10 +627,10 @@ export default function RecrutamentoPage() {
         }
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+          <div className="flex flex-col 2xl:flex-row justify-between items-start 2xl:items-center mb-6 gap-4">
             {/* Tablist PADRONIZADA com a de Admissões — é o mesmo par de
                 componentes, portanto a mesma altura, o mesmo raio, o mesmo fundo
-                de container (`bg-muted/50 rounded-xl p-1 border border-border/30`),
+                de container (`bg-muted/50 rounded-xl p-1 border border-border`),
                 o mesmo trigger transparente com `text-primary` no estado ativo e
                 o MESMO indicador deslizante (`rounded-lg bg-background
                 shadow-xs`). Quem pinta a aba ativa é o indicador, nunca o botão.
@@ -634,21 +644,27 @@ export default function RecrutamentoPage() {
                 `min-width: auto`, então em telas estreitas a aba para no tamanho
                 natural do conteúdo em vez de cortar o rótulo, e o
                 `overflow-x-auto` do container assume com scroll. */}
-            <AnimatedTabsList value={activeTab} onValueChange={setActiveTab} listClassName="flex w-full items-stretch">
-              {TABS_PIPELINE.map((tab) => {
-                const Icone = tab.icone;
-                return (
-                  <AnimatedTabsTrigger key={tab.value} value={tab.value} className="flex-1">
-                    <Icone className="h-3.5 w-3.5" aria-hidden />
-                    {tab.label}
-                  </AnimatedTabsTrigger>
-                );
-              })}
-            </AnimatedTabsList>
+            <div className="w-full min-w-0 md:w-auto md:shrink-0">
+              <AnimatedTabsList
+                value={activeTab}
+                onValueChange={setActiveTab}
+                listClassName="flex w-full items-stretch"
+              >
+                {TABS_PIPELINE.map((tab) => {
+                  const Icone = tab.icone;
+                  return (
+                    <AnimatedTabsTrigger key={tab.value} value={tab.value} className="flex-1">
+                      <Icone className="h-3.5 w-3.5" aria-hidden />
+                      {tab.label}
+                    </AnimatedTabsTrigger>
+                  );
+                })}
+              </AnimatedTabsList>
+            </div>
 
             {activeTab === 'pipeline' && (
-              <div data-pipeline-toolbar className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-center">
-                <div className="relative min-w-0 md:w-80">
+              <div data-pipeline-toolbar className="flex w-full flex-col gap-2 md:w-auto 2xl:flex-row 2xl:items-center">
+                <div className="relative min-w-0 md:flex-1 2xl:w-80 2xl:flex-none">
                   <Search
                     className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
                     aria-hidden
@@ -659,7 +675,7 @@ export default function RecrutamentoPage() {
                     onChange={(event) => setBusca(event.target.value)}
                     placeholder="Buscar candidatos por nome, vaga, habilidade..."
                     aria-label="Buscar candidatos"
-                    className="h-10 rounded-xl pl-9 pr-20 text-xs"
+                    className="h-9 rounded-xl pl-9 pr-20 text-xs"
                   />
                   {busca ? (
                     <button
@@ -671,12 +687,12 @@ export default function RecrutamentoPage() {
                       <X className="h-3.5 w-3.5" />
                     </button>
                   ) : null}
-                  <kbd className="pointer-events-none absolute right-2 top-1/2 hidden h-5 -translate-y-1/2 items-center rounded border border-border/60 bg-muted/40 px-1.5 text-[9px] font-medium text-muted-foreground sm:flex">
+                  <kbd className="pointer-events-none absolute right-2 top-1/2 hidden h-5 -translate-y-1/2 items-center rounded border border-border bg-muted/40 px-1.5 text-[9px] font-medium text-muted-foreground sm:flex">
                     ⌘K
                   </kbd>
                 </div>
 
-                <div className="flex items-center gap-2 md:w-64">
+                <div className="flex items-center gap-2 md:w-auto 2xl:w-auto">
                   <Filter className="h-4 w-4 text-muted-foreground" aria-hidden />
                   <Select value={selectedVagaId} onValueChange={setSelectedVagaId}>
                     <SelectTrigger aria-label="Filtrar por vaga" className="rounded-xl">
@@ -704,6 +720,12 @@ export default function RecrutamentoPage() {
               <div className="flex justify-center py-20">
                 <Spinner size="lg" />
               </div>
+            ) : erroListas ? (
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar o recrutamento"
+                descricao="As vagas e candidaturas não responderam."
+                onTentarNovamente={recarregarListas}
+              />
             ) : (
               <>
                 {/* PIPELINE KANBAN */}
@@ -761,7 +783,7 @@ export default function RecrutamentoPage() {
                       Novo candidato
                     </Button>
                   </div>
-                  <Card className="rounded-3xl border-border/40 overflow-hidden shadow-xs">
+                  <Card className="rounded-3xl overflow-hidden shadow-xs">
                     <CardContent className="p-0">
                       <div className="overflow-x-auto">
                         <table className="w-full text-sm">
@@ -784,12 +806,12 @@ export default function RecrutamentoPage() {
                               </th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-border/30">
+                          <tbody className="divide-y divide-border">
                             {candidatos.map((cand: CandidatoRow) => (
                               <tr key={cand.id} className="hover:bg-primary/[0.02] transition-colors group">
                                 <td className="px-6 py-4">
                                   <div className="flex items-center gap-3">
-                                    <div className="h-9 w-9 rounded-xl bg-primary/5 flex items-center justify-center text-primary font-bold">
+                                    <div className="w-9 rounded-xl bg-primary/5 flex items-center justify-center text-primary font-bold">
                                       {cand.nome?.charAt(0)}
                                     </div>
                                     <div>
@@ -811,7 +833,7 @@ export default function RecrutamentoPage() {
                                   </div>
                                 </td>
                                 <td className="px-6 py-4">
-                                  <Badge variant="secondary" className="rounded-lg bg-slate-100 font-medium">
+                                  <Badge variant="secondary" className="rounded-lg font-medium">
                                     {cand.experiencia_anos} anos
                                   </Badge>
                                 </td>
@@ -831,7 +853,7 @@ export default function RecrutamentoPage() {
                                         setVagaDaCandidatura('');
                                         setCandidatoParaVaga(cand);
                                       }}
-                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-0 group-hover:opacity-100 transition-all"
+                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-all"
                                     >
                                       <Plus className="h-4 w-4" />
                                     </Button>
@@ -844,7 +866,7 @@ export default function RecrutamentoPage() {
                                         setCandidatoEditando(cand);
                                         setFormCandidatoAberto(true);
                                       }}
-                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-0 group-hover:opacity-100 transition-all"
+                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-all"
                                     >
                                       <Pencil className="h-4 w-4" />
                                     </Button>
@@ -854,7 +876,7 @@ export default function RecrutamentoPage() {
                                       aria-label={`Excluir ${cand.nome}`}
                                       data-testid={`excluir-candidato-${cand.id}`}
                                       onClick={() => setCandidatoParaExcluir(cand)}
-                                      className="rounded-xl hover:bg-destructive/10 text-destructive opacity-0 group-hover:opacity-100 transition-all"
+                                      className="rounded-xl hover:bg-destructive/10 text-destructive opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-all"
                                     >
                                       <Trash2 className="h-4 w-4" />
                                     </Button>
@@ -862,6 +884,13 @@ export default function RecrutamentoPage() {
                                 </td>
                               </tr>
                             ))}
+                            {candidatos.length === 0 && (
+                              <tr>
+                                <td colSpan={5} className="p-0">
+                                  <EmptyState className="py-12" title="Nenhum candidato neste processo" />
+                                </td>
+                              </tr>
+                            )}
                           </tbody>
                         </table>
                       </div>
@@ -1001,7 +1030,7 @@ export default function RecrutamentoPage() {
             if (!o) setCandidatoParaVaga(null);
           }}
         >
-          <DialogContent className="max-w-md">
+          <DialogContent size="sm">
             <DialogHeader>
               <DialogTitle>Adicionar {candidatoParaVaga?.nome} a uma vaga</DialogTitle>
             </DialogHeader>

@@ -12,8 +12,7 @@ const INITIAL: LockState = { isLocked: false, remainingSeconds: 0, attempts: 0 }
 const LOCAL_MAX_ATTEMPTS = 5;
 const LOCAL_LOCKOUT_MS = 5 * 60 * 1000; // 5 minutos
 
-const LOCAL_KEY = (email: string) =>
-  `__bf_${btoa(email.toLowerCase()).replace(/=/g, '')}`;
+const LOCAL_KEY = (email: string) => `__bf_${btoa(email.toLowerCase()).replace(/=/g, '')}`;
 
 interface LocalCounter {
   count: number;
@@ -126,9 +125,8 @@ export function useBruteForceProtection() {
    * de verdade sobre bloqueio real.
    */
   const applyServerLock = useCallback((email: string, remainingSeconds: number) => {
-    const safeRemaining = Number.isFinite(remainingSeconds) && remainingSeconds > 0
-      ? Math.ceil(remainingSeconds)
-      : LOCAL_LOCKOUT_MS / 1000;
+    const safeRemaining =
+      Number.isFinite(remainingSeconds) && remainingSeconds > 0 ? Math.ceil(remainingSeconds) : LOCAL_LOCKOUT_MS / 1000;
     if (email) {
       writeLocal(email, { count: LOCAL_MAX_ATTEMPTS, lockedUntil: Date.now() + safeRemaining * 1000 });
     }

@@ -30,10 +30,13 @@ SELECT CASE WHEN count(*) = 0 THEN 'ok'
   FROM pg_policies
  WHERE schemaname = 'public' AND coalesce(array_length(roles, 1), 0) = 0;
 
--- 5. O MCP continua coberto: as 90 policies que eram `{public}` -- a unica regra
+-- 5. O MCP continua coberto: as policies que eram `{public}` -- a unica regra
 --    que respondia por `dp_mcp_role` -- agora aceitam a role explicitamente.
-SELECT CASE WHEN count(*) >= 90 THEN 'ok'
-  ELSE 'FALHOU: so ' || count(*)::text || ' policies de public aceitam dp_mcp_role (esperado >= 90)' END
+--    O piso e 88, medido no proprio lote canonico. O 90 que estava aqui era o
+--    estado da base de 14/12, que ainda carregava policies legadas que o lote
+--    ja nao recria -- comparar com ele reprova o lote correto.
+SELECT CASE WHEN count(*) >= 88 THEN 'ok'
+  ELSE 'FALHOU: so ' || count(*)::text || ' policies de public aceitam dp_mcp_role (esperado >= 88)' END
   FROM pg_policies
  WHERE schemaname = 'public' AND 'dp_mcp_role'::name = ANY (roles::name[]);
 

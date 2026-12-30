@@ -704,47 +704,35 @@ SELECT "left"(query, 200) AS query_snippet,
 COMMENT ON VIEW public.dp_slow_queries IS 'Queries com media > 100ms. Usar para tuning de performance.
 Requer: pg_stat_statements instalado (ja esta).';
 
-CREATE OR REPLACE VIEW public.v_audit_events_unified
-WITH (security_invoker = true) AS
-SELECT 'audit_log'::text AS source_table, tabela AS entidade, registro_id::text AS entidade_id, acao, user_id, dados_anteriores, dados_novos, created_at
-  FROM public.audit_log
-UNION ALL
-SELECT 'audit_logs'::text AS source_table, entity AS entidade, entity_id AS entidade_id, action AS acao, user_id, old_values AS dados_anteriores, new_values AS dados_novos, created_at
-  FROM public.audit_logs
-UNION ALL
-SELECT 'auditoria'::text AS source_table, entidade, entidade_id, acao, usuario_id AS user_id, dados_anteriores, dados_novos, created_at
-  FROM public.auditoria
-UNION ALL
-SELECT 'auditoria_logs'::text AS source_table, entidade::text AS entidade, entidade_id::text AS entidade_id, acao::text AS acao, user_id, dados_anteriores, dados_novos, created_at
-  FROM public.auditoria_logs
-UNION ALL
-SELECT 'ferias_audit_log'::text AS source_table, entidade_tipo AS entidade, entidade_id::text AS entidade_id, acao, usuario_id AS user_id, dados_anteriores, dados_novos, created_at
-  FROM public.ferias_audit_log
-UNION ALL
-SELECT 'premiacoes_auditoria'::text AS source_table, entidade_tipo AS entidade, entidade_id::text AS entidade_id, acao, usuario_id AS user_id, dados_anteriores, dados_novos, created_at
-  FROM public.premiacoes_auditoria
-UNION ALL
-SELECT 'ponto_auditoria'::text AS source_table, tabela_nome AS entidade, registro_id::text AS entidade_id, acao, usuario_id AS user_id, dados_anteriores, dados_novos, created_at
-  FROM public.ponto_auditoria
-UNION ALL
-SELECT 'folha_auditoria'::text AS source_table, 'folha_pagamento'::text AS entidade, folha_id::text AS entidade_id, tipo_evento AS acao, criado_por AS user_id, NULL::jsonb AS dados_anteriores, detalhes AS dados_novos, created_at
-  FROM public.folha_auditoria;
+-- Lock de ordenacao (run 50144415689, 17/12/2026): o CREATE OR REPLACE VIEW
+-- toma AccessExclusiveLock nas tabelas-fonte -- inclusive `ferias` (o sistema
+-- de regras de dependencia de view do PostgreSQL trava, alem das fontes, as
+-- tabelas que as referenciam) -- e o lote do canonico e UMA transacao. Quando
+-- a 20261215150000 chega em `DROP TRIGGER ... ON public.colaboradores`, o
+-- trigger que ela remove e `ferias_exigir_vinculo_ativo` (le `colaboradores`);
+-- o AccessExclusiveLock em `colaboradores` espera por ele, e ele espera o
+-- AccessShareLock que a view ja segura em `ferias_audit_log`: deadlock
+-- (19353 = colaboradores, 20208 = ferias_audit_log no DETAIL do erro).
+-- Por isso a view e REMOVIDA e recriada no fim do lote, quando nenhuma
+-- migration seguinte ainda precisa soltar trigger em tabela auditada.
 
 -- GRANT das views: só authenticated e service_role, como no canônico. Nada
 -- para anon nem para PUBLIC — a 20260912143019 revoga desses dois logo depois,
 -- e conceder aqui seria dar e tirar.
+--
+-- `v_audit_events_unified` NAO está aqui de proposito: ela é recriada no fim
+-- do lote pela 20261216093000, para não prender lock em `ferias` no meio do
+-- caminho (ver o comentário do deadlock acima).
 GRANT SELECT ON public.dp_audit_log_colaborador TO authenticated;
 GRANT SELECT ON public.dp_audit_log_rh TO authenticated;
 GRANT SELECT ON public.dp_data_catalog_public TO authenticated;
 GRANT SELECT ON public.dp_security_advisors TO authenticated;
 GRANT SELECT ON public.dp_slow_queries TO authenticated;
-GRANT SELECT ON public.v_audit_events_unified TO authenticated;
 GRANT ALL ON public.dp_audit_log_colaborador TO service_role;
 GRANT ALL ON public.dp_audit_log_rh TO service_role;
 GRANT ALL ON public.dp_data_catalog_public TO service_role;
 GRANT ALL ON public.dp_security_advisors TO service_role;
 GRANT ALL ON public.dp_slow_queries TO service_role;
-GRANT ALL ON public.v_audit_events_unified TO service_role;
 
 -- 10b. REVOGA o que so a producao tem: `anon` com ALL nas 6 orfas.
 --

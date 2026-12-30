@@ -132,6 +132,14 @@ verify_jwt = false
 [functions.colaboradores-api]
 verify_jwt = false
 
+# zapp-sync-identidades: empurra colaboradores e grupos de trabalho dos times
+# para o espelho do Zapp Web V2 (edge external-send-message), que resolve
+# destinatario por e-mail/`collaborator_id` e grupo por `group_key`. Exige
+# usuario com perfil admin/rh da empresa; o segredo do canal fica em
+# ZAPP_MENSAGENS_URL/ZAPP_MENSAGENS_SECRET e a edge falha fechada (503) sem ele.
+[functions.zapp-sync-identidades]
+verify_jwt = true
+
 # eventos-inbox (RB-006, kit de eventos do promo-tarefas RB-004): recebe os
 # eventos que os outros sistemas mandam para o DP e grava em `evento_inbox`
 # pela função public.eventos_receber, sem duplicar (o mesmo evento_id reenviado

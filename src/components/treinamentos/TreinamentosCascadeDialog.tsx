@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { LARGURA_JANELA, type DialogSize } from '@/lib/larguraJanela';
+
 import {
   cascadeContainerVariants,
   cascadeItemVariants,
@@ -41,6 +43,8 @@ export interface TreinamentosCascadeDialogProps {
   onOpenChange: (open: boolean) => void;
   /** Nº de blocos que cascateiam — define o atraso de saída do shell. */
   blocks: number;
+  /** Faixa de largura (ver `DialogSize` em `@/lib/larguraJanela`). Omitida = `sm`. */
+  size?: DialogSize;
   /** Classes da caixa (largura/scroll específicos; o restante é o padrão). */
   className?: string;
   onCloseAutoFocus?: (event: Event) => void;
@@ -51,6 +55,7 @@ export function TreinamentosCascadeDialog({
   open,
   onOpenChange,
   blocks,
+  size = 'sm',
   className,
   onCloseAutoFocus,
   children,
@@ -93,7 +98,7 @@ export function TreinamentosCascadeDialog({
             >
               <motion.div
                 className={cn(
-                  'fixed left-[50%] top-[50%] z-50 grid w-full max-w-[460px] translate-x-[-50%] translate-y-[-50%] gap-3 border bg-background p-5 shadow-lg sm:rounded-lg',
+                  'fixed left-[50%] top-[50%] z-50 grid w-[calc(100%-2rem)] max-w-[460px] max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto border bg-background [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem] p-[var(--espaco-janela)] shadow-elevated rounded-2xl',
                   className
                 )}
                 style={{ transformOrigin: 'top center' }}
@@ -111,7 +116,7 @@ export function TreinamentosCascadeDialog({
                 >
                   {children}
                 </motion.div>
-                <DialogPrimitive.Close className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                <DialogPrimitive.Close className="absolute right-3 top-3 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
                 </DialogPrimitive.Close>

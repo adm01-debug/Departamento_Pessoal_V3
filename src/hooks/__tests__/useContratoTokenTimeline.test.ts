@@ -28,23 +28,17 @@ describe('useContratoTokenTimeline', () => {
 
   it('is disabled when tokenId is null', () => {
     renderHook(() => useContratoTokenTimeline(null));
-    expect(mockUseQuery).toHaveBeenCalledWith(
-      expect.objectContaining({ enabled: false })
-    );
+    expect(mockUseQuery).toHaveBeenCalledWith(expect.objectContaining({ enabled: false }));
   });
 
   it('is disabled when tokenId is undefined', () => {
     renderHook(() => useContratoTokenTimeline(undefined));
-    expect(mockUseQuery).toHaveBeenCalledWith(
-      expect.objectContaining({ enabled: false })
-    );
+    expect(mockUseQuery).toHaveBeenCalledWith(expect.objectContaining({ enabled: false }));
   });
 
   it('is enabled when tokenId is provided', () => {
     renderHook(() => useContratoTokenTimeline('tok-1'));
-    expect(mockUseQuery).toHaveBeenCalledWith(
-      expect.objectContaining({ enabled: true })
-    );
+    expect(mockUseQuery).toHaveBeenCalledWith(expect.objectContaining({ enabled: true }));
   });
 
   it('uses correct queryKey with tokenId', () => {

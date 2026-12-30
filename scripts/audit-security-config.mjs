@@ -150,13 +150,48 @@ for (const h of ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy',
 }
 sectionClean('security headers presentes');
 
-// ── 4. Segredo hardcoded (padrão A-015) ────────────────────────────────────
-section('4. Segredos hardcoded em edge functions');
-const secretAssign = /(?:KEY|SECRET|TOKEN|PASSWORD)\s*(?::\s*[\w.<>[\]| ]+?)?\s*=\s*["'`][0-9a-f]{32,}["'`]/i;
-for (const { rel, src } of edgeSources) {
-  if (secretAssign.test(src)) fail(`possível segredo hardcoded em ${rel} (padrão A-015)`);
+// ── 4. Segredo hardcoded (padrão A-015, ampliado na QA-060) ────────────────
+section('4. Segredos hardcoded no código-fonte');
+// A versão anterior reconhecia só `NOME = "<hex32>"` dentro de supabase/functions —
+// foi por isso que o `service_role` versionado no histórico (etapa 059) nunca foi
+// barrado: JWT (`eyJ...`), chave nova do Supabase (`sb_secret_`/`sbp_`) e PEM
+// passavam limpos, em qualquer pasta.
+const PADROES_SEGREDO = [
+  ['JWT', /\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\./],
+  ['chave Supabase (sb_secret_/sb_publishable_/sbp_)', /\bsb(?:p|_secret|_publishable)_[A-Za-z0-9_-]{16,}/],
+  [
+    'atribuição KEY/SECRET/TOKEN/PASSWORD com hex longo',
+    /(?:KEY|SECRET|TOKEN|PASSWORD)\s*(?::\s*[\w.<>[\]| ]+?)?\s*=\s*["'`][0-9a-f]{32,}["'`]/i,
+  ],
+  ['cabeçalho PEM de chave privada', /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/],
+];
+// Fixtures sintéticos já auditados (JWT expirado ou com assinatura falsa, chave
+// publishable fictícia). Qualquer arquivo novo cai na varredura.
+const SEGREDO_SINTETICO_PERMITIDO = new Set([
+  'e2e/public/api-auth-errors.spec.ts', // JWT expirado montado no próprio teste
+  'scripts/ai-context/cenarios.mjs', // cenário do detector de segredos
+  'scripts/supabase_snapshot/test_snapshot.py', // fixture de snapshot (assinatura falsa)
+  'scripts/maintenance/config.example.json', // exemplo com publishable fictícia
+  'scripts/maintenance/maintenance.unit.mjs', // teste do config.example
+  'supabase/functions/_shared/sentry-mascara.test.ts', // JWT inventado: prova que a mascara o remove
+]);
+const RAIZES_DE_CODIGO = ['supabase/functions', 'src', 'scripts', 'e2e'];
+const EXT_SEGREDO = /\.(?:ts|tsx|js|jsx|mjs|cjs|json|sh|py|yml|yaml)$/;
+let arquivosVarridos = 0;
+for (const raiz of RAIZES_DE_CODIGO) {
+  const base = join(ROOT, raiz);
+  if (!existsSync(base)) continue;
+  for (const file of walkArquivos(base, EXT_SEGREDO)) {
+    const rel = relative(ROOT, file).split(sep).join('/');
+    if (SEGREDO_SINTETICO_PERMITIDO.has(rel)) continue;
+    arquivosVarridos++;
+    const src = readFileSync(file, 'utf8');
+    for (const [nome, re] of PADROES_SEGREDO) {
+      if (re.test(src)) fail(`possível segredo hardcoded (${nome}) em ${rel}`);
+    }
+  }
 }
-sectionClean('nenhum segredo hardcoded detectado');
+sectionClean(`nenhum segredo hardcoded em ${arquivosVarridos} arquivo(s) de código`);
 
 // ── 5. Service Worker não cacheia PII (E-037) ──────────────────────────────
 section('5. Service Worker (E-037)');
@@ -194,6 +229,19 @@ function* walkTs(dir) {
       if (e.name === 'node_modules' || e.name.startsWith('.')) continue;
       yield* walkTs(p);
     } else if (/\.(ts|tsx)$/.test(e.name) && !/\.(test|spec|d)\./.test(e.name)) {
+      yield p;
+    }
+  }
+}
+// Varredura por extensão arbitrária (seção 4): inclui os próprios testes, porque
+// fixture de teste também é lugar onde segredo real já vazou.
+function* walkArquivos(dir, filtro) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) {
+      if (e.name === 'node_modules' || e.name.startsWith('.')) continue;
+      yield* walkArquivos(p, filtro);
+    } else if (filtro.test(e.name)) {
       yield p;
     }
   }
@@ -246,6 +294,63 @@ if (!/origensExtrasPermitidas\(/.test(contractSrc)) {
   fail('contract.ts não filtra EXTRA_ALLOWED_ORIGINS por origensExtrasPermitidas()');
 }
 sectionClean('modo local e origens extras exigem sinal positivo de ambiente');
+
+// ── 8. Bypass de MFA do E2E não sobrevive a build de produção (QA 058) ─────
+// A variável `VITE_E2E_BYPASS_MFA` desliga o segundo fator de TODOS os usuários,
+// inclusive nas rotas de admin. `src/lib/e2eBypassMfa.ts` já a torna inócua em
+// `vite build` (exige `import.meta.env.DEV`), mas um build marcado como dev e
+// publicado à mão continuaria passando. O gate fecha as três portas medíiveis
+// sem deploy: leitura crua da variável fora do helper, variável no ambiente do
+// build de produção do `deploy.yml`, e helper sem a guarda de `DEV`.
+section('8. Bypass de MFA do E2E (QA 058)');
+const MFA_HELPER = 'src/lib/e2eBypassMfa.ts';
+const MFA_BYPASS_VAR = 'VITE_E2E_BYPASS_MFA';
+// Só leitura de ambiente conta: comentário que cita a variável (a doc do
+// MfaGate/AdminRoute) não é porta de entrada.
+const MFA_LEITURA_RE =
+  /(?:import\.meta\.env|process\.env)\s*(?:\.\s*VITE_E2E_BYPASS_MFA\b|\[\s*['"]VITE_E2E_BYPASS_MFA['"]\s*\])/;
+let mfaLeitores = 0;
+for (const file of walkTs(join(ROOT, 'src'))) {
+  const rel = relative(ROOT, file).split(sep).join('/');
+  if (!MFA_LEITURA_RE.test(readFileSync(file, 'utf8'))) continue;
+  mfaLeitores++;
+  if (rel !== MFA_HELPER) {
+    fail(`${rel} lê ${MFA_BYPASS_VAR} direto — o bypass só pode ser lido por ${MFA_HELPER}`);
+  }
+}
+const mfaHelperPath = join(ROOT, MFA_HELPER);
+if (!existsSync(mfaHelperPath)) {
+  fail(`${MFA_HELPER} não existe — o bypass de MFA do E2E ficaria sem guarda de ambiente`);
+} else {
+  const helperSrc = readFileSync(mfaHelperPath, 'utf8');
+  if (!/import\.meta\.env\.DEV\s*===?\s*true/.test(helperSrc)) {
+    fail(`${MFA_HELPER} não exige import.meta.env.DEV — o bypass valeria em build de produção`);
+  }
+}
+const deployPath = join(ROOT, '.github/workflows/deploy.yml');
+if (existsSync(deployPath)) {
+  const deploySemComentarios = readFileSync(deployPath, 'utf8')
+    .split(/\r?\n/)
+    .filter((linha) => !linha.trim().startsWith('#'))
+    .join('\n');
+  if (deploySemComentarios.includes(MFA_BYPASS_VAR)) {
+    fail(`.github/workflows/deploy.yml define ${MFA_BYPASS_VAR} no build de produção — um build publicado sem MFA`);
+  }
+}
+// No momento do build de produção o próprio processo do gate enxerga o
+// ambiente (é assim que a Vercel injeta o painel). Se a variável veio junto,
+// reprova: a guarda de DEV no helper desliga o bypass, mas o build marcado
+// como desenvolvimento publicado à mão continuaria passando.
+const mfaNoAmbiente = (process.env[MFA_BYPASS_VAR] ?? '').trim();
+const ambienteDeProducao = process.env.VERCEL_ENV === 'production' || process.env.NODE_ENV === 'production';
+if (mfaNoAmbiente !== '' && ambienteDeProducao) {
+  fail(
+    `${MFA_BYPASS_VAR} está definida no ambiente de produção (VERCEL_ENV/NODE_ENV=production) — remova do painel de deploy`
+  );
+}
+sectionClean(
+  `bypass de MFA só em desenvolvimento (${mfaLeitores} leitor(es), helper com guarda de DEV, deploy.yml limpo)`
+);
 
 // ── Resultado ──────────────────────────────────────────────────────────────
 if (failures.length) {

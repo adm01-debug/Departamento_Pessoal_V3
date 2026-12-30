@@ -20,11 +20,11 @@ import { cn } from '@/lib/utils';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 
 const CHART_COLORS = [
-  'hsl(var(--primary))',
+  'hsl(var(--chart-1))',
   'hsl(var(--info))',
   'hsl(var(--success))',
   'hsl(var(--warning))',
-  'hsl(var(--destructive))',
+  'hsl(var(--destructive-vivid))',
 ];
 
 interface RelatoriosAnalytics {
@@ -78,7 +78,7 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.05 }}
           >
-            <Card className="border-border/30 rounded-2xl">
+            <Card className="border-border rounded-2xl">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
                   <div className={cn('p-2 rounded-xl bg-gradient-to-br', gradient)}>
@@ -94,17 +94,17 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="border-border rounded-2xl">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display">Admissões vs Desligamentos</CardTitle>
+            <CardTitle className="text-heading font-display">Admissões vs Desligamentos</CardTitle>
             <CardDescription className="text-xs font-body">Últimos 6 meses</CardDescription>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={220}>
               <AreaChart data={analytics?.tendencia || []}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-                <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} />
+                <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} />
                 <TooltipGrafico />
                 <Area
                   type="monotone"
@@ -119,8 +119,8 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
                   type="monotone"
                   dataKey="desligamentos"
                   stackId="2"
-                  stroke="hsl(var(--destructive))"
-                  fill="hsl(var(--destructive))"
+                  stroke="hsl(var(--destructive-vivid))"
+                  fill="hsl(var(--destructive-vivid))"
                   fillOpacity={0.3}
                   name="Desligamentos"
                 />
@@ -129,27 +129,27 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
           </CardContent>
         </Card>
 
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="border-border rounded-2xl">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display">Headcount por Departamento</CardTitle>
+            <CardTitle className="text-heading font-display">Headcount por Departamento</CardTitle>
             <CardDescription className="text-xs font-body">Colaboradores ativos</CardDescription>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={analytics?.porDepartamento?.slice(0, 8) || []} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-                <XAxis type="number" tick={{ fontSize: 11 }} />
-                <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 10 }} />
+                <XAxis type="number" tick={{ fontSize: 12 }} />
+                <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 12 }} />
                 <TooltipGrafico />
-                <Bar dataKey="value" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} name="Colaboradores" />
+                <Bar dataKey="value" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} name="Colaboradores" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
 
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="border-border rounded-2xl">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display">Distribuição Salarial</CardTitle>
+            <CardTitle className="text-heading font-display">Distribuição Salarial</CardTitle>
             <CardDescription className="text-xs font-body">Por faixa de salário</CardDescription>
           </CardHeader>
           <CardContent>
@@ -176,9 +176,9 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
           </CardContent>
         </Card>
 
-        <Card className="border-border/30 rounded-2xl">
+        <Card className="border-border rounded-2xl">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-display">Projeção de Custos</CardTitle>
+            <CardTitle className="text-heading font-display">Projeção de Custos</CardTitle>
             <CardDescription className="text-xs font-body">Estimativa mensal (salários + encargos)</CardDescription>
           </CardHeader>
           <CardContent>
@@ -194,15 +194,15 @@ export function RelatoriosAnalyticsTab({ analytics }: RelatoriosAnalyticsTabProp
                 ]}
               >
                 <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
-                <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
-                <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+                <XAxis dataKey="mes" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
                 <TooltipGrafico
                   formatter={(v) => `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
                 />
                 <Line
                   type="monotone"
                   dataKey="custo"
-                  stroke="hsl(var(--primary))"
+                  stroke="hsl(var(--chart-1))"
                   strokeWidth={2}
                   dot={{ r: 4 }}
                   name="Custo Total"

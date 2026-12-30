@@ -17,7 +17,7 @@ const ESTILOS: Record<TomInscricao, { badge: string; ponto: string }> = {
       'border-[hsl(var(--destructive-vivid)/0.28)] bg-[hsl(var(--destructive-vivid)/0.09)] text-[hsl(var(--destructive-vivid))]',
     ponto: 'bg-[hsl(var(--destructive-vivid))]',
   },
-  neutro: { badge: 'border-border/70 bg-muted/30 text-muted-foreground', ponto: 'bg-muted-foreground/70' },
+  neutro: { badge: 'border-border bg-muted/30 text-muted-foreground', ponto: 'bg-muted-foreground/70' },
 };
 
 export interface InscricaoStatusBadgeProps {

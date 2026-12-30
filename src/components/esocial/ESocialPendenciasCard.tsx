@@ -26,8 +26,7 @@ interface Insight {
 }
 
 export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCardProps) {
-  const { afastamentos, asos, isLoading, isError, janelaAfastamento, janelaAso } =
-    useESocialPendencias();
+  const { afastamentos, asos, isLoading, isError, janelaAfastamento, janelaAso } = useESocialPendencias();
 
   const insights: Insight[] = [];
 
@@ -78,9 +77,9 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
   }
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl bg-gradient-to-br from-background to-muted/20">
+    <Card className="border shadow-elevated rounded-2xl bg-gradient-to-br from-background to-muted/20">
       <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-display flex items-center gap-2 text-primary">
+        <CardTitle className="text-heading font-display flex items-center gap-2 text-primary">
           <Sparkles className="h-4 w-4 fill-primary/20" />
           Pendências eSocial
         </CardTitle>
@@ -108,14 +107,12 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.1 }}
-              className="p-3 rounded-xl bg-background border border-border/40 hover:border-primary/30 transition-all group"
+              className="p-3 rounded-xl bg-background border border-border hover:border-primary/30 transition-all group"
             >
               <div className="flex items-start gap-3">
                 <div
                   className={`p-1.5 rounded-lg ${
-                    insight.type === 'warning'
-                      ? 'bg-warning/10 text-warning'
-                      : 'bg-info/10 text-info'
+                    insight.type === 'warning' ? 'bg-warning/10 text-warning' : 'bg-info/10 text-info'
                   }`}
                 >
                   {insight.type === 'warning' ? (
@@ -126,18 +123,18 @@ export function ESocialPendenciasCard({ stats, onNavigate }: ESocialPendenciasCa
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex justify-between items-center gap-2 mb-1">
-                    <h4 className="text-xs font-medium truncate">{insight.title}</h4>
+                    <h4 className="line-clamp-2 text-control font-medium" title={insight.title}>
+                      {insight.title}
+                    </h4>
                     <span className="text-[9px] uppercase font-medium px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground shrink-0">
                       Impacto {insight.impact}
                     </span>
                   </div>
-                  <p className="text-[10px] text-muted-foreground leading-relaxed">
-                    {insight.desc}
-                  </p>
+                  <p className="text-[10px] text-muted-foreground leading-relaxed">{insight.desc}</p>
                   <button
                     type="button"
                     onClick={() => onNavigate?.(insight.tab)}
-                    className="flex items-center gap-1 text-[9px] font-medium text-primary mt-2 group-hover:gap-2 transition-all"
+                    className="flex items-center gap-1 text-caption font-medium text-primary mt-2 group-hover:gap-2 transition-all"
                   >
                     {insight.cta} <ArrowRight className="h-2.5 w-2.5" />
                   </button>

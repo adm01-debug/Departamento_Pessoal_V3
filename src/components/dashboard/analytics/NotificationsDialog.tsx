@@ -37,11 +37,11 @@ export function NotificationsDialog({
 }: NotificationsDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[80vh] flex flex-col p-0 rounded-2xl border-border/40 shadow-2xl glass">
-        <DialogHeader className="p-6 pb-4 border-b border-border/10">
+      <DialogContent className="max-w-2xl max-h-[80vh] flex flex-col p-0 rounded-2xl border-border shadow-2xl glass">
+        <DialogHeader className="p-6 pb-4 border-b border-border">
           <div className="flex items-center justify-between">
             <div>
-              <DialogTitle className="text-xl font-display font-bold">Central de Notificações</DialogTitle>
+              <DialogTitle>Central de Notificações</DialogTitle>
               <DialogDescription>Histórico de aprovações e ações do sistema.</DialogDescription>
             </div>
             <Button variant="ghost" size="sm" onClick={onMarkAllRead} className="text-xs">
@@ -57,7 +57,7 @@ export function NotificationsDialog({
                   key={n.id}
                   className={cn(
                     'p-4 rounded-2xl border transition-all relative group',
-                    n.lida ? 'bg-muted/10 border-border/10 opacity-60' : 'bg-primary/5 border-primary/20 shadow-xs'
+                    n.lida ? 'bg-muted/10 border-border opacity-60' : 'bg-primary/5 border-primary/20 shadow-xs'
                   )}
                 >
                   <div className="flex gap-4">
@@ -76,7 +76,7 @@ export function NotificationsDialog({
                     <div className="flex-1">
                       <div className="flex items-center justify-between mb-1">
                         <h4 className="font-bold text-sm">{n.titulo}</h4>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-caption text-muted-foreground">
                           {format(new Date(n.created_at), 'dd/MM/yyyy HH:mm')}
                         </span>
                       </div>
@@ -104,7 +104,7 @@ export function NotificationsDialog({
             </div>
           )}
         </div>
-        <DialogFooter className="p-4 border-t border-border/10">
+        <DialogFooter className="p-4 border-t border-border">
           <Button variant="outline" className="rounded-xl" onClick={() => onOpenChange(false)}>
             Fechar
           </Button>

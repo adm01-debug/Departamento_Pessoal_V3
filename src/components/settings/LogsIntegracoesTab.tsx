@@ -1,9 +1,9 @@
+import { StatusBadge } from '@/components/ui/status-badge';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Spinner } from '@/components/ui/spinner';
 import { supabase } from '@/integrations/supabase/client';
-import { Badge } from '@/components/ui/badge';
 import { ScrollText } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -26,7 +26,7 @@ export function LogsIntegracoesTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary-glow to-primary" />
         <CardHeader>
           <CardTitle className="font-display flex items-center gap-2">
@@ -56,12 +56,10 @@ export function LogsIntegracoesTab() {
                     <TableCell className="font-medium">{l.integracao_id || '-'}</TableCell>
                     <TableCell className="text-sm">{l.tipo || '-'}</TableCell>
                     <TableCell>
-                      <Badge
-                        variant={l.status === 'sucesso' || l.status === 'success' ? 'default' : 'destructive'}
-                        className="rounded-full"
-                      >
-                        {l.status || '-'}
-                      </Badge>
+                      <StatusBadge
+                        status={l.status || 'pendente'}
+                        tom={l.status === 'sucesso' || l.status === 'success' ? 'success' : undefined}
+                      />
                     </TableCell>
                     <TableCell className="text-sm">{l.mensagem || '-'}</TableCell>
                     <TableCell className="text-sm text-muted-foreground">

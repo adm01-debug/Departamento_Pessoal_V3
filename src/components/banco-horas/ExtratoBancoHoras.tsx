@@ -181,7 +181,7 @@ const POR_PAGINA_PADRAO = 8;
  * `sticky top-0` + `bg-card`: quando as linhas não cabem na altura do card, a
  * faixa 2 rola por dentro e os rótulos das colunas precisam continuar à vista.
  * O `bg-card` é o MESMO fundo do card, então fora da rolagem nada muda de
- * aparência (o `z-[1]` é o que faz o cabeçalho passar por cima das linhas do
+ * aparência (o `z-sticky` é o que faz o cabeçalho passar por cima das linhas do
  * `<tbody>`).
  *
  * `whitespace-nowrap` + a largura de coluna que comporta o MAIOR rótulo
@@ -191,12 +191,12 @@ const POR_PAGINA_PADRAO = 8;
  * 66 px em "Saldo atual" na mesma tabela).
  *
  * O divisor inferior vem do `after` (1 px em `bg-border/40`, o mesmo tom que o
- * `border-border/40` da linha do cabeçalho usava) e não de um `border` na
+ * `border-border` da linha do cabeçalho usava) e não de um `border` na
  * `<tr>`: em `border-collapse` a borda colapsada fica ancorada na GRADE da
  * tabela e sobraria um risco solto no lugar antigo quando o `th` deslizasse.
  */
 const CLASSE_CABECALHO =
-  "sticky top-0 z-[1] h-[28px] whitespace-nowrap bg-card px-[8px] text-[9.5px] font-semibold uppercase tracking-wide text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border/40 after:content-['']";
+  "sticky top-0 z-sticky h-[28px] whitespace-nowrap bg-card px-[8px] text-[9.5px] font-semibold uppercase tracking-wide text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border/40 after:content-['']";
 
 /**
  * COLAPSO DE COLUNA — sem tirar a célula da GRADE.
@@ -235,8 +235,8 @@ const CLASSE_CELULA = 'px-[8px] py-[6px]';
  * Geometria da busca e do seletor de ordem — a MESMA altura do `ColoredFilterChip`
  * (32 px de classe = 40 px renderizados), então a faixa fica numa régua só.
  */
-const CLASSE_BUSCA = 'h-[32px] rounded-[8px] bg-secondary/40 pl-[32px] pr-[10px] text-[11.5px]';
-const CLASSE_ORDEM = 'h-[32px] rounded-[8px] bg-secondary/40 px-[10px] text-[11.5px]';
+const CLASSE_BUSCA = 'h-[32px] rounded-[8px] bg-secondary/40 pl-[32px] pr-[10px] text-control';
+const CLASSE_ORDEM = 'h-[32px] rounded-[8px] bg-secondary/40 px-[10px] text-control';
 
 /**
  * CHIPS DE TIPO — o `ColoredFilterChip` do Design System (Gestão de Desempenho /
@@ -344,7 +344,7 @@ function BandaFiltros({
         daquela linha (com teto, para não virar uma caixa desproporcional).
       */}
       <div className="ml-auto flex flex-1 items-center justify-end gap-[8px]">
-        <div className="relative min-w-[104px] max-w-[192px] flex-1">
+        <div className="relative min-w-[180px] max-w-[192px] flex-1">
           <Search
             className="pointer-events-none absolute left-[10px] top-1/2 h-[14px] w-[14px] -translate-y-1/2 text-muted-foreground"
             aria-hidden
@@ -471,10 +471,10 @@ export function ExtratoBancoHoras({
           data-entrada="cascata"
           /* `flex-1 min-h-0`: o card ABSORVE a altura que a grade estica nesta
              coluna (ver `GRADE_COLUNAS`) e a reparte nas três faixas abaixo. */
-          className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[11px] border-border/50"
+          className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[11px] border-border"
         >
           {/* ── FAIXA 1: cabeçalho da seção (`shrink-0`: altura do conteúdo) ── */}
-          <div className="flex min-h-[38px] shrink-0 flex-wrap items-center justify-between gap-x-[12px] gap-y-[6px] border-b border-border/40 px-[14px] pb-[8px] pt-[10px]">
+          <div className="flex min-h-[38px] shrink-0 flex-wrap items-center justify-between gap-x-[12px] gap-y-[6px] border-b border-border px-[14px] pb-[8px] pt-[10px]">
             <div className="flex min-w-0 items-center gap-[9px]">
               <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-[8px] bg-info/15 text-info">
                 <History className="h-[14px] w-[14px]" aria-hidden />
@@ -486,13 +486,13 @@ export function ExtratoBancoHoras({
                 >
                   Extrato do banco de horas
                 </h2>
-                <p className="truncate text-[10.5px] leading-snug text-muted-foreground">
+                <p className="truncate text-caption leading-snug text-muted-foreground">
                   Créditos e débitos lançados no período.
                 </p>
               </div>
             </div>
             <p
-              className="shrink-0 text-[10.5px] font-medium tabular-nums text-muted-foreground"
+              className="shrink-0 text-body text-numeric font-medium tabular-nums text-muted-foreground"
               aria-live="polite"
               title="Lançamentos visíveis com os filtros atuais e total carregado"
             >
@@ -502,7 +502,7 @@ export function ExtratoBancoHoras({
 
           {/* ── FAIXA 2: área da tabela (`flex-1 min-h-0`: é a que cresce) ─── */}
           {isLoading ? (
-            <p className="grid min-h-0 flex-1 place-items-center px-[14px] py-[18px] text-[11px] text-muted-foreground">
+            <p className="grid min-h-0 flex-1 place-items-center px-[14px] py-[18px] text-caption text-muted-foreground">
               Carregando lançamentos…
             </p>
           ) : listaVazia ? (
@@ -550,12 +550,13 @@ export function ExtratoBancoHoras({
                   app). Duas regras para mantê-las coerentes:
                    • cada coluna comporta o próprio conteúdo + o rótulo inteiro
                      em uma linha (~largura do texto + 16 px de padding) — é o
-                     piso: Data 76, Tipo 64, Horas 56, Saldo 88, Ações 34;
+                     piso: Data 76, Tipo 64, Horas 56, Saldo 88, Ações 48;
                    • a coluna que está oculta naquele breakpoint fica com `w-0`
                      aqui — assim ela não reserva espaço enquanto o `<td>`/`<th>`
                      correspondente está colapsado.
-                  A soma dá 690 px em `2xl`, 570 px em `lg`, 468 px em `md` e
-                  380 px no piso. Com a faixa mais larga que a soma, o excedente
+                  A soma dá 704 px em `2xl`, 584 px em `lg`, 482 px em `md` e
+                  394 px no piso (Ações cresceu de 34 para 48 para o menu caber
+                  clicável). Com a faixa mais larga que a soma, o excedente
                   é repartido entre as colunas (todas crescem juntas, na mesma
                   proporção) — em 1600 a faixa tem ~694 px e a soma 690, então o
                   cabeçalho fecha em uma linha e nenhum nome corta; em 1440,
@@ -565,7 +566,7 @@ export function ExtratoBancoHoras({
                   em três bolsões medidos: 1024 (faixa 514 px), 1280 (509 px,
                   onde a faixa ENCOLHE ao entrar o grid de `xl`) e 1536-1590.
                 */}
-                <Table className="h-full w-full table-fixed">
+                <Table className="w-full table-fixed">
                   <colgroup>
                     <col className="w-[150px] lg:w-[160px] 2xl:w-[178px]" />
                     <col className="w-[76px]" />
@@ -574,7 +575,7 @@ export function ExtratoBancoHoras({
                     <col className="w-0 2xl:w-[88px]" />
                     <col className="w-0 md:w-[88px]" />
                     <col className="w-0 lg:w-[92px] 2xl:w-[106px]" />
-                    <col className="w-[34px]" />
+                    <col className="w-[48px]" />
                   </colgroup>
                   <TableHeader>
                     {/* Sem `border-b`: o divisor do cabeçalho é o `after` do
@@ -608,7 +609,7 @@ export function ExtratoBancoHoras({
                           key={registro.id}
                           index={posicao}
                           variants={variantesLinha}
-                          className={cn('border-border/30', CLASSE_LINHA_HOVER)}
+                          className={cn('border-border', CLASSE_LINHA_HOVER)}
                         >
                           <TableCell className={CLASSE_CELULA}>
                             <div className="flex min-w-0 items-center gap-[7px]">
@@ -616,7 +617,7 @@ export function ExtratoBancoHoras({
                                 name={nome}
                                 imageUrl={registro.colaborador?.foto_url ?? undefined}
                                 size="sm"
-                                className="h-[22px] w-[22px] shrink-0 text-[9px]"
+                                className="h-[22px] w-[22px] shrink-0 text-caption"
                               />
                               <div className="min-w-0">
                                 {/*
@@ -627,13 +628,13 @@ export function ExtratoBancoHoras({
                                   desloca nenhuma coluna vizinha.
                                 */}
                                 <p
-                                  className="truncate text-[11px] font-medium leading-tight text-foreground"
+                                  className="truncate text-caption font-medium leading-tight text-foreground"
                                   title={nome}
                                 >
                                   {nome}
                                 </p>
                                 <p
-                                  className="truncate text-[9.5px] leading-tight text-muted-foreground"
+                                  className="truncate text-caption leading-tight text-muted-foreground"
                                   title={departamentoDoColaborador(registro)}
                                 >
                                   {departamentoDoColaborador(registro)}
@@ -642,14 +643,16 @@ export function ExtratoBancoHoras({
                             </div>
                           </TableCell>
 
-                          <TableCell className={cn(CLASSE_CELULA, 'text-[10.5px] tabular-nums text-muted-foreground')}>
+                          <TableCell
+                            className={cn(CLASSE_CELULA, 'text-body text-numeric tabular-nums text-muted-foreground')}
+                          >
                             {dataDoRegistro(registro)}
                           </TableCell>
 
                           <TableCell className={CLASSE_CELULA}>
                             <Badge
                               variant="outline"
-                              className={cn('h-[19px] rounded-full px-[7px] text-[9.5px] font-medium', seloTipo(tipo))}
+                              className={cn('rounded-full px-[7px] text-badge font-medium', seloTipo(tipo))}
                             >
                               {rotuloTipo(tipo)}
                             </Badge>
@@ -658,7 +661,7 @@ export function ExtratoBancoHoras({
                           <TableCell
                             className={cn(
                               CLASSE_CELULA,
-                              'text-right text-[11px] font-semibold tabular-nums',
+                              'text-right text-body text-numeric tabular-nums',
                               tipo === 'debito' ? 'text-destructive' : 'text-success'
                             )}
                           >
@@ -670,7 +673,7 @@ export function ExtratoBancoHoras({
                             className={cn(
                               CLASSE_CELULA,
                               COLAPSO_SALDO_ANTES,
-                              'text-right text-[10.5px] tabular-nums text-muted-foreground'
+                              'text-right text-body text-numeric tabular-nums text-muted-foreground'
                             )}
                           >
                             {saldoAnterior === null ? '—' : formatarHorasBanco(saldoAnterior)}
@@ -680,7 +683,7 @@ export function ExtratoBancoHoras({
                             className={cn(
                               CLASSE_CELULA,
                               COLAPSO_SALDO_ATUAL,
-                              'text-right text-[10.5px] font-semibold tabular-nums',
+                              'text-right text-body text-numeric tabular-nums',
                               saldoAtual !== null && saldoAtual < 0 ? 'text-destructive' : 'text-foreground'
                             )}
                           >
@@ -695,7 +698,7 @@ export function ExtratoBancoHoras({
                           */}
                           <TableCell className={cn(CLASSE_CELULA, COLAPSO_MOTIVO)}>
                             <p
-                              className="truncate text-[10.5px] leading-tight text-muted-foreground"
+                              className="truncate text-caption leading-tight text-muted-foreground"
                               title={registro.motivo ?? undefined}
                             >
                               {registro.motivo?.trim() || '—'}
@@ -708,7 +711,7 @@ export function ExtratoBancoHoras({
                                 <Button
                                   variant="ghost"
                                   size="icon"
-                                  className="h-[22px] w-[22px] rounded-[6px] text-muted-foreground hover:text-foreground"
+                                  className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground"
                                   aria-label={`Ações do lançamento de ${nome}`}
                                 >
                                   <MoreHorizontal className="h-[13px] w-[13px]" aria-hidden />
@@ -746,7 +749,7 @@ export function ExtratoBancoHoras({
                 label={rotuloPaginacao}
                 /* FAIXA 3: `mt-auto` ancora a paginação na BASE do card, mesmo
                    quando a área da tabela tem sobra de altura. */
-                className="mt-auto shrink-0 border-t border-border/40 px-[14px] py-[4px]"
+                className="mt-auto shrink-0 border-t border-border px-[14px] py-[4px]"
               />
             </>
           )}

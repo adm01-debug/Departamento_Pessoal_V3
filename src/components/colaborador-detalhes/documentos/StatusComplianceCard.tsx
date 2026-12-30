@@ -28,7 +28,7 @@ function LinhaCompliance({
   tone: 'success' | 'warning' | 'destructive';
 }) {
   return (
-    <div className="flex items-center gap-2.5 py-2.5 border-b border-border/20 last:border-0">
+    <div className="flex items-center gap-2.5 py-2.5 border-b border-border last:border-0">
       <div
         className={cn(
           'h-8 w-8 rounded-full flex items-center justify-center shrink-0',
@@ -43,7 +43,7 @@ function LinhaCompliance({
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-xs font-medium truncate">{titulo}</p>
-        <p className="text-[11px] text-muted-foreground truncate">{sub}</p>
+        <p className="text-caption text-muted-foreground truncate">{sub}</p>
       </div>
       <Badge variant={tone} size="sm" className="shrink-0">
         {badgeLabel}
@@ -160,7 +160,7 @@ export function StatusComplianceCard({ colaboradorId }: { colaboradorId: string 
       initial="hidden"
       animate="visible"
       variants={cardVariants}
-      className="border border-border/30 rounded-2xl shadow-elevated shrink-0 h-[220px] flex flex-col"
+      className="border border-border rounded-2xl shadow-elevated shrink-0 h-[220px] flex flex-col"
     >
       <CardContent className="p-4 flex-1 flex flex-col min-h-0">
         <div className="flex items-start justify-between gap-2 mb-1 shrink-0">
@@ -168,7 +168,7 @@ export function StatusComplianceCard({ colaboradorId }: { colaboradorId: string 
             <ShieldCheck className="h-5 w-5 text-primary mt-0.5" />
             <div>
               <p className="text-sm font-display font-medium">Status de Compliance</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <p className="text-caption text-muted-foreground mt-0.5">
                 Acompanhe a conformidade e obrigações do colaborador.
               </p>
             </div>

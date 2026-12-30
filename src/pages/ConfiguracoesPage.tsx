@@ -1,5 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
 import { useAuth } from '@/hooks/useAuth';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useSearchParams } from 'react-router-dom';
 import { PageLayout } from '@/components/layout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -16,6 +17,7 @@ import { EmpresaSettingsTab } from '@/components/settings/EmpresaSettingsTab';
 import { UserRolesTab } from '@/components/settings/UserRolesTab';
 import { GlobalAuditLogTab } from '@/components/settings/GlobalAuditLogTab';
 import { BeneficiosSettingsTab } from '@/components/settings/BeneficiosSettingsTab';
+import { ComissaoConfigTab } from '@/components/settings/ComissaoConfigTab';
 import {
   AlertasKpiTab,
   FolhaConfigTab,
@@ -35,28 +37,25 @@ export default function ConfiguracoesPage() {
     { value: 'perfis', label: 'Perfis', adminOnly: true },
     { value: 'beneficios', label: 'Benefícios', adminOnly: false },
     { value: 'folha', label: 'Folha', adminOnly: false },
+    { value: 'comissao', label: 'Comissão', adminOnly: false },
     { value: 'ponto', label: 'Ponto', adminOnly: false },
     { value: 'notificacoes', label: 'Notificações', adminOnly: false },
     { value: 'seguranca', label: 'Segurança', adminOnly: false },
     { value: 'geral', label: 'Preferências', adminOnly: false },
     { value: 'alertas', label: 'Alertas RH', adminOnly: true },
-    { value: 'campos', label: 'Campos Custom', adminOnly: true },
+    { value: 'campos', label: 'Campos personalizados', adminOnly: true },
     { value: 'ips', label: 'Filtro IP', adminOnly: true },
-    { value: 'integracoes', label: 'Integ.', adminOnly: true },
+    { value: 'integracoes', label: 'Integrações', adminOnly: true },
     { value: 'webhooks', label: 'Webhooks', adminOnly: true },
-    { value: 'logs-integ', label: 'Integ. Logs', adminOnly: true },
+    { value: 'logs-integ', label: 'Registros de integração', adminOnly: true },
     { value: 'auditoria-global', label: 'Auditoria', adminOnly: true },
-    { value: 'config-bd', label: 'BD', adminOnly: true },
-    { value: 'sistema', label: 'Saúde/Sync', adminOnly: true },
+    { value: 'config-bd', label: 'Banco de dados', adminOnly: true },
+    { value: 'sistema', label: 'Saúde do sistema', adminOnly: true },
   ];
 
-  const tabParam = searchParams.get('tab');
-  const initialTab =
-    tabParam && tabs.some((t) => t.value === tabParam && (!t.adminOnly || isAdmin))
-      ? tabParam
-      : isAdmin
-        ? 'empresa'
-        : 'seguranca';
+  // E130: a aba aberta vai para o endereço; só entram as que este perfil pode ver.
+  const abasVisiveis = tabs.filter((t) => !t.adminOnly || isAdmin).map((t) => t.value);
+  const [aba, setAba] = useAbaNaUrl(isAdmin ? 'empresa' : 'seguranca', abasVisiveis);
 
   return (
     <>
@@ -67,16 +66,16 @@ export default function ConfiguracoesPage() {
         icon={<Settings className="h-5 w-5 text-primary-foreground" />}
         gradient="from-muted-foreground to-foreground"
       >
-        <Tabs defaultValue={initialTab} className="space-y-6">
-          <div className="bg-muted/50 rounded-2xl p-1.5 border border-border/30 overflow-x-auto no-scrollbar scroll-smooth">
-            <TabsList className="bg-transparent h-auto flex flex-nowrap gap-1 w-max min-w-full">
+        <Tabs value={aba} onValueChange={setAba} className="space-y-6">
+          <div className="bg-muted/50 rounded-2xl p-1.5 border border-border">
+            <TabsList className="bg-transparent h-auto flex flex-wrap gap-1 w-full justify-start overflow-visible">
               {tabs
                 .filter((t) => !t.adminOnly || isAdmin)
                 .map((tab) => (
                   <TabsTrigger
                     key={tab.value}
                     value={tab.value}
-                    className="rounded-xl px-4 py-2 text-xs font-body font-medium transition-all data-[state=active]:bg-card data-[state=active]:text-primary data-[state=active]:shadow-xs min-w-fit"
+                    className="rounded-xl px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-body font-medium transition-all data-[state=active]:bg-card data-[state=active]:text-primary data-[state=active]:shadow-xs min-w-fit"
                   >
                     {tab.label}
                   </TabsTrigger>
@@ -92,6 +91,9 @@ export default function ConfiguracoesPage() {
           </TabsContent>
           <TabsContent value="folha">
             <FolhaConfigTab />
+          </TabsContent>
+          <TabsContent value="comissao">
+            <ComissaoConfigTab />
           </TabsContent>
           <TabsContent value="ponto">
             <PontoConfigTab />

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatDate } from '@/utils/format';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -210,7 +211,7 @@ export function GestaoRegistrosPonto() {
       transition={{ delay: 0.35 }}
       className="mt-6"
     >
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader>
           <div className="flex flex-col gap-4">
@@ -221,7 +222,7 @@ export function GestaoRegistrosPonto() {
               <div className="flex flex-wrap items-center gap-2">
                 <Popover>
                   <PopoverTrigger asChild>
-                    <Button variant="outline" size="sm" className="h-8 gap-2 text-[10px] border-dashed">
+                    <Button variant="outline" size="sm" className="h-8 gap-2 text-control border-dashed">
                       <Filter className="h-3 w-3" /> Filtros Avançados
                     </Button>
                   </PopoverTrigger>
@@ -234,14 +235,14 @@ export function GestaoRegistrosPonto() {
                             type="date"
                             value={filtroData}
                             onChange={(e) => setFiltroData(e.target.value)}
-                            className="h-8 text-[10px]"
+                            className="h-8 text-caption"
                           />
-                          <span className="text-[10px] text-muted-foreground">até</span>
+                          <span className="text-caption text-muted-foreground">até</span>
                           <Input
                             type="date"
                             value={filtroFim}
                             onChange={(e) => setFiltroFim(e.target.value)}
-                            className="h-8 text-[10px]"
+                            className="h-8 text-caption"
                           />
                         </div>
                       </div>
@@ -250,7 +251,7 @@ export function GestaoRegistrosPonto() {
                         <select
                           value={tipoExcecao}
                           onChange={(e) => setTipoExcecao(e.target.value)}
-                          className="w-full h-8 rounded-lg border border-input bg-background px-2 py-1 text-[10px] shadow-xs focus:ring-1 focus:ring-primary"
+                          className="w-full h-8 rounded-lg border border-input bg-background px-2 py-1 text-[10px] shadow-xs focus:ring-1 focus:ring-ring"
                         >
                           <option value="todas">Todas as Batidas</option>
                           <option value="atrasos">Apenas Atrasos</option>
@@ -264,7 +265,7 @@ export function GestaoRegistrosPonto() {
                           aria-label="Origem"
                           value={filtroOrigem}
                           onChange={(e) => setFiltroOrigem(e.target.value as 'todas' | 'relogio' | 'outras')}
-                          className="w-full h-8 rounded-lg border border-input bg-background px-2 py-1 text-[10px] shadow-xs focus:ring-1 focus:ring-primary"
+                          className="w-full h-8 rounded-lg border border-input bg-background px-2 py-1 text-[10px] shadow-xs focus:ring-1 focus:ring-ring"
                         >
                           <option value="todas">Todas as origens</option>
                           <option value="relogio">Relógio</option>
@@ -279,7 +280,7 @@ export function GestaoRegistrosPonto() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-full px-2 text-[10px] gap-1 border-r rounded-none hover:bg-success/10 text-success"
+                    className="h-full px-2 text-caption gap-1 border-r rounded-none hover:bg-success/10 text-success"
                     onClick={async () => {
                       if (!empresaAtual?.id) return;
                       toast.promise(batidasPontoService.fecharPeriodo(empresaAtual.id, filtroData, filtroFim), {
@@ -294,7 +295,7 @@ export function GestaoRegistrosPonto() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-full px-2 text-[10px] gap-1 border-r rounded-none hover:bg-info/10"
+                    className="h-full px-2 text-caption gap-1 border-r rounded-none hover:bg-info/10"
                     onClick={() => exportData('csv')}
                   >
                     <Download className="h-3 w-3" /> CSV
@@ -302,7 +303,7 @@ export function GestaoRegistrosPonto() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-full px-2 text-[10px] gap-1 rounded-none hover:bg-destructive/10"
+                    className="h-full px-2 text-caption gap-1 rounded-none hover:bg-destructive/10"
                     onClick={() => exportData('pdf')}
                   >
                     <FileText className="h-3 w-3" /> PDF
@@ -317,7 +318,7 @@ export function GestaoRegistrosPonto() {
                   placeholder="Buscar colaborador, departamento ou cargo..."
                   value={busca}
                   onChange={(e) => setBusca(e.target.value)}
-                  className="pl-9 h-9 rounded-xl border-border/40 bg-muted/20 focus:bg-background transition-colors"
+                  className="pl-9 rounded-xl border-border bg-muted/20 focus:bg-background transition-colors"
                 />
               </div>
 
@@ -329,13 +330,13 @@ export function GestaoRegistrosPonto() {
                     exit={{ opacity: 0, x: 20 }}
                     className="flex items-center gap-2 bg-primary/10 px-3 py-1 rounded-lg border border-primary/20"
                   >
-                    <span className="text-[10px] font-bold text-primary">
+                    <span className="text-caption font-bold text-primary">
                       {selecionadosVisiveis.length} selecionados
                     </span>
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 px-2 text-[10px] text-primary hover:bg-primary/20"
+                      className="px-2 text-[10px] text-primary hover:bg-primary/20"
                       disabled={aprovarLote.isPending}
                       onClick={() => aprovarLote.mutate(selecionadosVisiveis)}
                     >
@@ -350,11 +351,11 @@ export function GestaoRegistrosPonto() {
         <CardContent>
           <Tabs defaultValue="lista" className="w-full">
             <div className="flex items-center justify-between mb-4">
-              <TabsList className="bg-muted/50 p-1 rounded-xl">
-                <TabsTrigger value="lista" className="text-xs rounded-lg px-4">
+              <TabsList className="p-1">
+                <TabsTrigger value="lista" className="text-xs px-4">
                   <Activity className="h-3 w-3 mr-2" /> Registros
                 </TabsTrigger>
-                <TabsTrigger value="analytics" className="text-xs rounded-lg px-4">
+                <TabsTrigger value="analytics" className="text-xs px-4">
                   <TrendingUp className="h-3 w-3 mr-2" /> Inteligência & Analytics
                 </TabsTrigger>
               </TabsList>
@@ -383,6 +384,7 @@ export function GestaoRegistrosPonto() {
                           <TableHead className="w-10">
                             <input
                               type="checkbox"
+                              aria-label="Selecionar todos os registros"
                               className="rounded border-gray-300"
                               checked={selecionadosVisiveis.length === filtrados.length && filtrados.length > 0}
                               onChange={(e) => {
@@ -420,6 +422,7 @@ export function GestaoRegistrosPonto() {
                               <TableCell>
                                 <input
                                   type="checkbox"
+                                  aria-label={`Selecionar registro de ${r.colaborador?.nome_completo ?? 'colaborador'} em ${formatDate(r.data)}`}
                                   className="rounded border-gray-300"
                                   checked={selecionados.includes(r.id)}
                                   onChange={(e) => {
@@ -434,10 +437,10 @@ export function GestaoRegistrosPonto() {
                                     <img
                                       src={r.colaborador.foto_url}
                                       alt=""
-                                      className="h-7 w-7 rounded-full object-cover"
+                                      className="w-7 rounded-full object-cover"
                                     />
                                   ) : (
-                                    <div className="h-7 w-7 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground">
+                                    <div className="w-7 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground">
                                       {(r.colaborador?.nome_completo || '?')[0]}
                                     </div>
                                   )}
@@ -445,15 +448,15 @@ export function GestaoRegistrosPonto() {
                                     <p className="font-body font-medium text-sm">
                                       {r.colaborador?.nome_completo || '—'}
                                     </p>
-                                    <p className="text-[10px] text-muted-foreground">{r.colaborador?.cargo}</p>
+                                    <p className="text-caption text-muted-foreground">{r.colaborador?.cargo}</p>
                                   </div>
                                 </div>
                               </TableCell>
-                              <TableCell className="text-[10px] text-muted-foreground whitespace-nowrap">
+                              <TableCell className="text-control text-muted-foreground whitespace-nowrap">
                                 {r.entrada_esperada ? `${r.entrada_esperada} - ${r.saida_esperada}` : 'Não def.'}
                               </TableCell>
                               <TableCell
-                                className={`font-mono text-sm ${temAtraso ? 'text-destructive font-bold' : ''}`}
+                                className={`text-numeric text-sm ${temAtraso ? 'text-destructive font-bold' : ''}`}
                               >
                                 {formatTime(r.entrada_1)}
                               </TableCell>
@@ -465,7 +468,7 @@ export function GestaoRegistrosPonto() {
                               </TableCell>
                               <TableCell>
                                 {extras !== '00:00' ? (
-                                  <Badge variant="outline" className="text-[10px] h-5 px-1.5 text-info">
+                                  <Badge variant="outline" className="text-badge h-5 px-1.5 text-info">
                                     +{extras}
                                   </Badge>
                                 ) : (
@@ -477,7 +480,7 @@ export function GestaoRegistrosPonto() {
                                   {ehDoRelogio(r) && (
                                     <Badge
                                       variant="outline"
-                                      className="text-[10px] h-5 px-1.5 text-info border-info/30"
+                                      className="text-caption h-5 px-1.5 text-info border-info/30"
                                       title="Batida do relógio: corrija no Ponto AtecSoft"
                                     >
                                       Relógio
@@ -486,7 +489,7 @@ export function GestaoRegistrosPonto() {
                                   {r.aprovado && (
                                     <Badge
                                       variant="outline"
-                                      className="text-[10px] h-5 px-1.5 text-primary border-primary/30"
+                                      className="text-caption h-5 px-1.5 text-primary border-primary/30"
                                     >
                                       Aprovado
                                     </Badge>
@@ -494,24 +497,24 @@ export function GestaoRegistrosPonto() {
                                   {aberto && (
                                     <Badge
                                       variant="outline"
-                                      className="text-[10px] h-5 px-1.5 text-warning border-warning/30"
+                                      className="text-caption h-5 px-1.5 text-warning border-warning/30"
                                     >
                                       <Clock className="h-3 w-3 mr-0.5" /> Aberto
                                     </Badge>
                                   )}
                                   {temAtraso && (
-                                    <Badge variant="destructive" className="text-[10px] h-5 px-1.5">
+                                    <Badge variant="destructive" className="text-badge h-5 px-1.5">
                                       <AlertTriangle className="h-3 w-3 mr-0.5" /> {r.atraso_minutos}min
                                     </Badge>
                                   )}
                                   {temFalta && (
-                                    <Badge variant="destructive" className="text-[10px] h-5 px-1.5">
+                                    <Badge variant="destructive" className="text-badge h-5 px-1.5">
                                       Falta
                                     </Badge>
                                   )}
                                   {!aberto && !temAtraso && !temFalta && r.saida_1 && (
                                     <Badge
-                                      className="text-[10px] h-5 px-1.5 bg-success/10 text-success border-success/30"
+                                      className="text-caption h-5 px-1.5 bg-success/10 text-success border-success/30"
                                       variant="outline"
                                     >
                                       ✓ OK
@@ -526,7 +529,7 @@ export function GestaoRegistrosPonto() {
                                     variant="ghost"
                                     size="icon"
                                     aria-label="Histórico"
-                                    className="h-7 w-7 rounded-lg hover:bg-info/10 text-info"
+                                    className="w-7 rounded-lg hover:bg-info/10 text-info"
                                     onClick={() =>
                                       setHistorico({ id: r.id, nome: r.colaborador?.nome_completo || '—' })
                                     }
@@ -557,7 +560,7 @@ export function GestaoRegistrosPonto() {
       </Card>
 
       <Dialog open={!!historico} onOpenChange={(open) => !open && setHistorico(null)}>
-        <DialogContent className="max-w-3xl">
+        <DialogContent size="lg">
           <DialogHeader>
             <DialogTitle>Histórico do registro de ponto</DialogTitle>
             <DialogDescription>{historico?.nome}</DialogDescription>

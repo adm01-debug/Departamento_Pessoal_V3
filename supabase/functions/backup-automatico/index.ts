@@ -1,7 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
-import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody, createFieldErrorResponse } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { BACKUP_AUDIT_READ_ACTIONS } from './backupAudit.ts';
@@ -124,14 +124,32 @@ serve(async (req: Request): Promise<Response> => {
     if (!rl.allowed) return rateLimitResponse(rl, req);
 
     // 6) Whitelist de tabelas exportáveis (evita dump de auth/storage/vault)
+    // Cobre toda tabela de tenant com dado real em produção. Tabelas de
+    // auditoria/telemetria (audit_log*, pii_access_*, *_logs) ficam de fora de
+    // proposito: sao alto volume e tem retencao propria.
     const ALLOWED_TABLES = new Set([
       'colaboradores', 'folhas_pagamento', 'holerites', 'ferias', 'afastamentos',
       'departamentos', 'cargos', 'admissoes', 'desligamentos', 'batidas_ponto',
       'beneficios', 'documentos', 'esocial_eventos', 'guias_fgts', 'guias_inss',
+      'dependentes', 'rubricas_folha', 'plano_contas', 'solicitacoes_hora_extra',
+      'contas_bancarias', 'despesas', 'asos', 'exames_agendamentos',
+      'epis_entregas', 'emprestimos_consignados', 'adiantamentos_salariais',
+      'lancamentos_contabeis', 'cnab_remessas', 'sst_extintores',
+      'sst_riscos_ambientais', 'sst_programas', 'sst_regimento_interno',
+      'locais_trabalho', 'turnos', 'escalas_trabalho', 'feriados',
+      'contrato_templates', 'onboarding_colaborador', 'onboarding_tarefas',
+      'onboarding_templates', 'ciclos_avaliacao', 'feedbacks_360',
+      'feedbacks_360_consolidacoes', 'feedbacks_360_operacoes',
+      'feedbacks_360_aprovacoes_gestor', 'premiacoes_campanhas', 'vagas',
+      'candidatos', 'candidaturas', 'catalogo_cursos', 'clinicas_partners',
+      'solicitacoes_ajuste_ponto', 'contabilidade_contatos',
+      'contabilidade_threads', 'contabilidade_mensagens',
+      'workflows_definicoes', 'workflows_execucoes', 'notificacoes',
+      'user_empresas',
     ]);
     const targetTables = (tables ?? [...ALLOWED_TABLES]).filter((t) => ALLOWED_TABLES.has(t));
     if (targetTables.length === 0) {
-      return createErrorResponse('Nenhuma tabela válida para backup', 422, 'VALIDATION_ERROR', undefined, req);
+      return createFieldErrorResponse('tables', 'Nenhuma tabela válida para backup', req);
     }
 
     if (action === 'status') {
@@ -165,7 +183,7 @@ serve(async (req: Request): Promise<Response> => {
 
     // action === 'run' — executa backup escopado por empresa (obrigatório)
     if (!empresaId) {
-      return createErrorResponse('empresaId é obrigatório para executar backup', 422, 'VALIDATION_ERROR', undefined, req);
+      return createFieldErrorResponse('empresaId', 'empresaId é obrigatório para executar backup', req);
     }
 
     const startedAtMs = Date.now();
@@ -201,7 +219,12 @@ serve(async (req: Request): Promise<Response> => {
           let q = admin
             .from(table)
             .select('*', { count: afterId ? undefined : 'exact' })
-            .eq('empresa_id', empresaId)
+            // P1: so as 9 tabelas com empresa_id NOT NULL tem o filtro estrito.
+            // Nas demais existem linhas globais legitimas (rubricas_folha 16/27,
+            // departamentos, feriados, webhooks, times, backup_logs). Filtrar
+            // por empresa descartava essas linhas em silencio — e o backup saia
+            // "completo" sem elas.
+            .or(`empresa_id.eq.${empresaId},empresa_id.is.null`)
             .order('id', { ascending: true })
             .limit(BACKUP_PAGE_SIZE);
           if (afterId) q = q.gt('id', afterId);

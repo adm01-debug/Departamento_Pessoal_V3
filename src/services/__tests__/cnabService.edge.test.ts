@@ -87,7 +87,6 @@ describe('cnabService.generateCNAB240ViaEdge (QA-069)', () => {
       QueryBuilderType: class {},
     }));
     vi.doMock('@/lib/circuitBreaker', () => ({
-      bitrixBreaker: { execute: vi.fn() },
       resendBreaker: { execute: vi.fn() },
       genericBreaker: { execute: (fn: (v?: unknown) => unknown) => fn() },
     }));

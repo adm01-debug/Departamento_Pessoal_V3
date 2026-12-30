@@ -27,9 +27,5 @@ export function FormDivider() {
 }
 
 export function FormActions({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <div className={cn('flex items-center justify-end gap-2 pt-4 border-t', className)}>
-      {children}
-    </div>
-  );
+  return <div className={cn('flex items-center justify-end gap-2 pt-4 border-t', className)}>{children}</div>;
 }

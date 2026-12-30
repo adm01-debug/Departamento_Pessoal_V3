@@ -220,7 +220,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
       <Button
         variant="outline"
         size="sm"
-        className="h-7 gap-1 rounded-lg px-2 text-[11px]"
+        className="gap-1 rounded-lg px-2 text-[11px]"
         disabled={enviando}
         onClick={() => inputArquivo.current?.click()}
       >
@@ -257,7 +257,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
         <Button
           variant="outline"
           size="sm"
-          className="h-7 gap-1 rounded-lg px-2 text-[11px]"
+          className="gap-1 rounded-lg px-2 text-[11px]"
           onClick={() => void refetch()}
         >
           Tentar de novo
@@ -277,7 +277,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
 
   return (
     <div className="space-y-1">
-      <ul className="divide-y divide-border/60">
+      <ul className="divide-y divide-border">
         {ordenados.map((arquivo) => {
           const tamanho = formatarTamanho(arquivo.tamanho_bytes);
           const substituido = Boolean(arquivo.substituido_em);
@@ -288,12 +288,12 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                 <p className="truncate text-xs text-foreground">
                   {rotuloTipo(arquivo.tipo)}
                   {substituido ? (
-                    <span className="ml-2 text-[10px] text-muted-foreground">substituído</span>
+                    <span className="ml-2 text-caption text-muted-foreground">substituído</span>
                   ) : (
                     arquivo.validado && <span className="ml-2 text-success">validado</span>
                   )}
                 </p>
-                <p className="truncate text-[10px] text-muted-foreground">
+                <p className="truncate text-caption text-muted-foreground">
                   {arquivo.nome_arquivo}
                   {tamanho && ` · ${tamanho}`}
                 </p>
@@ -311,7 +311,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-7 shrink-0 gap-1 rounded-lg px-2 text-[11px]"
+                    className="shrink-0 gap-1 rounded-lg px-2 text-[11px]"
                     disabled={abrindoId === arquivo.id}
                     onClick={() => void renovarLink(arquivo)}
                   >
@@ -327,7 +327,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
                 <Button
                   variant="ghost"
                   size="sm"
-                  className={cn('h-7 shrink-0 gap-1 rounded-lg px-2 text-[11px]')}
+                  className={cn('shrink-0 gap-1 rounded-lg px-2 text-[11px]')}
                   disabled={abrindoId === arquivo.id}
                   onClick={() => void abrir(arquivo)}
                 >
@@ -344,7 +344,7 @@ export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissa
         })}
       </ul>
       {erro && (
-        <p className="flex items-center gap-1 px-2 text-[10px] text-destructive-vivid">
+        <p className="flex items-center gap-1 px-2 text-caption text-destructive-vivid">
           <AlertCircle className="h-3 w-3" /> {erro}
         </p>
       )}

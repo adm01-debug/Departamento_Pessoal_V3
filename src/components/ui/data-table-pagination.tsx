@@ -24,8 +24,11 @@ export function DataTablePagination({
   return (
     <div className="flex items-center justify-between px-4 py-3">
       <p className="text-sm text-muted-foreground font-body">
-        Mostrando <span className="font-semibold text-foreground">{start}-{end}</span> de{' '}
-        <span className="font-semibold text-foreground">{totalItems}</span>
+        Mostrando{' '}
+        <span className="font-semibold text-foreground">
+          {start}-{end}
+        </span>{' '}
+        de <span className="font-semibold text-foreground">{totalItems}</span>
       </p>
       <div className="flex items-center gap-1">
         <Button

@@ -37,7 +37,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
 
@@ -114,7 +114,8 @@ jobs:
 
       - name: Fechar issue ao recuperar
         # E80: ambiente voltou ao verde — encerra a issue aberta com evidência.
-        if: success()
+        # Com o site pausado ele não foi conferido: a issue espera o site voltar.
+        if: success() && steps.hc.outputs.site_pausado != '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

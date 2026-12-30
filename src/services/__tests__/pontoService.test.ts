@@ -119,10 +119,10 @@ describe('pontoService.buscarRegistroHoje', () => {
     expect(eqFn).toHaveBeenCalledWith('colaborador_id', 'colab-42');
   });
 
-  it('orders by ordem ascending', async () => {
+  it('orders by hora ascending', async () => {
     const { orderFn } = setupBatidaChain([]);
     await pontoService.buscarRegistroHoje('c1');
-    expect(orderFn).toHaveBeenCalledWith('ordem', { ascending: true });
+    expect(orderFn).toHaveBeenCalledWith('hora', { ascending: true });
   });
 
   it('throws on DB error', async () => {
@@ -214,6 +214,32 @@ describe('pontoService.registrar', () => {
 
     await expect(pontoService.registrar('entrada', 'c1')).rejects.toThrow('Já existe um registro idêntico');
     expect(mockRpc).toHaveBeenCalledWith('registrar_batida_ponto', expect.any(Object));
+  });
+
+  it('DP-0001: nao envia veredito de geofence — quem decide dentro_raio e a RPC', async () => {
+    mockFrom.mockReturnValueOnce(
+      createQueryBuilder({
+        data: { id: 'c1', empresa_id: 'emp-1' },
+        error: null,
+      })
+    );
+    mockFrom.mockReturnValueOnce(
+      createQueryBuilder({
+        data: { empresa_id: 'emp-1', exige_geolocalizacao: true, raio_maximo_metros: 200 },
+        error: null,
+      })
+    );
+    // O gestor não lê o cadastro completo: sem o local, só o aviso prévio deixa de sair.
+    mockFrom.mockReturnValueOnce(createQueryBuilder({ data: null, error: null }));
+    mockRpc.mockResolvedValueOnce({ data: { id: 'b1' }, error: null });
+
+    await pontoService.registrar('entrada', 'c1', { latitude: -23.55, longitude: -46.63 });
+
+    const [, payload] = mockRpc.mock.calls[0] as [string, Record<string, unknown>];
+    expect(payload.p_dentro_raio).toBeUndefined();
+    expect(payload.p_latitude).toBe(-23.55);
+    expect(payload.p_longitude).toBe(-46.63);
+    expect(mockFrom.mock.calls[0][0]).toBe('colaboradores_publicos');
   });
 
   it('throws when colaborador is not found', async () => {

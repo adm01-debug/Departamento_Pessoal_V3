@@ -175,7 +175,7 @@ function AvatarIniciais({ nome, className }: { nome?: string | null; className?:
     <span
       aria-hidden
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-full font-display text-[10px] font-semibold',
+        'flex shrink-0 items-center justify-center rounded-full text-caption font-semibold',
         CORES_AVATAR[hash],
         className
       )}
@@ -196,7 +196,7 @@ function chipDoEvento(etapa: string): string {
 function CampoDetalhe({ rotulo, children }: { rotulo: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{rotulo}</dt>
+      <dt className="text-overline text-muted-foreground">{rotulo}</dt>
       <dd className="mt-0.5 break-words text-[12.5px] leading-snug text-foreground">{children}</dd>
     </div>
   );
@@ -257,8 +257,8 @@ function DetalheEventoDialog({
             <DialogPrimitive.Content asChild forceMount>
               <motion.div
                 className={cn(
-                  'fixed left-[50%] top-[50%] z-50 w-full max-w-[460px] -translate-x-1/2 -translate-y-1/2 border bg-background p-5 shadow-lg sm:rounded-lg',
-                  'max-w-lg'
+                  'fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto border bg-background p-[var(--espaco-janela)] shadow-elevated rounded-2xl [--espaco-janela:1rem] sm:[--espaco-janela:1.5rem]',
+                  'grid gap-4'
                 )}
                 style={{ transformOrigin: 'top center' }}
                 variants={SHELL_CASCATA}
@@ -270,7 +270,7 @@ function DetalheEventoDialog({
                     sequência (e somem de trás para frente). Carrega o `grid gap-3`
                     que antes ficava na casca — o espaçamento interno não muda. */}
                 <motion.div
-                  className="grid gap-3"
+                  className={cn('grid gap-4')}
                   variants={cascadeContainerVariants}
                   initial="closed"
                   animate="open"
@@ -278,7 +278,7 @@ function DetalheEventoDialog({
                 >
                   <motion.div variants={cascadeItemVariants}>
                     <DialogHeader>
-                      <DialogTitle className="flex items-start gap-3 text-base">
+                      <DialogTitle className="flex items-start gap-3">
                         <span
                           className={cn(
                             'mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl',
@@ -306,7 +306,7 @@ function DetalheEventoDialog({
                         {/* Mesma regra da coluna: a badge NUNCA quebra em duas linhas. */}
                         <span
                           className={cn(
-                            'inline-flex w-fit min-w-max shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium',
+                            'inline-flex w-fit min-w-max shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-caption font-medium',
                             etapa.badge
                           )}
                         >
@@ -316,7 +316,7 @@ function DetalheEventoDialog({
                       <CampoDetalhe rotulo="Status">
                         <span
                           className={cn(
-                            'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide',
+                            'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-overline',
                             seloStatus(evento.status)
                           )}
                         >
@@ -330,10 +330,8 @@ function DetalheEventoDialog({
 
                   {evento.evento_esocial && (
                     <motion.div variants={cascadeItemVariants}>
-                      <div className="mt-1 rounded-xl border border-border/40 bg-muted/30 p-3">
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          eSocial
-                        </p>
+                      <div className="mt-1 rounded-xl border border-border bg-muted/30 p-3">
+                        <p className="text-overline text-muted-foreground">eSocial</p>
                         <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-foreground">
                           <span className="inline-flex items-center gap-1.5 font-medium">
                             <FileCheck2 className="h-3.5 w-3.5 text-muted-foreground" /> {evento.evento_esocial}
@@ -347,7 +345,7 @@ function DetalheEventoDialog({
                   )}
                 </motion.div>
 
-                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
+                <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex w-7 items-center justify-center rounded-md opacity-70 transition-colors hover:bg-accent hover:opacity-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
                   <X className="h-4 w-4" />
                   <span className="sr-only">Fechar</span>
                 </DialogPrimitive.Close>
@@ -384,7 +382,7 @@ function BotaoAcao({
           aria-label={label}
           disabled={disabled}
           onClick={onClick}
-          className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
+          className="w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-muted-foreground"
         >
           <Icon className="h-3.5 w-3.5" />
         </Button>
@@ -428,7 +426,7 @@ function BlocoEstado({
 }) {
   return (
     <motion.div custom={0} variants={cardVariants} initial="hidden" animate="visible">
-      <div className="rounded-2xl border border-border/40 bg-card p-10 text-center shadow-xs">
+      <div className="rounded-2xl border border-border bg-card p-10 text-center shadow-xs">
         <span
           className={cn(
             'mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl',
@@ -560,7 +558,7 @@ export default function AuditoriaAdmissoesContent() {
             <KPICardSkeleton key={card.chave} index={indice} />
           ))}
         </div>
-        <div className="overflow-hidden rounded-2xl border border-border/40 bg-card p-4 shadow-xs">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-xs">
           <TableSkeleton rows={6} columns={7} />
         </div>
       </div>
@@ -643,7 +641,7 @@ export default function AuditoriaAdmissoesContent() {
               tone={card.tom}
               vividRed
               description={card.descricao}
-              className="rounded-2xl border-border/40 shadow-elevated"
+              className="rounded-2xl border-border shadow-elevated"
             />
           ))}
         </div>
@@ -652,7 +650,7 @@ export default function AuditoriaAdmissoesContent() {
             expansível à esquerda, os quatro selects com largura controlada no
             meio e as ações de largura fixa no fim. Se a tela ficar menor que a
             soma dos mínimos, o container rola na horizontal — nada desce. */}
-        <div className="space-y-3 rounded-2xl border border-border/40 bg-card p-3 shadow-sm">
+        <div className="space-y-3 rounded-2xl border border-border bg-card p-3 shadow-sm">
           <div className="overflow-x-auto">
             <div className="flex items-center gap-2.5">
               {/* Busca — cresce 3× mais que os selects e nunca abaixo de 180px.
@@ -672,7 +670,7 @@ export default function AuditoriaAdmissoesContent() {
                     onChange={(e) => atualizar('termo', e.target.value)}
                     placeholder="Buscar por candidato, ação, responsável ou protocolo..."
                     aria-label="Buscar na trilha de auditoria"
-                    className="h-9 w-full rounded-xl border-border/40 bg-background/70 pl-9"
+                    className="w-full rounded-xl border-border bg-background/70 pl-9"
                   />
                 </div>
               </motion.div>
@@ -688,7 +686,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.status || VALOR_TODOS} onValueChange={atualizarDeSelect('status')}>
                   <SelectTrigger
                     aria-label="Filtrar por status"
-                    className="h-9 w-full rounded-xl border-border/40 bg-background/70"
+                    className="w-full rounded-xl border-border bg-background/70"
                   >
                     <SelectValue placeholder="Status" />
                   </SelectTrigger>
@@ -711,7 +709,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.etapa || VALOR_TODOS} onValueChange={atualizarDeSelect('etapa')}>
                   <SelectTrigger
                     aria-label="Filtrar por etapa"
-                    className="h-9 w-full rounded-xl border-border/40 bg-background/70"
+                    className="w-full rounded-xl border-border bg-background/70"
                   >
                     <SelectValue placeholder="Etapa" />
                   </SelectTrigger>
@@ -741,7 +739,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.responsavel || VALOR_TODOS} onValueChange={atualizarDeSelect('responsavel')}>
                   <SelectTrigger
                     aria-label="Filtrar por responsável"
-                    className="h-9 w-full rounded-xl border-border/40 bg-background/70"
+                    className="w-full rounded-xl border-border bg-background/70"
                   >
                     <SelectValue placeholder="Responsável" />
                   </SelectTrigger>
@@ -766,7 +764,7 @@ export default function AuditoriaAdmissoesContent() {
                 <Select value={filtros.periodo} onValueChange={(v) => atualizar('periodo', v as PeriodoAuditoria)}>
                   <SelectTrigger
                     aria-label="Filtrar por período"
-                    className="h-9 w-full rounded-xl border-border/40 bg-background/70"
+                    className="w-full rounded-xl border-border bg-background/70"
                   >
                     <SelectValue placeholder="Período" />
                   </SelectTrigger>
@@ -795,7 +793,7 @@ export default function AuditoriaAdmissoesContent() {
                     size="sm"
                     aria-expanded={painelAberto}
                     onClick={() => setPainelAberto((aberto) => !aberto)}
-                    className="h-9 min-w-[136px] shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border/40 px-3 text-xs"
+                    className="min-w-[136px] shrink-0 gap-1.5 whitespace-nowrap rounded-xl border-border px-3 text-xs"
                   >
                     <SlidersHorizontal className="h-3.5 w-3.5" /> Mais filtros
                     <ChevronDown className={cn('h-3 w-3 transition-transform', painelAberto && 'rotate-180')} />
@@ -823,7 +821,7 @@ export default function AuditoriaAdmissoesContent() {
                       // `border` nos DOIS estados: a caixa não muda de largura ao
                       // alternar (border-box) e a barra não sofre nenhum pulo.
                       'h-9 min-w-[146px] shrink-0 gap-1.5 whitespace-nowrap rounded-xl border px-3 text-xs',
-                      temFiltro ? 'cursor-pointer border-transparent' : 'border-border/40 text-muted-foreground'
+                      temFiltro ? 'cursor-pointer border-transparent' : 'border-border text-muted-foreground'
                     )}
                   >
                     <RotateCcw className="h-3.5 w-3.5" /> Limpar filtros
@@ -834,15 +832,13 @@ export default function AuditoriaAdmissoesContent() {
           </div>
           {/* Painel avançado — monta só quando "Mais filtros" está aberto */}
           {painelAberto && (
-            <div className="flex flex-wrap items-end gap-2 border-t border-border/40 pt-3">
+            <div className="flex flex-wrap items-end gap-2 border-t border-border pt-3">
               <div className="flex w-[300px] flex-col gap-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Tipo de evento
-                </span>
+                <span className="text-overline text-muted-foreground">Tipo de evento</span>
                 <Select value={filtros.tipo || VALOR_TODOS} onValueChange={atualizarDeSelect('tipo')}>
                   <SelectTrigger
                     aria-label="Filtrar por tipo de evento"
-                    className="h-9 rounded-xl border-border/40 bg-background/60"
+                    className="rounded-xl border-border bg-background/60"
                   >
                     <SelectValue placeholder="Todos os tipos" />
                   </SelectTrigger>
@@ -858,24 +854,24 @@ export default function AuditoriaAdmissoesContent() {
               </div>
 
               <div className="flex flex-col gap-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">De</span>
+                <span className="text-overline text-muted-foreground">De</span>
                 <Input
                   type="date"
                   value={filtros.de}
                   onChange={(e) => atualizar('de', e.target.value)}
                   aria-label="Data inicial"
-                  className="h-9 w-[156px] rounded-xl border-border/40 bg-background/70"
+                  className="w-[156px] rounded-xl border-border bg-background/70"
                 />
               </div>
 
               <div className="flex flex-col gap-1">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Até</span>
+                <span className="text-overline text-muted-foreground">Até</span>
                 <Input
                   type="date"
                   value={filtros.ate}
                   onChange={(e) => atualizar('ate', e.target.value)}
                   aria-label="Data final"
-                  className="h-9 w-[156px] rounded-xl border-border/40 bg-background/70"
+                  className="w-[156px] rounded-xl border-border bg-background/70"
                 />
               </div>
 
@@ -884,7 +880,7 @@ export default function AuditoriaAdmissoesContent() {
                 size="sm"
                 aria-pressed={filtros.somenteComProtocolo}
                 onClick={() => atualizar('somenteComProtocolo', !filtros.somenteComProtocolo)}
-                className="h-9 gap-1.5 rounded-xl px-3 text-xs"
+                className="gap-1.5 rounded-xl px-3 text-xs"
               >
                 <FileCheck2 className="h-3.5 w-3.5" /> Somente com recibo eSocial
               </Button>
@@ -932,31 +928,31 @@ export default function AuditoriaAdmissoesContent() {
 
         {/* 4. BLOCO PRINCIPAL */}
         <motion.div custom={0} variants={cardVariants} initial="hidden" animate="visible">
-          <div className="overflow-hidden rounded-2xl border border-border/40 bg-card shadow-xs">
+          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
             {/* Cabeçalho do bloco — ícone + título + subtítulo + "Ordenar por" */}
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/40 bg-muted/20 p-4">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border bg-muted/20 p-4">
               <div className="flex min-w-0 items-start gap-3">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+                <span className="grid w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
                   <History className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
                   <h3 className="font-display text-sm font-semibold text-foreground">
                     Histórico de Auditoria – Admissões
                   </h3>
-                  <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">
+                  <p className="mt-0.5 text-caption leading-snug text-muted-foreground">
                     Rastreie e acompanhe todas as ações realizadas no processo de admissão
                   </p>
                 </div>
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
-                <span className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <span className="flex items-center gap-1.5 text-overline text-muted-foreground">
                   <ArrowUpDown className="h-3 w-3" /> Ordenar por
                 </span>
                 <Select value={ordem} onValueChange={(v) => setOrdem(v as OrdemAuditoria)}>
                   <SelectTrigger
                     aria-label="Ordenar a trilha de auditoria"
-                    className="h-9 w-[214px] rounded-xl border-border/40 bg-background/60 text-[12px]"
+                    className="w-[214px] rounded-xl border-border bg-background/60 text-[12px]"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -975,7 +971,7 @@ export default function AuditoriaAdmissoesContent() {
             <div className="overflow-x-auto">
               <Table className="min-w-[1080px]">
                 <TableHeader>
-                  <TableRow className="border-border/40 hover:bg-transparent">
+                  <TableRow className="border-border hover:bg-transparent">
                     <TableHead className="w-[132px] pl-5 text-[10.5px] uppercase tracking-wider">Data/Hora</TableHead>
                     <TableHead className="min-w-[300px] text-[10.5px] uppercase tracking-wider">Evento</TableHead>
                     <TableHead className="w-[224px] text-[10.5px] uppercase tracking-wider">Candidato</TableHead>
@@ -1011,14 +1007,14 @@ export default function AuditoriaAdmissoesContent() {
                       <CascadeTableRow
                         key={evento.id}
                         index={index}
-                        className="border-border/30 transition-colors hover:bg-muted/40"
+                        className="border-border transition-colors hover:bg-muted/40"
                       >
                         {/* Data/Hora */}
                         <TableCell className="pl-5 align-top">
                           <span className="block text-[12px] font-medium tabular-nums text-foreground">
                             {quando.data}
                           </span>
-                          <span className="block text-[11px] tabular-nums text-muted-foreground">
+                          <span className="block text-body text-numeric tabular-nums text-muted-foreground">
                             {quando.hora || '—'}
                           </span>
                         </TableCell>
@@ -1036,11 +1032,9 @@ export default function AuditoriaAdmissoesContent() {
                             </span>
                             <div className="min-w-0">
                               <p className="text-[13px] font-medium leading-snug text-foreground">{evento.acao}</p>
-                              <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">
-                                {evento.detalhe}
-                              </p>
+                              <p className="mt-0.5 text-caption leading-snug text-muted-foreground">{evento.detalhe}</p>
                               {evento.evento_esocial && (
-                                <span className="mt-1.5 inline-flex flex-wrap items-center gap-1 rounded-md bg-muted/60 px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                                <span className="mt-1.5 inline-flex flex-wrap items-center gap-1 rounded-md bg-muted/60 px-1.5 py-0.5 text-caption text-muted-foreground">
                                   <FileCheck2 className="h-3 w-3 shrink-0" />
                                   <span className="font-medium text-foreground">{evento.evento_esocial}</span>
                                   <span>{evento.protocolo ? `· recibo ${evento.protocolo}` : '· sem recibo'}</span>
@@ -1053,13 +1047,13 @@ export default function AuditoriaAdmissoesContent() {
                         {/* Candidato — avatar + nome + cargo • departamento */}
                         <TableCell className="align-top">
                           <div className="flex items-start gap-2.5">
-                            <AvatarIniciais nome={evento.candidato} className="mt-0.5 h-7 w-7" />
+                            <AvatarIniciais nome={evento.candidato} className="mt-0.5 w-7" />
                             <div className="min-w-0">
                               <p className="text-[12.5px] font-medium leading-snug text-foreground">
                                 {evento.candidato || '—'}
                               </p>
                               {cargoDepartamento && (
-                                <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+                                <p className="mt-0.5 text-caption leading-snug text-muted-foreground">
                                   {cargoDepartamento}
                                 </p>
                               )}
@@ -1076,7 +1070,7 @@ export default function AuditoriaAdmissoesContent() {
                         <TableCell className="min-w-[168px] align-top">
                           <span
                             className={cn(
-                              'inline-flex w-fit min-w-max shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-medium',
+                              'inline-flex w-fit min-w-max shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-caption font-medium',
                               etapa.badge
                             )}
                           >
@@ -1088,7 +1082,7 @@ export default function AuditoriaAdmissoesContent() {
                         <TableCell className="align-top">
                           <span
                             className={cn(
-                              'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
+                              'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-overline',
                               seloStatus(evento.status)
                             )}
                           >
@@ -1099,12 +1093,12 @@ export default function AuditoriaAdmissoesContent() {
                         {/* Responsável — avatar + nome + função */}
                         <TableCell className="align-top">
                           <div className="flex items-start gap-2.5">
-                            <AvatarIniciais nome={evento.responsavel} className="mt-0.5 h-7 w-7" />
+                            <AvatarIniciais nome={evento.responsavel} className="mt-0.5 w-7" />
                             <div className="min-w-0">
                               <p className="text-[12.5px] font-medium leading-snug text-foreground">
                                 {evento.responsavel || 'Não atribuído'}
                               </p>
-                              <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
+                              <p className="mt-0.5 text-caption leading-snug text-muted-foreground">
                                 {evento.responsavel_cargo || '—'}
                               </p>
                             </div>
@@ -1132,7 +1126,7 @@ export default function AuditoriaAdmissoesContent() {
                                   variant="ghost"
                                   size="icon"
                                   aria-label="Mais ações"
-                                  className="h-7 w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                                  className="w-7 rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
                                 >
                                   <MoreVertical className="h-3.5 w-3.5" />
                                 </Button>
@@ -1185,10 +1179,10 @@ export default function AuditoriaAdmissoesContent() {
 
             {/* Nenhum resultado para o filtro atual (a trilha existe) */}
             {lista.length === 0 && (
-              <div className="flex flex-col items-center gap-2 border-t border-border/40 px-4 py-12 text-center">
+              <div className="flex flex-col items-center gap-2 border-t border-border px-4 py-12 text-center">
                 <Inbox className="h-8 w-8 text-muted-foreground/40" />
                 <p className="text-[12.5px] font-medium text-foreground">Nenhum evento encontrado</p>
-                <p className="max-w-sm text-[11.5px] leading-snug text-muted-foreground">
+                <p className="max-w-sm text-caption leading-snug text-muted-foreground">
                   Nenhum evento corresponde aos filtros informados. Ajuste a busca ou limpe os filtros para ver a trilha
                   completa.
                 </p>
@@ -1204,7 +1198,7 @@ export default function AuditoriaAdmissoesContent() {
             )}
 
             {/* Rodapé do bloco — contagem do recorte + atalho para os logs do sistema */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/40 bg-muted/20 px-4 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-muted/20 px-4 py-2.5">
               <p className="text-[11px] text-muted-foreground">
                 Exibindo <span className="font-medium tabular-nums text-foreground">{lista.length}</span> de{' '}
                 <span className="font-medium tabular-nums text-foreground">{resumo.total}</span> evento
@@ -1214,7 +1208,7 @@ export default function AuditoriaAdmissoesContent() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
+                className="gap-1.5 rounded-lg px-2 text-[11px] text-muted-foreground"
                 onClick={() => navigate(ROTA_LOGS_GLOBAIS)}
               >
                 <ExternalLink className="h-3 w-3" /> Ver logs globais

@@ -81,16 +81,12 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
       }}
     >
       <DialogTrigger asChild>
-        <Button
-          size="sm"
-          className="rounded-xl gap-1.5 bg-gradient-to-r from-success to-primary hover:opacity-90 shadow-lg font-body"
-          disabled={!folhaId}
-        >
+        <Button size="sm" variant="outline" className="rounded-xl gap-1.5 font-body" disabled={!folhaId}>
           <Landmark className="h-4 w-4" />
           Pagar Salários
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-xl overflow-hidden p-0 gap-0 border-border/40">
+      <DialogContent className="max-w-xl overflow-hidden p-0 gap-0 border-border">
         <div className="bg-gradient-to-r from-success to-primary p-6 text-white">
           <div className="flex items-center gap-3 mb-2">
             <div className="p-2 rounded-xl bg-white/20 backdrop-blur-xs">
@@ -117,7 +113,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                   <Card
                     className={cn(
                       'cursor-pointer transition-all border-2',
-                      method === 'pix' ? 'border-primary bg-primary/5' : 'border-border/30 hover:border-primary/20'
+                      method === 'pix' ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/20'
                     )}
                     onClick={() => setMethod('pix')}
                   >
@@ -127,7 +123,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                       </div>
                       <div>
                         <p className="font-bold">Lote PIX</p>
-                        <p className="text-[10px] text-muted-foreground leading-tight">
+                        <p className="text-caption text-muted-foreground leading-tight">
                           Liquidação instantânea (24/7). Ideal para fintechs e bancos digitais.
                         </p>
                       </div>
@@ -137,7 +133,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                   <Card
                     className={cn(
                       'cursor-pointer transition-all border-2',
-                      method === 'cnab' ? 'border-primary bg-primary/5' : 'border-border/30 hover:border-primary/20'
+                      method === 'cnab' ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/20'
                     )}
                     onClick={() => setMethod('cnab')}
                   >
@@ -147,7 +143,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                       </div>
                       <div>
                         <p className="font-bold">Remessa CNAB</p>
-                        <p className="text-[10px] text-muted-foreground leading-tight">
+                        <p className="text-caption text-muted-foreground leading-tight">
                           Padrão FEBRABAN 240. Ideal para grandes bancos e agendamento.
                         </p>
                       </div>
@@ -155,7 +151,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                   </Card>
                 </div>
 
-                <div className="bg-muted/30 p-4 rounded-xl border border-border/30 flex items-start gap-3">
+                <div className="bg-muted/30 p-4 rounded-xl border border-border flex items-start gap-3">
                   <ShieldCheck className="h-5 w-5 text-success mt-0.5" />
                   <p className="text-xs text-muted-foreground italic">
                     Conexão segura via TLS 1.3. Os dados bancários dos colaboradores estão criptografados em
@@ -206,7 +202,7 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                       <Button variant="outline" className="rounded-xl flex-1" onClick={() => setCurrentStep(1)}>
                         Voltar
                       </Button>
-                      <Button className="rounded-xl flex-1 bg-success hover:bg-success/90" onClick={handleProcess}>
+                      <Button className="rounded-xl flex-1" onClick={handleProcess}>
                         Gerar Arquivo
                       </Button>
                     </div>

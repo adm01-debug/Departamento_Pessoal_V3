@@ -89,7 +89,7 @@ function mensagemDeErro(erro: unknown): string {
 
 /** Pele discreta do indicador de Potencial (mesma família dos badges da aba). */
 const TOM_SITUACAO: Record<SituacaoPotencial, string> = {
-  sem_validacao: 'border-border/50 bg-muted/40 text-muted-foreground',
+  sem_validacao: 'border-border bg-muted/40 text-muted-foreground',
   validada: 'border-success/30 bg-success/10 text-success',
   desatualizada: 'border-warning/30 bg-warning/10 text-warning',
 };
@@ -764,9 +764,7 @@ export function FeedbackAcoesRodape({
       >
         <motion.div variants={cascadeItemVariants}>
           <DialogHeader>
-            <DialogTitle className="font-display text-base">
-              {motivoAberto === 'cancelar' ? 'Cancelar avaliação' : 'Reabrir avaliação'}
-            </DialogTitle>
+            <DialogTitle>{motivoAberto === 'cancelar' ? 'Cancelar avaliação' : 'Reabrir avaliação'}</DialogTitle>
             <DialogDescription className="text-[11px]">
               {item.avaliado} · {item.tipoRotulo} · {item.data}
             </DialogDescription>
@@ -847,7 +845,7 @@ export function FeedbackAcoesRodape({
       >
         <motion.div variants={cascadeItemVariants}>
           <DialogHeader>
-            <DialogTitle className="font-display text-base">Devolver para correção</DialogTitle>
+            <DialogTitle>Devolver para correção</DialogTitle>
             <DialogDescription className="text-[11px]">
               {item.avaliado} · {item.tipoRotulo} · {item.data}
             </DialogDescription>

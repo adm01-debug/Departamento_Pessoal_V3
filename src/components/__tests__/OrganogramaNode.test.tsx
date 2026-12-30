@@ -5,6 +5,15 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { OrganogramaNode } from '../organograma/OrganogramaNode';
+
+/**
+ * Opacidade do estado "escondido".
+ *
+ * O framer-motion >= 15 grava `0.001` no style inline onde antes gravava `0`
+ * (a variante continua `opacity: 0`). Os dois provam o mesmo: o elemento ainda
+ * nao apareceu. Qualquer valor acima disso continua reprovando o teste.
+ */
+const ESCONDIDA = /^(0|0\.001)$/;
 import {
   CASCADE_DURATION,
   CASCADE_ENTER_MAX_WINDOW,
@@ -484,7 +493,7 @@ describe('OrganogramaNode — entrada em cascata (mesma da Timeline de colaborad
     const rowColaborador = container.querySelector('.organograma-line-horizontal')!.parentElement as HTMLElement;
 
     for (const row of [rowDepartamento, rowColaborador]) {
-      expect(row.style.opacity).toBe('0');
+      expect(row.style.opacity).toMatch(ESCONDIDA);
       expect(row.style.transform).toBe('translateX(-10px)');
     }
   });
@@ -625,7 +634,7 @@ describe('OrganogramaNode — abertura/fechamento suave (altura + opacidade)', (
     // montado dentro: a altura cresce com os subdepartamentos dentro dela, nem
     // antes nem depois.
     expect(wrapper.style.height).toBe('0px');
-    expect(wrapper.style.opacity).toBe('0');
+    expect(wrapper.style.opacity).toMatch(ESCONDIDA);
     expect(wrapper.style.transform).toBe('translateY(-4px)');
     expect(screen.getByText('Desenvolvimento')).toBeInTheDocument();
   });
@@ -657,7 +666,7 @@ describe('OrganogramaNode — abertura/fechamento suave (altura + opacidade)', (
     expand(new Set(['2']));
     const wrapper = revealWrapper(container.querySelector('.organograma-frame')!.children[1] as HTMLElement);
     expect(wrapper.style.height).toBe('0px');
-    expect(wrapper.style.opacity).toBe('0');
+    expect(wrapper.style.opacity).toMatch(ESCONDIDA);
   });
 
   it('os itens saem ANTES de o bloco encolher (o vão fecha depois do conteúdo)', async () => {
@@ -695,7 +704,7 @@ describe('OrganogramaNode — abertura/fechamento suave (altura + opacidade)', (
     const wrapper = revealWrapper(bloco.parentElement as HTMLElement);
 
     expect(wrapper.style.height).toBe('0px');
-    expect(wrapper.style.opacity).toBe('0');
+    expect(wrapper.style.opacity).toMatch(ESCONDIDA);
   });
 
   it('envolve a mensagem de departamento vazio no mesmo bloco animado', () => {
@@ -708,7 +717,7 @@ describe('OrganogramaNode — abertura/fechamento suave (altura + opacidade)', (
     const wrapper = revealWrapper(item.parentElement as HTMLElement);
 
     expect(wrapper.style.height).toBe('0px');
-    expect(wrapper.style.opacity).toBe('0');
+    expect(wrapper.style.opacity).toMatch(ESCONDIDA);
   });
 });
 

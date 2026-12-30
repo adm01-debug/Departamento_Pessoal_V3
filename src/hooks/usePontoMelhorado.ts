@@ -5,6 +5,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { notificarAjustePonto } from '@/services/notificacoesService';
 import { sha256Hex } from '@/utils/hashSeguro';
 import { validateTablePayload } from '@/schemas/validate';
+import { motivoDeNaoDecidir, QUEM_DECIDE } from '@/utils/quemDecide';
 
 export interface SolicitacaoAjuste {
   id: string;
@@ -43,7 +44,7 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
       if (!empresaId) return [];
       let query = supabase
         .from('solicitacoes_ajuste_ponto')
-        .select('*, colaborador:colaboradores(nome_completo)')
+        .select('*, colaborador:colaboradores_publicos(nome_completo)')
         .eq('empresa_id', empresaId!)
         .order('created_at', { ascending: false });
 
@@ -80,7 +81,8 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
             'solicitacoes_ajuste_ponto',
             {
               ...payload,
-              status: payload.status || 'enviado',
+              // A tabela só aceita nascer 'pendente'; rascunho é a coluna ao lado.
+              status: 'pendente',
               rascunho: payload.status === 'rascunho',
               relatorio_conformidade,
             },
@@ -90,6 +92,10 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
         .select()
         .single();
 
+      if (error?.code === 'PGRST116')
+        throw new Error(
+          await motivoDeNaoDecidir(`Você não pode decidir este ajuste: ele já foi decidido, ${QUEM_DECIDE}`)
+        );
       if (error) throw error;
       return data;
     },

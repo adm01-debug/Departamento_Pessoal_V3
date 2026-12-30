@@ -1,4 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
+import { rotulo } from '@/constants/rotulos';
 import { useState, useMemo, useId } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -9,6 +10,8 @@ import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { Spinner } from '@/components/ui/spinner';
 import { Badge } from '@/components/ui/badge';
 import { auditoriaService } from '@/services/auditoriaService';
+import { AtividadeUsuarioPanel } from '@/components/auditoria/AtividadeUsuarioPanel';
+import { usuariosDaTrilha } from '@/components/auditoria/atividadeUsuario';
 import { Shield, Eye, Clock, User, Database, FileSpreadsheet } from 'lucide-react';
 import { useExcelExport } from '@/hooks/useExcelExport';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -36,6 +39,7 @@ interface AuditLogRow {
   registro_id?: string | null;
   acao?: string | null;
   created_at?: string | null;
+  user_id?: string | null;
   user_email?: string | null;
   ip_address?: string | null;
   user_agent?: string | null;
@@ -70,6 +74,10 @@ export default function AuditoriaPage() {
   // O RPC `listar_auditoria` retorna colunas canônicas; campos do log de origem
   // (user_email, ip_address, dados_anteriores, dados_novos...) vivem em `payload`.
   const rows = useMemo<AuditLogRow[]>(() => (logs ?? []).map((l) => ({ ...l, ...(l.payload ?? {}) })), [logs]);
+
+  // Quem aparece na trilha carregada — alimenta o seletor do painel por usuário
+  // sem uma segunda consulta ao banco.
+  const usuarios = useMemo(() => usuariosDaTrilha(rows), [rows]);
 
   const uniqueTables = useMemo((): string[] => {
     return Array.from(new Set(rows.map((l) => l.tabela).filter((t): t is string => typeof t === 'string'))).sort();
@@ -112,7 +120,7 @@ export default function AuditoriaPage() {
   const renderJson = (json: unknown) => {
     if (!json) return <span className="text-muted-foreground italic text-xs">Sem dados</span>;
     return (
-      <pre className="text-[10px] p-2 bg-muted/50 rounded-lg overflow-x-auto font-mono text-foreground/80 border border-border/30 max-h-[200px]">
+      <pre className="text-[10px] p-2 bg-muted/50 rounded-lg overflow-x-auto font-mono text-foreground/80 border border-border max-h-[200px]">
         {JSON.stringify(json, null, 2)}
       </pre>
     );
@@ -176,6 +184,8 @@ export default function AuditoriaPage() {
           </div>
         </div>
 
+        <AtividadeUsuarioPanel usuarios={usuarios} />
+
         {isLoading ? (
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
@@ -193,7 +203,7 @@ export default function AuditoriaPage() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="rounded-2xl border border-border/30 overflow-hidden shadow-elevated"
+            className="rounded-2xl border border-border overflow-hidden shadow-elevated"
           >
             <Table>
               <TableHeader>
@@ -230,7 +240,7 @@ export default function AuditoriaPage() {
                       </TableCell>
                       <TableCell>
                         <Badge className={acaoColors[log.acao ?? ''] || 'bg-muted text-muted-foreground border-0'}>
-                          {log.acao}
+                          {rotulo(log.acao)}
                         </Badge>
                       </TableCell>
                       <TableCell className="font-body text-sm">
@@ -243,7 +253,7 @@ export default function AuditoriaPage() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="h-8 w-8 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-opacity"
                           aria-label="Ver detalhes"
                           onClick={(e) => {
                             e.stopPropagation();
@@ -262,14 +272,14 @@ export default function AuditoriaPage() {
         )}
 
         <Dialog open={!!selectedLog} onOpenChange={() => setSelectedLog(null)}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border/30 shadow-elevated rounded-2xl">
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden flex flex-col p-0 border-border shadow-elevated rounded-2xl">
             <DialogHeader className="p-6 pb-2">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-primary/10 rounded-xl">
                   <Shield className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <DialogTitle className="font-display text-xl">Detalhes do Log</DialogTitle>
+                  <DialogTitle>Detalhes do Log</DialogTitle>
                   <DialogDescription className="font-body">
                     Registro de alteração na tabela{' '}
                     <span className="font-semibold text-foreground">{selectedLog?.tabela}</span>
@@ -347,7 +357,7 @@ export default function AuditoriaPage() {
                       User Agent
                     </Label>
                     <div
-                      className="text-[10px] p-2 bg-muted/30 rounded-lg text-muted-foreground font-mono break-all border border-border/20"
+                      className="text-[10px] p-2 bg-muted/30 rounded-lg text-muted-foreground font-mono break-all border border-border"
                       id={`user-agent-label-${uid}`}
                     >
                       {selectedLog.user_agent}
@@ -357,7 +367,7 @@ export default function AuditoriaPage() {
               </div>
             </ScrollArea>
 
-            <div className="p-4 bg-muted/20 border-t border-border/20 flex justify-end">
+            <div className="p-4 bg-muted/20 border-t border-border flex justify-end">
               <Button variant="outline" onClick={() => setSelectedLog(null)} className="rounded-xl">
                 Fechar
               </Button>

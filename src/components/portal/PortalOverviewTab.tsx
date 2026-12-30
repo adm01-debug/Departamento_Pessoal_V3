@@ -21,6 +21,23 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { format, parseISO } from 'date-fns';
 
+const ROTULOS_COMUNICADO: Record<string, string> = {
+  aviso: 'Aviso',
+  mural: 'Mural',
+  evento: 'Evento',
+  urgente: 'Urgente',
+  politica: 'Política',
+  saude: 'Saúde',
+};
+
+function rotuloComunicado(tipo: string | null | undefined): string {
+  if (!tipo) return '—';
+  const rotulo = ROTULOS_COMUNICADO[tipo];
+  if (rotulo) return rotulo;
+  const texto = tipo.replace(/_/g, ' ');
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
 const quickActions = [
   {
     label: 'Registrar Ponto',
@@ -105,11 +122,11 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
     <div className="space-y-6">
       {/* Profile + Completude */}
       <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }}>
-        <Card className="border border-border/30 rounded-2xl overflow-hidden">
+        <Card className="border rounded-2xl overflow-hidden">
           <div className="h-[3px] bg-gradient-to-r from-primary to-primary-glow" />
-          <CardContent className="p-6 flex flex-col sm:flex-row gap-6 items-center">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center ring-4 ring-primary/20">
-              <span className="text-2xl font-bold text-primary">
+          <CardContent className="flex flex-row flex-wrap items-center gap-4 p-4 sm:flex-nowrap sm:gap-6 sm:p-6">
+            <div className="h-12 w-12 shrink-0 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center ring-4 ring-primary/20 sm:h-20 sm:w-20">
+              <span className="text-heading font-bold text-primary sm:text-h1">
                 {nome
                   .split(' ')
                   .map((n: string) => n[0])
@@ -118,7 +135,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
                   .toUpperCase()}
               </span>
             </div>
-            <div className="flex-1 text-center sm:text-left">
+            <div className="min-w-0 flex-1 text-left">
               <h2 className="text-xl font-display font-bold">{nome}</h2>
               <p className="text-sm text-muted-foreground font-body">
                 {data?.profile?.cargo || 'Colaborador'} • {data?.profile?.departamento || 'Geral'}
@@ -131,7 +148,12 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
                 <Progress value={completude} className="h-2" />
               </div>
             </div>
-            <Button variant="outline" size="sm" className="rounded-xl" onClick={() => navigate('/perfil')}>
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full rounded-xl sm:w-auto"
+              onClick={() => navigate('/perfil')}
+            >
               <Edit className="h-4 w-4 mr-1" />
               Editar Perfil
             </Button>
@@ -143,10 +165,11 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-3">
         {/* Ponto */}
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
-          <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden h-full">
+          <Card className="border shadow-elevated rounded-2xl overflow-hidden h-full flex flex-col">
             <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
-            <CardContent className="p-5">
-              <div className="flex items-center gap-3 mb-3">
+            <CardContent className="flex flex-1 flex-col p-4">
+              <div className="mb-3 flex items-center gap-3">
+                {' '}
                 <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary-glow">
                   <Clock className="h-4 w-4 text-primary-foreground" />
                 </div>
@@ -163,7 +186,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
                     <span className="font-semibold">{data.pontoHoje.saida_1 || '—'}</span>
                   </div>
                   {data.pontoHoje.horas_trabalhadas && (
-                    <div className="flex justify-between text-caption font-body pt-1 border-t border-border/30">
+                    <div className="flex justify-between text-caption font-body pt-1 border-t border-border">
                       <span className="text-muted-foreground">Trabalhado</span>
                       <Badge variant="secondary" className="text-[10px]">
                         {String(data.pontoHoje.horas_trabalhadas).slice(0, 5)}
@@ -183,12 +206,10 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
                 <p className="text-caption text-muted-foreground font-body">Nenhum registro hoje</p>
               )}
               <Button
-                variant="outline"
-                size="sm"
                 onClick={() => navigate('/ponto')}
-                className="w-full mt-3 rounded-lg font-body text-xs gap-1"
+                className="h-11 sm:h-10 mt-auto w-full rounded-lg text-control gap-1"
               >
-                Registrar Ponto <ChevronRight className="h-3 w-3" />
+                Registrar Ponto <ChevronRight className="h-4 w-4" />
               </Button>
             </CardContent>
           </Card>
@@ -196,10 +217,11 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
 
         {/* Notificações */}
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-          <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden h-full">
+          <Card className="border shadow-elevated rounded-2xl overflow-hidden h-full flex flex-col">
             <div className="h-[2px] bg-gradient-to-r from-warning to-warning/70" />
-            <CardContent className="p-5">
-              <div className="flex items-center gap-3 mb-3">
+            <CardContent className="flex flex-1 flex-col p-4">
+              <div className="mb-3 flex items-center gap-3">
+                {' '}
                 <div className="p-2 rounded-xl bg-gradient-to-br from-warning to-warning/70">
                   <Bell className="h-4 w-4 text-primary-foreground" />
                 </div>
@@ -229,7 +251,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
                 variant="outline"
                 size="sm"
                 onClick={() => navigate('/notificacoes')}
-                className="w-full mt-3 rounded-lg font-body text-xs gap-1"
+                className="mt-auto w-full rounded-lg font-body text-xs gap-1"
               >
                 Ver todas <ChevronRight className="h-3 w-3" />
               </Button>
@@ -239,10 +261,11 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
 
         {/* Férias */}
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-          <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden h-full">
+          <Card className="border shadow-elevated rounded-2xl overflow-hidden h-full flex flex-col">
             <div className="h-[2px] bg-gradient-to-r from-success to-success/70" />
-            <CardContent className="p-5">
-              <div className="flex items-center gap-3 mb-3">
+            <CardContent className="flex flex-1 flex-col p-4">
+              <div className="mb-3 flex items-center gap-3">
+                {' '}
                 <div className="p-2 rounded-xl bg-gradient-to-br from-success to-success/70">
                   <Calendar className="h-4 w-4 text-primary-foreground" />
                 </div>
@@ -268,7 +291,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
                 variant="outline"
                 size="sm"
                 onClick={() => navigate('/ferias')}
-                className="w-full mt-3 rounded-lg font-body text-xs gap-1"
+                className="mt-auto w-full rounded-lg font-body text-xs gap-1"
               >
                 Solicitar Férias <ChevronRight className="h-3 w-3" />
               </Button>
@@ -280,11 +303,11 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
       {/* Comunicados */}
       {data?.comunicados && data.comunicados.length > 0 && (
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-          <Card className="border border-border/30 rounded-2xl overflow-hidden">
+          <Card className="border rounded-2xl overflow-hidden">
             <CardHeader className="pb-2">
               <div className="flex items-center gap-2">
                 <Megaphone className="h-4 w-4 text-primary" />
-                <CardTitle className="text-sm font-display">Comunicados Recentes</CardTitle>
+                <CardTitle className="text-heading font-display">Comunicados Recentes</CardTitle>
               </div>
             </CardHeader>
             <CardContent className="space-y-2">
@@ -294,8 +317,8 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
                   className="flex items-center gap-3 p-2 rounded-lg hover:bg-accent/30 transition-colors cursor-pointer"
                   onClick={() => navigate('/comunicacao-interna')}
                 >
-                  <Badge variant="outline" className="text-[10px]">
-                    {c.tipo}
+                  <Badge variant="outline" className="text-[10px] whitespace-nowrap">
+                    {rotuloComunicado(c.tipo)}
                   </Badge>
                   <span className="text-sm font-body flex-1 truncate">{c.titulo}</span>
                   <span className="text-[10px] text-muted-foreground">
@@ -311,7 +334,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
       {/* Quick Actions */}
       <div>
         <h2 className="text-h3 font-display font-bold mb-4">Acesso Rápido</h2>
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {quickActions.map(({ label, icon: Icon, path, gradient, desc }, i) => (
             <motion.div
               key={path}
@@ -320,7 +343,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
               transition={{ delay: 0.25 + i * 0.04 }}
             >
               <Card
-                className="group border border-border/30 hover:border-border/60 shadow-elevated hover:shadow-glow transition-all duration-300 cursor-pointer rounded-2xl overflow-hidden"
+                className="group border hover: shadow-elevated hover:shadow-glow transition-all duration-300 cursor-pointer rounded-2xl overflow-hidden"
                 onClick={() => navigate(path)}
               >
                 <div
@@ -329,7 +352,7 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
                     gradient
                   )}
                 />
-                <CardContent className="flex items-center gap-3 p-4">
+                <CardContent className="flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center">
                   <div
                     className={cn(
                       'p-2.5 rounded-xl bg-gradient-to-br shadow-lg group-hover:scale-110 transition-transform',
@@ -340,9 +363,9 @@ export function PortalOverviewTab({ nome, data, completude, navigate }: PortalOv
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-display font-semibold text-sm">{label}</p>
-                    <p className="text-xs text-muted-foreground font-body truncate">{desc}</p>
+                    <p className="text-xs text-muted-foreground font-body truncate hidden sm:block">{desc}</p>
                   </div>
-                  <ChevronRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ChevronRight className="hidden h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 sm:block" />
                 </CardContent>
               </Card>
             </motion.div>

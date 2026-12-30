@@ -75,11 +75,15 @@ vi.mock('@/utils/passwordPolicy', () => ({
   ),
 }));
 
+const { mockToastWarning } = vi.hoisted(() => ({ mockToastWarning: vi.fn() }));
+vi.mock('sonner', () => ({ toast: { warning: mockToastWarning } }));
+
 vi.mock('dompurify', () => ({
   default: { sanitize: (s: string) => s },
 }));
 
 import { AuthProvider, useAuth } from '../AuthContext';
+import { marcarSaidaPedida, saidaPedida } from '@/lib/saidaPedida';
 
 function wrapper({ children }: { children: React.ReactNode }) {
   return React.createElement(AuthProvider, null, children);
@@ -231,6 +235,30 @@ describe('useAuth', () => {
     expect(mockSignOut).toHaveBeenCalled();
   });
 
+  it('a marca de saída vale até o próximo login', async () => {
+    marcarSaidaPedida(false);
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    await act(async () => {
+      await result.current.signOut();
+    });
+    expect(saidaPedida()).toBe(true);
+
+    const aoMudarSessao = mockOnAuthStateChange.mock.calls.at(-1)![0] as (evento: string, sessao: unknown) => void;
+    act(() => aoMudarSessao('SIGNED_OUT', null));
+    expect(saidaPedida()).toBe(true);
+    act(() => aoMudarSessao('SIGNED_IN', { user: { id: 'user-1', email: 'a@test.com', user_metadata: {} } }));
+    expect(saidaPedida()).toBe(false);
+  });
+
+  it('saída que falha não deixa a marca ligada', async () => {
+    mockSignOut.mockResolvedValueOnce({ error: { message: 'sem rede' } });
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    await act(async () => {
+      await result.current.signOut();
+    });
+    expect(saidaPedida()).toBe(false);
+  });
+
   it('signOut desativa o push do usuario logado (closure nao pode congelar user)', async () => {
     mockGetSession.mockResolvedValue({
       data: {
@@ -249,6 +277,26 @@ describe('useAuth', () => {
     });
 
     expect(mockUnsubscribeCurrentDevice).toHaveBeenCalledWith('user-1');
+  });
+
+  it('signOut envia as batidas antes de revogar o token e preserva as que sobraram', async () => {
+    const { pontoOfflineService } = await import('@/services/pontoOfflineService');
+    const sync = vi.spyOn(pontoOfflineService, 'syncOfflineQueue').mockRejectedValue(new Error('sem rede'));
+    vi.spyOn(pontoOfflineService, 'reterSomenteBatidas').mockResolvedValue(2);
+    localStorage.setItem('ponto_offline_queue', 'fila');
+    localStorage.setItem('dado-da-sessao', 'x');
+
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    await act(async () => {
+      await result.current.signOut();
+    });
+
+    expect(sync.mock.invocationCallOrder[0]).toBeLessThan(mockSignOut.mock.invocationCallOrder[0]);
+    expect(localStorage.getItem('ponto_offline_queue')).toBe('fila');
+    expect(localStorage.getItem('dado-da-sessao')).toBeNull();
+    expect(mockToastWarning).toHaveBeenCalledWith(expect.stringContaining('2 batida(s)'), expect.anything());
+    localStorage.clear();
+    vi.restoreAllMocks();
   });
 
   it('signOut deixa o cache do react-query vazio (mesma aba, outro usuario)', async () => {

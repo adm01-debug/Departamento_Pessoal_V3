@@ -1,4 +1,5 @@
 import type { Tables } from '@/integrations/supabase/types';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -73,7 +74,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
   };
 
   return (
-    <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden">
+    <Card className="border border-border shadow-elevated rounded-2xl overflow-hidden">
       <div className="h-[2px] bg-gradient-to-r from-primary via-accent to-primary/50" />
       <CardContent className="pt-4 px-0">
         <TooltipProvider>
@@ -100,34 +101,43 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: i * 0.02 }}
-                      className={`border-b border-border/20 hover:bg-accent/20 transition-colors ${vencido ? 'bg-destructive/5' : ''}`}
+                      className={`border-b border-border hover:bg-accent/20 transition-colors ${vencido ? 'bg-destructive/5' : ''}`}
                     >
-                      <TableCell className="font-body font-medium text-sm pl-6">
-                        {r.colaborador?.nome_completo || '—'}
+                      <TableCell className="font-body font-medium text-sm pl-6 py-1">
+                        <span className="block max-w-[200px] truncate" title={r.colaborador?.nome_completo || '—'}>
+                          {r.colaborador?.nome_completo || '—'}
+                        </span>
                       </TableCell>
-                      <TableCell>
-                        <Badge variant="outline" className="text-[10px]">
+                      <TableCell className="py-1">
+                        <Badge variant="outline" className="text-[10px] whitespace-nowrap">
                           {tipoLabels[r.tipo] || r.tipo || '—'}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-xs font-body">{formatDate(r.data_exame)}</TableCell>
-                      <TableCell>
+                      <TableCell className="text-xs font-body whitespace-nowrap py-1">
+                        {formatDate(r.data_exame)}
+                      </TableCell>
+                      <TableCell className="py-1">
                         <span
-                          className={`text-xs font-body ${vencido ? 'text-destructive font-medium' : 'text-muted-foreground'}`}
+                          className={`text-xs font-body whitespace-nowrap ${vencido ? 'text-destructive font-medium' : 'text-muted-foreground'}`}
                         >
                           {formatDate(r.data_validade)}
                           {vencido && ' ⚠️'}
                         </span>
                       </TableCell>
-                      <TableCell>{resultadoBadge(r.resultado)}</TableCell>
-                      <TableCell className="text-xs font-body">
+                      <TableCell className="py-1 whitespace-nowrap">{resultadoBadge(r.resultado)}</TableCell>
+                      <TableCell className="text-xs font-body py-1">
                         {r.medico ? (
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <span className="cursor-default">{r.medico}</span>
+                              <span
+                                className="block max-w-[140px] truncate cursor-default"
+                                title={`${r.medico}, ${r.crm ? `CRM ${r.crm}` : 'CRM não informado'}`}
+                              >
+                                {r.medico}
+                              </span>
                             </TooltipTrigger>
                             <TooltipContent className="text-xs">
-                              {r.crm ? `CRM: ${r.crm}` : 'CRM não informado'}
+                              {r.crm ? `${r.medico}, CRM ${r.crm}` : `${r.medico}, CRM não informado`}
                             </TooltipContent>
                           </Tooltip>
                         ) : (
@@ -139,10 +149,10 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                           <Tooltip>
                             <TooltipTrigger asChild>
                               <Button
-                                size="icon"
+                                size="icon-sm"
                                 variant="ghost"
                                 aria-label="Editar"
-                                className="h-7 w-7 rounded-lg"
+                                className="rounded-lg"
                                 onClick={() => onEditar(r)}
                               >
                                 <Pencil className="h-3.5 w-3.5" />
@@ -152,15 +162,16 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                           </Tooltip>
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Button
-                                size="icon"
-                                variant="ghost"
-                                aria-label="Excluir"
-                                className="h-7 w-7 rounded-lg"
-                                onClick={() => onExcluir(r.id)}
-                              >
-                                <Trash2 className="h-3.5 w-3.5 text-destructive" />
-                              </Button>
+                              <ConfirmDialog
+                                trigger={
+                                  <Button size="icon-sm" variant="ghost" aria-label="Excluir" className="rounded-lg">
+                                    <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                                  </Button>
+                                }
+                                titulo={`Excluir o exame ${tipoLabels[r.tipo] || r.tipo || ''} de ${r.colaborador?.nome_completo ?? 'colaborador'}?`}
+                                descricao="O registro sai da lista e não pode ser recuperado."
+                                onConfirm={() => onExcluir(r.id)}
+                              />
                             </TooltipTrigger>
                             <TooltipContent>Excluir exame</TooltipContent>
                           </Tooltip>
@@ -194,7 +205,7 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.03 }}
-                  className={`p-3 rounded-xl border bg-card space-y-2 ${vencido ? 'border-destructive/30 bg-destructive/5' : 'border-border/30'}`}
+                  className={`p-3 rounded-xl border bg-card space-y-2 ${vencido ? 'border-destructive/30 bg-destructive/5' : 'border-border'}`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-body font-medium text-sm">{r.colaborador?.nome_completo || '—'}</span>
@@ -212,23 +223,24 @@ export function ExameTable({ data, onExcluir, onEditar }: ExameTableProps) {
                     </span>
                     <div className="flex items-center gap-1">
                       <Button
-                        size="icon"
+                        size="icon-sm"
                         variant="ghost"
                         aria-label="Editar"
-                        className="h-7 w-7"
+                        className=""
                         onClick={() => onEditar(r)}
                       >
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        aria-label="Excluir"
-                        className="h-7 w-7"
-                        onClick={() => onExcluir(r.id)}
-                      >
-                        <Trash2 className="h-3.5 w-3.5 text-destructive" />
-                      </Button>
+                      <ConfirmDialog
+                        trigger={
+                          <Button size="icon-sm" variant="ghost" aria-label="Excluir" className="">
+                            <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                          </Button>
+                        }
+                        titulo={`Excluir o exame ${tipoLabels[r.tipo] || r.tipo || ''} de ${r.colaborador?.nome_completo ?? 'colaborador'}?`}
+                        descricao="O registro sai da lista e não pode ser recuperado."
+                        onConfirm={() => onExcluir(r.id)}
+                      />
                     </div>
                   </div>
                 </motion.div>

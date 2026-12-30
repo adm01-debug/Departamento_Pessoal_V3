@@ -1,6 +1,8 @@
 import { useState, useMemo } from 'react';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import type { TipoAfastamento, StatusAfastamento, AfastamentoCrudItem } from '@/types/afastamentos';
 import { useAfastamentos, useProrrogacoesAfastamento } from '@/hooks/useAfastamentos';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { gerarAfastamentosPDF } from '@/utils/afastamentoPDF';
 import { afastamentoService } from '@/services/afastamentoService';
@@ -48,13 +50,15 @@ import { Separator } from '@/components/ui/separator';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { BarChart, Bar, XAxis, CartesianGrid, ResponsiveContainer, Cell } from 'recharts';
 import { TIPOS_AFASTAMENTO, rotuloTipoAfastamento } from '@/constants/tiposAfastamento';
+import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
+import { dataLocal } from '@/utils/dateLocal';
 
 export default function AfastamentosPage() {
-  const { afastamentos, isLoading, filtros, setFiltros } = useAfastamentos();
+  const { afastamentos, isLoading, isError, refetch, filtros, setFiltros } = useAfastamentos();
   const { empresaAtual } = useEmpresas();
   const { prorrogacoes, isLoading: loadProrr } = useProrrogacoesAfastamento(undefined);
 
-  const [activeTab, setActiveTab] = useState('afastamentos');
+  const [activeTab, setActiveTab] = useAbaNaUrl('afastamentos', ['afastamentos', 'prorrogacoes']);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedTipo, setSelectedTipo] = useState<TipoAfastamento | null>(null);
 
@@ -95,7 +99,7 @@ export default function AfastamentosPage() {
     const data = months.map((m) => ({ name: m, total: 0 }));
 
     afastamentos.forEach((af) => {
-      const date = new Date(af.data_inicio);
+      const date = dataLocal(af.data_inicio);
       const monthIndex = date.getMonth();
       data[monthIndex].total += 1;
     });
@@ -130,15 +134,12 @@ export default function AfastamentosPage() {
 
   return (
     <PageLayout
-      title="Gestão de Afastamentos"
+      title="Afastamentos"
       description="Controle integral de licenças, atestados e encaminhamentos ao INSS"
       icon={<Heart className="h-5 w-5 text-white" />}
       gradient="from-red-500 to-orange-500"
       actions={
-        <Button
-          onClick={handleNew}
-          className="rounded-xl bg-gradient-to-r from-red-600 to-orange-600 hover:opacity-90 shadow-md font-medium"
-        >
+        <Button onClick={handleNew} className="rounded-xl font-medium">
           <Plus className="h-4 w-4 mr-2" /> Novo Afastamento
         </Button>
       }
@@ -147,13 +148,9 @@ export default function AfastamentosPage() {
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <TabsList className="bg-muted/50 p-1">
-            <TabsTrigger value="afastamentos" className="rounded-lg">
-              Afastamentos
-            </TabsTrigger>
-            <TabsTrigger value="prorrogacoes" className="rounded-lg">
-              Prorrogações
-            </TabsTrigger>
+          <TabsList className="p-1">
+            <TabsTrigger value="afastamentos">Afastamentos</TabsTrigger>
+            <TabsTrigger value="prorrogacoes">Prorrogações</TabsTrigger>
           </TabsList>
 
           <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
@@ -173,7 +170,7 @@ export default function AfastamentosPage() {
               </div>
               <Input
                 placeholder="Filtrar por CID-10..."
-                className="pl-9 bg-card shadow-xs border-orange-200 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all"
+                className="pl-9 bg-card shadow-xs transition-all"
                 value={filtros.cid || ''}
                 onChange={(e) => setFiltros({ ...filtros, cid: e.target.value })}
               />
@@ -196,25 +193,25 @@ export default function AfastamentosPage() {
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setFiltros({ ...filtros, status: 'ativo' })}
-                  className="text-green-600 font-medium"
+                  className="text-success font-medium"
                 >
                   Ativos
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setFiltros({ ...filtros, status: 'aguardando_inss' })}
-                  className="text-orange-600 font-medium"
+                  className="text-warning font-medium"
                 >
                   Pendentes (INSS)
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setFiltros({ ...filtros, status: 'encerrado' })}
-                  className="text-gray-600 font-medium"
+                  className="text-muted-foreground font-medium"
                 >
                   Finalizados
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => setFiltros({ ...filtros, status: 'prorrogado' })}
-                  className="text-blue-600 font-medium"
+                  className="text-info font-medium"
                 >
                   Prorrogados
                 </DropdownMenuItem>
@@ -236,7 +233,13 @@ export default function AfastamentosPage() {
             </DropdownMenu>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon" aria-label="Baixar" className="shadow-xs" title="Exportar Dados">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Baixar"
+                  className="shadow-xs"
+                  title="Exportar afastamentos"
+                >
                   <Download className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
@@ -268,12 +271,12 @@ export default function AfastamentosPage() {
                       colaborador: af.colaborador?.nome_completo || '-',
                       tipo: rotuloTipoAfastamento(af.tipo),
                       cid: af.cid || '-',
-                      inicio: format(new Date(af.data_inicio), 'dd/MM/yyyy'),
-                      fim: format(new Date(af.data_fim_prevista), 'dd/MM/yyyy'),
+                      inicio: format(dataLocal(af.data_inicio), 'dd/MM/yyyy'),
+                      fim: format(dataLocal(af.data_fim_prevista), 'dd/MM/yyyy'),
                       dias: af.dias_total ?? 0,
                       status: af.status ?? '-',
                       diasInss: af.dias_inss || 0,
-                      pericia: af.data_pericia ? format(new Date(af.data_pericia), 'dd/MM/yyyy') : '-',
+                      pericia: af.data_pericia ? format(dataLocal(af.data_pericia), 'dd/MM/yyyy') : '-',
                     }));
 
                     void registrarAcessoPII('afastamentos', 'export', {
@@ -292,7 +295,7 @@ export default function AfastamentosPage() {
                     }
                   }}
                 >
-                  <FileText className="h-4 w-4 mr-2" /> PDF (Auditoria Detalhada 10/10)
+                  <FileText className="h-4 w-4 mr-2" /> PDF (auditoria detalhada)
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -306,6 +309,11 @@ export default function AfastamentosPage() {
                 <div className="flex justify-center p-12">
                   <Spinner size="lg" />
                 </div>
+              ) : isError ? (
+                <EstadoErroConsulta
+                  titulo="Não foi possível carregar os afastamentos"
+                  onTentarNovamente={() => void refetch()}
+                />
               ) : filteredAfastamentos.length === 0 ? (
                 <EmptyList entityName="afastamento" />
               ) : (
@@ -320,9 +328,9 @@ export default function AfastamentosPage() {
             </TabsContent>
 
             <TabsContent value="prorrogacoes" className="mt-0">
-              <Card className="border border-border/50 shadow-xs rounded-xl overflow-hidden">
+              <Card className="border shadow-xs rounded-xl overflow-hidden">
                 <CardHeader className="bg-muted/30 pb-4">
-                  <CardTitle className="text-lg font-display">Histórico de Prorrogações</CardTitle>
+                  <CardTitle className="text-heading font-display">Histórico de Prorrogações</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0">
                   {loadProrr ? (
@@ -354,10 +362,10 @@ export default function AfastamentosPage() {
                               </Badge>
                             </TableCell>
                             <TableCell>
-                              {p.data_fim_anterior ? format(new Date(p.data_fim_anterior), 'dd/MM/yyyy') : '-'}
+                              {p.data_fim_anterior ? format(dataLocal(p.data_fim_anterior), 'dd/MM/yyyy') : '-'}
                             </TableCell>
                             <TableCell className="font-semibold text-primary">
-                              {p.data_fim_nova ? format(new Date(p.data_fim_nova), 'dd/MM/yyyy') : '-'}
+                              {p.data_fim_nova ? format(dataLocal(p.data_fim_nova), 'dd/MM/yyyy') : '-'}
                             </TableCell>
                             <TableCell className="text-center text-xs text-muted-foreground">
                               {format(new Date(p.created_at), 'dd/MM/yyyy')}
@@ -373,19 +381,20 @@ export default function AfastamentosPage() {
           </div>
 
           <div className="space-y-6">
-            <Card className="border border-border/50 shadow-xs rounded-xl">
+            <Card className="border shadow-xs rounded-xl">
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-semibold flex items-center gap-2">
+                <CardTitle className="text-heading flex items-center gap-2">
                   <Clock className="h-4 w-4 text-primary" />
                   Próximas Perícias / Eventos
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <ScrollArea className="h-[400px] pr-4">
+                <div className="max-h-[400px] overflow-y-auto pr-4">
                   <div className="space-y-4">
-                    {afastamentos.filter((a) => a.data_pericia || (a.dias_inss ?? 0) > 0).length === 0 ? (
+                    {afastamentos.filter((a) => a.data_pericia || (a.dias_inss ?? 0) > 0).length === 0 && (
                       <p className="text-xs text-muted-foreground text-center py-4">Sem eventos agendados.</p>
-                    ) : (
+                    )}
+                    {afastamentos.filter((a) => a.data_pericia || (a.dias_inss ?? 0) > 0).length > 0 &&
                       afastamentos
                         .filter((a) => a.data_pericia || (a.dias_inss ?? 0) > 0)
                         .map((af) => (
@@ -396,7 +405,7 @@ export default function AfastamentosPage() {
                               {af.data_pericia ? (
                                 <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground font-medium">
                                   <CalendarIcon className="h-3 w-3" />
-                                  <span>Perícia: {format(new Date(af.data_pericia), 'dd/MM/yyyy')}</span>
+                                  <span>Perícia: {format(dataLocal(af.data_pericia), 'dd/MM/yyyy')}</span>
                                 </div>
                               ) : (
                                 <div className="flex items-center gap-1.5 text-[10px] text-warning font-semibold">
@@ -410,16 +419,15 @@ export default function AfastamentosPage() {
                             </div>
                             <Separator className="mt-3 opacity-50" />
                           </div>
-                        ))
-                    )}
+                        ))}
                   </div>
-                </ScrollArea>
+                </div>
               </CardContent>
             </Card>
 
-            <Card className="border border-border/50 shadow-xs rounded-xl bg-card">
+            <Card className="border shadow-xs rounded-xl bg-card">
               <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+                <CardTitle className="text-heading uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                   <TrendingUp className="h-3.5 w-3.5 text-primary" />
                   Volume Mensal
                 </CardTitle>
@@ -428,26 +436,24 @@ export default function AfastamentosPage() {
                 <div className="h-[120px] w-full mt-2">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                      <XAxis
-                        dataKey="name"
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fontSize: 9, fill: '#888' }}
-                        interval={1}
-                      />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={EIXO_GRAFICO} interval={1} />
                       <TooltipGrafico
                         contentStyle={{
-                          fontSize: '10px',
+                          fontSize: 12,
                           borderRadius: '8px',
                           border: 'none',
                           boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
                         }}
-                        cursor={{ fill: '#f5f5f5' }}
+                        cursor={{ fill: 'hsl(var(--muted))' }}
                       />
                       <Bar dataKey="total" radius={[4, 4, 0, 0]}>
                         {chartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={index === new Date().getMonth() ? '#ef4444' : '#fca5a5'} />
+                          <Cell
+                            key={`cell-${index}`}
+                            fill="hsl(var(--chart-1))"
+                            fillOpacity={index === new Date().getMonth() ? 1 : 0.4}
+                          />
                         ))}
                       </Bar>
                     </BarChart>
@@ -462,7 +468,7 @@ export default function AfastamentosPage() {
                   </div>
                   <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-wider">
                     <span className="text-muted-foreground">Previdência</span>
-                    <span className="text-orange-600">
+                    <span className="text-foreground">
                       {afastamentos.filter((a) => (a.dias_inss || 0) > 0).length} casos ativos
                     </span>
                   </div>
@@ -474,7 +480,7 @@ export default function AfastamentosPage() {
       </Tabs>
 
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent size="lg" className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{selectedAfastamento ? 'Editar Afastamento' : 'Novo Registro de Afastamento'}</DialogTitle>
           </DialogHeader>
@@ -489,7 +495,7 @@ export default function AfastamentosPage() {
       </Dialog>
 
       <Dialog open={isDocOpen} onOpenChange={setIsDocOpen}>
-        <DialogContent className="max-w-xl">
+        <DialogContent size="md">
           <DialogHeader>
             <DialogTitle>Documentos e Anexos</DialogTitle>
             <div className="text-sm text-muted-foreground">
@@ -501,7 +507,7 @@ export default function AfastamentosPage() {
       </Dialog>
 
       <Dialog open={isTimelineOpen} onOpenChange={setIsTimelineOpen}>
-        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+        <DialogContent size="lg" className="max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Histórico de Evolução</DialogTitle>
             <div className="text-sm text-muted-foreground">

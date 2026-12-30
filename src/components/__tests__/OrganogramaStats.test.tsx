@@ -5,6 +5,15 @@ import { resolve } from 'node:path';
 
 import { OrganogramaStats } from '../organograma/OrganogramaStats';
 
+/**
+ * Keyframe `hidden` do `cardVariants` dos KPIs do Dashboard (MetricCard.tsx).
+ *
+ * `0.001` e o piso que o framer-motion >= 15 grava no style inline onde antes
+ * gravava `0`: a variante continua `opacity: 0` e o elemento segue escondido no
+ * 1o frame — a diferenca e so de arredondamento do runtime de animacao.
+ */
+const HIDDEN_STYLE = /^opacity: (0|0\.001); transform: translateY\(14px\);$/;
+
 function renderStats() {
   return render(<OrganogramaStats totalDeptos={5} totalColabs={4} niveis={3} />);
 }
@@ -16,7 +25,7 @@ function iconBadges(container: HTMLElement): Element[] {
 
 /** O card do indicador em si: o `motion.div` que também carrega a entrada. */
 function cards(container: HTMLElement): HTMLElement[] {
-  return Array.from(container.querySelectorAll<HTMLElement>('.h-11.border-border\\/60'));
+  return Array.from(container.querySelectorAll<HTMLElement>('.border.border-border'));
 }
 
 describe('OrganogramaStats', () => {
@@ -75,7 +84,7 @@ describe('OrganogramaStats', () => {
     // abaixo. Os três cards saem juntos, cada um no seu slot de delay (0, 1 e 2
     // em organogramaHeaderReveal.ts).
     for (const card of reveal) {
-      expect(card.getAttribute('style')).toBe('opacity: 0; transform: translateY(14px);');
+      expect(card.getAttribute('style')).toMatch(HIDDEN_STYLE);
     }
 
     await waitFor(

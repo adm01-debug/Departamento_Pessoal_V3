@@ -1,4 +1,5 @@
-import { useState, useRef } from 'react';
+import { Label } from '@/components/ui/label';
+import { useState, useRef, useId } from 'react';
 import { Button } from '@/components/ui/button';
 import { ACAO_IMPORTAR_AFDT } from './acoesCabecalhoPonto';
 import {
@@ -16,6 +17,7 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { formatDate } from '@/utils/format';
 
 type Tipo = 'AFDT' | 'ACJEF' | 'AEJ';
 
@@ -30,6 +32,8 @@ interface Resultado {
 }
 
 export function ImportarAFDTDialog() {
+  const idTipo = useId();
+  const idArquivo = useId();
   const { empresaAtual } = useEmpresas();
   const [open, setOpen] = useState(false);
   const [tipo, setTipo] = useState<Tipo>('AFDT');
@@ -68,7 +72,7 @@ export function ImportarAFDTDialog() {
       toast.success(
         `Reconciliação concluída: ${row?.ok ?? 0} OK, ${(row?.sem_colaborador ?? 0) + (row?.sem_batida ?? 0)} divergências.`
       );
-      // Dispara notificações agregadas aos membros da empresa (idempotente).
+      // Dispara notificações agregadas ao RH e ao administrador (idempotente).
       const divergenciasTotais = (row?.sem_colaborador ?? 0) + (row?.sem_batida ?? 0);
       if (divergenciasTotais > 0) {
         const { data: notif, error: notifErr } = await supabase.rpc('notificar_divergencias_afdt', {
@@ -77,7 +81,7 @@ export function ImportarAFDTDialog() {
         if (!notifErr && notif) {
           const n = (Array.isArray(notif) ? notif[0] : notif) as { notificacoes_criadas?: number } | null;
           if ((n?.notificacoes_criadas ?? 0) > 0) {
-            toast.info(`${n?.notificacoes_criadas ?? 0} notificação(ões) enviada(s) à equipe.`);
+            toast.info(`${n?.notificacoes_criadas ?? 0} notificação(ões) enviada(s) ao RH.`);
           }
         }
       }
@@ -92,7 +96,7 @@ export function ImportarAFDTDialog() {
     const file = fileRef.current?.files?.[0];
     if (!file) return toast.error('Selecione um arquivo .txt');
     if (!empresaAtual?.id) return toast.error('Empresa não selecionada');
-    if (file.size > 10 * 1024 * 1024) return toast.error('Arquivo excede 10MB');
+    if (file.size > 3 * 1024 * 1024) return toast.error('Arquivo excede 3 MB. Exporte o relógio em períodos menores.');
 
     setLoading(true);
     setResultado(null);
@@ -143,19 +147,21 @@ export function ImportarAFDTDialog() {
           Importar AFDT/ACJEF
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-lg">
+      <DialogContent size="md">
         <DialogHeader>
           <DialogTitle>Importar arquivo legal de ponto</DialogTitle>
           <DialogDescription>
-            Portaria MTP 671/2021 (ex-1510/2009). Arquivos AFDT, ACJEF ou AEJ até 10MB.
+            Portaria MTP 671/2021 (ex-1510/2009). Arquivos AFDT, ACJEF ou AEJ até 3 MB.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 py-2">
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase text-muted-foreground">Tipo de arquivo</label>
+            <Label htmlFor={idTipo} className="text-xs font-bold uppercase text-muted-foreground">
+              Tipo de arquivo
+            </Label>
             <Select value={tipo} onValueChange={(v) => setTipo(v as Tipo)}>
-              <SelectTrigger>
+              <SelectTrigger id={idTipo}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -167,9 +173,12 @@ export function ImportarAFDTDialog() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase text-muted-foreground">Arquivo (.txt)</label>
+            <Label htmlFor={idArquivo} className="text-xs font-bold uppercase text-muted-foreground">
+              Arquivo (.txt)
+            </Label>
             <input
               ref={fileRef}
+              id={idArquivo}
               type="file"
               accept=".txt,text/plain"
               className="block w-full text-sm file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-primary/10 file:text-primary hover:file:bg-primary/20"
@@ -177,7 +186,7 @@ export function ImportarAFDTDialog() {
           </div>
 
           {resultado && (
-            <div className="rounded-lg border border-border/40 p-4 space-y-2 bg-muted/20">
+            <div className="rounded-lg border border-border p-4 space-y-2 bg-muted/20">
               <div className="flex items-center gap-2">
                 {resultado.total_erros === 0 ? (
                   <CheckCircle2 className="h-4 w-4 text-success" />
@@ -207,14 +216,14 @@ export function ImportarAFDTDialog() {
                   <>
                     <dt className="text-muted-foreground">Período</dt>
                     <dd className="tabular-nums">
-                      {resultado.periodo.inicio} → {resultado.periodo.fim}
+                      {formatDate(resultado.periodo.inicio)} → {formatDate(resultado.periodo.fim)}
                     </dd>
                   </>
                 )}
               </dl>
 
               {reconc && (
-                <div className="mt-3 pt-3 border-t border-border/40 grid grid-cols-4 gap-2 text-center text-xs">
+                <div className="mt-3 pt-3 border-t border-border grid grid-cols-4 gap-2 text-center text-xs">
                   <div>
                     <p className="text-muted-foreground">Total</p>
                     <p className="font-bold tabular-nums">{reconc.total}</p>

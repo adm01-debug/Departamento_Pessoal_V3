@@ -111,10 +111,10 @@ export function NovaTurmaDialog({
   };
 
   return (
-    <TreinamentosCascadeDialog open={open} onOpenChange={onOpenChange} blocks={3} className="max-w-[500px]">
+    <TreinamentosCascadeDialog open={open} onOpenChange={onOpenChange} blocks={3} size="md">
       <TreinamentosCascadeItem>
         <DialogHeader>
-          <DialogTitle className="text-left text-base">{inicial ? 'Editar Turma' : 'Nova Turma'}</DialogTitle>
+          <DialogTitle className="text-left">{inicial ? 'Editar Turma' : 'Nova Turma'}</DialogTitle>
           <DialogDescription className="text-left text-xs leading-relaxed">
             {inicial ? (
               <>
@@ -250,7 +250,7 @@ export function NovaTurmaDialog({
             variant="outline"
             onClick={() => onOpenChange(false)}
             disabled={pendente}
-            className="h-9 rounded-lg px-4 text-[11.5px]"
+            className="rounded-lg px-4 text-[11.5px]"
           >
             Cancelar
           </Button>
@@ -258,7 +258,7 @@ export function NovaTurmaDialog({
             type="button"
             onClick={salvar}
             disabled={!podeSalvar}
-            className="h-9 rounded-lg px-4 text-[11.5px] font-semibold"
+            className="rounded-lg px-4 text-[11.5px] font-semibold"
           >
             {pendente ? 'Salvando...' : 'Salvar'}
           </Button>

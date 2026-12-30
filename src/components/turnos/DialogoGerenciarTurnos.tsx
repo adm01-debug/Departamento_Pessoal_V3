@@ -83,12 +83,12 @@ export function DialogoGerenciarTurnos({
       onOpenChange={onOpenChange}
       blocks={BLOCOS_CASCATA}
       perfilSaida={CASCADE_SAIDA_RAPIDA}
-      className="rounded-none sm:max-w-[720px] sm:rounded-lg"
+      className="sm:max-w-[720px] sm:rounded-lg"
       contentClassName="grid gap-3 p-5"
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="text-heading">Turnos cadastrados</DialogTitle>
+          <DialogTitle>Turnos cadastrados</DialogTitle>
           <DialogDescription className="text-[10px] text-muted-foreground">
             {turnos.length} turno(s) no catálogo da empresa.
           </DialogDescription>
@@ -99,7 +99,7 @@ export function DialogoGerenciarTurnos({
         <div className="flex flex-wrap items-center gap-2">
           <SearchInput value={busca} onChange={setBusca} placeholder="Buscar turno…" className="min-w-[200px] flex-1" />
           {podeGerenciar && (
-            <Button className="h-9 gap-2 rounded-xl px-3.5 text-[13px] font-semibold" onClick={onNovo}>
+            <Button className="gap-2 rounded-xl px-3.5 text-[13px] font-semibold" onClick={onNovo}>
               <Plus className="h-4 w-4" aria-hidden />
               Novo turno
             </Button>
@@ -120,7 +120,7 @@ export function DialogoGerenciarTurnos({
         em vez de encostar no último registro.
       */}
       <motion.div variants={cascadeItemVariants}>
-        <div className="max-h-[52vh] overflow-y-auto overscroll-contain rounded-xl border border-border/40">
+        <div className="max-h-[52vh] overflow-y-auto overscroll-contain rounded-xl border border-border">
           {filtrados.length === 0 ? (
             <p className="px-1 py-6 text-center text-[13px] text-muted-foreground">Nenhum turno encontrado.</p>
           ) : (
@@ -135,12 +135,12 @@ export function DialogoGerenciarTurnos({
               </colgroup>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="h-10 px-3 text-[11px]">Turno</TableHead>
-                  <TableHead className="h-10 px-3 text-[11px]">Horário</TableHead>
-                  <TableHead className="h-10 px-3 text-[11px]">Intervalo</TableHead>
-                  <TableHead className="h-10 px-3 text-[11px]">Colaboradores</TableHead>
-                  <TableHead className="h-10 px-3 text-center text-[11px]">Status</TableHead>
-                  <TableHead className="h-10 px-3 text-right text-[11px]">Ações</TableHead>
+                  <TableHead className="px-3 text-[11px]">Turno</TableHead>
+                  <TableHead className="px-3 text-[11px]">Horário</TableHead>
+                  <TableHead className="px-3 text-[11px]">Intervalo</TableHead>
+                  <TableHead className="px-3 text-[11px]">Colaboradores</TableHead>
+                  <TableHead className="px-3 text-center text-[11px]">Status</TableHead>
+                  <TableHead className="px-3 text-right text-[11px]">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -148,7 +148,7 @@ export function DialogoGerenciarTurnos({
                   const colaboradores = equipePorTurno.get(turno.id)?.size ?? 0;
                   const inativo = turno.ativo === false;
                   return (
-                    <TableRow key={turno.id} className="border-border/40">
+                    <TableRow key={turno.id} className="border-border">
                       <TableCell className="px-3 py-2.5">
                         <div className="flex min-w-0 items-center gap-2">
                           <span
@@ -201,7 +201,7 @@ export function DialogoGerenciarTurnos({
                              azul translúcido, como nas demais tabelas. */
                           <Button
                             variant="ghost"
-                            className="h-[26px] gap-1.5 rounded-lg px-2 text-[10px] font-medium text-info transition-colors hover:bg-info/12 hover:text-info"
+                            className="gap-1.5 rounded-lg px-2 text-[10px] font-medium text-info transition-colors hover:bg-info/12 hover:text-info"
                             onClick={() => onEditar(turno)}
                           >
                             <Pencil className="h-3 w-3" aria-hidden />
@@ -221,13 +221,13 @@ export function DialogoGerenciarTurnos({
       </motion.div>
 
       <motion.div variants={cascadeItemVariants}>
-        <DialogFooter className="gap-2 border-t border-border/40 pt-3">
+        <DialogFooter className="gap-2 border-t border-border pt-3">
           <span className="mr-auto text-[10px] text-muted-foreground">
             Colaboradores contados nas escalas do período aberto.
           </span>
           <Button
             variant="ghost"
-            className="h-[32px] rounded-lg px-3 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+            className="rounded-lg px-3 text-[11px] font-medium text-muted-foreground hover:text-foreground"
             onClick={() => onOpenChange(false)}
           >
             Fechar

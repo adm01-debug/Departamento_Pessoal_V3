@@ -1,20 +1,24 @@
 import { PageTitle } from '@/components/PageTitle';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Spinner } from '@/components/ui/spinner';
 import { securityService } from '@/services/securityService';
 import { supabase } from '@/integrations/supabase/client';
 import { PolicyAuditPanel } from '@/components/seguranca/PolicyAuditPanel';
+import { SelosIntegridadePanel } from '@/components/seguranca/SelosIntegridadePanel';
 import { useEmpresa } from '@/contexts/EmpresaContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { safeErrorMessage } from '@/utils/safeError';
+import { SaudeSistemaPanel } from '@/components/seguranca/SaudeSistemaPanel';
 
 import {
   ShieldAlert,
@@ -41,13 +45,24 @@ import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function SegurancaPage() {
   const qc = useQueryClient();
   const { empresaAtualId } = useEmpresa();
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useAbaNaUrl('overview', [
+    'overview',
+    'alerts',
+    'logins',
+    'firewall',
+    'geo',
+    'policies',
+  ]);
   const { signOutOutrasSessoes } = useAuth();
   const [encerrandoOutras, setEncerrandoOutras] = useState(false);
+  /** Linha de IP escolhida para desbloquear; o diálogo só abre com clique explícito. */
+  const [ipParaDesbloquear, setIpParaDesbloquear] = useState<{ id: string; ip_address: string } | null>(null);
   // seguranca--0081: listar as sessões ativas do próprio usuário
   const { user } = useAuth();
   const { data: sessoesAtivas = [] } = useQuery({
@@ -71,19 +86,39 @@ export default function SegurancaPage() {
 
   // Chaves com o id da empresa: sem o discriminador o cache servia a tela de
   // uma empresa com os alertas/IPs tentativas da anterior.
-  const { data: alerts, isLoading: loadAlerts } = useQuery({
+  const {
+    data: alerts,
+    isLoading: loadAlerts,
+    isError: erroAlerts,
+    refetch: recarregarAlerts,
+  } = useQuery({
     queryKey: ['security_alerts', empresaAtualId],
     queryFn: securityService.getSecurityAlerts,
   });
-  const { data: blockedIps, isLoading: loadBlocked } = useQuery({
+  const {
+    data: blockedIps,
+    isLoading: loadBlocked,
+    isError: erroBlocked,
+    refetch: recarregarBlocked,
+  } = useQuery({
     queryKey: ['blocked_ips', empresaAtualId],
     queryFn: securityService.getBlockedIps,
   });
-  const { data: loginAttempts, isLoading: loadLogins } = useQuery({
+  const {
+    data: loginAttempts,
+    isLoading: loadLogins,
+    isError: erroLogins,
+    refetch: recarregarLogins,
+  } = useQuery({
     queryKey: ['login_attempts', empresaAtualId],
     queryFn: securityService.getLoginAttempts,
   });
-  const { data: geoBlocked, isLoading: loadGeo } = useQuery({
+  const {
+    data: geoBlocked,
+    isLoading: loadGeo,
+    isError: erroGeo,
+    refetch: recarregarGeo,
+  } = useQuery({
     queryKey: ['geo_blocked', empresaAtualId],
     queryFn: securityService.getGeoBlockedAttempts,
   });
@@ -162,7 +197,7 @@ export default function SegurancaPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
             >
-              <Card className="border border-border/30 overflow-hidden relative group hover:shadow-elevated transition-all">
+              <Card className="border overflow-hidden relative group hover:shadow-elevated transition-all">
                 <div className={`absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity`}>
                   <stat.icon className="h-12 w-12" />
                 </div>
@@ -173,7 +208,7 @@ export default function SegurancaPage() {
                     </div>
                     <span className="text-sm font-medium text-muted-foreground">{stat.label}</span>
                   </div>
-                  <div className="text-3xl font-bold font-display">{stat.value}</div>
+                  <div className="text-2xl font-bold font-display">{stat.value}</div>
                 </CardContent>
               </Card>
             </motion.div>
@@ -181,7 +216,7 @@ export default function SegurancaPage() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-muted/50 p-1 border border-border/20 rounded-xl overflow-x-auto h-auto">
+          <TabsList className="bg-muted/50 p-1 border border-border rounded-xl overflow-x-auto h-auto">
             <TabsTrigger value="overview" className="rounded-lg py-2">
               Visão Geral
             </TabsTrigger>
@@ -193,25 +228,17 @@ export default function SegurancaPage() {
                 </Badge>
               ) : null}
             </TabsTrigger>
-            <TabsTrigger value="logins" className="rounded-lg py-2">
-              Tentativas de Login
-            </TabsTrigger>
-            <TabsTrigger value="firewall" className="rounded-lg py-2">
-              Firewall (IPs)
-            </TabsTrigger>
-            <TabsTrigger value="geo" className="rounded-lg py-2">
-              Geo-Firewall
-            </TabsTrigger>
-            <TabsTrigger value="policies" className="rounded-lg py-2">
-              Políticas RLS
-            </TabsTrigger>
+            <TabsTrigger value="logins">Tentativas de Login</TabsTrigger>
+            <TabsTrigger value="firewall">Firewall (IPs)</TabsTrigger>
+            <TabsTrigger value="geo">Geo-Firewall</TabsTrigger>
+            <TabsTrigger value="policies">Políticas RLS e Selos</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="border-border/30 shadow-none">
+              <Card className="shadow-none">
                 <CardHeader>
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <AlertTriangle className="h-5 w-5 text-destructive" />
                     Alertas Recentes
                   </CardTitle>
@@ -220,11 +247,17 @@ export default function SegurancaPage() {
                   <div className="space-y-4">
                     {loadAlerts ? (
                       <Spinner />
+                    ) : erroAlerts ? (
+                      <EstadoErroConsulta
+                        variante="compacto"
+                        titulo="Não foi possível carregar os alertas"
+                        onTentarNovamente={() => void recarregarAlerts()}
+                      />
                     ) : (
                       alerts?.slice(0, 5).map((alert) => (
                         <div
                           key={alert.id}
-                          className="flex items-start justify-between p-3 rounded-xl border border-border/20 bg-muted/20 hover:bg-muted/30 transition-colors"
+                          className="flex items-start justify-between p-3 rounded-xl border border-border bg-muted/20 hover:bg-muted/30 transition-colors"
                         >
                           <div className="flex gap-3">
                             <div
@@ -243,8 +276,11 @@ export default function SegurancaPage() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="h-7 text-xs rounded-lg"
+                              className="text-xs rounded-lg"
                               onClick={() => resolveAlertMutation.mutate({ id: alert.id })}
+                              disabled={
+                                resolveAlertMutation.isPending && resolveAlertMutation.variables?.id === alert.id
+                              }
                             >
                               Resolver
                             </Button>
@@ -258,9 +294,9 @@ export default function SegurancaPage() {
 
               {/* seguranca--0056: encerrar as sessões abertas em outros
                   dispositivos sem precisar trocar a senha. */}
-              <Card className="border-border/30 shadow-none">
+              <Card className="shadow-none">
                 <CardHeader>
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <LogOut className="h-5 w-5 text-primary" />
                     Sessões em outros dispositivos
                   </CardTitle>
@@ -296,7 +332,7 @@ export default function SegurancaPage() {
                       {sessoesAtivas.map((sessao) => (
                         <li
                           key={sessao.id}
-                          className="flex flex-col gap-1 rounded-lg border border-border/20 px-3 py-2 text-xs font-body sm:flex-row sm:items-center sm:justify-between"
+                          className="flex flex-col gap-1 rounded-lg border border-border px-3 py-2 text-xs font-body sm:flex-row sm:items-center sm:justify-between"
                         >
                           <span className="truncate text-muted-foreground">
                             {sessao.user_agent || 'Dispositivo desconhecido'}
@@ -314,9 +350,9 @@ export default function SegurancaPage() {
                 )}
               </Card>
 
-              <Card className="border-border/30 shadow-none">
+              <Card className="shadow-none">
                 <CardHeader>
-                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                  <CardTitle className="text-heading font-display flex items-center gap-2">
                     <History className="h-5 w-5 text-primary" />
                     Atividade de Login (IPs)
                   </CardTitle>
@@ -326,8 +362,14 @@ export default function SegurancaPage() {
                     <div className="h-[300px] flex items-center justify-center">
                       <Spinner />
                     </div>
+                  ) : erroLogins ? (
+                    <EstadoErroConsulta
+                      variante="compacto"
+                      titulo="Não foi possível carregar as tentativas de login"
+                      onTentarNovamente={() => void recarregarLogins()}
+                    />
                   ) : tentativasPorDia.length === 0 ? (
-                    <div className="h-[300px] w-full flex items-center justify-center bg-muted/10 rounded-xl border border-dashed border-border/30">
+                    <div className="h-[300px] w-full flex items-center justify-center bg-muted/10 rounded-xl border border-dashed border-border">
                       <p className="text-sm text-muted-foreground text-center px-8">
                         Nenhuma tentativa de login registrada no período
                       </p>
@@ -339,7 +381,11 @@ export default function SegurancaPage() {
                         <XAxis dataKey="dia" className="text-xs" />
                         <YAxis allowDecimals={false} className="text-xs" />
                         <RechartsTooltip />
-                        <Legend />
+                        <Legend
+                          wrapperStyle={LEGENDA_GRAFICO}
+                          iconSize={8}
+                          formatter={(v) => <span className="text-muted-foreground">{v}</span>}
+                        />
                         <Bar
                           dataKey="sucesso"
                           name="Sucesso"
@@ -351,7 +397,7 @@ export default function SegurancaPage() {
                           dataKey="falha"
                           name="Falha"
                           stackId="a"
-                          fill="hsl(var(--destructive))"
+                          fill="hsl(var(--destructive-vivid))"
                           radius={[4, 4, 0, 0]}
                         />
                       </BarChart>
@@ -360,10 +406,14 @@ export default function SegurancaPage() {
                 </CardContent>
               </Card>
             </div>
+
+            <div className="mt-6">
+              <SaudeSistemaPanel />
+            </div>
           </TabsContent>
 
           <TabsContent value="alerts">
-            <Card className="border-border/30">
+            <Card className="">
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/30">
@@ -380,6 +430,16 @@ export default function SegurancaPage() {
                     <TableRow>
                       <TableCell colSpan={6}>
                         <Spinner />
+                      </TableCell>
+                    </TableRow>
+                  ) : erroAlerts ? (
+                    <TableRow>
+                      <TableCell colSpan={6} className="p-4">
+                        <EstadoErroConsulta
+                          variante="compacto"
+                          titulo="Não foi possível carregar os alertas"
+                          onTentarNovamente={() => void recarregarAlerts()}
+                        />
                       </TableCell>
                     </TableRow>
                   ) : (
@@ -419,6 +479,9 @@ export default function SegurancaPage() {
                               size="sm"
                               className="h-8 rounded-lg"
                               onClick={() => resolveAlertMutation.mutate({ id: alert.id })}
+                              disabled={
+                                resolveAlertMutation.isPending && resolveAlertMutation.variables?.id === alert.id
+                              }
                             >
                               Marcar Resolvido
                             </Button>
@@ -433,7 +496,7 @@ export default function SegurancaPage() {
           </TabsContent>
 
           <TabsContent value="logins">
-            <Card className="border-border/30">
+            <Card className="">
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/30">
@@ -482,8 +545,8 @@ export default function SegurancaPage() {
           </TabsContent>
 
           <TabsContent value="firewall">
-            <Card className="border-border/30">
-              <div className="p-4 flex justify-between items-center border-b border-border/20">
+            <Card className="">
+              <div className="p-4 flex justify-between items-center border-b border-border">
                 <div>
                   <h3 className="text-sm font-semibold">Lista de IPs Bloqueados</h3>
                   <p className="text-xs text-muted-foreground">Bloqueios automáticos por detecção de brute-force</p>
@@ -511,16 +574,18 @@ export default function SegurancaPage() {
                         <Spinner />
                       </TableCell>
                     </TableRow>
+                  ) : erroBlocked ? (
+                    <EstadoErroConsulta
+                      variante="compacto"
+                      titulo="Não foi possível carregar os IPs bloqueados"
+                      onTentarNovamente={() => void recarregarBlocked()}
+                    />
                   ) : blockedIps?.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={5} className="text-center py-12 text-muted-foreground italic">
-                        Nenhum IP bloqueado no momento
-                      </TableCell>
-                    </TableRow>
+                    <TableEmpty colSpan={5} titulo="Nenhum IP bloqueado no momento" />
                   ) : (
                     blockedIps?.map((ip) => (
                       <TableRow key={ip.id}>
-                        <TableCell className="font-mono text-sm font-bold">{ip.ip_address}</TableCell>
+                        <TableCell className="font-mono text-sm font-semibold">{ip.ip_address}</TableCell>
                         <TableCell className="text-sm">{ip.reason}</TableCell>
                         <TableCell className="text-xs">{format(new Date(ip.blocked_at), 'dd/MM HH:mm')}</TableCell>
                         <TableCell className="text-xs">
@@ -537,7 +602,8 @@ export default function SegurancaPage() {
                             variant="ghost"
                             size="sm"
                             className="h-8 text-success hover:text-success hover:bg-success/10 rounded-lg gap-2"
-                            onClick={() => unblockMutation.mutate(ip.id)}
+                            onClick={() => setIpParaDesbloquear(ip)}
+                            disabled={unblockMutation.isPending && unblockMutation.variables === ip.id}
                           >
                             <Unlock className="h-3 w-3" /> Desbloquear
                           </Button>
@@ -551,7 +617,7 @@ export default function SegurancaPage() {
           </TabsContent>
 
           <TabsContent value="geo">
-            <Card className="border-border/30">
+            <Card className="">
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/30">
@@ -568,12 +634,14 @@ export default function SegurancaPage() {
                         <Spinner />
                       </TableCell>
                     </TableRow>
+                  ) : erroGeo ? (
+                    <EstadoErroConsulta
+                      variante="compacto"
+                      titulo="Não foi possível carregar os bloqueios geográficos"
+                      onTentarNovamente={() => void recarregarGeo()}
+                    />
                   ) : geoBlocked?.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={4} className="text-center py-12 text-muted-foreground italic">
-                        Nenhuma tentativa de acesso de países bloqueados
-                      </TableCell>
-                    </TableRow>
+                    <TableEmpty colSpan={4} titulo="Nenhuma tentativa de acesso de países bloqueados" />
                   ) : (
                     geoBlocked?.map((geo) => (
                       <TableRow key={geo.id}>
@@ -595,10 +663,33 @@ export default function SegurancaPage() {
             </Card>
           </TabsContent>
 
-          <TabsContent value="policies">
+          <TabsContent value="policies" className="space-y-6">
             <PolicyAuditPanel />
+            <SelosIntegridadePanel />
           </TabsContent>
         </Tabs>
+
+        <ConfirmDialog
+          abertoExterno={!!ipParaDesbloquear}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setIpParaDesbloquear(null);
+          }}
+          titulo={`Desbloquear o IP ${ipParaDesbloquear?.ip_address ?? ''}?`}
+          descricao="O endereço volta a poder acessar o sistema."
+          textoConfirmar="Desbloquear"
+          reversivel
+          pendente={!!ipParaDesbloquear && unblockMutation.isPending}
+          onConfirm={async () => {
+            if (!ipParaDesbloquear) return;
+            try {
+              await unblockMutation.mutateAsync(ipParaDesbloquear.id);
+            } catch {
+              /* toast no onError da mutation */
+            } finally {
+              setIpParaDesbloquear(null);
+            }
+          }}
+        />
       </PageLayout>
     </>
   );

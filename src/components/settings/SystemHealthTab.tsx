@@ -8,19 +8,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useEmpresaStore } from '@/hooks/useEmpresas';
-import {
-  Activity,
-  Database,
-  CheckCircle,
-  XCircle,
-  Trash2,
-  Download,
-  RefreshCw,
-  Loader2,
-  Bell,
-  Zap,
-  Clock,
-} from 'lucide-react';
+import { Activity, Database, CheckCircle, XCircle, Download, Loader2, Bell, Zap, Clock } from 'lucide-react';
 
 // P2-051 (batch 2026-07-26): tipos explícitos substituem useState untyped em todos
 // os estados do SystemHealthTab. Antes, qualquer typo em `result.foo` passava
@@ -41,11 +29,6 @@ export interface HealthcheckResult {
   total_latency_ms: number;
 }
 
-export interface CleanupResult {
-  total_cleaned: number;
-  results: Record<string, number>;
-}
-
 export interface BackupResult {
   counts: Record<string, number>;
   path: string | null;
@@ -58,7 +41,6 @@ export function SystemHealthTab() {
   const empresaAtualId = useEmpresaStore((state) => state.empresaAtualId);
   const [healthData, setHealthData] = useState<HealthcheckResult | null>(null);
   const [loading, setLoading] = useState<string | null>(null);
-  const [cleanupResult, setCleanupResult] = useState<CleanupResult | null>(null);
   const [backupResult, setBackupResult] = useState<BackupResult | null>(null);
   const backupTotal = Object.values(backupResult?.counts ?? {}).reduce((acc, n) => acc + (n || 0), 0);
 
@@ -68,20 +50,6 @@ export function SystemHealthTab() {
       const result = (await edgeFunctionsService.healthcheck()) as HealthcheckResult;
       setHealthData(result);
       toast.success(`Sistema: ${result.status}`);
-    } catch (err: unknown) {
-      const error = err instanceof Error ? err : new Error(String(err));
-      toast.error(safeErrorMessage(error, 'Erro na operação.'));
-    } finally {
-      setLoading(null);
-    }
-  };
-
-  const runCleanup = async () => {
-    setLoading('cleanup');
-    try {
-      const result = (await edgeFunctionsService.limpezaDados()) as CleanupResult;
-      setCleanupResult(result);
-      toast.success(`${result.total_cleaned} registros limpos!`);
     } catch (err: unknown) {
       const error = err instanceof Error ? err : new Error(String(err));
       toast.error(safeErrorMessage(error, 'Erro na operação.'));
@@ -143,23 +111,6 @@ export function SystemHealthTab() {
     }
   };
 
-  const runSincronizarBitrix = async () => {
-    if (!empresaAtualId) {
-      toast.error('Selecione uma empresa para sincronizar.');
-      return;
-    }
-    setLoading('bitrix');
-    try {
-      await edgeFunctionsService.sincronizarBitrix({ action: 'sync_all', empresaId: empresaAtualId });
-      toast.success('Sincronização Bitrix24 iniciada!');
-    } catch (err: unknown) {
-      const error = err instanceof Error ? err : new Error(String(err));
-      toast.error(safeErrorMessage(error, 'Erro na operação.'));
-    } finally {
-      setLoading(null);
-    }
-  };
-
   const runLimparCache = async () => {
     setLoading('cache');
     try {
@@ -178,7 +129,7 @@ export function SystemHealthTab() {
 
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
+      <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader className="pb-6">
           <div className="flex items-center gap-3 mb-1">
@@ -186,7 +137,7 @@ export function SystemHealthTab() {
               <Zap className="h-5 w-5" />
             </div>
             <div>
-              <CardTitle className="font-display text-xl">Console de Manutenção</CardTitle>
+              <CardTitle className="text-heading font-display">Console de Manutenção</CardTitle>
               <CardDescription className="font-body text-sm">
                 Ações manuais para diagnóstico e otimização do sistema
               </CardDescription>
@@ -197,7 +148,6 @@ export function SystemHealthTab() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {[
               { id: 'health', label: 'Health Check', icon: Activity, action: runHealthcheck, color: 'text-primary' },
-              { id: 'cleanup', label: 'Limpeza de DB', icon: Trash2, action: runCleanup, color: 'text-orange-500' },
               { id: 'backup', label: 'Gerar Backup', icon: Download, action: runBackup, color: 'text-blue-500' },
               { id: 'alertas', label: 'Disparar Alertas', icon: Bell, action: runAlertasDP, color: 'text-warning' },
               {
@@ -206,13 +156,6 @@ export function SystemHealthTab() {
                 icon: Clock,
                 action: runAgendamentos,
                 color: 'text-indigo-500',
-              },
-              {
-                id: 'bitrix',
-                label: 'Sync Bitrix',
-                icon: RefreshCw,
-                action: runSincronizarBitrix,
-                color: 'text-[#00AEEF]',
               },
               { id: 'cache', label: 'Limpar Cache', icon: Database, action: runLimparCache, color: 'text-destructive' },
             ].map((btn) => (
@@ -242,7 +185,7 @@ export function SystemHealthTab() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Health Results */}
         {healthData && (
-          <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card h-fit">
+          <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card h-fit">
             <div className="h-[2px] bg-gradient-to-r from-green-500 to-emerald-500" />
             <CardHeader className="pb-4">
               <div className="flex items-center justify-between">
@@ -264,7 +207,7 @@ export function SystemHealthTab() {
               {Object.entries(healthData.services || {}).map(([name, svc]: [string, HealthServiceStatus]) => (
                 <div
                   key={name}
-                  className="flex items-center justify-between py-3 border-b border-border/10 last:border-0 hover:bg-muted/10 transition-colors px-2 rounded-lg"
+                  className="flex items-center justify-between py-3 border-b border-border last:border-0 hover:bg-muted/10 transition-colors px-2 rounded-lg"
                 >
                   <div className="flex items-center gap-3">
                     <StatusIcon ok={svc.status === 'ok'} />
@@ -280,7 +223,7 @@ export function SystemHealthTab() {
                   </div>
                 </div>
               ))}
-              <div className="pt-4 mt-2 border-t border-border/10 flex items-center justify-between text-[10px] text-muted-foreground font-mono">
+              <div className="pt-4 mt-2 border-t border-border flex items-center justify-between text-[10px] text-muted-foreground font-mono">
                 <span>Latência: {healthData.total_latency_ms}ms</span>
                 <span>{new Date(healthData.timestamp).toLocaleString('pt-BR')}</span>
               </div>
@@ -288,36 +231,9 @@ export function SystemHealthTab() {
           </Card>
         )}
 
-        {/* Cleanup Results */}
-        {cleanupResult && (
-          <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card h-fit">
-            <div className="h-[2px] bg-gradient-to-r from-orange-500 to-red-500" />
-            <CardHeader className="pb-4">
-              <CardTitle className="font-display flex items-center gap-2">
-                <Trash2 className="h-5 w-5 text-orange-500" /> Resumo de Higienização
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-1">
-              {Object.entries(cleanupResult.results || {}).map(([key, val]: [string, number]) => (
-                <div
-                  key={key}
-                  className="flex justify-between py-2 border-b border-border/10 last:border-0 text-sm font-body px-2"
-                >
-                  <span className="text-muted-foreground capitalize">{key.replace(/_/g, ' ')}</span>
-                  <span className="font-bold text-orange-600">-{val}</span>
-                </div>
-              ))}
-              <div className="pt-4 mt-2 flex justify-between items-center border-t border-border/30">
-                <span className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Total Removido</span>
-                <span className="text-2xl font-display font-black text-primary">{cleanupResult.total_cleaned}</span>
-              </div>
-            </CardContent>
-          </Card>
-        )}
-
         {/* Backup Results */}
         {backupResult && (
-          <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card h-fit col-span-full">
+          <Card className="border shadow-elevated rounded-2xl overflow-hidden bg-card h-fit col-span-full">
             <div className="h-[2px] bg-gradient-to-r from-blue-500 to-indigo-500" />
             <CardHeader className="pb-4">
               <CardTitle className="font-display flex items-center gap-2">
@@ -327,13 +243,13 @@ export function SystemHealthTab() {
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
                 {Object.entries(backupResult.counts || {}).map(([table, count]) => (
-                  <div key={table} className="p-3 rounded-xl bg-muted/20 border border-border/30 flex flex-col gap-1">
+                  <div key={table} className="p-3 rounded-xl bg-muted/20 border border-border flex flex-col gap-1">
                     <span className="text-[10px] font-bold text-muted-foreground truncate uppercase">{table}</span>
-                    <span className="text-sm font-mono font-bold">{count}</span>
+                    <span className="text-sm text-numeric font-bold">{count}</span>
                   </div>
                 ))}
               </div>
-              <div className="pt-6 mt-4 flex items-center justify-between border-t border-border/10">
+              <div className="pt-6 mt-4 flex items-center justify-between border-t border-border">
                 <div className="space-y-1">
                   <p
                     className={cn(
@@ -359,7 +275,7 @@ export function SystemHealthTab() {
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-muted-foreground uppercase font-bold tracking-widest">Registros Totais</p>
-                  <p className="text-3xl font-display font-black text-blue-600">{backupTotal}</p>
+                  <p className="text-2xl font-display font-bold text-blue-600">{backupTotal}</p>
                 </div>
               </div>
             </CardContent>
@@ -367,8 +283,8 @@ export function SystemHealthTab() {
         )}
       </div>
 
-      {!healthData && !cleanupResult && !backupResult && (
-        <div className="flex flex-col items-center justify-center py-12 text-muted-foreground opacity-20 border-2 border-dashed rounded-[2.5rem] border-border/40">
+      {!healthData && !backupResult && (
+        <div className="flex flex-col items-center justify-center py-12 text-muted-foreground opacity-20 border-2 border-dashed rounded-[2.5rem] border-border">
           <Activity className="h-16 w-16 mb-4" />
           <p className="font-display text-xl font-bold uppercase tracking-widest">Aguardando Execução</p>
           <p className="text-sm font-body">Selecione uma ação acima para iniciar o diagnóstico</p>

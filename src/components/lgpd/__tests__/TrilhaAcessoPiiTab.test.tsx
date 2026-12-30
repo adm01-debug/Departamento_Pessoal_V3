@@ -4,10 +4,21 @@ import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { TrilhaAcessoPiiTab } from '../TrilhaAcessoPiiTab';
 
-const { listarAcessosPii, listarSuspeitosPii, listarOperadores, EVENTO } = vi.hoisted(() => ({
+const { listarAcessosPii, listarSuspeitosPii, listarAlertasPii, listarOperadores, EVENTO, ALERTA } = vi.hoisted(() => ({
   listarAcessosPii: vi.fn(),
   listarSuspeitosPii: vi.fn(),
+  listarAlertasPii: vi.fn(),
   listarOperadores: vi.fn(),
+  ALERTA: {
+    id: 'al-1',
+    user_id: 'user-1',
+    empresa_id: 'empresa-1',
+    tabela: 'colaboradores',
+    acao: 'export',
+    janela: '2026-11-19T14:00:00.000Z',
+    total_registros: 512,
+    created_at: '2026-11-20T06:15:00.000Z',
+  },
   EVENTO: {
     id: 'ev-1',
     user_id: 'user-1',
@@ -30,7 +41,7 @@ vi.mock('@/hooks/useEmpresas', () => ({
 
 vi.mock('@/services/lgpd/trilhaAcessoPiiService', async () => {
   const real = await import('@/services/lgpd/trilhaAcessoPiiService');
-  return { ...real, listarAcessosPii, listarSuspeitosPii, listarOperadores };
+  return { ...real, listarAcessosPii, listarSuspeitosPii, listarAlertasPii, listarOperadores };
 });
 
 function renderTab() {
@@ -47,6 +58,7 @@ describe('TrilhaAcessoPiiTab', () => {
     vi.clearAllMocks();
     listarAcessosPii.mockResolvedValue([]);
     listarSuspeitosPii.mockResolvedValue([]);
+    listarAlertasPii.mockResolvedValue([]);
     listarOperadores.mockResolvedValue([{ userId: 'user-1', nome: 'Ana Souza' }]);
   });
 
@@ -128,5 +140,89 @@ describe('TrilhaAcessoPiiTab', () => {
     await waitFor(() => expect(screen.getByTestId('exportar-trilha')).toBeInTheDocument());
     await user.click(screen.getByTestId('exportar-trilha'));
     expect(toast.error).toHaveBeenCalledWith('Nada para exportar neste filtro.');
+  });
+});
+
+/**
+ * Histórico de alertas de anomalia (`pii_access_alerts`).
+ *
+ * Estado medido no canônico em 17/12/2026: 7 alertas gravados pelo cron
+ * `pii-access-anomaly-daily` e `v_pii_access_suspeitos` devolvendo 0 linhas —
+ * ou seja, a aba mostrava "nada suspeito" com a evidência gravada e ilegível.
+ */
+describe('TrilhaAcessoPiiTab — histórico de alertas de PII', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    listarAcessosPii.mockResolvedValue([]);
+    listarSuspeitosPii.mockResolvedValue([]);
+    listarAlertasPii.mockResolvedValue([]);
+    listarOperadores.mockResolvedValue([{ userId: 'user-1', nome: 'Ana Souza' }]);
+  });
+
+  it('mostra o alerta já registrado mesmo com a janela viva vazia', async () => {
+    listarAlertasPii.mockResolvedValue([ALERTA]);
+    renderTab();
+
+    const bloco = await screen.findByTestId('historico-alertas-pii');
+    expect(bloco).toHaveTextContent('Ana Souza');
+    expect(bloco).toHaveTextContent('512');
+    expect(bloco).toHaveTextContent('colaboradores');
+    expect(bloco).toHaveTextContent('Exportação');
+  });
+
+  it('lê o histórico da empresa selecionada', async () => {
+    renderTab();
+    await waitFor(() => expect(listarAlertasPii).toHaveBeenCalled());
+    expect(listarAlertasPii.mock.calls[0][0]).toBe('empresa-1');
+  });
+
+  it('não duplica a janela que a view ainda mostra como viva', async () => {
+    listarSuspeitosPii.mockResolvedValue([
+      {
+        user_id: 'user-1',
+        empresa_id: 'empresa-1',
+        tabela: 'colaboradores',
+        acao: 'export',
+        janela: '2026-11-19T14:00:00.000Z',
+        total_registros: 512,
+      },
+    ]);
+    listarAlertasPii.mockResolvedValue([ALERTA]);
+    renderTab();
+
+    await waitFor(() => expect(screen.getByTestId('alertas-pii')).toBeInTheDocument());
+    expect(screen.queryByTestId('historico-alertas-pii')).not.toBeInTheDocument();
+  });
+
+  it('mostra o histórico quando a janela viva é de outro evento', async () => {
+    listarSuspeitosPii.mockResolvedValue([
+      {
+        user_id: 'user-1',
+        empresa_id: 'empresa-1',
+        tabela: 'documentos',
+        acao: 'download',
+        janela: '2026-12-17T09:00:00.000Z',
+        total_registros: 80,
+      },
+    ]);
+    listarAlertasPii.mockResolvedValue([ALERTA]);
+    renderTab();
+
+    expect(await screen.findByTestId('alertas-pii')).toBeInTheDocument();
+    expect(await screen.findByTestId('historico-alertas-pii')).toBeInTheDocument();
+  });
+
+  it('avisa quando o histórico não responde, sem esconder a trilha', async () => {
+    listarAlertasPii.mockRejectedValue(new Error('TENANT_FORBIDDEN'));
+    renderTab();
+
+    expect(await screen.findByTestId('erro-alertas-pii')).toBeInTheDocument();
+    expect(screen.getByTestId('exportar-trilha')).toBeInTheDocument();
+  });
+
+  it('não mostra bloco de histórico quando não há alerta', async () => {
+    renderTab();
+    await waitFor(() => expect(listarAlertasPii).toHaveBeenCalled());
+    expect(screen.queryByTestId('historico-alertas-pii')).not.toBeInTheDocument();
   });
 });

@@ -8,7 +8,7 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.49.1";
 import { verifyCsrf } from "../_shared/csrf.ts";
 import { logRpcError } from "../_shared/rpc-error-logging.ts";
-import { corsHeaders, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
+import { corsHeaders, createValidationErrorResponse, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import {
   isSafeTableName, isSafeColumnsExpr, isSafeOrderColumn, isSafeOrExpression, isSafeFilterColumn,
@@ -21,8 +21,10 @@ import { BodySchema, toUpsertOptions } from "./request-schema.ts";
 import { extractTenantWriteScope, hasCompleteTenantWriteScope, preservesTenantOnUpdate } from './tenantScope.ts';
 import {
   requiresAuthenticatedBridgeSession,
+  informaEndereco,
   requiresCallerScopedExternalClient,
   resolveExternalPublicKey,
+  semEnderecoDaPagina,
 } from './access.ts';
 
 // -------------------- Headers --------------------
@@ -92,9 +94,13 @@ type TelemetryRow = {
   empresa_id: string | null;
   trace_id: string | null; // P3-064: correlação distribuída
 };
+// P1-019: sinal interno de fila (não é coluna de query_telemetry).
+// Precisa ser removido antes do insert: a coluna não existe e o PostgREST
+// rejeita o lote inteiro, descartando também os erros que ele vinha marcar.
+type BufferedTelemetryRow = TelemetryRow & { _priority?: "high" };
 const TELEMETRY_MAX_BATCH = 25;
 const TELEMETRY_FLUSH_INTERVAL_MS = 2000;
-const telemetryBuffer: TelemetryRow[] = [];
+const telemetryBuffer: BufferedTelemetryRow[] = [];
 let telemetryLastFlush = Date.now();
 let telemetryFlushInFlight: Promise<void> | null = null;
 
@@ -106,6 +112,12 @@ function getServiceClient() {
 }
 
 const TELEMETRY_BUFFER_CAP = 500; // evita crescimento ilimitado em modo degradado
+
+// Remove os campos só de controle de fila antes de enviar ao PostgREST.
+function stripInternalFields({ _priority, ...row }: BufferedTelemetryRow): TelemetryRow {
+  void _priority;
+  return row;
+}
 
 async function flushTelemetry(): Promise<void> {
   if (telemetryBuffer.length === 0) return;
@@ -123,7 +135,7 @@ async function flushTelemetry(): Promise<void> {
 
   telemetryFlushInFlight = (async () => {
     try {
-      const { error } = await client.from("query_telemetry").insert(batch);
+      const { error } = await client.from("query_telemetry").insert(batch.map(stripInternalFields));
       if (error) {
         console.warn("[telemetry-batch] persist falhou:", error.message);
         // Devolve ao buffer para nova tentativa (com cap para evitar OOM)
@@ -141,7 +153,7 @@ async function flushTelemetry(): Promise<void> {
   return telemetryFlushInFlight;
 }
 
-function enqueueTelemetry(row: TelemetryRow) {
+function enqueueTelemetry(row: BufferedTelemetryRow) {
   telemetryBuffer.push(row);
   const sizeReady = telemetryBuffer.length >= TELEMETRY_MAX_BATCH;
   const timeReady = Date.now() - telemetryLastFlush >= TELEMETRY_FLUSH_INTERVAL_MS;
@@ -167,7 +179,7 @@ function emitTelemetry(meta: TelemetryMeta) {
 
   if (meta.status === "ok") return;
 
-  const row: TelemetryRow = {
+  const row: BufferedTelemetryRow = {
     operation: meta.operation,
     table_name: meta.table || null,
     rpc_name: meta.rpcName || null,
@@ -188,7 +200,7 @@ function emitTelemetry(meta: TelemetryMeta) {
   // em cenários de erro em massa. Isso resolve o gap 9 do BRIDGE_PERFORMANCE.md.
   if (meta.status === "error") {
     // Marca como alta prioridade no buffer
-    (row as TelemetryRow & { _priority?: string })._priority = "high";
+    (row as BufferedTelemetryRow)._priority = "high";
     telemetryBuffer.push(row);
     const sizeReady = telemetryBuffer.length >= 10;
     const timeReady = Date.now() - telemetryLastFlush >= 500;
@@ -377,11 +389,7 @@ Deno.serve(async (req) => {
   }
 
   const parsed = BodySchema.safeParse(rawBody);
-  if (!parsed.success) {
-    return jsonError(400, "SCHEMA_VALIDATION", "Invalid request shape", {
-      issues: parsed.error.issues.slice(0, 5),
-    });
-  }
+  if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
   const body = parsed.data;
   const { action, table, columns, limit, offset, countMode } = body;
   // P3-064: extrai trace_id do body (trafega no body, não em header — CORS limitado).
@@ -436,7 +444,9 @@ Deno.serve(async (req) => {
     return jsonError(401, "UNAUTHORIZED", "Authentication required for this operation");
   }
 
-  // Rate limit — bridge é o endpoint mais genérico: 100 req/min para reads, 30 req/min para writes
+  // Rate limit por minuto. Toda leitura do app passa por aqui: uma sessão navegando
+  // rápido faz ~240 leituras/min (medido no E2E em 24/12/2026).
+  // O teto anônimo é por IP, e o escritório inteiro sai por um IP só.
   if (!serviceKey) {
     // Fail-closed: todas as operações requerem SERVICE_ROLE_KEY para rate limiting.
     // Sem a chave o throttling é impossível — negar (reads incluídos).
@@ -448,12 +458,11 @@ Deno.serve(async (req) => {
   // Hierarquia: user_id (autenticado) > IP (anon).
   // IP entra como segundo fator — evita que um usuário autenticado abuse
   // da cota se compartilhar IP (NAT, VPN compartilhada, escritório).
-  // cf-connecting-ip/x-real-ip são headers que o cliente pode injetar
-  // livremente — usar o IP observado pelo gateway (rightmost XFF).
+  // IP real conforme _shared/clientIp.ts (medição de 23/12/2026).
   const ip = getClientIp(req);
   const rlIdentity = user ? `${user.id}|${ip}` : ip;
   const rlKey = isWrite ? `bridge-write:${rlIdentity}` : `bridge-read:${rlIdentity}`;
-  const rlLimit = isWrite ? 30 : (user ? 100 : 20);
+  const rlLimit = isWrite ? 120 : (user ? 600 : 120);
   const rl = await checkRateLimit(rlClient as any, { key: rlKey, limit: rlLimit, windowSec: 60 });
   if (!rl.allowed) return rateLimitResponse(rl, req);
 
@@ -564,7 +573,9 @@ Deno.serve(async (req) => {
     : null;
   const externalDataClient = requiresCallerScopedExternalClient(action, rpcName)
     ? externalUserClient
-    : externalPublicClient;
+    : informaEndereco(action, rpcName, sameProject)
+      ? createClient(supabaseUrl, serviceKey, { global: { headers: { 'x-dp-ip': ip }, fetch: timeoutFetch } })
+      : externalPublicClient;
   if (!externalDataClient) {
     // This is defensive redundancy for the authentication gate above. Do not
     // ever fall back to EXTERNAL_DB_KEY for an authenticated generic action.
@@ -782,7 +793,7 @@ Deno.serve(async (req) => {
         return jsonError(403, "RPC_DENIED", `RPC '${rpcName}' is not in allowlist`);
       }
       const t0 = performance.now();
-      const { data: rpcData, error } = await externalDataClient.rpc(rpcName, (rpcArgs || {}) as Record<string, unknown>);
+      const { data: rpcData, error } = await externalDataClient.rpc(rpcName, semEnderecoDaPagina(rpcName, rpcArgs));
       const durationMs = Math.round(performance.now() - t0);
       emitTelemetry({
         operation: "rpc", rpcName, durationMs, status: classifySeverity(durationMs, !!error),

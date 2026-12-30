@@ -73,12 +73,12 @@ export function FileUploadField({
 
   if (file) {
     return (
-      <div className={cn('rounded-xl border border-border/40 bg-muted/10 p-3', className)}>
+      <div className={cn('rounded-xl border border-border bg-muted/10 p-3', className)}>
         <div className="flex items-center gap-2.5">
           <FileTypeIcon url={file.name} mimeType={file.type} className="h-6 w-6 shrink-0" />
           <div className="min-w-0 flex-1">
             <p className="text-xs font-medium truncate">{file.name}</p>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-caption text-muted-foreground">
               {uploading ? 'Enviando arquivo...' : formatSize(file.size)}
             </p>
           </div>
@@ -119,15 +119,15 @@ export function FileUploadField({
         onDrop={handleDrop}
         className={cn(
           'rounded-xl border border-dashed p-5 text-center transition-colors cursor-pointer',
-          dragActive ? 'border-primary bg-primary/5' : 'border-border/50 hover:border-primary/40',
+          dragActive ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/40',
           disabled && 'opacity-50 cursor-not-allowed pointer-events-none',
           className
         )}
       >
         <Upload className="h-5 w-5 mx-auto text-muted-foreground mb-1.5" />
         <p className="text-xs font-medium">Arraste um arquivo aqui</p>
-        <p className="text-[11px] text-muted-foreground">ou selecione do computador</p>
-        <p className="text-[10px] text-muted-foreground mt-2">PDF, JPG, PNG, DOCX, XLSX • até {maxSizeMB}MB</p>
+        <p className="text-caption text-muted-foreground">ou selecione do computador</p>
+        <p className="text-caption text-muted-foreground mt-2">PDF, JPG, PNG, DOCX, XLSX • até {maxSizeMB}MB</p>
         <input
           id={id}
           ref={inputRef}
@@ -138,7 +138,7 @@ export function FileUploadField({
           disabled={disabled}
         />
       </div>
-      {error && <p className="text-[11px] text-destructive mt-1">{error}</p>}
+      {error && <p className="text-caption text-destructive mt-1">{error}</p>}
     </div>
   );
 }

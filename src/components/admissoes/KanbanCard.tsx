@@ -104,7 +104,7 @@ function MenuAcoes({ item, acoes }: { item: AdmissaoKanban; acoes?: KanbanAcoes 
         <Button
           variant="ghost"
           size="icon"
-          className="h-7 w-7 shrink-0 rounded-lg text-muted-foreground opacity-60 transition-opacity hover:bg-muted hover:text-foreground group-hover:opacity-100"
+          className="w-7 shrink-0 rounded-lg text-muted-foreground opacity-60 transition-opacity hover:bg-muted hover:text-foreground group-hover:opacity-100"
           disabled={enviando}
           aria-label={`Mais ações de ${item.nome}`}
         >
@@ -133,7 +133,7 @@ function AvatarIniciais({ nome, className }: { nome?: string | null; className?:
     <span
       aria-hidden
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-full border border-border/40 font-semibold tracking-tight',
+        'flex shrink-0 items-center justify-center rounded-full border border-border font-semibold tracking-tight',
         className
       )}
     >
@@ -163,21 +163,20 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
         // card), como na referência: fica dentro do painel `bg-card` e desce um
         // degrau (`bg-background/85`), com borda e sombra curta por cima.
         //
-        // Sombra: `shadow-sm shadow-black/25` — os tokens do tema só definem
-        // `glow/elevated/glass` (`theme.extend.boxShadow`); `shadow-card` e
-        // `shadow-float` NÃO existem e resolvem para `none`. `shadow-md` no hover
-        // é o default do Tailwind, que continua disponível.
-        'group cursor-grab space-y-2 rounded-xl border border-border/50 bg-background/85 p-2.5 shadow-sm shadow-black/25 transition-all active:cursor-grabbing hover:shadow-md',
+        // Sombra: `shadow-card` existe desde a E047 (`theme.extend.boxShadow`), então
+        // esta sombra curta resolve; `shadow-float` continua inexistente e resolve para
+        // `none`. `shadow-md` no hover é o default do Tailwind, que continua disponível.
+        'group cursor-grab space-y-2 rounded-xl border border-border bg-background/85 p-2.5 shadow-sm shadow-black/25 transition-all active:cursor-grabbing hover:shadow-md',
         tom.bordaHover,
         dragging && 'rotate-1 border-primary/40 shadow-lg ring-2 ring-primary/30'
       )}
     >
       {/* TOPO — avatar + nome/cargo + menu de ações */}
       <div className="flex items-start gap-2">
-        <AvatarIniciais nome={item.nome} className={cn('h-8 w-8 text-[10px]', tom.veu)} />
+        <AvatarIniciais nome={item.nome} className={cn('h-8 w-8 text-caption', tom.veu)} />
         <div className="min-w-0 flex-1">
           <p className="truncate font-display text-[13px] font-semibold leading-tight text-foreground">{item.nome}</p>
-          <p className="mt-0.5 truncate text-[11px] leading-tight text-muted-foreground">
+          <p className="mt-0.5 truncate text-caption leading-tight text-muted-foreground">
             {item.cargo || 'Cargo não informado'}
           </p>
         </div>
@@ -186,16 +185,16 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
 
       {/* DEPARTAMENTO — chip pequeno */}
       {item.departamento && (
-        <span className="inline-flex max-w-full items-center truncate rounded-md border border-border/50 bg-muted/40 px-1.5 py-0.5 text-[10px] font-medium leading-tight text-muted-foreground">
+        <span className="inline-flex max-w-full items-center truncate rounded-md border border-border bg-muted/40 px-1.5 py-0.5 text-[10px] font-medium leading-tight text-muted-foreground">
           {item.departamento}
         </span>
       )}
 
       {/* BLOCO CONTEXTUAL DA ETAPA — rótulo + status + progresso + alertas */}
-      <div className="rounded-lg border border-border/40 bg-muted/20 px-2 py-1.5">
+      <div className="rounded-lg border border-border bg-muted/20 px-2 py-1.5">
         <p className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground/70">{ctx.rotulo}</p>
 
-        <p className="mt-0.5 flex items-center gap-1.5 text-[11px] leading-snug text-foreground/90">
+        <p className="mt-0.5 flex items-center gap-1.5 text-caption leading-snug text-foreground/90">
           <status.icone className={cn('h-3.5 w-3.5 shrink-0', tom.tinta)} />
           <span className="truncate">{status.texto}</span>
         </p>
@@ -219,7 +218,7 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
         {ctx.linhas.map((linha) => (
           <p
             key={linha.texto}
-            className={cn('mt-1 flex items-center gap-1.5 text-[10.5px] leading-snug', COR_LINHA[linha.tom])}
+            className={cn('mt-1 flex items-center gap-1.5 text-caption leading-snug', COR_LINHA[linha.tom])}
           >
             <linha.icone className="h-3 w-3 shrink-0" />
             <span className="truncate">{linha.texto}</span>
@@ -228,13 +227,13 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
       </div>
 
       {/* RODAPÉ — responsável (esquerda) + prazo (direita) */}
-      <div className="flex items-center justify-between gap-2 border-t border-border/40 pt-1.5">
+      <div className="flex items-center justify-between gap-2 border-t border-border pt-1.5">
         <span className="flex min-w-0 items-center gap-1.5">
-          <AvatarIniciais nome={responsavel} className="h-5 w-5 bg-muted/70 text-[9px] text-muted-foreground" />
-          <span className="truncate text-[10.5px] text-muted-foreground">{responsavel}</span>
+          <AvatarIniciais nome={responsavel} className="h-5 w-5 bg-muted/70 text-caption text-muted-foreground" />
+          <span className="truncate text-caption text-muted-foreground">{responsavel}</span>
         </span>
         {item.data_prevista && (
-          <span className="flex shrink-0 items-center gap-1 text-[10.5px] tabular-nums text-muted-foreground">
+          <span className="flex shrink-0 items-center gap-1 text-body text-numeric tabular-nums text-muted-foreground">
             <CalendarClock className="h-3 w-3" />
             {formatDate(item.data_prevista)}
           </span>

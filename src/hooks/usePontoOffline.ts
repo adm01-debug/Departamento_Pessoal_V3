@@ -4,6 +4,7 @@ import {
   avisoRecusaRelogio,
   pontoOfflineService,
   avisoBatidaForaDaJanela,
+  avisoBatidaAguardandoAprovacao,
   avisoBatidaRetroativa,
 } from '@/services/pontoOfflineService';
 import { loggerService } from '@/services/loggerService';
@@ -81,6 +82,9 @@ export function usePontoOffline() {
       }
       if (result.foraDaJanela) {
         toast.error(avisoBatidaForaDaJanela(result.foraDaJanela));
+      }
+      if (result.aguardandoAprovacao) {
+        toast.info(avisoBatidaAguardandoAprovacao(result.aguardandoAprovacao));
       }
       if (result.retroativas) {
         toast.warning(avisoBatidaRetroativa(result.retroativas));

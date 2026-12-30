@@ -13,6 +13,9 @@
 #      só avisa — ver nota no checkpoint "bridge metrics" abaixo, Codex review PR #242).
 # W97: REQUIRE_BRIDGE_CORS=0 desliga o preflight com o Origin do app (default 1:
 #      o apagão de CORS não pode mais passar como ambiente saudável).
+# Site pausado: a Vercel responde 503 com x-vercel-error: DEPLOYMENT_PAUSED. Só isso é aceito,
+#      com aviso; qualquer outra resposta do site e todos os checks de banco, login e funções
+#      continuam valendo.
 # Exit: 0 = tudo saudável · 1 = pelo menos uma falha
 # ============================================================================
 set -uo pipefail
@@ -31,6 +34,15 @@ E2E_NON_ADMIN_EMAIL="${E2E_NON_ADMIN_EMAIL:-}"
 E2E_NON_ADMIN_PASSWORD="${E2E_NON_ADMIN_PASSWORD:-}"
 REQUIRE_LOGIN="${REQUIRE_LOGIN:-0}"
 REQUIRE_BUILD_SHA="${REQUIRE_BUILD_SHA:-0}"
+# QA-271: o painel de erros de produção (Sentry) é configurado só por variável
+# de ambiente (`VITE_SENTRY_DSN` no build da Vercel). Sem ela o `Sentry.init`
+# do `src/main.tsx` é removido pelo tree-shaking e NENHUM erro de usuário sai
+# da tela — o defeito fica invisível justamente onde mais importa. Medido em
+# 19/12/2026: o bundle publicado não tinha `VITE_SENTRY_DSN` nem o marcador do
+# init. Este canário transforma esse silêncio em falha do healthcheck (que já
+# abre issue com label `healthcheck`). REQUIRE_SENTRY=0 desliga, caso exista
+# um deploy deliberadamente sem observabilidade.
+REQUIRE_SENTRY="${REQUIRE_SENTRY:-1}"
 REQUIRE_METRICS="${REQUIRE_METRICS:-0}"
 # W97: preflight da bridge com o Origin real do app é fatal por padrão — o
 # apagão de CORS não pode mais passar como ambiente saudável. BRIDGE_CORS_ORIGIN
@@ -44,7 +56,17 @@ BRIDGE_CORS_ORIGINS="${BRIDGE_CORS_ORIGINS:-https://departamento-pessoal-v3.verc
 # W91a: SHA esperado no <meta name="build-sha"> do deploy sob teste.
 EXPECTED_BUILD_SHA="${EXPECTED_BUILD_SHA:-${GITHUB_SHA:-}}"
 TIMEOUT="${HEALTHCHECK_TIMEOUT:-10}"
+# O site e as funções são publicados em separado: logo depois de um merge a função
+# ainda pode ser a anterior. A resposta errada só vale depois destas tentativas.
+PAPEL_TENTATIVAS="${PAPEL_TENTATIVAS:-15}"
+PAPEL_ESPERA="${PAPEL_ESPERA:-20}"
 FAILURES=0
+
+# A Vercel identifica a pausa no cabeçalho; o código 503 sozinho não prova pausa.
+site_esta_pausado() {
+  curl -sS -o /dev/null -D - -w 'codigo: %{http_code}\n' --max-time "$TIMEOUT" "$1" 2>/dev/null | tr -d '\r' \
+    | awk 'tolower($0) == "x-vercel-error: deployment_paused" { p = 1 } $0 == "codigo: 503" { c = 1 } END { exit !(p && c) }'
+}
 
 check() {
   local name="$1" url="$2" expect="${3:-200}" use_apikey="${4:-0}" required="${5:-1}"
@@ -106,26 +128,66 @@ check_build_sha() {
   fi
 }
 
+# QA-271: o Sentry de produção está realmente no bundle publicado?
+# Lê o `GET /`, acha o chunk de entrada (`assets/index-*.js`, o mesmo que
+# `src/main.tsx` alimenta) e procura o marcador que SÓ existe quando
+# `VITE_SENTRY_DSN` estava definido no build: a opção `tracesSampleRate` do
+# `Sentry.init`. A `release` padrão não serve de marcador: some do bundle
+# quando `VITE_SENTRY_RELEASE` está definida. Procurar "sentry" também não —
+# o `vendor-sentry-*.js` é carregado sob demanda pelo detector de CSP e
+# aparece no HTML mesmo sem DSN, o que daria falso verde (foi o que a
+# inspeção de 19/12/2026 mostrou: 200 no chunk, 0 no init).
+check_sentry() {
+  local base="$1" html bundle js
+  html=$(curl -sS --max-time "$TIMEOUT" "$base" 2>/dev/null)
+  if [[ -z "$html" ]]; then
+    echo "⚠️  sentry → não foi possível ler o HTML de $base"
+    return 0
+  fi
+  bundle=$(printf '%s' "$html" | grep -oE 'assets/index-[A-Za-z0-9_-]+\.js' | head -1)
+  if [[ -z "$bundle" ]]; then
+    echo "⚠️  sentry → chunk de entrada (assets/index-*.js) não encontrado no HTML de $base"
+    return 0
+  fi
+  js=$(curl -sS --max-time "$((TIMEOUT * 6))" "${base%/}/$bundle" 2>/dev/null)
+  if [[ -z "$js" ]]; then
+    echo "⚠️  sentry → não foi possível baixar $bundle"
+    return 0
+  fi
+  if printf '%s' "$js" | grep -q 'tracesSampleRate'; then
+    echo "✅ sentry → inicializado no bundle publicado ($bundle)"
+  elif [[ "$REQUIRE_SENTRY" = "1" ]]; then
+    echo "❌ sentry → init ausente em $bundle: VITE_SENTRY_DSN não está definida no build da Vercel (Production). Erros de usuário NÃO são reportados."
+    FAILURES=$((FAILURES + 1))
+  else
+    echo "⚠️  sentry → init ausente em $bundle (REQUIRE_SENTRY=0 — não bloqueante)"
+  fi
+}
+
 # W91b: POST /auth/v1/token?grant_type=password com a identidade E2E
 # não-admin. JSON vai via stdin (--data-binary @-) para a senha nunca
 # aparecer como argumento de processo (ps/logs). Só confirma que o Auth
-# aceita login de verdade — não é um teste E2E completo.
+# aceita login de verdade — não é um teste E2E completo. O token fica só em
+# TOKEN_COMUM (nunca impresso), para check_papel_comum.
+TOKEN_COMUM=""
 check_login() {
-  local email="$1" password="$2" url="$3" json code
+  local email="$1" password="$2" url="$3" json code resposta
   # Escape só o necessário para um JSON string válido (\ e "); e-mail/senha
   # de teste não devem conter newlines/control chars.
   local e_esc="${email//\\/\\\\}"; e_esc="${e_esc//\"/\\\"}"
   local p_esc="${password//\\/\\\\}"; p_esc="${p_esc//\"/\\\"}"
   json="{\"email\":\"${e_esc}\",\"password\":\"${p_esc}\"}"
-  code=$(printf '%s' "$json" | curl -sS -o /dev/null -w '%{http_code}' --max-time "$TIMEOUT" \
+  resposta=$(printf '%s' "$json" | curl -sS -w '\n%{http_code}' --max-time "$TIMEOUT" \
     -X POST \
     -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
     -H "Content-Type: application/json" \
     --data-binary @- \
     "$url" 2>/dev/null)
+  code="${resposta##*$'\n'}"
   [[ -z "$code" ]] && code="000"
   if [[ "$code" = "200" ]]; then
     echo "✅ login (E2E não-admin) → HTTP $code"
+    TOKEN_COMUM=$(printf '%s' "$resposta" | sed -nE 's/.*"access_token" *: *"([^"]+)".*/\1/p' | head -1)
     return 0
   fi
   if [[ "$REQUIRE_LOGIN" = "1" ]]; then
@@ -134,6 +196,45 @@ check_login() {
   else
     echo "⚠️  login (E2E não-admin) → HTTP $code (REQUIRE_LOGIN=0 — não bloqueante) — $url"
   fi
+  return 1
+}
+
+# Usuário comum, na empresa dele, contra funções que são só do RH ou estão
+# desligadas. O corpo da resposta é descartado: só o código HTTP aparece. O token
+# vai por stdin (-K -) para não virar argumento de processo.
+como_comum() {
+  printf 'header = "Authorization: Bearer %s"\n' "$TOKEN_COMUM" | curl -sS -K - --max-time "$TIMEOUT" \
+    -H "apikey: $SUPABASE_PUBLISHABLE_KEY" "$@" 2>/dev/null
+}
+
+check_papel_comum() {
+  local origem="${BRIDGE_CORS_ORIGINS%%,*}" empresa caso funcao espera corpo code n
+  empresa=$(como_comum "$SUPABASE_URL/rest/v1/user_empresas?select=empresa_id&limit=1" \
+    | grep -oE '[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}' | head -1)
+  if [[ -z "$TOKEN_COMUM" ]] || [[ -z "$empresa" ]]; then
+    echo "❌ papel (usuário comum) → sem sessão ou sem empresa: nada foi conferido"
+    FAILURES=$((FAILURES + 1))
+    return 0
+  fi
+  for caso in \
+    "relatorio 403 {\"tipo\":\"colaboradores\",\"empresaId\":\"$empresa\",\"limit\":1}" \
+    "cache 403 {\"action\":\"query_cached\",\"table\":\"colaboradores\",\"empresaId\":\"$empresa\",\"query\":{\"select\":\"id\",\"limit\":1}}" \
+    "limpeza 410 {}"; do
+    read -r funcao espera corpo <<< "$caso"
+    for ((n = 1; n <= PAPEL_TENTATIVAS; n++)); do
+      code=$(como_comum -o /dev/null -w '%{http_code}' -X POST -H "Origin: $origem" \
+        -H "Content-Type: application/json" -d "$corpo" "$SUPABASE_URL/functions/v1/$funcao")
+      [[ -z "$code" ]] && code="000"
+      [[ "$code" = "$espera" ]] && break
+      ((n < PAPEL_TENTATIVAS)) && sleep "$PAPEL_ESPERA"
+    done
+    if [[ "$code" = "$espera" ]]; then
+      echo "✅ papel (usuário comum) em $funcao → HTTP $code"
+    else
+      echo "❌ papel (usuário comum) em $funcao → HTTP $code (esperado $espera)"
+      FAILURES=$((FAILURES + 1))
+    fi
+  done
 }
 
 # W97: smoke de CORS da bridge com o Origin REAL do app. O method-gate (GET
@@ -221,9 +322,17 @@ fi
 
 # 1. App web responde (quando uma hospedagem canônica estiver configurada)
 if [[ -n "$APP_URL" ]]; then
-  check "web app" "${APP_URL%/}/"
-  # W91a: build-sha — ver comentário na definição de check_build_sha.
-  check_build_sha "${APP_URL%/}/" "$EXPECTED_BUILD_SHA"
+  if site_esta_pausado "${APP_URL%/}/"; then
+    echo "::warning::web app → SITE PAUSADO na Vercel — o site não foi conferido; o resto foi"
+    [[ -n "${GITHUB_OUTPUT:-}" ]] && echo "site_pausado=1" >> "$GITHUB_OUTPUT"
+    [[ -n "${GITHUB_STEP_SUMMARY:-}" ]] && echo "**Site pausado na Vercel.** O site não foi conferido. Banco, login e funções foram." >> "$GITHUB_STEP_SUMMARY"
+  else
+    check "web app" "${APP_URL%/}/"
+    # W91a: build-sha — ver comentário na definição de check_build_sha.
+    check_build_sha "${APP_URL%/}/" "$EXPECTED_BUILD_SHA"
+    # QA-271: observabilidade de erro do front — ver check_sentry.
+    check_sentry "${APP_URL%/}/"
+  fi
 fi
 
 # 2. Backend Supabase (se configurado)
@@ -248,7 +357,9 @@ if [[ -n "$SUPABASE_URL" ]]; then
 
   # W91b: login da identidade E2E não-admin (não bloqueante salvo REQUIRE_LOGIN=1)
   if [[ -n "$SUPABASE_PUBLISHABLE_KEY" ]] && [[ -n "$E2E_NON_ADMIN_EMAIL" ]] && [[ -n "$E2E_NON_ADMIN_PASSWORD" ]]; then
-    check_login "$E2E_NON_ADMIN_EMAIL" "$E2E_NON_ADMIN_PASSWORD" "$SUPABASE_URL/auth/v1/token?grant_type=password"
+    if check_login "$E2E_NON_ADMIN_EMAIL" "$E2E_NON_ADMIN_PASSWORD" "$SUPABASE_URL/auth/v1/token?grant_type=password"; then
+      check_papel_comum
+    fi
   else
     echo "⚠️  login (E2E não-admin): E2E_NON_ADMIN_EMAIL/PASSWORD não definidas — pulando"
   fi

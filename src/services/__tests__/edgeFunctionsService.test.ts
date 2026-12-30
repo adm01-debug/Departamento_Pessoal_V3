@@ -1,9 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { EdgeFunctionInvokeError, edgeFunctionsService, isDefinitiveIdempotencyFailure } from '../edgeFunctionsService';
 
-const { mockInvoke, mockBitrixExecute, mockResendExecute, mockGenericExecute, mockGetSession } = vi.hoisted(() => ({
+const { mockInvoke, mockResendExecute, mockGenericExecute, mockGetSession } = vi.hoisted(() => ({
   mockInvoke: vi.fn(),
-  mockBitrixExecute: vi.fn(),
   mockResendExecute: vi.fn(),
   mockGenericExecute: vi.fn(),
   mockGetSession: vi.fn(),
@@ -18,7 +17,6 @@ vi.mock('@/lib/functionsUrl', () => ({
 }));
 
 vi.mock('@/lib/circuitBreaker', () => ({
-  bitrixBreaker: { execute: mockBitrixExecute },
   resendBreaker: { execute: mockResendExecute },
   genericBreaker: { execute: mockGenericExecute },
 }));
@@ -50,7 +48,6 @@ describe('edgeFunctionsService.dispararAlertasDP', () => {
     await edgeFunctionsService.dispararAlertasDP('empresa-1');
     expect(mockGenericExecute).toHaveBeenCalled();
     expect(mockResendExecute).not.toHaveBeenCalled();
-    expect(mockBitrixExecute).not.toHaveBeenCalled();
   });
 });
 
@@ -87,27 +84,11 @@ describe('edgeFunctionsService.enviarRelatorioEmail', () => {
   });
 });
 
-// ─── sincronizarBitrix ────────────────────────────────────────────────────────
+// ─── corte do Bitrix24 (RB-206) ───────────────────────────────────────────────
 
-describe('edgeFunctionsService.sincronizarBitrix', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mockBitrixExecute.mockImplementation((fn: (v?: unknown) => unknown) => fn());
-  });
-
-  it('calls invoke with "sincronizar-bitrix" and uses bitrixBreaker', async () => {
-    mockInvoke.mockResolvedValue({ data: { synced: 10 }, error: null });
-    const result = await edgeFunctionsService.sincronizarBitrix({
-      action: 'sync_all',
-      empresaId: '11111111-1111-4111-8111-111111111111',
-    });
-    expect(mockInvoke).toHaveBeenCalledWith('sincronizar-bitrix', {
-      body: { action: 'sync_all', empresaId: '11111111-1111-4111-8111-111111111111' },
-      headers: { 'x-csrf-token': expect.any(String) },
-    });
-    expect(mockBitrixExecute).toHaveBeenCalled();
-    expect(mockGenericExecute).not.toHaveBeenCalled();
-    expect(result).toEqual({ synced: 10 });
+describe('corte do Bitrix24 (RB-206)', () => {
+  it('o servico nao expoe mais sincronizarBitrix', () => {
+    expect('sincronizarBitrix' in edgeFunctionsService).toBe(false);
   });
 });
 
@@ -370,5 +351,81 @@ describe('edgeFunctionsService.gerarGuias', () => {
         vencimento: '2026-12-20',
       },
     });
+  });
+});
+
+// ─── contrato 422: error.fields[] chega ao formulário ─────────────────────────
+
+describe('handleInvoke x contrato 422 (_shared/contract.ts)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockGenericExecute.mockImplementation((fn: (v?: unknown) => unknown) => fn());
+  });
+
+  /** Mesmo corpo que `createValidationErrorResponse` devolve na edge function. */
+  const resposta422 = (fields: unknown) =>
+    new Response(
+      JSON.stringify({
+        error: { code: 'VALIDATION_ERROR', message: 'Erro de validação nos dados fornecidos', fields },
+      }),
+      { status: 422, headers: { 'content-type': 'application/json' } }
+    );
+
+  it('carrega code, status e fields[] do 422 para o erro lançado', async () => {
+    mockInvoke.mockResolvedValue({
+      data: null,
+      error: new Error('Edge Function returned a non-2xx status code'),
+      response: resposta422([
+        { field: 'empresa_id', message: 'empresa_id obrigatório' },
+        { field: 'competencia', message: 'Formato esperado AAAA-MM' },
+      ]),
+    });
+
+    const erro = await edgeFunctionsService.dispararAlertasDP('empresa-1').then(
+      () => null,
+      (e: unknown) => e
+    );
+
+    expect(erro).toBeInstanceOf(EdgeFunctionInvokeError);
+    const invoke = erro as EdgeFunctionInvokeError;
+    expect(invoke.status).toBe(422);
+    expect(invoke.code).toBe('VALIDATION_ERROR');
+    expect(invoke.message).toBe('Erro de validação nos dados fornecidos');
+    expect(invoke.fields).toEqual([
+      { field: 'empresa_id', message: 'empresa_id obrigatório' },
+      { field: 'competencia', message: 'Formato esperado AAAA-MM' },
+    ]);
+  });
+
+  it('descarta fields malformado em vez de entregar item sem field ou message', async () => {
+    mockInvoke.mockResolvedValue({
+      data: null,
+      error: new Error('non-2xx'),
+      response: resposta422([
+        { field: 'ok', message: 'vale' },
+        { field: '' },
+        'texto solto',
+        null,
+        { message: 'sem campo' },
+      ]),
+    });
+
+    const erro = (await edgeFunctionsService.dispararAlertasDP('empresa-1').catch((e) => e)) as EdgeFunctionInvokeError;
+    expect(erro.fields).toEqual([{ field: 'ok', message: 'vale' }]);
+  });
+
+  it('erro sem fields não inventa lista vazia', async () => {
+    mockInvoke.mockResolvedValue({
+      data: null,
+      error: new Error('non-2xx'),
+      response: new Response(JSON.stringify({ error: { code: 'FORBIDDEN', message: 'sem permissão' } }), {
+        status: 403,
+        headers: { 'content-type': 'application/json' },
+      }),
+    });
+
+    const erro = (await edgeFunctionsService.dispararAlertasDP('empresa-1').catch((e) => e)) as EdgeFunctionInvokeError;
+    expect(erro.code).toBe('FORBIDDEN');
+    expect(erro.fields).toBeUndefined();
   });
 });

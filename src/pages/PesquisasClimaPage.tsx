@@ -80,6 +80,7 @@ import { useEmpresas } from '@/hooks';
 import { MOTION_REDUCED_MODE } from '@/lib/motionMode';
 // MOCK VISUAL — ver src/mocks/pesquisasClimaMock.ts.
 import { bloquearEscritaPesquisas, getMockPesquisas, isPesquisasMockEnabled } from '@/mocks/pesquisasClimaMock';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /* ─── Coreografia das janelas (a MESMA do popup “Pendências”) ───────────────── */
 
@@ -161,6 +162,9 @@ export default function PesquisasClimaPage() {
   const [editando, setEditando] = useState<PesquisaListada | null>(null);
   const [form, setForm] = useState<FormPesquisa>(FORM_VAZIO);
   const [resultados, setResultados] = useState<PesquisaListada | null>(null);
+  /** Pesquisa escolhida para encerrar: o diálogo só abre com clique explícito. */
+  const [pesquisaParaEncerrar, setPesquisaParaEncerrar] = useState<PesquisaListada | null>(null);
+  const [pesquisaParaExcluir, setPesquisaParaExcluir] = useState<PesquisaListada | null>(null);
   const [respondendo, setRespondendo] = useState<PesquisaListada | null>(null);
   /** Texto da pergunta sendo redigida no rascunho aberto. */
   const [novaPergunta, setNovaPergunta] = useState('');
@@ -182,7 +186,12 @@ export default function PesquisasClimaPage() {
   /* ─── Dados ──────────────────────────────────────────────────────────────── */
   // MOCK VISUAL — ver src/mocks/pesquisasClimaMock.ts.
   const mockAtivo = isPesquisasMockEnabled();
-  const { data: pesquisas = [], isLoading } = useQuery({
+  const {
+    data: pesquisas = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['pesquisas', empresaAtual?.id],
     queryFn: async (): Promise<PesquisaListada[]> => {
       const mock = getMockPesquisas() as PesquisaListada[] | undefined;
@@ -370,14 +379,12 @@ export default function PesquisasClimaPage() {
 
   function encerrar(pesquisa: PesquisaListada) {
     if (bloquearEscritaPesquisas('Encerrar pesquisa')) return;
-    alterarStatus.mutate({ id: pesquisa.id, status: 'encerrada' });
+    setPesquisaParaEncerrar(pesquisa);
   }
 
   function excluirPesquisa(pesquisa: PesquisaListada) {
     if (bloquearEscritaPesquisas('Excluir pesquisa')) return;
-    void excluir.mutateAsync(pesquisa.id).catch(() => {
-      /* toast no onError da mutation */
-    });
+    setPesquisaParaExcluir(pesquisa);
   }
 
   function limparFiltros() {
@@ -406,7 +413,7 @@ export default function PesquisasClimaPage() {
       <>
         <PageTitle title="Pesquisas de Clima" description="Pesquisas de clima organizacional e eNPS" />
         <PageLayout
-          title="Pesquisas de Clima & eNPS"
+          title="Pesquisas de Clima"
           description="Escute sua equipe, fortaleça sua cultura"
           className="max-w-none space-y-3"
           actions={
@@ -416,7 +423,7 @@ export default function PesquisasClimaPage() {
               <NotificationCenter />
               <Button
                 onClick={abrirCriacao}
-                className="h-9 shrink-0 gap-2 rounded-xl px-4 text-[13px] font-semibold shadow-glow-sm"
+                className="h-9 shrink-0 gap-2 rounded-xl px-4 text-[13px] font-semibold shadow-glow"
               >
                 <Plus className="h-4 w-4" aria-hidden /> Nova Pesquisa
               </Button>
@@ -481,7 +488,7 @@ export default function PesquisasClimaPage() {
                     onChange={(event) => setBusca(event.target.value)}
                     placeholder="Buscar pesquisas..."
                     aria-label="Buscar pesquisas"
-                    className="h-9 rounded-[10px] border-border/50 bg-card/60 pl-9 pr-16 text-[12px] placeholder:text-muted-foreground focus-visible:ring-primary/40"
+                    className="h-9 rounded-[10px] border-border bg-card/60 pl-9 pr-16 text-[12px] placeholder:text-muted-foreground focus-visible:ring-primary/40"
                   />
                   {busca ? (
                     <button
@@ -493,7 +500,7 @@ export default function PesquisasClimaPage() {
                       <X className="h-3.5 w-3.5" />
                     </button>
                   ) : null}
-                  <kbd className="pointer-events-none absolute right-2 top-1/2 hidden h-5 -translate-y-1/2 items-center rounded border border-border/60 bg-muted/40 px-1.5 text-[9px] font-medium text-muted-foreground sm:flex">
+                  <kbd className="pointer-events-none absolute right-2 top-1/2 hidden h-5 -translate-y-1/2 items-center rounded border border-border bg-muted/40 px-1.5 text-[9px] font-medium text-muted-foreground sm:flex">
                     ⌘K
                   </kbd>
                 </div>
@@ -501,7 +508,7 @@ export default function PesquisasClimaPage() {
                 <Select value={tipo} onValueChange={(valor) => setTipo(valor as TipoPesquisa | 'todos')}>
                   <SelectTrigger
                     aria-label="Filtrar por tipo de pesquisa"
-                    className="h-9 rounded-[10px] border-border/50 bg-card/60 text-[12px]"
+                    className="rounded-[10px] border-border bg-card/60 text-[12px]"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -520,7 +527,7 @@ export default function PesquisasClimaPage() {
                 >
                   <SelectTrigger
                     aria-label="Filtrar por status"
-                    className="h-9 rounded-[10px] border-border/50 bg-card/60 text-[12px]"
+                    className="rounded-[10px] border-border bg-card/60 text-[12px]"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -536,7 +543,7 @@ export default function PesquisasClimaPage() {
                 <Select value={periodo} onValueChange={(valor) => setPeriodo(valor as PeriodoFiltro)}>
                   <SelectTrigger
                     aria-label="Filtrar por período"
-                    className="h-9 rounded-[10px] border-border/50 bg-card/60 text-[12px]"
+                    className="rounded-[10px] border-border bg-card/60 text-[12px]"
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -557,7 +564,7 @@ export default function PesquisasClimaPage() {
                   <Select value={ordenacao} onValueChange={(valor) => setOrdenacao(valor as Ordenacao)}>
                     <SelectTrigger
                       aria-label="Ordenar pesquisas"
-                      className="h-9 rounded-[10px] border-border/50 bg-card/60 pl-8 text-[12px]"
+                      className="rounded-[10px] border-border bg-card/60 pl-8 text-[12px]"
                     >
                       <SelectValue />
                     </SelectTrigger>
@@ -600,10 +607,15 @@ export default function PesquisasClimaPage() {
             <div className="flex items-center justify-center py-16">
               <Spinner />
             </div>
+          ) : isError ? (
+            <EstadoErroConsulta
+              titulo="Não foi possível carregar as pesquisas de clima"
+              onTentarNovamente={() => void refetch()}
+            />
           ) : (
             <>
               {pesquisasFiltradas.length === 0 && (
-                <div className="flex flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-border/50 bg-card/20 px-6 py-10 text-center">
+                <div className="flex flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-border bg-card/20 px-6 py-10 text-center">
                   <SearchX className="h-6 w-6 text-muted-foreground" aria-hidden />
                   <p className="text-[13px] font-medium text-foreground">Nenhuma pesquisa encontrada</p>
                   <p className="max-w-sm text-[11px] leading-snug text-muted-foreground">{mensagemVazia}</p>
@@ -612,7 +624,7 @@ export default function PesquisasClimaPage() {
                       variant="outline"
                       size="sm"
                       onClick={limparFiltros}
-                      className="mt-1 h-7 rounded-lg text-[11px]"
+                      className="mt-1  rounded-lg text-[11px]"
                     >
                       Limpar filtros
                     </Button>
@@ -660,7 +672,7 @@ export default function PesquisasClimaPage() {
             else fecharDialogo();
           }}
           blocks={BLOCOS_CASCATA_JANELA}
-          className="max-w-lg"
+          size="lg"
         >
           <motion.div variants={cascadeItemVariants}>
             <DialogHeader>
@@ -745,7 +757,7 @@ export default function PesquisasClimaPage() {
               </div>
 
               {editando ? (
-                <div className="space-y-2 rounded-xl border border-border/40 bg-muted/30 p-3">
+                <div className="space-y-2 rounded-xl border border-border bg-muted/30 p-3">
                   <div className="flex items-baseline justify-between">
                     <Label htmlFor={`perguntas-label-${uid}`}>Perguntas</Label>
                     <span className="font-body text-[11px] text-muted-foreground" id={`perguntas-label-${uid}`}>
@@ -777,7 +789,7 @@ export default function PesquisasClimaPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-7 w-7 shrink-0"
+                                className="w-7 shrink-0"
                                 aria-label={`Remover pergunta ${indice + 1}`}
                                 disabled={removerPergunta.isPending}
                               >
@@ -889,7 +901,7 @@ export default function PesquisasClimaPage() {
             if (!aberto) setResultados(null);
           }}
           blocks={BLOCOS_CASCATA_JANELA}
-          className="max-w-md"
+          size="md"
         >
           <motion.div variants={cascadeItemVariants}>
             <DialogHeader>
@@ -966,6 +978,7 @@ export default function PesquisasClimaPage() {
                     const pesquisa = resultados;
                     setResultados(null);
                     encerrar(pesquisa);
+                    /* o diálogo de confirmação continua na lista */
                   }}
                 >
                   Encerrar pesquisa
@@ -975,6 +988,47 @@ export default function PesquisasClimaPage() {
             </DialogFooter>
           </motion.div>
         </CascadeDialogFrame>
+
+        <ConfirmDialog
+          abertoExterno={!!pesquisaParaEncerrar}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setPesquisaParaEncerrar(null);
+          }}
+          titulo={`Encerrar a pesquisa ${pesquisaParaEncerrar?.titulo ?? ''}?`}
+          descricao="Ela deixa de receber respostas e não pode ser reaberta por esta tela."
+          textoConfirmar="Encerrar"
+          pendente={!!pesquisaParaEncerrar && alterarStatus.isPending}
+          onConfirm={async () => {
+            if (!pesquisaParaEncerrar) return;
+            try {
+              await alterarStatus.mutateAsync({ id: pesquisaParaEncerrar.id, status: 'encerrada' });
+            } catch {
+              /* toast no onError da mutation */
+            } finally {
+              setPesquisaParaEncerrar(null);
+            }
+          }}
+        />
+
+        <ConfirmDialog
+          abertoExterno={!!pesquisaParaExcluir}
+          onAbertoExternoChange={(aberto) => {
+            if (!aberto) setPesquisaParaExcluir(null);
+          }}
+          titulo={`Excluir a pesquisa ${pesquisaParaExcluir?.titulo ?? ''}?`}
+          descricao="A pesquisa, as perguntas e as respostas registradas saem do sistema e não podem ser recuperadas."
+          pendente={!!pesquisaParaExcluir && excluir.isPending}
+          onConfirm={async () => {
+            if (!pesquisaParaExcluir) return;
+            try {
+              await excluir.mutateAsync(pesquisaParaExcluir.id);
+            } catch {
+              /* toast no onError da mutation */
+            } finally {
+              setPesquisaParaExcluir(null);
+            }
+          }}
+        />
       </>
     </MotionConfig>
   );

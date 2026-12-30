@@ -16,7 +16,6 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 vi.mock('@/lib/circuitBreaker', () => ({
-  bitrixBreaker: { execute: vi.fn() },
   resendBreaker: { execute: vi.fn() },
   genericBreaker: { execute: mockGenericExecute },
 }));

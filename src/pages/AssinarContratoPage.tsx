@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CheckCircle2, ShieldCheck, FileSignature, AlertTriangle, Ban, Clock, RotateCcw, FileText } from 'lucide-react';
 import { toast } from 'sonner';
@@ -13,6 +14,7 @@ import { QRCodeSVG } from 'qrcode.react';
 import { loggerService } from '@/services/loggerService';
 import { useNoReferrer } from '@/hooks/useNoReferrer';
 import { formatarCpfDigitacao } from '@/lib/masks';
+import { dataLocal } from '@/utils/dateLocal';
 
 interface ContratoInfo {
   contrato_id: string;
@@ -23,7 +25,6 @@ interface ContratoInfo {
   requer_cpf: boolean;
   expira_em: string;
 }
-
 
 export default function AssinarContratoPage() {
   const params = useParams<{ token: string }>();
@@ -42,7 +43,10 @@ export default function AssinarContratoPage() {
   const [aceite, setAceite] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [previewLoading, setPreviewLoading] = useState(false);
+  const [textoContrato, setTextoContrato] = useState<string | null>(null);
   const [assinado, setAssinado] = useState<{ hash: string; em: string } | null>(null);
+
+  const cpfCompleto = cpf.replace(/\D/g, '').length === 11;
 
   async function handlePreview() {
     if (!token) return;
@@ -50,13 +54,15 @@ export default function AssinarContratoPage() {
     try {
       const { data, error } = await supabase.rpc('contrato_preview_url_por_token', {
         p_token: token,
+        p_cpf: cpf.replace(/\D/g, '') || undefined,
       });
       if (error) throw error;
-      const res = data as unknown as { signed_url: string };
-      if (!res?.signed_url) throw new Error('URL não disponível.');
-      window.open(res.signed_url, '_blank', 'noopener,noreferrer');
+      const res = data as unknown as { html?: string; requer_cpf?: boolean; message?: string } | null;
+      if (res?.requer_cpf) throw new Error(res.message ?? 'Digite o CPF para ler o contrato.');
+      if (!res?.html) throw new Error('O texto do contrato não está disponível. Fale com o RH.');
+      setTextoContrato(res.html);
     } catch (e) {
-      const msg = e instanceof Error ? e.message : 'Falha ao gerar prévia.';
+      const msg = e instanceof Error ? e.message : 'Não foi possível abrir o contrato.';
       toast.error(msg);
     } finally {
       setPreviewLoading(false);
@@ -97,10 +103,7 @@ export default function AssinarContratoPage() {
     };
   }, [token]);
 
-  const canSubmit = useMemo(
-    () => aceite && nome.trim().length >= 5 && cpf.replace(/\D/g, '').length === 11,
-    [aceite, nome, cpf]
-  );
+  const canSubmit = useMemo(() => aceite && nome.trim().length >= 5 && cpfCompleto, [aceite, nome, cpfCompleto]);
 
   async function handleAssinar() {
     if (!canSubmit) return;
@@ -215,7 +218,7 @@ export default function AssinarContratoPage() {
         <Card className="w-full max-w-xl border-primary/40">
           <CardHeader className="text-center">
             <div className="mx-auto mb-2 h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
-              <CheckCircle2 className="h-7 w-7 text-primary" />
+              <CheckCircle2 className="w-7 text-primary" />
             </div>
             <CardTitle>Contrato assinado</CardTitle>
             <CardDescription>
@@ -325,13 +328,13 @@ export default function AssinarContratoPage() {
             {info.data_inicio && (
               <p>
                 <span className="text-muted-foreground">Início da vigência: </span>
-                {new Date(info.data_inicio).toLocaleDateString('pt-BR')}
+                {dataLocal(info.data_inicio).toLocaleDateString('pt-BR')}
               </p>
             )}
             {info.data_fim && (
               <p>
                 <span className="text-muted-foreground">Fim previsto: </span>
-                {new Date(info.data_fim).toLocaleDateString('pt-BR')}
+                {dataLocal(info.data_fim).toLocaleDateString('pt-BR')}
               </p>
             )}
             {info.sha256 && (
@@ -346,22 +349,6 @@ export default function AssinarContratoPage() {
             </p>
           </div>
 
-          <Button type="button" variant="outline" className="w-full" disabled={previewLoading} onClick={handlePreview}>
-            <FileText className="h-4 w-4 mr-2" />
-            {previewLoading ? 'Gerando prévia…' : 'Ler contrato completo (PDF)'}
-          </Button>
-
-          <div>
-            <Label htmlFor="nome">Nome completo</Label>
-            <Input
-              id="nome"
-              autoComplete="name"
-              value={nome}
-              onChange={(e) => setNome(e.target.value)}
-              placeholder="Como consta no documento"
-            />
-          </div>
-
           <div>
             <Label htmlFor="cpf">CPF</Label>
             <Input
@@ -372,6 +359,46 @@ export default function AssinarContratoPage() {
               onChange={(e) => setCpf(formatarCpfDigitacao(e.target.value))}
               placeholder="000.000.000-00"
               maxLength={14}
+            />
+          </div>
+
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            disabled={previewLoading || (info.requer_cpf && !cpfCompleto)}
+            onClick={handlePreview}
+          >
+            <FileText className="h-4 w-4 mr-2" />
+            {previewLoading ? 'Abrindo…' : 'Ler contrato completo'}
+          </Button>
+          {info.requer_cpf && !cpfCompleto && (
+            <p className="text-xs text-muted-foreground">Informe o seu CPF para ler o contrato.</p>
+          )}
+          <Dialog open={textoContrato !== null} onOpenChange={(aberto) => !aberto && setTextoContrato(null)}>
+            <DialogContent className="flex h-[85vh] max-w-3xl flex-col">
+              <DialogHeader>
+                <DialogTitle>Contrato completo</DialogTitle>
+                <DialogDescription>Leia até o fim antes de assinar.</DialogDescription>
+              </DialogHeader>
+              {/* sandbox vazio: o texto do contrato não executa nada nem navega. */}
+              <iframe
+                title="Texto do contrato"
+                sandbox=""
+                srcDoc={textoContrato ?? ''}
+                className="w-full flex-1 rounded-md border bg-white"
+              />
+            </DialogContent>
+          </Dialog>
+
+          <div>
+            <Label htmlFor="nome">Nome completo</Label>
+            <Input
+              id="nome"
+              autoComplete="name"
+              value={nome}
+              onChange={(e) => setNome(e.target.value)}
+              placeholder="Como consta no documento"
             />
           </div>
 

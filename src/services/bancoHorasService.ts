@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { parsePgIntervalToHours } from '@/utils/pgInterval';
 import type { Tables, Insertable } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
+import { motivoDeNaoDecidir, QUEM_DECIDE } from '@/utils/quemDecide';
 
 /**
  * Lançamento da empresa com o cabeçalho do colaborador embutido — o extrato e os
@@ -68,7 +69,7 @@ export const bancoHorasService = {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     const { data, error } = await supabase
       .from('banco_horas')
-      .select('*, colaborador:colaboradores(nome_completo, departamento, cargo, foto_url)')
+      .select('*, colaborador:colaboradores_publicos(nome_completo, departamento, cargo, foto_url)')
       .eq('empresa_id', empresaId)
       .order('data', { ascending: false })
       .order('created_at', { ascending: false })
@@ -130,6 +131,8 @@ export const bancoHorasService = {
       .insert(validateTablePayload('banco_horas', d, 'bancoHorasService:banco_horas'))
       .select()
       .maybeSingle();
+    if (error?.code === '42501')
+      throw new Error(await motivoDeNaoDecidir(`Você não pode lançar neste banco de horas: ${QUEM_DECIDE}`));
     if (error) throw error;
     return data;
   },

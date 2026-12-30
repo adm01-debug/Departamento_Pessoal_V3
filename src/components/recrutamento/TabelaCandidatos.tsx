@@ -74,21 +74,21 @@ export function TabelaCandidatos({
   return (
     <>
       <div className="hidden overflow-x-auto md:block">
-        <table className="w-full min-w-[1120px] table-fixed border-collapse text-left">
+        <table className="w-full min-w-[1040px] table-fixed border-collapse text-left">
           <caption className="sr-only">Candidatos por processo seletivo</caption>
           <colgroup>
             <col className="w-[3.2%]" />
-            <col className="w-[19.3%]" />
-            <col className="w-[19.3%]" />
+            <col className="w-[17%]" />
+            <col className="w-[17%]" />
             <col className="w-[10.5%]" />
             <col className="w-[8%]" />
             <col className="w-[9%]" />
             <col className="w-[8.5%]" />
             <col className="w-[12%]" />
-            <col className="w-[10.2%]" />
+            <col className="w-[14.8%]" />
           </colgroup>
           <thead>
-            <tr className="border-b border-border/40 bg-muted/20">
+            <tr className="border-b border-border bg-muted/20">
               <th scope="col" className="px-3 py-1.5">
                 <span className="sr-only">Seleção</span>
                 <Checkbox
@@ -127,7 +127,7 @@ export function TabelaCandidatos({
                 index={indice}
                 variants={variantesLinha}
                 className={cn(
-                  'border-b border-border/25 last:border-0',
+                  'border-b border-border last:border-0',
                   // Regua UNICA de hover das tabelas (Historico de solicitacoes, Banco de
                   // Horas, ...). A linha marcada troca o fundo escuro pelo proprio Lime.
                   selecionados.has(cand.id)
@@ -172,7 +172,7 @@ export function TabelaCandidatos({
         </table>
       </div>
 
-      <div className="divide-y divide-border/30 md:hidden">
+      <div className="divide-y divide-border md:hidden">
         {candidaturas.map((cand, indice) => (
           <motion.div
             key={cand.id}
@@ -191,7 +191,7 @@ export function TabelaCandidatos({
               </div>
               <AcoesCandidato cand={cand} onVerPerfil={onVerPerfil} onMoverEtapa={onMoverEtapa} somenteMenu />
             </div>
-            <div className="mt-2.5 rounded-lg border border-border/45 bg-background/30 px-2.5 py-1.5">
+            <div className="mt-2.5 rounded-lg border border-border bg-background/30 px-2.5 py-1.5">
               <VagaProcesso cand={cand} vaga={vagasPorId.get(cand.vaga_id)} />
             </div>
             <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -207,7 +207,7 @@ export function TabelaCandidatos({
                 variant="outline"
                 onClick={() => onVerPerfil(cand)}
                 aria-label={`Ver perfil de ${cand.candidato?.nome ?? 'candidato'}`}
-                className="h-7 shrink-0 gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-[10px] font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground"
+                className="shrink-0 gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-[10px] font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground"
               >
                 Ver perfil
                 <ArrowRight className="h-3 w-3" aria-hidden />
@@ -261,7 +261,7 @@ function IdentificacaoCandidato({ cand }: { cand: CandidaturaComRelacoes }) {
     <div className="flex min-w-0 items-center gap-2">
       <span
         aria-hidden
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold"
+        className="flex w-9 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold"
         style={estilo}
       >
         {iniciaisDoNome(nome)}
@@ -400,7 +400,7 @@ function AcoesCandidato({
           variant="outline"
           onClick={() => onVerPerfil(cand)}
           aria-label={`Ver perfil de ${nome}`}
-          className="h-7 gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-[9.5px] font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground"
+          className="h-8 gap-1 rounded-lg border-info/50 bg-background/50 px-2 text-xs font-semibold text-foreground hover:border-info/80 hover:bg-info/10 hover:text-foreground"
         >
           Ver perfil
           <ArrowRight className="h-3 w-3" aria-hidden />
@@ -415,7 +415,7 @@ function AcoesCandidato({
               variant="ghost"
               size="icon"
               aria-label={`Ações de ${nome}`}
-              className="h-7 w-7 shrink-0 rounded-lg text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+              className="h-8 w-8 shrink-0 rounded-lg text-muted-foreground hover:bg-muted/60 hover:text-foreground"
             >
               <MoreVertical className="h-3.5 w-3.5" aria-hidden />
             </Button>

@@ -42,7 +42,7 @@ export function PcsPlanoHeader({ planos, planoId, onSelect, onCriar, onStatus, i
   };
 
   return (
-    <Card className="border-border/30 rounded-2xl bg-card/50">
+    <Card className="rounded-2xl bg-card/50">
       <CardContent className="flex flex-col gap-4 p-4 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-3 md:flex-row md:items-end">
           <div className="space-y-1.5">
