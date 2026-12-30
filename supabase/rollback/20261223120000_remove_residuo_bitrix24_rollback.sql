@@ -4,9 +4,98 @@ BEGIN;
 -- A view depende dessas colunas: ela sai primeiro (senao o banco le a coluna
 -- como ambigua nos dois lados do DROP TABLE).
 DROP VIEW IF EXISTS public.v_colaboradores_pii_projetada;
-ALTER TABLE public.colaboradores ADD COLUMN IF NOT EXISTS bitrix_id VARCHAR(50);
-ALTER TABLE public.colaboradores ADD COLUMN IF NOT EXISTS bitrix_sync_status VARCHAR(50);
-ALTER TABLE public.colaboradores ADD COLUMN IF NOT EXISTS bitrix_ultima_sync TIMESTAMP WITH TIME ZONE;
+-- PostgreSQL nao insere coluna no meio da tabela. Rodando depois da migration
+-- as tres colunas voltam com attnum 155-157, enquanto a producao as tem em
+-- 71-73. Como colaboradores_visiveis() devolve SETOF colaboradores, a ordem do
+-- tipo muda e a view recriada sai diferente (erro boolean = uuid). Por isso a
+-- tabela e reconstruida na ordem de producao, com os dependentes salvos e
+-- recriados dentro da mesma transacao.
+DO $fix$
+DECLARE
+  v_cols     text;
+  v_dep      record;
+  v_def      text;
+  v_bk       text[];
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_attribute
+                  WHERE attrelid = 'public.colaboradores'::regclass
+                    AND attname = 'bitrix_id') THEN
+    ALTER TABLE public.colaboradores ADD COLUMN bitrix_id VARCHAR(50);
+    ALTER TABLE public.colaboradores ADD COLUMN bitrix_sync_status VARCHAR(50);
+    ALTER TABLE public.colaboradores ADD COLUMN bitrix_ultima_sync TIMESTAMPTZ;
+  END IF;
+
+  -- As colunas ja estao em 71-73 (banco de producao): nada a reordenar.
+  IF (SELECT min(attnum) FROM pg_attribute
+       WHERE attrelid = 'public.colaboradores'::regclass
+         AND attname IN ('bitrix_id','bitrix_sync_status','bitrix_ultima_sync')) > 73 THEN
+    IF (SELECT count(*) FROM public.colaboradores) > 0 THEN
+      RAISE EXCEPTION 'desfazer: colaboradores tem linha e as colunas bitrix_* vieram no fim; reordenar perderia dado';
+    END IF;
+
+    -- Guarda a definicao de toda view/materializada que le colaboradores.
+    SELECT array_agg(v.relname || '|' || v.relkind::text) INTO v_bk
+      FROM (SELECT DISTINCT w.relname, w.relkind
+              FROM pg_depend d
+              JOIN pg_rewrite r ON r.oid = d.objid
+              JOIN pg_class w ON w.oid = r.ev_class
+              JOIN pg_class s ON s.oid = d.refobjid
+             WHERE s.relname = 'colaboradores'
+               AND s.relnamespace = 'public'::regnamespace
+               AND w.relname <> 'colaboradores') v;
+
+    CREATE TEMP TABLE _dp_salvo (nome text, kind "char", definicao text,
+                                 materializado boolean, indices text) ON COMMIT DROP;
+    FOR v_dep IN
+      SELECT c.relname, c.relkind, c.oid
+        FROM pg_class c
+       WHERE c.relnamespace = 'public'::regnamespace
+         AND c.relname = ANY (SELECT split_part(x, '|', 1) FROM unnest(v_bk) x)
+         AND c.relkind IN ('v','m')
+    LOOP
+      IF v_dep.relkind = 'v' THEN
+        v_def := pg_get_viewdef(v_dep.oid, true);
+      ELSE
+        v_def := pg_get_viewdef(v_dep.oid, true);
+      END IF;
+      INSERT INTO _dp_salvo
+      SELECT v_dep.relname, v_dep.relkind, v_def, v_dep.relkind = 'm',
+             (SELECT string_agg(pg_get_indexdef(i.indexrelid), E';
+')
+                FROM pg_index i WHERE i.indrelid = v_dep.oid);
+    END LOOP;
+
+    -- Ordem de producao: bitrix_* entre empresa_id (70) e supervisor_id (71).
+    SELECT string_agg(quote_ident(attname) || ' ' || format_type(atttypid, atttypmod)
+                      || CASE WHEN attnotnull THEN ' NOT NULL' ELSE '' END
+                      || coalesce(' DEFAULT ' || pg_get_expr(d.adbin, d.adrelid), ''),
+                      ', ' ORDER BY
+                        CASE attname WHEN 'bitrix_id' THEN 70.5
+                                     WHEN 'bitrix_sync_status' THEN 70.6
+                                     WHEN 'bitrix_ultima_sync' THEN 70.7
+                                     ELSE attnum END)
+      INTO v_cols
+      FROM pg_attribute a
+      LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum
+     WHERE a.attrelid = 'public.colaboradores'::regclass
+       AND a.attnum > 0 AND NOT a.attisdropped;
+
+    DROP TABLE public.colaboradores CASCADE;
+    EXECUTE 'CREATE TABLE public.colaboradores (' || v_cols || ')';
+
+    FOR v_dep IN SELECT * FROM _dp_salvo ORDER BY materializado, nome LOOP
+      IF v_dep.materializado THEN
+        EXECUTE 'CREATE MATERIALIZED VIEW public.' || quote_ident(v_dep.nome)
+             || ' AS ' || v_dep.definicao;
+        IF v_dep.indices IS NOT NULL THEN EXECUTE v_dep.indices; END IF;
+      ELSE
+        EXECUTE 'CREATE VIEW public.' || quote_ident(v_dep.nome)
+             || ' AS ' || v_dep.definicao;
+      END IF;
+    END LOOP;
+  END IF;
+END
+$fix$;
 
 CREATE UNIQUE INDEX IF NOT EXISTS colaboradores_empresa_bitrix_key
   ON public.colaboradores USING btree (empresa_id, bitrix_id) WHERE (bitrix_id IS NOT NULL);
