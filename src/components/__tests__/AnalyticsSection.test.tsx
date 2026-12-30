@@ -22,12 +22,6 @@ vi.mock('@tanstack/react-query', () => ({
 
 vi.mock('react-router-dom', () => ({
   useNavigate: vi.fn(() => vi.fn()),
-  // E133: os cartões viraram links de verdade; aqui basta o <a>.
-  Link: ({ to, children, ...resto }: { to: string; children?: React.ReactNode }) => (
-    <a href={to} {...resto}>
-      {children}
-    </a>
-  ),
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({

@@ -8,6 +8,7 @@ import { feriasSchema } from '@/schemas/ferias';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { loggerService } from './loggerService';
 import { workflowService } from './workflowService';
+import { ehPontoIncompleto, gravarReciboFerias, type HorasSemPonto, type ReciboFerias } from './reciboFeriasService';
 
 type PeriodoAquisitivo = Tables<'periodos_aquisitivos'>;
 type PeriodoAquisitivoInsert = Insertable<'periodos_aquisitivos'>;
@@ -253,18 +254,35 @@ class FeriasService extends BaseService<Ferias> {
     if (error) throw error;
   }
 
-  async aprovarRH(id: string, empresaId: string, userId?: string): Promise<void> {
+  async aprovarRH(
+    id: string,
+    empresaId: string,
+    userId?: string,
+    horasSemPonto?: HorasSemPonto
+  ): Promise<ReciboFerias> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     // Etapa 315: a cadeia é gestor → RH. Sem esta leitura, o RH conclui a
     // solicitação pulando o gestor, e o registro fica aprovado sem rastro de
     // quem deveria ter aprovado antes.
     const { data: atual, error: erroLeitura } = (await (
-      this.getQuery().select('aprovado_gestor, status, colaborador_id') as unknown as QueryBuilderType
+      this.getQuery().select(
+        'aprovado_gestor, status, colaborador_id, periodo_aquisitivo_id, salario_base, dias_gozo, dias_abono, data_inicio, pagamento_confirmado_em'
+      ) as unknown as QueryBuilderType
     )
       .eq('id', id)
       .eq('empresa_id', empresaId)
       .maybeSingle()) as {
-      data: { aprovado_gestor: boolean | null; colaborador_id: string } | null;
+      data: Pick<
+        Tables<'ferias'>,
+        | 'aprovado_gestor'
+        | 'colaborador_id'
+        | 'periodo_aquisitivo_id'
+        | 'salario_base'
+        | 'dias_gozo'
+        | 'dias_abono'
+        | 'data_inicio'
+        | 'pagamento_confirmado_em'
+      > | null;
       error: unknown;
     };
     if (erroLeitura) throw erroLeitura;
@@ -277,6 +295,20 @@ class FeriasService extends BaseService<Ferias> {
     // Etapa 138: colaborador pode ter sido desligado entre a aprovação do
     // gestor e a do RH.
     await this.exigirVinculoAtivo(atual.colaborador_id, empresaId);
+    // O recibo pode ter nascido só com o salário-base (pedido do gestor ou antigo). Sem
+    // calcular aqui, a pessoa receberia sem a média de horas extras.
+    let recibo: ReciboFerias = {};
+    if (!atual.pagamento_confirmado_em) {
+      try {
+        recibo = await gravarReciboFerias(id, atual, horasSemPonto);
+      } catch (e) {
+        if (ehPontoIncompleto(e)) throw e;
+        void loggerService.error('Recibo de férias não calculado na aprovação', { ferias_id: id }, e as Error);
+        throw new Error('Férias não aprovadas: o recibo não pôde ser calculado. Tente de novo em instantes.', {
+          cause: e,
+        });
+      }
+    }
     const { error } = await this.getQuery()
       .update({
         status_aprovacao_rh: 'aprovado',
@@ -288,6 +320,7 @@ class FeriasService extends BaseService<Ferias> {
       .eq('id', id)
       .eq('empresa_id', empresaId);
     if (error) throw error;
+    return recibo;
   }
 
   async listPeriodosAquisitivos(colaboradorId: string, empresaId: string): Promise<PeriodoAquisitivo[]> {

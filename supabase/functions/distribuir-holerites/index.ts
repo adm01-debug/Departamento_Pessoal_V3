@@ -201,11 +201,13 @@ serve(async (req: Request): Promise<Response> => {
   }
 
   // Já distribuídos (idempotência)
-  const { data: jaDist } = await admin
+  const { data: jaDist, error: jaDistErr } = await admin
     .from('holerite_distribuicoes')
     .select('id, holerite_id, colaborador_id, canal, status, erro')
     .eq('folha_id', folhaId)
     .in('canal', canais);
+  // Sem saber o que já foi, o holerite iria de novo para todos.
+  if (jaDistErr) throw jaDistErr;
 
   const existentes = new Set(
     (jaDist ?? [])
@@ -301,10 +303,11 @@ serve(async (req: Request): Promise<Response> => {
   const entregas: Record<string, { enviados: number; falhas: number }> = {};
   if (pendentes.length) {
     const colabIds = [...new Set(pendentes.map((p) => p.colaborador_id))];
-    const { data: contatos } = await admin
+    const { data: contatos, error: contatosErr } = await admin
       .from('colaboradores')
       .select('id, nome_completo, email, email_corporativo, email_pessoal, whatsapp, celular, telefone')
       .in('id', colabIds);
+    if (contatosErr) throw contatosErr;
     const contatoPorId = new Map((contatos ?? []).map((c) => [c.id, c]));
     const nomePorHolerite = new Map(holerites.map((h) => [h.id, h.colaborador_nome]));
 

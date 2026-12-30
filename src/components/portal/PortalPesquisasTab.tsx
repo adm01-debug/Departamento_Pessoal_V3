@@ -9,12 +9,11 @@
  */
 import { useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CalendarClock, EyeOff, MessageSquareHeart, MessageSquarePlus } from 'lucide-react';
+import { CalendarClock, EyeOff, MessageSquarePlus } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import { EmptyState } from '@/components/ui/empty-state';
 import { Spinner } from '@/components/ui/spinner';
 import { ResponderPesquisaDialog } from '@/components/pesquisas/ResponderPesquisaDialog';
 import { temaTipo, type PesquisaListada } from '@/components/pesquisas/pesquisasComum';
@@ -79,14 +78,7 @@ export function PortalPesquisasTab({ empresaId }: PortalPesquisasTabProps) {
   return (
     <div className="space-y-4" data-testid="portal-pesquisas">
       {!abertas.length ? (
-        <Card>
-          <EmptyState
-            className="py-8"
-            icon={MessageSquareHeart}
-            title="Nenhuma pesquisa aberta para você responder agora."
-            description="Quando o RH abrir uma pesquisa, ela aparece aqui."
-          />
-        </Card>
+        <p className="py-6 text-sm text-muted-foreground">Nenhuma pesquisa aberta para você responder agora.</p>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {abertas.map((pesquisa) => {
@@ -95,7 +87,7 @@ export function PortalPesquisasTab({ empresaId }: PortalPesquisasTabProps) {
               <Card key={pesquisa.id} className="rounded-2xl shadow-elevated">
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between gap-2">
-                    <CardTitle className="text-heading font-display">{pesquisa.titulo}</CardTitle>
+                    <CardTitle className="font-display text-base">{pesquisa.titulo}</CardTitle>
                     <Badge variant="outline" className={cn('shrink-0', tema.tag)}>
                       {tema.rotulo}
                     </Badge>

@@ -76,9 +76,7 @@ SELECT pg_temp.espera((SELECT count(*)=1 FROM faltas) AND (SELECT count(*)=1 FRO
 SELECT pg_temp.espera((SELECT count(*)>=1 FROM audit_log_unified) AND (SELECT count(*)>=1 FROM audit_log_unified_archive), 'le a trilha');
 SELECT pg_temp.espera((SELECT count(*)=3 FROM rpc_colaboradores_rh('00000000-0000-4000-8000-0000000000a1')), 'funcao do RH');
 SELECT pg_temp.espera(aplicar_medida_folha_ponto('00000000-0000-4000-8000-0000000000b9') IS NOT NULL, 'aplica medida na folha');
--- decidir despesa pede o login ligado a um cadastro; so aqui, para nao mudar as contagens
-SAVEPOINT rh_ligado; RESET ROLE; INSERT INTO public.colaboradores(id,empresa_id,user_id,nome_completo,cpf,nome_mae,data_admissao,cargo,departamento,salario_base,status) VALUES ('00000000-0000-4000-8000-0000000000c2','00000000-0000-4000-8000-0000000000a1','00000000-0000-4000-8000-000000000002','RH Ficticio','77777777777','Mae','2020-01-01','Analista','RH',4000,'ativo'); SET LOCAL ROLE authenticated;
-SELECT pg_temp.espera(medida_arquivar('00000000-0000-4000-8000-0000000000b8','x') @> '{"ok":true}' AND (aprovar_despesa('00000000-0000-4000-8000-0000000000b5')).status='aprovado', 'arquiva medida e aprova despesa'); ROLLBACK TO rh_ligado;
+SELECT pg_temp.espera(medida_arquivar('00000000-0000-4000-8000-0000000000b8','x') @> '{"ok":true}' AND (aprovar_despesa('00000000-0000-4000-8000-0000000000b5')).status='aprovado', 'arquiva medida e aprova despesa');
 SELECT pg_temp.espera(pcs_simular_impacto('00000000-0000-4000-8000-0000000000b3',0) IS NOT NULL AND (SELECT count(*)=1 FROM notificacoes), 'simula o plano de cargos e le os proprios avisos');
 SAVEPOINT d; UPDATE colaboradores SET status='desligado', data_desligamento=current_date WHERE id='00000000-0000-4000-8000-0000000000c9';
 SELECT pg_temp.espera((SELECT status='desligado' FROM colaboradores WHERE id='00000000-0000-4000-8000-0000000000c9'), 'desliga pelo cadastro'); ROLLBACK TO d;

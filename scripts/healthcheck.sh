@@ -13,9 +13,9 @@
 #      só avisa — ver nota no checkpoint "bridge metrics" abaixo, Codex review PR #242).
 # W97: REQUIRE_BRIDGE_CORS=0 desliga o preflight com o Origin do app (default 1:
 #      o apagão de CORS não pode mais passar como ambiente saudável).
-# Site pausado: a Vercel responde 503 com x-vercel-error: DEPLOYMENT_PAUSED. Só isso é aceito,
-#      com aviso; qualquer outra resposta do site e todos os checks de banco, login e funções
-#      continuam valendo.
+# SITE_PAUSADO=sim: o site foi pausado de propósito. Só a pausa da Vercel é aceita (503 com
+#      x-vercel-error: DEPLOYMENT_PAUSED); qualquer outra resposta do site e todos os
+#      checks de banco, login e funções continuam valendo. Sem a variável, pausa é falha.
 # Exit: 0 = tudo saudável · 1 = pelo menos uma falha
 # ============================================================================
 set -uo pipefail
@@ -61,6 +61,7 @@ TIMEOUT="${HEALTHCHECK_TIMEOUT:-10}"
 PAPEL_TENTATIVAS="${PAPEL_TENTATIVAS:-15}"
 PAPEL_ESPERA="${PAPEL_ESPERA:-20}"
 FAILURES=0
+SITE_PAUSADO="${SITE_PAUSADO:-}"
 
 # A Vercel identifica a pausa no cabeçalho; o código 503 sozinho não prova pausa.
 site_esta_pausado() {
@@ -323,10 +324,16 @@ fi
 # 1. App web responde (quando uma hospedagem canônica estiver configurada)
 if [[ -n "$APP_URL" ]]; then
   if site_esta_pausado "${APP_URL%/}/"; then
-    echo "::warning::web app → SITE PAUSADO na Vercel — o site não foi conferido; o resto foi"
-    [[ -n "${GITHUB_OUTPUT:-}" ]] && echo "site_pausado=1" >> "$GITHUB_OUTPUT"
-    [[ -n "${GITHUB_STEP_SUMMARY:-}" ]] && echo "**Site pausado na Vercel.** O site não foi conferido. Banco, login e funções foram." >> "$GITHUB_STEP_SUMMARY"
+    if [[ "$SITE_PAUSADO" = "sim" ]]; then
+      echo "⏸️  web app → SITE PAUSADO de propósito (SITE_PAUSADO=sim) — o site não foi conferido; o resto foi"
+      [[ -n "${GITHUB_OUTPUT:-}" ]] && echo "site_pausado=1" >> "$GITHUB_OUTPUT"
+      [[ -n "${GITHUB_STEP_SUMMARY:-}" ]] && echo "**Site pausado de propósito.** O site não foi conferido. Banco, login e funções foram." >> "$GITHUB_STEP_SUMMARY"
+    else
+      echo "❌ web app → SITE PAUSADO na Vercel sem aviso (defina a variável SITE_PAUSADO=sim se for de propósito)"
+      FAILURES=$((FAILURES + 1))
+    fi
   else
+    [[ "$SITE_PAUSADO" = "sim" ]] && echo "⚠️  web app → SITE_PAUSADO=sim, mas o site não está pausado: conferindo normalmente; remova a variável"
     check "web app" "${APP_URL%/}/"
     # W91a: build-sha — ver comentário na definição de check_build_sha.
     check_build_sha "${APP_URL%/}/" "$EXPECTED_BUILD_SHA"

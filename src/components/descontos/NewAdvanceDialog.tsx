@@ -11,14 +11,9 @@ import type { ColaboradorResumoBasico, NovoAdiantamentoInput } from '@/types/des
 export function NewAdvanceDialog({
   colaboradores,
   onSave,
-  abertoExterno,
-  onAbrirExternoConsumido,
 }: {
   colaboradores: ColaboradorResumoBasico[];
   onSave: (v: NovoAdiantamentoInput) => void;
-  /** Abertura pedida por fora (E121: botão do estado vazio da tabela). */
-  abertoExterno?: boolean;
-  onAbrirExternoConsumido?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({
@@ -29,13 +24,7 @@ export function NewAdvanceDialog({
   });
 
   return (
-    <Dialog
-      open={open || Boolean(abertoExterno)}
-      onOpenChange={(o) => {
-        setOpen(o);
-        if (!o) onAbrirExternoConsumido?.();
-      }}
-    >
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button className="gap-2 rounded-xl">
           <HandCoins className="h-4 w-4" /> Novo Adiantamento

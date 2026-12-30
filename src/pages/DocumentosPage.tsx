@@ -9,7 +9,6 @@ import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
-import { AppPagination } from '@/components/ui/app-pagination';
 import {
   Dialog,
   DialogContent,
@@ -52,7 +51,6 @@ import { DocumentoTimeline } from '@/components/documents/DocumentoTimeline';
 import { DocumentoPreview } from '@/components/documents/DocumentoPreview';
 import { useSearchParams } from 'react-router-dom';
 import type { DocumentoListItem } from '@/services/documentoService';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 const BUCKET = 'documentos';
 const TIPOS_DOCUMENTO = [
   'Contrato',
@@ -71,7 +69,6 @@ export default function DocumentosPage() {
   const [searchParams] = useSearchParams();
   const urlColaboradorId = searchParams.get('colaborador');
   const [search, setSearch] = useState('');
-  const [pagina, setPagina] = useState(1);
   const [tipoFilter, setTipoFilter] = useState('todos');
   // Estado derivado do parâmetro de URL (padrão React, sem efeito de sincronização).
   const [colaboradorFilter, setColaboradorFilter] = useSyncedState(urlColaboradorId, (id) => id || 'todos');
@@ -101,12 +98,7 @@ export default function DocumentosPage() {
   const pii = usePiiMask();
   const queryClient = useQueryClient();
 
-  const {
-    data: documentos,
-    isLoading,
-    isError,
-    refetch,
-  } = useQuery({
+  const { data: documentos, isLoading } = useQuery({
     queryKey: ['documentos', empresaId, colaboradorFilter],
     queryFn: () =>
       documentoService.listarDocumentos(empresaId!, colaboradorFilter === 'todos' ? undefined : colaboradorFilter),
@@ -280,13 +272,6 @@ export default function DocumentosPage() {
     return searchMatch && tipoMatch;
   });
 
-  const POR_PAGINA = 25;
-  const totalPaginas = Math.max(1, Math.ceil((filtered?.length ?? 0) / POR_PAGINA));
-  const paginaAtual = Math.min(pagina, totalPaginas);
-  const inicio = (paginaAtual - 1) * POR_PAGINA;
-  const fim = Math.min(inicio + POR_PAGINA, filtered?.length ?? 0);
-  const paginaDocumentos = filtered?.slice(inicio, fim) ?? [];
-
   return (
     <>
       <PageTitle title="Documentos" description="Gestão de documentos" />
@@ -296,9 +281,12 @@ export default function DocumentosPage() {
         icon={<FileText className="h-5 w-5 text-primary-foreground" />}
         gradient="from-warning to-primary"
         actions={
-          <Button onClick={() => setShowUpload(true)} className="rounded-xl font-body">
+          <Button
+            onClick={() => setShowUpload(true)}
+            className="rounded-xl bg-gradient-to-r from-warning to-primary hover:opacity-90 shadow-lg font-body"
+          >
             <Upload className="h-4 w-4 mr-2" />
-            Enviar documento
+            Upload
           </Button>
         }
       >
@@ -308,22 +296,13 @@ export default function DocumentosPage() {
             <Input
               placeholder="Buscar documento pelo nome..."
               value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPagina(1);
-              }}
+              onChange={(e) => setSearch(e.target.value)}
               className="pl-9 rounded-xl border-border focus:ring-primary/20"
             />
           </div>
           <div className="flex items-center gap-2 flex-wrap md:flex-nowrap">
             <Filter className="h-4 w-4 text-muted-foreground hidden sm:block" />
-            <Select
-              value={tipoFilter}
-              onValueChange={(v) => {
-                setTipoFilter(v);
-                setPagina(1);
-              }}
-            >
+            <Select value={tipoFilter} onValueChange={setTipoFilter}>
               <SelectTrigger className="w-[150px] rounded-xl border-border">
                 <SelectValue placeholder="Tipo" />
               </SelectTrigger>
@@ -337,13 +316,7 @@ export default function DocumentosPage() {
               </SelectContent>
             </Select>
 
-            <Select
-              value={colaboradorFilter}
-              onValueChange={(v) => {
-                setColaboradorFilter(v);
-                setPagina(1);
-              }}
-            >
+            <Select value={colaboradorFilter} onValueChange={setColaboradorFilter}>
               <SelectTrigger className="w-[180px] rounded-xl border-border">
                 <SelectValue placeholder="Colaborador" />
               </SelectTrigger>
@@ -364,7 +337,6 @@ export default function DocumentosPage() {
                 setSearch('');
                 setTipoFilter('todos');
                 setColaboradorFilter('todos');
-                setPagina(1);
               }}
               className="text-xs text-muted-foreground hover:text-foreground"
             >
@@ -377,11 +349,6 @@ export default function DocumentosPage() {
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
           </div>
-        ) : isError ? (
-          <EstadoErroConsulta
-            titulo="Não foi possível carregar os documentos"
-            onTentarNovamente={() => void refetch()}
-          />
         ) : !filtered?.length ? (
           <EmptyList entityName="documento" />
         ) : (
@@ -398,51 +365,39 @@ export default function DocumentosPage() {
                   <TableHead className="font-display font-semibold">Tipo</TableHead>
                   <TableHead className="font-display font-semibold">Tamanho</TableHead>
                   <TableHead className="font-display font-semibold">Data</TableHead>
-                  <TableHead className="w-[240px] px-3 font-display font-semibold text-right">Ações</TableHead>
+                  <TableHead className="w-[140px] font-display font-semibold text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {paginaDocumentos.map((doc) => (
+                {filtered.map((doc) => (
                   <TableRow key={doc.id} className="hover:bg-accent/30 transition-colors">
-                    <TableCell className="font-body font-medium px-3 py-1">
-                      <div className="flex items-center gap-2">
-                        <File className="h-4 w-4 text-muted-foreground shrink-0" />
-                        <span
-                          className="block max-w-[240px] truncate 2xl:max-w-[420px]"
-                          title={doc.nome || doc.nome_arquivo || '-'}
-                        >
-                          {doc.nome || doc.nome_arquivo || '-'}
-                        </span>
-                      </div>
+                    <TableCell className="font-body font-medium flex items-center gap-2">
+                      <File className="h-4 w-4 text-muted-foreground shrink-0" />
+                      {doc.nome || doc.nome_arquivo || '-'}
                     </TableCell>
-                    <TableCell className="py-1">
+                    <TableCell>
                       <div className="flex flex-col">
-                        <span
-                          className="block max-w-[150px] truncate text-body font-medium 2xl:max-w-[240px]"
-                          title={doc.colaborador?.nome_completo || 'Empresa (Geral)'}
-                        >
+                        <span className="text-xs font-medium">
                           {doc.colaborador?.nome_completo || 'Empresa (Geral)'}
                         </span>
                         {doc.colaborador?.cpf && (
-                          <span className="text-caption text-muted-foreground">{pii.cpf(doc.colaborador.cpf)}</span>
+                          <span className="text-[10px] text-muted-foreground">{pii.cpf(doc.colaborador.cpf)}</span>
                         )}
                       </div>
                     </TableCell>
                     <TableCell>
                       <Badge className="bg-info/15 text-info border-0 font-body text-[10px]">{doc.tipo || '-'}</Badge>
                     </TableCell>
-                    <TableCell className="px-3 py-1 font-body text-muted-foreground text-xs">
-                      {formatSize(doc.tamanho)}
-                    </TableCell>
-                    <TableCell className="px-3 py-1 font-body text-xs">
+                    <TableCell className="font-body text-muted-foreground text-xs">{formatSize(doc.tamanho)}</TableCell>
+                    <TableCell className="font-body text-xs">
                       {doc.created_at ? new Date(doc.created_at).toLocaleDateString('pt-BR') : '-'}
                     </TableCell>
-                    <TableCell className="text-right px-3 py-1">
-                      <div className="flex justify-end gap-1">
+                    <TableCell className="text-right">
+                      <div className="flex gap-1">
                         <Button
                           aria-label={`Analisar ${doc.nome || doc.nome_arquivo || 'documento'} com IA`}
                           variant="ghost"
-                          size="icon-sm"
+                          size="icon"
                           className="rounded-xl hover:bg-primary/10 text-primary"
                           onClick={() => handleOCR(doc)}
                           title="Analisar com IA"
@@ -452,7 +407,7 @@ export default function DocumentosPage() {
                         <Button
                           aria-label={`Visualizar ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
-                          size="icon-sm"
+                          size="icon"
                           className="rounded-xl hover:bg-info/10"
                           onClick={() => handleView(doc)}
                           title="Visualizar"
@@ -462,7 +417,7 @@ export default function DocumentosPage() {
                         <Button
                           aria-label={`Abrir arquivo ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
-                          size="icon-sm"
+                          size="icon"
                           className="rounded-xl hover:bg-info/10"
                           onClick={() => void abrirDocumento(doc)}
                           title="Abrir arquivo"
@@ -472,7 +427,7 @@ export default function DocumentosPage() {
                         <Button
                           aria-label={`Ver histórico de ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
-                          size="icon-sm"
+                          size="icon"
                           className="rounded-xl hover:bg-success/10"
                           onClick={() => setSelectedDocForTimeline(doc)}
                           title="Histórico"
@@ -482,7 +437,7 @@ export default function DocumentosPage() {
                         <Button
                           aria-label={`Baixar ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
-                          size="icon-sm"
+                          size="icon"
                           className="rounded-xl hover:bg-success/10"
                           onClick={() => handleDownload(doc)}
                           title="Download"
@@ -493,7 +448,7 @@ export default function DocumentosPage() {
                           trigger={
                             <Button
                               variant="ghost"
-                              size="icon-sm"
+                              size="icon"
                               className="rounded-xl hover:bg-destructive/10"
                               aria-label={`Excluir documento ${doc.nome || doc.nome_arquivo || ''}`}
                               title={`Excluir documento ${doc.nome || doc.nome_arquivo || ''}`}
@@ -512,13 +467,6 @@ export default function DocumentosPage() {
                 ))}
               </TableBody>
             </Table>
-            <AppPagination
-              page={paginaAtual}
-              total={filtered.length}
-              pageSize={POR_PAGINA}
-              onPageChange={setPagina}
-              label={`Mostrando ${inicio + 1} a ${fim} de ${filtered.length}`}
-            />
           </motion.div>
         )}
 
@@ -529,13 +477,13 @@ export default function DocumentosPage() {
             if (!o) setSelectedDocForOcr(null);
           }}
         >
-          <DialogContent className="max-w-md">
+          <DialogContent className="max-w-md rounded-2xl">
             <DialogHeader>
               <div className="flex items-center gap-2 mb-2">
                 <div className="p-2 rounded-xl bg-primary/10 text-primary">
                   <Sparkles className="h-5 w-5" />
                 </div>
-                <DialogTitle>Análise de Documento (IA)</DialogTitle>
+                <DialogTitle className="font-display">Análise de Documento (IA)</DialogTitle>
               </div>
               <DialogDescription>
                 Processando o arquivo <span className="font-semibold">{selectedDocForOcr?.nome || 'documento'}</span>{' '}
@@ -608,9 +556,9 @@ export default function DocumentosPage() {
             if (!o) setSelectedDocForTimeline(null);
           }}
         >
-          <DialogContent className="max-w-md">
+          <DialogContent className="max-w-md rounded-2xl">
             <DialogHeader>
-              <DialogTitle>Histórico do Documento</DialogTitle>
+              <DialogTitle className="font-display">Histórico do Documento</DialogTitle>
             </DialogHeader>
             {selectedDocForTimeline && <DocumentoTimeline documentoId={selectedDocForTimeline.id} />}
             <DialogFooter>
@@ -632,7 +580,7 @@ export default function DocumentosPage() {
         <Dialog open={showUpload} onOpenChange={setShowUpload}>
           <DialogContent className="rounded-2xl">
             <DialogHeader>
-              <DialogTitle>Enviar Documento</DialogTitle>
+              <DialogTitle className="font-display">Enviar Documento</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
@@ -692,7 +640,7 @@ export default function DocumentosPage() {
                     <div>
                       <Upload className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
                       <p className="text-sm text-muted-foreground">Arraste ou clique para selecionar</p>
-                      <p className="text-[10px] text-muted-foreground mt-1">PDF, PNG, JPG até 10MB</p>
+                      <p className="text-[10px] text-muted-foreground/60 mt-1">PDF, PNG, JPG até 10MB</p>
                     </div>
                   )}
                 </div>
@@ -709,7 +657,11 @@ export default function DocumentosPage() {
               <Button variant="outline" onClick={() => setShowUpload(false)} className="rounded-xl">
                 Cancelar
               </Button>
-              <Button onClick={handleUpload} disabled={uploading} className="rounded-xl">
+              <Button
+                onClick={handleUpload}
+                disabled={uploading}
+                className="rounded-xl bg-gradient-to-r from-warning to-primary"
+              >
                 {uploading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Upload className="h-4 w-4 mr-2" />}
                 Enviar Documento
               </Button>

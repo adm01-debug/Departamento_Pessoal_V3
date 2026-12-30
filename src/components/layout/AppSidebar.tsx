@@ -125,7 +125,7 @@ export const menuGroups: MenuGroup[] = [
       },
       { icon: Users, label: 'Colaboradores', path: '/colaboradores', color: 'text-info' },
       { icon: Network, label: 'Organograma', path: '/organograma', color: 'text-info' },
-      { icon: Bot, label: 'Assistente IA', path: '/assistente-ia', color: 'text-primary' },
+      { icon: Bot, label: 'Assistente IA do DP', path: '/assistente-ia', color: 'text-primary' },
     ],
   },
   {
@@ -143,7 +143,7 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-destructive',
         permissao: 'desligamentos.read',
       },
-      { icon: Target, label: 'Avaliação & Performance', path: '/avaliacao', color: 'text-warning' },
+      { icon: Target, label: 'Performance & Gestão 10/10', path: '/avaliacao', color: 'text-warning' },
       { icon: Trophy, label: 'Premiações', path: '/premiacoes', color: 'text-primary' },
 
       { icon: GraduationCap, label: 'Treinamentos', path: '/treinamentos', color: 'text-info' },
@@ -154,11 +154,11 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-success',
         permissao: 'auditoria.read',
       },
-      { icon: ClipboardList, label: 'Pesquisas de Clima', path: '/pesquisas-clima', color: 'text-info' },
+      { icon: ClipboardList, label: 'Pesquisas de Clima & eNPS', path: '/pesquisas-clima', color: 'text-info' },
       { icon: ShieldAlert, label: 'Medidas Disciplinares', path: '/medidas-disciplinares', color: 'text-destructive' },
       {
         icon: Repeat,
-        label: 'Reincidência (Analytics)',
+        label: 'Analytics de Reincidência',
         path: '/medidas-disciplinares/analytics',
         color: 'text-destructive',
         adminOnly: true,
@@ -175,7 +175,7 @@ export const menuGroups: MenuGroup[] = [
     icon: Clock,
     color: 'text-info',
     items: [
-      { icon: Clock, label: 'Ponto', path: '/ponto', color: 'text-info' },
+      { icon: Clock, label: 'Registro de Ponto', path: '/ponto', color: 'text-info' },
       {
         icon: ClipboardList,
         label: 'Divergências de Ponto',
@@ -185,11 +185,11 @@ export const menuGroups: MenuGroup[] = [
       },
       { icon: Timer, label: 'Horas Extras', path: '/horas-extras', color: 'text-warning' },
       { icon: Clock, label: 'Jornadas', path: '/jornadas', color: 'text-primary' },
-      { icon: CalendarClock, label: 'Escalas', path: '/escalas', color: 'text-info' },
+      { icon: CalendarClock, label: 'Escalas de Trabalho', path: '/escalas', color: 'text-info' },
       { icon: Scale, label: 'Banco de Horas', path: '/banco-horas', color: 'text-info' },
       { icon: CalendarClock, label: 'Turnos & Escalas', path: '/turnos', color: 'text-primary' },
       { icon: Umbrella, label: 'Férias', path: '/ferias', color: 'text-warning' },
-      { icon: Heart, label: 'Afastamentos', path: '/afastamentos', color: 'text-destructive' },
+      { icon: Heart, label: 'Gestão de Afastamentos', path: '/afastamentos', color: 'text-destructive' },
       // `/faltas` (FaltasPage, 485 linhas) estava registrada em App.tsx:219 e
       // nao tinha entrada de menu nenhuma — tela pronta e inalcancavel. Nem a
       // branch `muri` tinha: a lacuna e da propria main.
@@ -197,7 +197,7 @@ export const menuGroups: MenuGroup[] = [
       { icon: Calendar, label: 'Feriados', path: '/feriados', color: 'text-warning' },
       {
         icon: Fingerprint,
-        label: 'Controle de Acesso',
+        label: 'Controle de Presença & Acesso',
         path: '/controle-acesso',
         color: 'text-primary',
         adminOnly: true,
@@ -222,7 +222,7 @@ export const menuGroups: MenuGroup[] = [
         tambemComissao: true,
       },
       { icon: TrendingDown, label: 'Descontos & Consignados', path: '/descontos', color: 'text-destructive' },
-      { icon: Receipt, label: 'Despesas', path: '/despesas', color: 'text-destructive' },
+      { icon: Receipt, label: 'Reembolsos & Despesas', path: '/despesas', color: 'text-destructive' },
       {
         icon: Landmark,
         label: 'Bancário (CNAB/Pix)',
@@ -244,12 +244,12 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-primary',
         permissao: 'folha.read',
       },
-      { icon: FileText, label: 'Holerites', path: '/holerites', color: 'text-info' },
-      { icon: BookOpen, label: 'Rubricas', path: '/rubricas', color: 'text-info', permissao: 'folha.read' },
-      { icon: TrendingUp, label: 'Provisões', path: '/provisoes', color: 'text-warning', permissao: 'folha.read' },
+      { icon: FileText, label: 'Holerites Digitais', path: '/holerites', color: 'text-info' },
+      { icon: BookOpen, label: 'Rubricas da Folha', path: '/rubricas', color: 'text-info', permissao: 'folha.read' },
+      { icon: TrendingUp, label: 'Provisões Mensais', path: '/provisoes', color: 'text-warning', permissao: 'folha.read' },
       {
         icon: ShieldCheck,
-        label: 'Compliance Folha',
+        label: 'Compliance da Folha',
         path: '/folha/compliance',
         color: 'text-success',
         permissao: 'folha.read',
@@ -292,13 +292,13 @@ export const menuGroups: MenuGroup[] = [
     items: [
       { icon: FileCheck, label: 'Documentos', path: '/documentos', color: 'text-warning' },
       { icon: FileText, label: 'Gerador de Documentos', path: '/gerador-documentos', color: 'text-info' },
-      { icon: PenTool, label: 'Assinaturas', path: '/assinaturas', color: 'text-primary' },
+      { icon: PenTool, label: 'Assinaturas Digitais', path: '/assinaturas', color: 'text-primary' },
       { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success', permissao: 'folha.read' },
       { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', permissao: 'auditoria.read' },
       { icon: ShieldCheck, label: 'LGPD', path: '/lgpd', color: 'text-primary', adminOnly: true },
       {
         icon: Database,
-        label: 'Governança de Dados',
+        label: 'Governança de dados pessoais',
         path: '/governanca-dados',
         color: 'text-primary',
         adminOnly: true,
@@ -333,17 +333,17 @@ export const menuGroups: MenuGroup[] = [
         color: 'text-success',
         adminOnly: true,
       },
-      { icon: Shield, label: 'Visão Geral SST', path: '/sst', color: 'text-success' },
+      { icon: Shield, label: 'SST', path: '/sst', color: 'text-success' },
       {
         icon: Building2,
-        label: 'Clínicas Parceiras',
+        label: 'Clínicas Credenciadas',
         path: '/admin/sst/clinicas',
         color: 'text-info',
         adminOnly: true,
       },
       {
         icon: CalendarClock,
-        label: 'Agendamento de Exames',
+        label: 'Autoagendamento de Exames',
         path: '/admin/sst/agendamentos',
         color: 'text-info',
         adminOnly: true,
@@ -386,12 +386,12 @@ export const menuGroups: MenuGroup[] = [
       { icon: Shield, label: 'SST', path: '/sst', color: 'text-success' },
       {
         icon: Calculator,
-        label: 'Rescisão',
+        label: 'Calculadora de Rescisão',
         path: '/calculadora-rescisao',
         color: 'text-warning',
         permissao: 'desligamentos.read',
       },
-      { icon: Users, label: 'Importação', path: '/importacao', color: 'text-info', permissao: 'colaboradores.create' },
+      { icon: Users, label: 'Importação em Massa', path: '/importacao', color: 'text-info', permissao: 'colaboradores.create' },
       {
         icon: ListChecks,
         label: 'Conferência de Cadastro',
@@ -419,8 +419,8 @@ export const menuGroups: MenuGroup[] = [
       { icon: GitBranch, label: 'Vínculos Promo', path: '/promo-brindes/vinculos', color: 'text-info' },
       { icon: ClipboardList, label: 'Integrações', path: '/integracoes', color: 'text-info' },
       { icon: Activity, label: 'Telemetria', path: '/admin/telemetria', color: 'text-primary', adminOnly: true },
-      { icon: ShieldCheck, label: 'Idempotência', path: '/admin/idempotencia', color: 'text-success', adminOnly: true },
-      { icon: Activity, label: 'Operação (Painel)', path: '/admin/operacao', color: 'text-primary', adminOnly: true },
+      { icon: ShieldCheck, label: 'Idempotência — Saúde Operacional', path: '/admin/idempotencia', color: 'text-success', adminOnly: true },
+      { icon: Activity, label: 'Operação', path: '/admin/operacao', color: 'text-primary', adminOnly: true },
       {
         icon: ServerCog,
         label: 'Ambientes e DR',
@@ -437,7 +437,7 @@ export const menuGroups: MenuGroup[] = [
       },
       {
         icon: ShieldAlert,
-        label: 'Segurança (Alertas)',
+        label: 'Central de Segurança',
         path: '/admin/security',
         color: 'text-destructive',
         adminOnly: true,
@@ -451,7 +451,7 @@ export const menuGroups: MenuGroup[] = [
       },
       {
         icon: Database,
-        label: 'Backup e Exportação',
+        label: 'Backup',
         path: '/backup',
         color: 'text-info',
         adminOnly: true,
@@ -482,7 +482,7 @@ export function filtrarMenu(
     .filter((group) => group.items.length > 0);
 }
 
-const portalItem: MenuItem = { icon: UserCircle, label: 'Meu Portal', path: '/portal', color: 'text-success' };
+const portalItem: MenuItem = { icon: UserCircle, label: 'Portal', path: '/portal', color: 'text-success' };
 
 interface AppSidebarProps {
   onSearchOpen?: () => void;

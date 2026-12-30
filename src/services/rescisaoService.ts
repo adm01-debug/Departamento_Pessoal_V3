@@ -109,8 +109,6 @@ export interface CalcularRescisaoParams {
   dias_aviso_nao_cumpridos?: number;
   /** Art. 480 CLT: perdas reais apuradas do empregador (teto = art. 479). */
   indenizacao_art_480_prejuizo?: number;
-  /** 13º do ano da saída já pago. Sem resposta, o cálculo é recusado. */
-  decimo_terceiro_pago?: { primeira: number; segunda: number };
 }
 
 export const rescisaoService = {
@@ -171,9 +169,6 @@ export const rescisaoService = {
   ): Promise<Tables<'desligamentos'>> {
     if (!id) throw new Error('ID do desligamento é obrigatório');
     if (!empresaId) throw new Error('empresa_id é obrigatório');
-    if (!params.decimo_terceiro_pago) {
-      throw new Error('Informe quanto do 13º deste ano já foi pago antes de calcular.');
-    }
 
     try {
       // `colaboradores` não tem `nome` (é `nome_completo`) nem `dependentes_irrf`
@@ -216,7 +211,6 @@ export const rescisaoService = {
         terminoIniciativa: params.termino_iniciativa,
         diasAvisoNaoCumpridos: params.dias_aviso_nao_cumpridos,
         indenizacaoArt480Prejuizo: params.indenizacao_art_480_prejuizo,
-        decimoTerceiroPago: params.decimo_terceiro_pago,
       });
       const resultado = result;
 
@@ -238,11 +232,6 @@ export const rescisaoService = {
             data_fim_contrato: params.data_fim_contrato ?? null,
             termino_iniciativa: params.termino_iniciativa ?? null,
             indenizacao_art_480_prejuizo: params.indenizacao_art_480_prejuizo ?? null,
-            // O ano vai junto: se a data da saída mudar de ano, a resposta não serve mais.
-            decimo_terceiro_pago: {
-              ...params.decimo_terceiro_pago,
-              ano: Number((params.data_desligamento || anterior.data_desligamento || '').slice(0, 4)),
-            },
           },
         } as unknown as Tables<'desligamentos'>['detalhes_calculo'],
         saldo_salario: resultado.saldoSalario,

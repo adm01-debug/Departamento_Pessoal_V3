@@ -1,5 +1,4 @@
 import type { Tables } from '@/integrations/supabase/types';
-import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -41,6 +40,7 @@ import { PontoLeaderboard } from './PontoLeaderboard';
 import { DicaFluxoEntradas } from './PontoFluxoEntradasDica';
 // MOCK VISUAL — ver src/mocks/pontoFluxoMock.ts
 import { HORARIOS_FLUXO_ENTRADAS, serieFluxoEntradasDemonstrativa } from '@/mocks/pontoFluxoMock';
+import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
 
 // As barras mantêm o tooltip padrão do Recharts (mesmo visual da referência).
 const TooltipBarras = TooltipGrafico;
@@ -197,7 +197,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
     return { interjornadaViolations, excessiveWorkdays, shortIntervals };
   }, [registros]);
 
-  const COLORS = ['hsl(var(--success))', 'hsl(var(--warning))', 'hsl(var(--destructive-vivid))', 'hsl(var(--info))'];
+  const COLORS = ['#10b981', '#f59e0b', '#ef4444', '#6366f1'];
 
   const segmentosRosca = statusDistribution.map((entrada, indice) => ({
     label: entrada.name,
@@ -247,20 +247,20 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
               </div>
               <Badge
                 variant={monthlyForecast.isOverBudget ? 'destructive' : 'secondary'}
-                className="text-caption animate-pulse"
+                className="text-[10px] animate-pulse"
               >
                 Previsão IA
               </Badge>
             </div>
             <div>
-              <p className="text-overline text-muted-foreground mb-1">Custo Projetado (Horas)</p>
+              <p className="text-[10px] uppercase text-muted-foreground font-bold mb-1">Custo Projetado (Horas)</p>
               <div className="flex items-baseline gap-2">
                 <h3 className="text-2xl font-display font-bold text-primary">
                   {Math.round(monthlyForecast.projection)}h
                 </h3>
                 <p className="text-xs text-muted-foreground">/ mês</p>
               </div>
-              <p className="text-caption text-muted-foreground mt-2">
+              <p className="text-[10px] text-muted-foreground mt-2">
                 Baseado na média de {monthlyForecast.last7DaysAverage.toFixed(1)}h diárias
               </p>
             </div>
@@ -287,12 +287,12 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
               >
                 <Gavel className="h-5 w-5" />
               </div>
-              <Badge variant="outline" className="text-badge">
+              <Badge variant="outline" className="text-[10px]">
                 Compliance CLT
               </Badge>
             </div>
             <div>
-              <p className="text-overline text-muted-foreground mb-1">Riscos de Passivo</p>
+              <p className="text-[10px] uppercase text-muted-foreground font-bold mb-1">Riscos de Passivo</p>
               <h3
                 className={cn(
                   'text-2xl font-display font-bold',
@@ -301,7 +301,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
               >
                 {complianceStats.interjornadaViolations > 0 ? 'ALTO RISCO' : 'BAIXO RISCO'}
               </h3>
-              <p className="text-caption text-muted-foreground mt-2">
+              <p className="text-[10px] text-muted-foreground mt-2">
                 {complianceStats.interjornadaViolations} violações de interjornada detectadas
               </p>
             </div>
@@ -314,25 +314,25 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
               <div className="p-2 bg-info/20 rounded-lg text-info">
                 <TrendingUp className="h-5 w-5" />
               </div>
-              <Badge variant="outline" className="text-badge">
+              <Badge variant="outline" className="text-[10px]">
                 Produtividade
               </Badge>
             </div>
             <div>
-              <p className="text-overline text-muted-foreground mb-1">Taxa de Assiduidade</p>
+              <p className="text-[10px] uppercase text-muted-foreground font-bold mb-1">Taxa de Assiduidade</p>
               <h3 className="text-2xl font-display font-bold text-info">
                 {taxaAssiduidade === null ? '—' : `${taxaAssiduidade.toFixed(1)}%`}
               </h3>
-              <p className="text-caption text-muted-foreground mt-2">No período</p>
+              <p className="text-[10px] text-muted-foreground mt-2">No período</p>
             </div>
           </CardContent>
         </Card>
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border border-border shadow-xs rounded-2xl overflow-hidden">
+        <Card className="border shadow-xs rounded-2xl overflow-hidden">
           <CardHeader className="bg-muted/30 pb-2">
-            <CardTitle className="text-heading font-display flex items-center gap-2">
+            <CardTitle className="text-sm font-display flex items-center gap-2">
               <Users className="h-4 w-4 text-primary" /> Distribuição de Status
             </CardTitle>
           </CardHeader>
@@ -369,7 +369,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                   <Legend
                     wrapperStyle={LEGENDA_GRAFICO}
                     iconSize={8}
-                    formatter={(v) => <span className="text-muted-foreground">{v}</span>}
+                    formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
                   />
                 </PieChart>
               </ResponsiveContainer>
@@ -401,9 +401,9 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
           </CardContent>
         </Card>
 
-        <Card className="border border-border shadow-xs rounded-2xl overflow-hidden">
+        <Card className="border shadow-xs rounded-2xl overflow-hidden">
           <CardHeader className="bg-muted/30 pb-2">
-            <CardTitle className="text-heading font-display flex items-center gap-2">
+            <CardTitle className="text-sm font-display flex items-center gap-2">
               <Activity className="h-4 w-4 text-info" /> Fluxo de Entradas por Horário
             </CardTitle>
           </CardHeader>
@@ -413,8 +413,8 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                 <AreaChart data={hourDistribution}>
                   <defs>
                     <linearGradient id="colorCount" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="hsl(var(--chart-1))" stopOpacity={0.8} />
-                      <stop offset="95%" stopColor="hsl(var(--chart-1))" stopOpacity={0} />
+                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8} />
+                      <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
@@ -424,7 +424,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                   <Area
                     type="monotone"
                     dataKey="count"
-                    stroke="hsl(var(--chart-1))"
+                    stroke="hsl(var(--primary))"
                     fillOpacity={1}
                     fill="url(#colorCount)"
                   />
@@ -436,7 +436,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
 
         <Card className="border-destructive/20 bg-destructive/5 lg:col-span-2 shadow-xs rounded-2xl overflow-hidden">
           <CardHeader className="pb-2 border-b border-destructive/10">
-            <CardTitle className="text-heading font-display flex items-center gap-2 text-destructive">
+            <CardTitle className="text-sm font-display flex items-center gap-2 text-destructive">
               <Gavel className="h-4 w-4" /> Monitor de Riscos Trabalhistas (MTP 671 / CLT)
             </CardTitle>
           </CardHeader>
@@ -452,7 +452,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                   </div>
                   <Badge
                     variant={complianceStats.interjornadaViolations > 0 ? 'destructive' : 'outline'}
-                    className="text-caption"
+                    className="text-[10px]"
                   >
                     {complianceStats.interjornadaViolations} ocorrências
                   </Badge>
@@ -475,7 +475,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                   </div>
                   <Badge
                     variant={complianceStats.excessiveWorkdays > 0 ? 'warning' : 'outline'}
-                    className="text-warning text-caption"
+                    className="text-warning text-[10px]"
                   >
                     {complianceStats.excessiveWorkdays} ocorrências
                   </Badge>
@@ -496,7 +496,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                       Intervalo Mínimo
                     </span>
                   </div>
-                  <Badge variant="outline" className="text-badge">
+                  <Badge variant="outline" className="text-[10px]">
                     {complianceStats.shortIntervals} ocorrências
                   </Badge>
                 </div>

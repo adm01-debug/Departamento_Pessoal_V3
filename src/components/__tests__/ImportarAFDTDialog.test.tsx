@@ -46,9 +46,9 @@ vi.mock('@/utils/safeError', () => ({
 import { ImportarAFDTDialog } from '../ponto/ImportarAFDTDialog';
 
 describe('ImportarAFDTDialog', () => {
-  it('renders Importar AFDT/ACJEF trigger button', () => {
+  it('renders Importar AFD/AFDT trigger button', () => {
     render(<ImportarAFDTDialog />);
-    expect(screen.getByRole('button', { name: /Importar AFDT/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Importar AFD/i })).toBeInTheDocument();
   });
 
   it('renders dialog title', () => {

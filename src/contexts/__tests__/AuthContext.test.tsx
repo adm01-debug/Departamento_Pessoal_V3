@@ -83,7 +83,6 @@ vi.mock('dompurify', () => ({
 }));
 
 import { AuthProvider, useAuth } from '../AuthContext';
-import { marcarSaidaPedida, saidaPedida } from '@/lib/saidaPedida';
 
 function wrapper({ children }: { children: React.ReactNode }) {
   return React.createElement(AuthProvider, null, children);
@@ -233,30 +232,6 @@ describe('useAuth', () => {
       await result.current.signOut();
     });
     expect(mockSignOut).toHaveBeenCalled();
-  });
-
-  it('a marca de saída vale até o próximo login', async () => {
-    marcarSaidaPedida(false);
-    const { result } = renderHook(() => useAuth(), { wrapper });
-    await act(async () => {
-      await result.current.signOut();
-    });
-    expect(saidaPedida()).toBe(true);
-
-    const aoMudarSessao = mockOnAuthStateChange.mock.calls.at(-1)![0] as (evento: string, sessao: unknown) => void;
-    act(() => aoMudarSessao('SIGNED_OUT', null));
-    expect(saidaPedida()).toBe(true);
-    act(() => aoMudarSessao('SIGNED_IN', { user: { id: 'user-1', email: 'a@test.com', user_metadata: {} } }));
-    expect(saidaPedida()).toBe(false);
-  });
-
-  it('saída que falha não deixa a marca ligada', async () => {
-    mockSignOut.mockResolvedValueOnce({ error: { message: 'sem rede' } });
-    const { result } = renderHook(() => useAuth(), { wrapper });
-    await act(async () => {
-      await result.current.signOut();
-    });
-    expect(saidaPedida()).toBe(false);
   });
 
   it('signOut desativa o push do usuario logado (closure nao pode congelar user)', async () => {

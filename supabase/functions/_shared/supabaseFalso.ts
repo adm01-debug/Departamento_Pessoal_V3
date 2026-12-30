@@ -14,13 +14,15 @@ export const USUARIO: Record<Papel, string> = {
 };
 
 type Handler = (req: Request) => Response | Promise<Response>;
-export interface Acesso { metodo: string; tabela: string; filtros: URLSearchParams; corpo: unknown; cabecalhos: Headers }
+export interface Acesso { metodo: string; tabela: string; filtros: URLSearchParams; corpo: unknown }
 interface Pedido {
   papel?: Papel; // sem papel = sem sessão
   corpo?: unknown;
   ambiente?: Record<string, string>;
   /** Linhas de cada tabela ou retorno de rpc; o que não vier responde vazio. Um Response vai como está (erro do banco). */
   linhas?: (acesso: Acesso) => unknown;
+  /** Tabela cuja leitura falha, para provar que o erro não passa calado. */
+  falhaEm?: string;
 }
 
 const AMBIENTE = { SUPABASE_URL: BASE, SUPABASE_SERVICE_ROLE_KEY: "servico", SUPABASE_ANON_KEY: "publica" };
@@ -51,7 +53,7 @@ export async function chamar(handler: Handler, p: Pedido) {
     const url = new URL(req.url);
     if (url.origin !== BASE) return new Response(null, { status: 599 });
     if (url.pathname === "/auth/v1/user") {
-      return p.papel ? Response.json({ id: USUARIO[p.papel], aud: "authenticated", email: `${p.papel}@teste.invalid` }) : Response.json({}, { status: 401 });
+      return p.papel ? Response.json({ id: USUARIO[p.papel], aud: "authenticated" }) : Response.json({}, { status: 401 });
     }
     const corpo = ["POST", "PATCH"].includes(req.method) ? await req.json().catch(() => null) : null;
     const args = (corpo ?? {}) as Record<string, unknown>;
@@ -70,8 +72,9 @@ export async function chamar(handler: Handler, p: Pedido) {
       case "pode_gerir_pessoas_para":
         return Response.json(p.papel === "admin" || (["rh", "gestor"].includes(p.papel ?? "") && daEmpresa));
     }
-    const acesso = { metodo: req.method, tabela: url.pathname.replace("/rest/v1/", ""), filtros: url.searchParams, corpo, cabecalhos: req.headers };
+    const acesso = { metodo: req.method, tabela: url.pathname.replace("/rest/v1/", ""), filtros: url.searchParams, corpo };
     acessos.push(acesso);
+    if (p.falhaEm === acesso.tabela) return Response.json({ code: "XX000", message: "falha simulada" }, { status: 500 });
     const dado = p.linhas?.(acesso) ?? [];
     if (dado instanceof Response) return dado;
     const umaLinha = (req.headers.get("accept") ?? "").includes("vnd.pgrst.object");

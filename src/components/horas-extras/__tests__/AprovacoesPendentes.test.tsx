@@ -95,8 +95,9 @@ describe('AprovacoesPendentes — selo "Pendente" em âmbar', () => {
 
     for (const selo of selos()) {
       const cls = classes(selo);
+      expect(cls).toContain('h-[21px]');
       expect(cls).toContain('px-[10px]');
-      expect(cls).toContain('text-badge');
+      expect(cls).toContain('text-[10px]');
       // O peso segue `font-medium` — `semibold` alargaria o pill e mexeria no
       // respiro do cabeçalho do cartão.
       expect(cls).toContain('font-medium');
@@ -179,7 +180,7 @@ describe('AprovacoesPendentes — "Ver detalhes" acende o lime só no hover/foco
       expect(cls).toContain('h-8');
       expect(cls).toContain('rounded-[8px]');
       expect(cls).toContain('px-[6px]');
-      expect(cls).toContain('text-control');
+      expect(cls).toContain('text-[11px]');
     }
   });
 });

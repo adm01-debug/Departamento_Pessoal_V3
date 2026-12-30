@@ -1,7 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { useAdmissoes } from '@/hooks/useAdmissoes';
-import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -38,7 +37,7 @@ export default function AdmissoesPage() {
   const dadosIndisponiveis = !!error || semEmpresa;
   // Aba ativa em estado próprio: é o que dá destino aos botões "Resolver agora"
   // dos modais do dashboard (`onAbrirAba`).
-  const [activeTab, setActiveTab] = useAbaNaUrl('dashboard', ['dashboard', 'gestao', 'kanban', 'auditoria']);
+  const [activeTab, setActiveTab] = useState('dashboard');
   const [sendingLink, setSendingLink] = useState<string | null>(null);
   const [selectedAdmissao, setSelectedAdmissao] = useState<Tables<'admissoes'> | null>(null);
   /**
@@ -128,17 +127,17 @@ export default function AdmissoesPage() {
         }
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="p-1">
-            <TabsTrigger value="dashboard" className="gap-2">
+          <TabsList className="bg-muted/50 p-1 rounded-xl">
+            <TabsTrigger value="dashboard" className="rounded-lg gap-2">
               <LayoutDashboard className="h-4 w-4" /> Dashboard
             </TabsTrigger>
-            <TabsTrigger value="gestao" className="gap-2">
+            <TabsTrigger value="gestao" className="rounded-lg gap-2">
               <List className="h-4 w-4" /> Gestão de Candidatos
             </TabsTrigger>
-            <TabsTrigger value="kanban" className="gap-2">
+            <TabsTrigger value="kanban" className="rounded-lg gap-2">
               <Kanban className="h-4 w-4" /> Kanban
             </TabsTrigger>
-            <TabsTrigger value="auditoria" className="gap-2">
+            <TabsTrigger value="auditoria" className="rounded-lg gap-2">
               <History className="h-4 w-4" /> Auditoria
             </TabsTrigger>
           </TabsList>

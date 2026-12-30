@@ -8,22 +8,20 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          'bg-primary text-primary-foreground hover:bg-primary/90 shadow-xs hover:shadow-sm focus-visible:ring-primary-foreground',
-        destructive:
-          'bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive-foreground',
+        default: 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-xs hover:shadow-sm',
+        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
         outline: 'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-visible:ring-foreground',
+        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
         // Premium variants (gamificação — mantidos com identidade própria,
         // só com a escala de movimento reduzida pra não "pular")
         premium:
-          'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow hover:scale-[1.01] active:scale-[0.99] focus-visible:ring-primary-foreground',
+          'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow hover:scale-[1.01] active:scale-[0.99]',
         'gradient-xp':
-          'bg-gradient-to-r from-primary/80 to-primary text-xp-foreground shadow-glow-xp hover:shadow-glow hover:scale-[1.01] active:scale-[0.99] focus-visible:ring-primary-foreground',
+          'bg-gradient-to-r from-primary/80 to-primary text-xp-foreground shadow-glow-xp hover:shadow-glow hover:scale-[1.01] active:scale-[0.99]',
         'gradient-success':
-          'bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-glow-success hover:shadow-glow hover:scale-[1.01] active:scale-[0.99] focus-visible:ring-primary-foreground',
+          'bg-gradient-to-r from-primary to-primary-glow text-success-foreground shadow-glow-success hover:shadow-glow hover:scale-[1.01] active:scale-[0.99]',
         glass: 'glass hover:bg-card/80 text-foreground',
       },
       size: {

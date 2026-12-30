@@ -1,12 +1,10 @@
 import { currentCompetenciaLocal, todayLocalISO, dataLocal } from '@/utils/dateLocal';
-import { StatusBadge } from '@/components/ui/status-badge';
-import { rotulo } from '@/constants/rotulos';
-import { formatCurrency } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -14,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
@@ -22,11 +20,8 @@ import { toast } from 'sonner';
 import { UtensilsCrossed, Bus, CreditCard, Plus, RefreshCw, Pencil, Ban } from 'lucide-react';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 
 export default function ValesPage() {
-  const [aba, setAba] = useAbaNaUrl('alimentacao', ['alimentacao', 'transporte', 'recargas']);
   const idCampo10 = useId();
   const idCampo11 = useId();
   const idCampo1 = useId();
@@ -42,12 +37,7 @@ export default function ValesPage() {
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
 
-  const {
-    data: va,
-    isLoading: loadVA,
-    isError: erroVA,
-    refetch: recarregarVA,
-  } = useQuery({
+  const { data: va, isLoading: loadVA } = useQuery({
     queryKey: ['vales-alimentacao', empresaAtual?.id],
     queryFn: async () => {
       let q = supabase.from('vales_alimentacao').select('*, colaborador:colaboradores(nome_completo)');
@@ -60,12 +50,7 @@ export default function ValesPage() {
   });
 
   // vales_transporte não tem empresa_id: o escopo de tenant vem do colaborador (join !inner).
-  const {
-    data: vt,
-    isLoading: loadVT,
-    isError: erroVT,
-    refetch: recarregarVT,
-  } = useQuery({
+  const { data: vt, isLoading: loadVT } = useQuery({
     queryKey: ['vales-transporte', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -289,7 +274,7 @@ export default function ValesPage() {
     </Select>
   );
 
-  const fmt = (v: number | null) => (v ? formatCurrency(v) : '-');
+  const fmt = (v: number | null) => (v ? `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : '-');
 
   return (
     <>
@@ -299,7 +284,7 @@ export default function ValesPage() {
         description="Vale Alimentação, Vale Refeição e Vale Transporte"
         icon={<CreditCard className="h-5 w-5 text-primary-foreground" />}
       >
-        <Tabs value={aba} onValueChange={setAba} className="space-y-4">
+        <Tabs defaultValue="alimentacao" className="space-y-4">
           <TabsList>
             <TabsTrigger value="alimentacao">
               <UtensilsCrossed className="mr-1 h-4 w-4" />
@@ -417,12 +402,12 @@ export default function ValesPage() {
                       {va?.map((r) => (
                         <TableRow key={r.id}>
                           <TableCell className="font-medium">{r.colaborador?.nome_completo || '-'}</TableCell>
-                          <TableCell>{rotulo(r.tipo, 'Vale alimentação')}</TableCell>
+                          <TableCell className="capitalize">{r.tipo || 'VA'}</TableCell>
                           <TableCell>{fmt(r.valor_por_dia)}</TableCell>
                           <TableCell>{fmt(r.valor_mensal)}</TableCell>
                           <TableCell>{r.dias_uteis ?? '-'}</TableCell>
                           <TableCell>
-                            <StatusBadge status={r.ativo ? 'ativo' : 'inativo'} />
+                            <Badge variant={r.ativo ? 'default' : 'secondary'}>{r.ativo ? 'Ativo' : 'Inativo'}</Badge>
                           </TableCell>
                           <TableCell className="text-right">
                             <Button
@@ -466,18 +451,13 @@ export default function ValesPage() {
                           </TableCell>
                         </TableRow>
                       ))}
-                      {erroVA ? (
+                      {!va?.length && (
                         <TableRow>
-                          <TableCell colSpan={7} className="p-4">
-                            <EstadoErroConsulta
-                              variante="compacto"
-                              titulo="Não foi possível carregar o VA/VR"
-                              onTentarNovamente={() => void recarregarVA()}
-                            />
+                          <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
+                            Nenhum VA/VR cadastrado
                           </TableCell>
                         </TableRow>
-                      ) : null}
-                      {!erroVA && !va?.length && <TableEmpty colSpan={7} titulo="Nenhum VA/VR cadastrado" />}
+                      )}
                     </TableBody>
                   </Table>
                 )}
@@ -634,18 +614,13 @@ export default function ValesPage() {
                           </TableCell>
                         </TableRow>
                       ))}
-                      {erroVT ? (
+                      {!vt?.length && (
                         <TableRow>
-                          <TableCell colSpan={7} className="p-4">
-                            <EstadoErroConsulta
-                              variante="compacto"
-                              titulo="Não foi possível carregar o VT"
-                              onTentarNovamente={() => void recarregarVT()}
-                            />
+                          <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
+                            Nenhum VT cadastrado
                           </TableCell>
                         </TableRow>
-                      ) : null}
-                      {!erroVT && !vt?.length && <TableEmpty colSpan={7} titulo="Nenhum VT cadastrado" />}
+                      )}
                     </TableBody>
                   </Table>
                 )}
@@ -743,11 +718,19 @@ export default function ValesPage() {
                             {r.data_recarga ? dataLocal(r.data_recarga).toLocaleDateString('pt-BR') : '-'}
                           </TableCell>
                           <TableCell>
-                            <StatusBadge status={r.status || 'pendente'} />
+                            <Badge variant={r.status === 'processado' ? 'default' : 'secondary'}>
+                              {r.status || 'pendente'}
+                            </Badge>
                           </TableCell>
                         </TableRow>
                       ))}
-                      {recargas.length === 0 && <TableEmpty colSpan={4} titulo="Nenhuma recarga registrada" />}
+                      {recargas.length === 0 && (
+                        <TableRow>
+                          <TableCell colSpan={4} className="text-center text-muted-foreground py-8">
+                            Nenhuma recarga registrada
+                          </TableCell>
+                        </TableRow>
+                      )}
                     </TableBody>
                   </Table>
                 )}

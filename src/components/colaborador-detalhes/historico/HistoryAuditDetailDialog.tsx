@@ -20,9 +20,9 @@ export function HistoryAuditDetailDialog({ open, onOpenChange, event }: HistoryA
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent size="md">
+      <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2 text-sm">
             <Badge
               className={
                 detail.acao === 'INSERT'

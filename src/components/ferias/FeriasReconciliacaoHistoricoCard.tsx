@@ -40,9 +40,7 @@ export function FeriasReconciliacaoHistoricoCard() {
         {isLoading ? (
           <Skeleton className="h-24 w-full" />
         ) : !data || data.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            A conferência automática roda todo dia às 03:15. Sem conferência recente: avise o suporte.
-          </p>
+          <p className="text-sm text-muted-foreground">Aguardando a primeira execução do cron diário (03:15 BRT).</p>
         ) : (
           <>
             {slaCritico && (

@@ -33,7 +33,6 @@ import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { TableSkeleton } from '@/components/ui/module-skeleton';
 import { ClipboardList, Lock, Pencil, Plus, Search, ShieldCheck, Trash2 } from 'lucide-react';
 import { useDataCatalog, type EntradaCatalogoComEstado } from '@/hooks/useDataCatalog';
-import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useAuditConfig, type ConfigAuditoria } from '@/hooks/useAuditConfig';
 import { TABLE_COLUMNS } from '@/schemas/tableColumns';
 import {
@@ -149,7 +148,6 @@ const CONFIG_VAZIA = {
 };
 
 export default function GovernancaDadosPage() {
-  const [aba, setAba] = useAbaNaUrl('catalogo', ['catalogo', 'auditoria']);
   const idTabela = useId();
   const idColuna = useId();
   const idSensibilidade = useId();
@@ -158,9 +156,6 @@ export default function GovernancaDadosPage() {
   const idTitular = useId();
   const idRetencao = useId();
   const idMascara = useId();
-  const idFiltroSensibilidade = useId();
-  const idFiltroTabela = useId();
-  const idFiltroBaseLegal = useId();
   const idObservacao = useId();
   const idJustificativa = useId();
   const idBusca = useId();
@@ -367,7 +362,7 @@ export default function GovernancaDadosPage() {
 
   return (
     <PageLayout
-      title="Governança de Dados"
+      title="Governança de dados pessoais"
       description="Catálogo de dados pessoais (LGPD Art. 37) e política de auditoria por tabela."
       icon={<ShieldCheck className="h-5 w-5 text-white" />}
       gradient="from-emerald-500 to-teal-600"
@@ -381,12 +376,16 @@ export default function GovernancaDadosPage() {
         </Card>
       )}
 
-      <Tabs value={aba} onValueChange={setAba} className="space-y-4">
-        {' '}
-        <TabsList className="p-1">
-          <TabsTrigger value="catalogo">Catálogo de dados pessoais</TabsTrigger>
-          <TabsTrigger value="auditoria">Política de auditoria</TabsTrigger>
+      <Tabs defaultValue="catalogo" className="space-y-4">
+        <TabsList className="bg-muted/50 p-1">
+          <TabsTrigger value="catalogo" className="rounded-lg">
+            Catálogo de dados pessoais
+          </TabsTrigger>
+          <TabsTrigger value="auditoria" className="rounded-lg">
+            Política de auditoria
+          </TabsTrigger>
         </TabsList>
+
         <TabsContent value="catalogo" className="mt-0 space-y-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-end">
@@ -405,11 +404,9 @@ export default function GovernancaDadosPage() {
               </div>
 
               <div className="min-w-[170px]">
-                <Label htmlFor={idFiltroSensibilidade} className="text-xs text-muted-foreground">
-                  Sensibilidade
-                </Label>
+                <Label className="text-xs text-muted-foreground">Sensibilidade</Label>
                 <Select value={filtroSensibilidade} onValueChange={setFiltroSensibilidade}>
-                  <SelectTrigger id={idFiltroSensibilidade} aria-label="Filtrar por sensibilidade">
+                  <SelectTrigger aria-label="Filtrar por sensibilidade">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -424,11 +421,9 @@ export default function GovernancaDadosPage() {
               </div>
 
               <div className="min-w-[180px]">
-                <Label htmlFor={idFiltroTabela} className="text-xs text-muted-foreground">
-                  Tabela
-                </Label>
+                <Label className="text-xs text-muted-foreground">Tabela</Label>
                 <Select value={filtroTabela} onValueChange={setFiltroTabela}>
-                  <SelectTrigger id={idFiltroTabela} aria-label="Filtrar por tabela">
+                  <SelectTrigger aria-label="Filtrar por tabela">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -443,11 +438,9 @@ export default function GovernancaDadosPage() {
               </div>
 
               <div className="min-w-[190px]">
-                <Label htmlFor={idFiltroBaseLegal} className="text-xs text-muted-foreground">
-                  Base legal
-                </Label>
+                <Label className="text-xs text-muted-foreground">Base legal</Label>
                 <Select value={filtroBaseLegal} onValueChange={setFiltroBaseLegal}>
-                  <SelectTrigger id={idFiltroBaseLegal} aria-label="Filtrar por base legal">
+                  <SelectTrigger aria-label="Filtrar por base legal">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -470,7 +463,7 @@ export default function GovernancaDadosPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-heading">
+              <CardTitle className="text-base">
                 Inventário de dados pessoais
                 {!catalogo.isLoading && !catalogo.isError && (
                   <span className="ml-2 text-sm font-normal text-muted-foreground">
@@ -562,6 +555,7 @@ export default function GovernancaDadosPage() {
             </CardContent>
           </Card>
         </TabsContent>
+
         <TabsContent value="auditoria" className="mt-0 space-y-4">
           <div className="flex items-center justify-between">
             <p className="text-sm text-muted-foreground">
@@ -580,7 +574,7 @@ export default function GovernancaDadosPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-heading">Tabelas auditadas</CardTitle>
+              <CardTitle className="text-base">Tabelas auditadas</CardTitle>
             </CardHeader>
             <CardContent>
               {auditoria.isLoading ? (
@@ -661,7 +655,7 @@ export default function GovernancaDadosPage() {
       </Tabs>
 
       <Dialog open={formAberto} onOpenChange={fecharForm}>
-        <DialogContent size="md">
+        <DialogContent className="max-w-xl">
           <DialogHeader>
             <DialogTitle>{editando ? 'Editar entrada do catálogo' : 'Nova entrada do catálogo'}</DialogTitle>
           </DialogHeader>

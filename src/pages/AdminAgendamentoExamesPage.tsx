@@ -1,4 +1,3 @@
-import { StatusBadge } from '@/components/ui/status-badge';
 import { useId, useMemo, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -9,28 +8,15 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import {
-  CalendarCheck,
-  CalendarClock,
-  CheckCircle2,
-  Loader2,
-  MapPin,
-  Navigation,
-  Plus,
-  Stethoscope,
-  XCircle,
-} from 'lucide-react';
-import { EmptyState } from '@/components/ui/empty-state';
+import { CalendarClock, CheckCircle2, MapPin, Navigation, Plus, Stethoscope, Loader2, XCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 import { datetimeLocalToISO } from '@/utils/dateLocal';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 type Agend = {
   id: string;
@@ -96,12 +82,7 @@ export default function AdminAgendamentoExamesPage() {
 
   const empresaId = empresaAtual?.id;
 
-  const {
-    data: agendamentos,
-    isLoading,
-    isError,
-    refetch,
-  } = useQuery({
+  const { data: agendamentos, isLoading } = useQuery({
     queryKey: ['exames-agendamentos', empresaId],
     enabled: !!empresaId,
     staleTime: 30_000,
@@ -253,12 +234,14 @@ export default function AdminAgendamentoExamesPage() {
     return { total, agendados, realizados, proximos7d };
   }, [agendamentos]);
 
+  const statusColor = (s: string): 'default' | 'destructive' | 'secondary' =>
+    s === 'realizado' ? 'default' : s === 'cancelado' || s === 'faltou' ? 'destructive' : 'secondary';
+
   return (
     <>
-      <PageTitle title="Agendamento de Exames" description="Agende exames ocupacionais pela clínica mais próxima" />
+      <PageTitle title="Autoagendamento de Exames" description="Agende exames ocupacionais pela clínica mais próxima" />
       <PageLayout
-        backTo="/sst"
-        title="Agendamento de Exames"
+        title="Autoagendamento de Exames"
         description="Busca por geolocalização (Haversine) na rede credenciada"
         icon={<Stethoscope className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-success"
@@ -266,7 +249,7 @@ export default function AdminAgendamentoExamesPage() {
         <div className="grid gap-4 md:grid-cols-4 mb-6">
           <Card>
             <CardHeader className="pb-2">
-              <p className="text-label text-muted-foreground">Total</p>
+              <CardTitle className="text-sm text-muted-foreground">Total</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-data">{kpis.total}</p>
@@ -274,7 +257,7 @@ export default function AdminAgendamentoExamesPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <p className="text-label text-muted-foreground">Agendados</p>
+              <CardTitle className="text-sm text-muted-foreground">Agendados</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-data text-primary">{kpis.agendados}</p>
@@ -282,7 +265,7 @@ export default function AdminAgendamentoExamesPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <p className="text-label text-muted-foreground">Próximos 7 dias</p>
+              <CardTitle className="text-sm text-muted-foreground">Próximos 7 dias</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-data text-warning">{kpis.proximos7d}</p>
@@ -290,7 +273,7 @@ export default function AdminAgendamentoExamesPage() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <p className="text-label text-muted-foreground">Realizados</p>
+              <CardTitle className="text-sm text-muted-foreground">Realizados</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-data text-success">{kpis.realizados}</p>
@@ -310,7 +293,7 @@ export default function AdminAgendamentoExamesPage() {
                   <Plus className="mr-2 h-4 w-4" /> Novo agendamento
                 </Button>
               </DialogTrigger>
-              <DialogContent size="lg" className="max-h-[92vh] overflow-y-auto">
+              <DialogContent className="max-w-3xl max-h-[92vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle className="pr-8">Novo agendamento por geolocalização</DialogTitle>
                 </DialogHeader>
@@ -453,24 +436,9 @@ export default function AdminAgendamentoExamesPage() {
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <div className="space-y-2 py-4">
-                <Skeleton className="h-12 w-full" />
-                <Skeleton className="h-12 w-full" />
-                <Skeleton className="h-12 w-full" />
-              </div>
-            ) : isError ? (
-              <EstadoErroConsulta
-                variante="compacto"
-                titulo="Não foi possível carregar os agendamentos"
-                onTentarNovamente={() => void refetch()}
-              />
+              <p className="text-center py-8 text-muted-foreground">Carregando...</p>
             ) : (agendamentos?.length ?? 0) === 0 ? (
-              <EmptyState
-                className="py-12"
-                icon={CalendarCheck}
-                title="Nenhum agendamento ainda"
-                description="Os agendamentos de exame aparecem aqui depois de confirmados."
-              />
+              <p className="text-center py-8 text-muted-foreground">Nenhum agendamento ainda</p>
             ) : (
               <Table>
                 <TableHeader>
@@ -507,10 +475,7 @@ export default function AdminAgendamentoExamesPage() {
                       <TableCell>{new Date(a.data_agendada).toLocaleString('pt-BR')}</TableCell>
                       <TableCell className="font-mono">{a.distancia_km ? `${a.distancia_km} km` : '—'}</TableCell>
                       <TableCell>
-                        <StatusBadge
-                          status={a.status}
-                          tom={a.status === 'cancelado' || a.status === 'faltou' ? 'error' : undefined}
-                        />
+                        <Badge variant={statusColor(a.status)}>{a.status}</Badge>
                       </TableCell>
                       <TableCell className="text-right">
                         {STATUS_EM_ABERTO.includes(a.status) ? (

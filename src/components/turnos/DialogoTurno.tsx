@@ -141,7 +141,7 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
     >
       <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2 text-heading">
             <Clock className="h-4 w-4 text-primary" aria-hidden />
             {turno ? 'Editar turno' : 'Novo turno'}
           </DialogTitle>
@@ -281,8 +281,7 @@ export function DialogoTurno({ aberto, onOpenChange, empresaId, turno, onSalvo }
               Cancelar
             </Button>
             <Button
-              size="sm"
-              className="rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow"
+              className="h-[32px] rounded-lg px-[16px] text-[11px] font-semibold transition-shadow hover:shadow-glow"
               onClick={() => salvar.mutate()}
               disabled={!podeSalvar || salvar.isPending}
             >

@@ -1,9 +1,8 @@
-import { StatusBadge } from '@/components/ui/status-badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Spinner } from '@/components/ui/spinner';
 import { usePeriodosAquisitivos } from '@/hooks/useColaboradorDetalhes';
-import { formatDate } from '@/utils/format';
 
 export function AquisitivosTab({ colaboradorId }: { colaboradorId: string }) {
   const { data, isLoading } = usePeriodosAquisitivos(colaboradorId);
@@ -11,7 +10,7 @@ export function AquisitivosTab({ colaboradorId }: { colaboradorId: string }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-heading">Períodos Aquisitivos de Férias</CardTitle>
+        <CardTitle className="text-lg">Períodos Aquisitivos de Férias</CardTitle>
       </CardHeader>
       <CardContent>
         {isLoading ? (
@@ -33,17 +32,15 @@ export function AquisitivosTab({ colaboradorId }: { colaboradorId: string }) {
               {data.map((p) => (
                 <TableRow key={p.id}>
                   <TableCell>
-                    {formatDate(p.data_inicio)} a {formatDate(p.data_fim)}
+                    {p.data_inicio} a {p.data_fim}
                   </TableCell>
-                  <TableCell className="whitespace-nowrap tabular-nums">
-                    até {formatDate(p.data_limite_concessao)}
-                  </TableCell>
+                  <TableCell>até {p.data_limite_concessao || '—'}</TableCell>
                   <TableCell className="font-semibold">
                     {(p.dias_direito ?? 0) - (p.dias_descontados ?? 0)} dias
                   </TableCell>
                   <TableCell>{p.faltas_periodo}</TableCell>
                   <TableCell>
-                    <StatusBadge status={p.status ?? '—'} />
+                    <Badge variant={p.status === 'vencido' ? 'destructive' : 'default'}>{p.status}</Badge>
                   </TableCell>
                 </TableRow>
               ))}

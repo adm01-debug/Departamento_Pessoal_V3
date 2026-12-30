@@ -34,7 +34,7 @@ describe('ComplianceTab', () => {
       isLoading: false,
     } as any);
     render(<ComplianceTab colaboradorId="col-1" />);
-    expect(screen.getByText('advertencia — 01/01/2026')).toBeInTheDocument();
+    expect(screen.getByText('advertencia — 2026-01-01')).toBeInTheDocument();
     expect(screen.queryByText('Texto sigiloso do caso')).not.toBeInTheDocument();
   });
 });

@@ -83,7 +83,7 @@ describe('ASOTab', () => {
   it('renders ASO data_exame', () => {
     vi.mocked(useASOs).mockReturnValue({ data: MOCK_ASOS, isLoading: false } as never);
     render(<ASOTab colaboradorId="col-1" />);
-    expect(screen.getByText('10/01/2024')).toBeInTheDocument();
+    expect(screen.getByText('2024-01-10')).toBeInTheDocument();
   });
 
   it('renders resultado badge', () => {

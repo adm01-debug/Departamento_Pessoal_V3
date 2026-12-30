@@ -1,4 +1,4 @@
-import { todayLocalISO } from '@/utils/dateLocal';
+import { todayLocalISO, dataLocal } from '@/utils/dateLocal';
 import { Card, CardContent } from '@/components/ui/card';
 import { useBeneficiosColaborador } from '@/hooks/useBeneficiosColaborador';
 import { useQuery } from '@tanstack/react-query';
@@ -12,7 +12,6 @@ import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { FormField, FormSelect } from '@/components/forms';
 import { useForm, Controller } from 'react-hook-form';
-import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 
 interface BeneficiosTabProps {
   colaboradorId: string;
@@ -40,12 +39,8 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
     },
   });
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [removendo, setRemovendo] = useState<string | null>(null);
-  // `desvincularBeneficio` é a mutateAsync do hook: o pendente fica em estado
-  // local para o ConfirmDialog não fechar no meio do envio.
-  const [removendoAgora, setRemovendoAgora] = useState(false);
 
-  const { register, handleSubmit, reset, watch, control, formState } = useForm<VinculoForm>({
+  const { register, handleSubmit, reset, watch, control } = useForm<VinculoForm>({
     defaultValues: {
       tipo_beneficio_id: '',
       valor: 0,
@@ -59,8 +54,6 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
   const selectedPlan = planosDisponiveis.find((p) => p.id === selectedPlanId) ?? null;
 
   const formatCurrency = (v: number | null) => (v ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
-  const beneficioDe = (id: string | null) => (id ? (beneficios.find((b) => b.id === id) ?? null) : null);
 
   const onVincular = async (data: VinculoForm) => {
     await vincularBeneficio({
@@ -92,7 +85,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
               <Plus className="h-4 w-4" /> Vincular Benefício
             </Button>
           </DialogTrigger>
-          <DialogContent size="md">
+          <DialogContent className="sm:max-w-[500px]">
             <DialogHeader>
               <DialogTitle>Vincular Benefício ao Colaborador</DialogTitle>
             </DialogHeader>
@@ -126,13 +119,8 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                 <FormField label="Data Início" type="date" {...register('data_inicio')} />
               </div>
 
-              <Button
-                type="submit"
-                className="w-full rounded-xl mt-4"
-                disabled={formState.isSubmitting}
-                aria-busy={formState.isSubmitting || undefined}
-              >
-                {formState.isSubmitting ? 'Salvando…' : 'Vincular Agora'}
+              <Button type="submit" className="w-full rounded-xl mt-4">
+                Vincular Agora
               </Button>
             </form>
           </DialogContent>
@@ -143,7 +131,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
         <Card className="border-info/20 bg-info/5 rounded-2xl md:col-span-3">
           <CardContent className="p-4 flex items-center gap-3">
             <Info className="h-5 w-5 text-info" />
-            <p className="text-xs text-info font-body">
+            <p className="text-xs text-foreground font-body">
               Os valores de desconto em folha são calculados automaticamente com base nas regras de cada benefício e no
               salário base do colaborador.
             </p>
@@ -158,8 +146,8 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
               <TableRow className="bg-muted/30 hover:bg-muted/30">
                 <TableHead className="font-display font-semibold">Benefício</TableHead>
                 <TableHead className="font-display font-semibold">Tipo</TableHead>
-                <TableHead className="font-display font-semibold">Valor</TableHead>
-                <TableHead className="font-display font-semibold">Desconto</TableHead>
+                <TableHead className="font-display font-semibold text-right tabular-nums">Valor</TableHead>
+                <TableHead className="font-display font-semibold text-right tabular-nums">Desconto</TableHead>
                 <TableHead className="font-display font-semibold text-center">Vigência</TableHead>
                 <TableHead className="font-display font-semibold">Status</TableHead>
                 <TableHead className="w-[50px]" />
@@ -181,24 +169,24 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                         {b.tipo_beneficio?.codigo || '-'}
                       </Badge>
                     </TableCell>
-                    <TableCell className="font-body text-success font-semibold text-sm">
+                    <TableCell className="font-body text-success font-semibold text-sm text-right tabular-nums">
                       {formatCurrency(b.valor)}
                     </TableCell>
-                    <TableCell className="font-body text-destructive font-semibold text-sm">
+                    <TableCell className="font-body text-destructive font-semibold text-sm text-right tabular-nums">
                       {formatCurrency(b.desconto)}
                     </TableCell>
-                    <TableCell className="font-body text-caption text-center">
+                    <TableCell className="font-body text-[10px] text-center">
                       <div className="flex items-center justify-center gap-1 text-muted-foreground">
                         <Calendar className="h-3 w-3" />
-                        {b.data_inicio ? new Date(b.data_inicio).toLocaleDateString('pt-BR') : '-'}
+                        {b.data_inicio ? dataLocal(b.data_inicio).toLocaleDateString('pt-BR') : '-'}
                       </div>
                     </TableCell>
                     <TableCell>
                       <Badge
                         className={
                           b.status_vinculo === 'ativo'
-                            ? 'bg-success/15 text-success border-0 text-caption rounded-full'
-                            : 'bg-muted text-muted-foreground border-0 text-caption rounded-full'
+                            ? 'bg-success/15 text-success border-0 text-[10px] rounded-full'
+                            : 'bg-muted text-muted-foreground border-0 text-[10px] rounded-full'
                         }
                       >
                         {b.status_vinculo === 'ativo' ? 'Ativo' : 'Inativo'}
@@ -210,7 +198,7 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
                         size="icon"
                         aria-label="Excluir"
                         className="rounded-xl text-destructive hover:bg-destructive/10 h-8 w-8"
-                        onClick={() => setRemovendo(b.id)}
+                        onClick={() => desvincularBeneficio(b.id)}
                         title="Remover Benefício"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -223,29 +211,6 @@ export function BeneficiosTab({ colaboradorId }: BeneficiosTabProps) {
           </Table>
         </CardContent>
       </Card>
-
-      <ConfirmDialog
-        abertoExterno={!!removendo}
-        onAbertoExternoChange={(aberto) => {
-          if (!aberto) setRemovendo(null);
-        }}
-        titulo={`Desvincular ${beneficioDe(removendo)?.tipo_beneficio?.nome ?? 'este benefício'} deste colaborador?`}
-        descricao="O vínculo é apagado. Para voltar, será preciso vincular de novo."
-        textoConfirmar="Desvincular"
-        pendente={removendoAgora}
-        onConfirm={async () => {
-          if (!removendo) return;
-          setRemovendoAgora(true);
-          try {
-            await desvincularBeneficio(removendo);
-          } catch {
-            /* toast no onError da mutation */
-          } finally {
-            setRemovendoAgora(false);
-            setRemovendo(null);
-          }
-        }}
-      />
     </div>
   );
 }

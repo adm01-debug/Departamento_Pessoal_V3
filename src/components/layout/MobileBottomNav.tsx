@@ -32,7 +32,7 @@ export function MobileBottomNav() {
 
   return (
     <>
-      <nav aria-label="Navegação mobile" className="fixed bottom-0 left-0 right-0 z-nav md:hidden">
+      <nav aria-label="Navegação mobile" className="fixed bottom-0 left-0 right-0 z-sticky md:hidden">
         <div className="glass border-t border-border px-2 pb-[env(safe-area-inset-bottom)]">
           <div className="flex items-center justify-around h-16" role="list">
             {items.map((item) => {
@@ -49,7 +49,7 @@ export function MobileBottomNav() {
                     <div className="p-2 rounded-xl bg-gradient-to-br from-primary to-primary-glow shadow-glow -mt-6 mb-1 text-primary-foreground transform active:scale-90 transition-transform">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </div>
-                    <span className="text-caption font-body font-medium text-primary truncate max-w-full">{label}</span>
+                    <span className="text-[10px] font-body font-medium text-primary">{label}</span>
                   </button>
                 );
               }
@@ -74,7 +74,7 @@ export function MobileBottomNav() {
                     />
                   )}
                   <Icon className={cn('h-5 w-5 transition-transform', isActive && 'scale-110')} aria-hidden="true" />
-                  <span className="text-caption font-body font-medium truncate max-w-full">{label}</span>
+                  <span className="text-[10px] font-body font-medium">{label}</span>
                 </Link>
               );
             })}

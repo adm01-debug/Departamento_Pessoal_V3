@@ -74,7 +74,7 @@ export function ESocialAuditDialog({ open, onOpenChange, eventos }: ESocialAudit
               <ShieldAlert className="h-6 w-6" />
             </div>
             <div>
-              <DialogTitle>Checagem de consistência</DialogTitle>
+              <DialogTitle className="font-display text-xl">Checagem de consistência</DialogTitle>
               <DialogDescription className="font-body text-primary/70">
                 Regras básicas aplicadas aos {eventos.length} eventos carregados: erros, pendências e S-1200 sem S-1210
               </DialogDescription>

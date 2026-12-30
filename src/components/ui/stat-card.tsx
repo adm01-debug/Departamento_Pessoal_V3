@@ -18,7 +18,7 @@ export function StatCard({ title, value, description, icon: Icon, trend, classNa
   return (
     <Card className={cn(className)}>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <p className="text-label text-muted-foreground">{title}</p>
+        <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
         {Icon && <Icon className="h-4 w-4 text-muted-foreground" />}
       </CardHeader>
       <CardContent>

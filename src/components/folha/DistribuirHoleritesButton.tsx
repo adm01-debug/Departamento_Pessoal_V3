@@ -19,8 +19,6 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface Props {
   competencia: string; // YYYY-MM
-  /** Motivo exibido como dica quando a distribuição precisa ficar desligada (ex.: falha ao ler os holerites). */
-  motivoDesabilitado?: string;
 }
 
 const CANAIS = [
@@ -32,7 +30,7 @@ const CANAIS = [
 /** Só folha fechada/paga gera holerite visível ao colaborador. */
 const STATUS_DISTRIBUIVEL = new Set(['fechada', 'paga']);
 
-export function DistribuirHoleritesButton({ competencia, motivoDesabilitado }: Props) {
+export function DistribuirHoleritesButton({ competencia }: Props) {
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id;
   const qc = useQueryClient();
@@ -114,23 +112,20 @@ export function DistribuirHoleritesButton({ competencia, motivoDesabilitado }: P
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        {/* O Button desligado usa pointer-events-none, então a dica precisa do elemento pai. */}
-        <span className="inline-flex" title={motivoDesabilitado}>
-          <Button
-            variant="default"
-            size="sm"
-            className="gap-2"
-            disabled={!folha || !!motivoDesabilitado}
-            title={
-              folha && !STATUS_DISTRIBUIVEL.has(folha.status) ? 'Feche a folha para distribuir os holerites' : undefined
-            }
-          >
-            <Send className="h-4 w-4" />
-            Distribuir em massa
-          </Button>
-        </span>
+        <Button
+          variant="default"
+          size="sm"
+          className="gap-2"
+          disabled={!folha}
+          title={
+            folha && !STATUS_DISTRIBUIVEL.has(folha.status) ? 'Feche a folha para distribuir os holerites' : undefined
+          }
+        >
+          <Send className="h-4 w-4" />
+          Distribuir em massa
+        </Button>
       </DialogTrigger>
-      <DialogContent size="sm">
+      <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle>Distribuir holerites — {competencia}</DialogTitle>
           <DialogDescription>
@@ -159,7 +154,7 @@ export function DistribuirHoleritesButton({ competencia, motivoDesabilitado }: P
                   <p className="text-sm font-medium">{c.label}</p>
                   <p className="text-xs text-muted-foreground">{c.description}</p>
                   {s && (
-                    <p className="text-caption text-muted-foreground mt-1">
+                    <p className="text-[10px] text-muted-foreground mt-1">
                       Já enviados: <span className="text-success font-medium">{s.enviado}</span>
                       {s.falhou > 0 && (
                         <>

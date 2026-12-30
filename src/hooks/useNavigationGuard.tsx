@@ -59,7 +59,7 @@ export function useNavigationGuard({
       <AlertDialog open>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Alterações não salvas</AlertDialogTitle>
+            <AlertDialogTitle className="font-display">Alterações não salvas</AlertDialogTitle>
             <AlertDialogDescription className="font-body">{message}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

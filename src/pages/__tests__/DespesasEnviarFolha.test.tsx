@@ -9,13 +9,9 @@ const mocks = vi.hoisted(() => ({
   listar: vi.fn(),
   integrarFolha: vi.fn(),
   listarFolhas: vi.fn(),
-  cancelarPropria: vi.fn(),
 }));
 
 vi.mock('@/hooks', () => ({ useEmpresas: () => ({ empresaAtual: { id: 'emp-1' } }) }));
-
-// O cadastro de quem está logado é o col-1.
-vi.mock('@/hooks/useColaboradorVinculo', () => ({ useColaboradorVinculo: () => ({ colaboradorId: 'col-1' }) }));
 
 vi.mock('@/services', () => ({
   colaboradorService: { list: vi.fn().mockResolvedValue([]) },
@@ -27,7 +23,6 @@ vi.mock('@/services/despesaService', () => ({
   despesaService: {
     listar: mocks.listar,
     integrarFolha: mocks.integrarFolha,
-    cancelarPropria: mocks.cancelarPropria,
     getComprovanteUrl: vi.fn(),
   },
 }));
@@ -170,33 +165,5 @@ describe('Enviar despesa aprovada para a folha', () => {
     await user.click(await screen.findByRole('button', { name: 'Enviar Uber para cliente para a folha' }));
     expect(await screen.findByTestId('enviar-folha-sem-folha')).toHaveTextContent(/Nenhuma folha aberta/i);
     expect(screen.getByRole('button', { name: 'Enviar para a folha' })).toBeDisabled();
-  });
-});
-
-describe('Cancelar a própria despesa pendente', () => {
-  const botao = { name: 'Cancelar minha despesa Uber para cliente' };
-
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mocks.listarFolhas.mockResolvedValue(FOLHAS);
-    mocks.cancelarPropria.mockResolvedValue({ id: 'dp-1', status: 'cancelado' });
-  });
-
-  it('cancela depois de confirmar', async () => {
-    mocks.listar.mockResolvedValue([{ ...APROVADA, status: 'pendente' }]);
-    renderPage();
-    await userEvent.click(await screen.findByRole('button', botao));
-    await userEvent.click(await screen.findByRole('button', { name: 'Cancelar despesa' }));
-    await waitFor(() => expect(mocks.cancelarPropria).toHaveBeenCalledWith('dp-1'));
-  });
-
-  it.each([
-    ['a de outra pessoa', { status: 'pendente', colaborador_id: 'col-2' }],
-    ['a já aprovada', { status: 'aprovado' }],
-  ])('não oferece para %s', async (_caso, mudanca) => {
-    mocks.listar.mockResolvedValue([{ ...APROVADA, ...mudanca }]);
-    renderPage();
-    await screen.findByText('Uber para cliente');
-    expect(screen.queryByRole('button', botao)).not.toBeInTheDocument();
   });
 });

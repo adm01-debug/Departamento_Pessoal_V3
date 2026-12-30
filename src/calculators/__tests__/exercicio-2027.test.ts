@@ -14,7 +14,7 @@ describe('exercício 2027', () => {
     expect(calcularInsalubridade('maximo', 2027)).toBe(697.2);
   });
 
-  it('IRRF de 2027 mantém a tabela em vigor; INSS usa a de 2026 até a portaria', () => {
+  it('IRRF de 2027 mantém a tabela em vigor; INSS segue recusado até a portaria', () => {
     expect(tabelaIRRF(2027)).toEqual(tabelaIRRF(2026));
     comPolitica('recusar', () =>
       expect(() => calcularINSS(5000, 2027)).toThrow(/falta a tabela oficial de INSS para 12\/2027/)

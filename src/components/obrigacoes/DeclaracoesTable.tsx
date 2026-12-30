@@ -1,18 +1,17 @@
-import { StatusBadge } from '@/components/ui/status-badge';
-import { competenciaTexto } from '@/utils/format';
 import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { CheckCircle, Download } from 'lucide-react';
+import { Download } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import type { Tables } from '@/integrations/supabase/types';
 
-/** O status da DCTFWeb é singular/plural da declaração, não da guia. */
-const ROTULOS_DCTF: Record<string, string> = {
-  paga: 'Paga',
-  gerada: 'Gerada',
-  enviada: 'Enviada',
-  processada: 'Processada',
-  pendente: 'Pendente',
+const statusColors: Record<string, string> = {
+  pendente: 'bg-warning/15 text-warning border-0',
+  gerada: 'bg-info/15 text-info border-0',
+  paga: 'bg-success/15 text-success border-0',
+  enviada: 'bg-success/15 text-success border-0',
+  processada: 'bg-success/15 text-success border-0',
 };
 
 function formatCurrency(v: number) {
@@ -32,7 +31,7 @@ export function DctfTable({ data }: DctfTableProps) {
             <TableHead className="font-display">Competência</TableHead>
             <TableHead className="font-display">Status</TableHead>
             <TableHead className="font-display">Data Envio</TableHead>
-            <TableHead className="font-display text-right">Valor Total</TableHead>
+            <TableHead className="font-display">Valor Total</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -45,14 +44,16 @@ export function DctfTable({ data }: DctfTableProps) {
           ) : (
             data.map((d) => (
               <TableRow key={d.id} className="hover:bg-accent/30 transition-colors">
-                <TableCell className="font-body font-medium">{competenciaTexto(d.competencia)}</TableCell>
+                <TableCell className="font-body font-medium">{d.competencia}</TableCell>
                 <TableCell>
-                  <StatusBadge status={d.status ?? 'pendente'} label={ROTULOS_DCTF[d.status ?? '']} />
+                  <Badge className={cn('font-body text-xs', statusColors[d.status ?? ''] || statusColors.pendente)}>
+                    {d.status}
+                  </Badge>
                 </TableCell>
                 <TableCell className="font-body text-sm">
                   {d.data_transmissao ? new Date(d.data_transmissao).toLocaleDateString('pt-BR') : '—'}
                 </TableCell>
-                <TableCell className="font-body font-semibold text-right tabular-nums">
+                <TableCell className="font-body font-semibold">
                   {d.total_debitos ? formatCurrency(Number(d.total_debitos)) : '—'}
                 </TableCell>
               </TableRow>
@@ -86,7 +87,7 @@ export function SefipTable({ data }: SefipTableProps) {
             <TableHead className="font-display">Competência</TableHead>
             <TableHead className="font-display">Status</TableHead>
             <TableHead className="font-display">Arquivo</TableHead>
-            <TableHead className="font-display text-right">Ações</TableHead>
+            <TableHead className="font-display">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -99,21 +100,14 @@ export function SefipTable({ data }: SefipTableProps) {
           ) : (
             data.map((s) => (
               <TableRow key={s.id} className="hover:bg-accent/30 transition-colors">
-                <TableCell className="font-body font-medium">{competenciaTexto(s.competencia)}</TableCell>
+                <TableCell className="font-body font-medium">{s.competencia}</TableCell>
                 <TableCell>
-                  <StatusBadge status={s.status ?? 'pendente'} />
+                  <Badge className={cn('font-body text-xs', statusColors[s.status ?? ''] || statusColors.pendente)}>
+                    {s.status}
+                  </Badge>
                 </TableCell>
-                <TableCell className="font-body text-sm">
-                  {s.conteudo ? (
-                    <span className="inline-flex items-center gap-1">
-                      <CheckCircle className="h-4 w-4 text-success" aria-hidden />
-                      Disponível
-                    </span>
-                  ) : (
-                    '—'
-                  )}
-                </TableCell>
-                <TableCell className="text-right">
+                <TableCell className="font-body text-sm">{s.conteudo ? '✅ Disponível' : '—'}</TableCell>
+                <TableCell>
                   {s.conteudo && (
                     <Button
                       size="sm"

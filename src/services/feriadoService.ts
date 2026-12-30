@@ -26,16 +26,20 @@ export const feriadoService = {
     return data ?? [];
   },
 
-  /** Só as datas do período, para DSR/calendário. `empresaId` nulo = só nacionais. */
-  async listarNoPeriodo(empresaId: string | null, dataInicio: string, dataFim: string): Promise<string[]> {
+  /** Feriados do período com o lugar onde valem, para o descanso remunerado. `empresaId` nulo = só nacionais. */
+  async listarNoPeriodo(
+    empresaId: string | null,
+    dataInicio: string,
+    dataFim: string
+  ): Promise<Pick<Feriado, 'data' | 'uf' | 'cidade'>[]> {
     const { data, error } = await supabase
       .from('feriados')
-      .select('data, empresa_id')
+      .select('data, uf, cidade, empresa_id')
       .gte('data', dataInicio)
       .lte('data', dataFim);
     if (error) throw error;
     const escopo = empresaId ? ehDoEscopo(empresaId) : (f: { empresa_id: string | null }) => f.empresa_id === null;
-    return [...new Set((data ?? []).filter(escopo).map((f) => f.data))];
+    return (data ?? []).filter(escopo).map(({ data: dia, uf, cidade }) => ({ data: dia, uf, cidade }));
   },
 
   async criar(d: Omit<TablesInsert<'feriados'>, 'empresa_id'>, empresaId: string): Promise<void> {

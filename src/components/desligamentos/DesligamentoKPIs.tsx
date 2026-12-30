@@ -71,7 +71,7 @@ export function DesligamentoKPIs({ desligamentos }: KPIProps) {
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-6 xl:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.4fr)] gap-3">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-6 xl:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.4fr)]">
       {kpis.map((kpi, i) => (
         <motion.div
           key={kpi.label}
@@ -90,13 +90,10 @@ export function DesligamentoKPIs({ desligamentos }: KPIProps) {
                 <kpi.icon className={`h-5 w-5 ${kpi.color}`} />
               </motion.div>
               <div className="min-w-0">
-                <p className="text-caption text-muted-foreground font-body truncate">{kpi.label}</p>
-                <p
-                  className="text-lg font-display font-bold truncate whitespace-nowrap tabular-nums"
-                  title={String(kpi.value)}
-                >
+                <p className="text-[10px] text-muted-foreground font-body truncate">{kpi.label}</p>
+                <p className="whitespace-nowrap text-lg font-display font-bold tabular-nums" title={String(kpi.value)}>
                   {kpi.value}
-                </p>{' '}
+                </p>
               </div>
             </CardContent>
           </Card>

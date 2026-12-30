@@ -100,7 +100,7 @@ describe('AfastamentoTable', () => {
 
   it('renders status badge', () => {
     render(<AfastamentoTable {...DEFAULT_PROPS} />);
-    expect(screen.getByText('Ativo')).toBeInTheDocument();
+    expect(screen.getByText('ativo')).toBeInTheDocument();
   });
 
   it('renders action menu button', () => {

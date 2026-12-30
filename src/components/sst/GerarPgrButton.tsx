@@ -1,4 +1,3 @@
-import { StatusBadge } from '@/components/ui/status-badge';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -10,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Badge } from '@/components/ui/badge';
 import { FileText, Loader2, Download, ShieldCheck } from 'lucide-react';
 import { dataLocal } from '@/utils/dateLocal';
 
@@ -78,12 +78,12 @@ export function GerarPgrButton() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline">
+        <Button variant="default">
           <FileText className="h-4 w-4 mr-2" />
           Gerar PGR (NR-01)
         </Button>
       </DialogTrigger>
-      <DialogContent size="lg">
+      <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5" />
@@ -135,9 +135,9 @@ export function GerarPgrButton() {
                   <div>
                     <div className="font-medium">
                       Versão {p.versao}{' '}
-                      <span className="ml-2 inline-flex">
-                        <StatusBadge status={p.status} size="sm" />
-                      </span>
+                      <Badge variant={p.status === 'ativo' ? 'default' : 'outline'} className="ml-2">
+                        {p.status}
+                      </Badge>
                     </div>
                     <div className="text-xs text-muted-foreground">
                       Emitido: {dataLocal(p.data_emissao).toLocaleDateString('pt-BR')} · Validade:{' '}

@@ -39,11 +39,11 @@ export function ExameTipoChart({ data }: ExameTipoChartProps) {
   return (
     <Card className="border shadow-elevated rounded-2xl">
       <CardHeader className="pb-2">
-        <CardTitle className="text-heading font-display">Exames por Tipo</CardTitle>
+        <CardTitle className="text-base font-display">Exames por Tipo</CardTitle>
       </CardHeader>
       <CardContent>
         <TooltipProvider>
-          <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(160px,1fr))]">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-4">
             {distribution.map((cat, i) => {
               const pct = Math.round((cat.count / total) * 100);
               return (

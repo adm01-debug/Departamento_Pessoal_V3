@@ -1,3 +1,4 @@
+import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -9,7 +10,6 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { RefreshCw, ShieldCheck, AlertTriangle, Activity, Hourglass } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 interface IdempotencyRow {
   endpoint: string;
@@ -23,7 +23,7 @@ interface IdempotencyRow {
 }
 
 export default function AdminIdempotenciaPage() {
-  const { data, isLoading, isError, refetch, isFetching } = useQuery({
+  const { data, isLoading, refetch, isFetching } = useQuery({
     queryKey: ['idempotency-health'],
     queryFn: async (): Promise<IdempotencyRow[]> => {
       const { data, error } = await supabase.rpc('get_idempotency_health');
@@ -51,7 +51,7 @@ export default function AdminIdempotenciaPage() {
     <PageLayout
       title="Idempotência"
       description="Chamadas repetidas e falhas nas últimas 24 horas"
-      backTo="/configuracoes"
+      backTo={false}
       actions={
         <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
           <RefreshCw className={`mr-2 h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
@@ -59,6 +59,8 @@ export default function AdminIdempotenciaPage() {
         </Button>
       }
     >
+      <PageTitle title="Idempotência — Saúde Operacional" />
+
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <StatCard
           icon={<Activity className="h-5 w-5 text-primary" />}
@@ -94,12 +96,6 @@ export default function AdminIdempotenciaPage() {
         <CardContent>
           {isLoading ? (
             <Skeleton className="h-64 w-full" />
-          ) : isError ? (
-            <EstadoErroConsulta
-              variante="compacto"
-              titulo="Não foi possível carregar as métricas de idempotência"
-              onTentarNovamente={() => void refetch()}
-            />
           ) : !data || data.length === 0 ? (
             <p className="py-8 text-center text-muted-foreground">
               Nenhuma chamada idempotente registrada nas últimas 24h.

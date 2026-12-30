@@ -1,17 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { ReactNode } from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import SegurosVidaPage from '@/pages/SegurosVidaPage';
-import { segurosColaboradoresService } from '@/services/tabelasComplementaresService';
 
 type Call = { table: string; op: string; args: unknown[] };
 const calls: Call[] = [];
 let updateRows: Array<{ id: string }> = [{ id: 'seg-1' }];
 let roles: string[] = ['rh'];
-let vinculos: Array<{ id: string; seguro_vida_id: string | null; colaborador: { nome_completo: string } }> = [];
 
 const seguro = {
   id: 'seg-1',
@@ -38,7 +35,6 @@ function builder(table: string) {
   b.then = (resolve: (v: unknown) => void) => {
     if (op === 'update') return resolve({ data: updateRows, error: null });
     if (table === 'seguros_vida' && op === 'select') return resolve({ data: [seguro], error: null });
-    if (table === 'seguros_colaboradores' && op === 'select') return resolve({ data: vinculos, error: null });
     return resolve({ data: [], error: null });
   };
   return b;
@@ -64,9 +60,7 @@ function renderPage() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={qc}>
-      <MemoryRouter>
-        <SegurosVidaPage />
-      </MemoryRouter>
+      <SegurosVidaPage />
     </QueryClientProvider>
   );
 }
@@ -76,8 +70,6 @@ describe('SegurosVidaPage — editar apólice', () => {
     calls.length = 0;
     updateRows = [{ id: 'seg-1' }];
     roles = ['rh'];
-    vinculos = [];
-    vi.mocked(segurosColaboradoresService.listar).mockResolvedValue([]);
     vi.mocked(toast.success).mockClear();
     vi.mocked(toast.error).mockClear();
   });
@@ -186,19 +178,5 @@ describe('SegurosVidaPage — excluir e permissões', () => {
     expect(screen.queryByRole('button', { name: 'Editar seguro' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Excluir seguro' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Novo Seguro/ })).not.toBeInTheDocument();
-  });
-
-  it('aba Colaboradores mostra seguradora e apólice no lugar do id interno', async () => {
-    vi.mocked(segurosColaboradoresService.listar).mockResolvedValue([
-      { id: 'sc-1', seguro_vida_id: 'seg-1', colaborador: { nome_completo: 'Ana Souza' } },
-    ] as never);
-    renderPage();
-    await screen.findByText('Seguradora A');
-    fireEvent.mouseDown(screen.getByRole('tab', { name: 'Colaboradores' }));
-
-    expect(await screen.findByText('Ana Souza')).toBeInTheDocument();
-    const celula = screen.getByTitle('Seguradora A · nº AP-1');
-    expect(celula).toHaveTextContent('Seguradora A · nº AP-1');
-    expect(screen.queryByText('seg-1')).not.toBeInTheDocument();
   });
 });

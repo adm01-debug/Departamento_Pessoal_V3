@@ -71,22 +71,9 @@ describe('SSTKPIs', () => {
     expect(screen.getByText('Índice de Conformidade SST')).toBeInTheDocument();
   });
 
-  it('mostra "Abaixo da meta" quando o índice fica abaixo de 95%', () => {
+  it('renders ESTÁVEL badge', () => {
     render(<SSTKPIs {...DEFAULT_PROPS} />);
-    expect(screen.getByText('Abaixo da meta')).toBeInTheDocument();
-    expect(screen.queryByText('ESTÁVEL')).not.toBeInTheDocument();
-  });
-
-  it('mostra "Na meta" quando o índice alcança 95%', () => {
-    render(<SSTKPIs validos={19} vencendo={1} vencidos={0} totalEpis={12} totalEntregas={30} />);
-    expect(screen.getByText('Na meta')).toBeInTheDocument();
-  });
-
-  it('sem ASO cadastrado mostra — e "Sem ASO cadastrado", sem selo', () => {
-    render(<SSTKPIs validos={0} vencendo={0} vencidos={0} totalEpis={0} totalEntregas={0} />);
-    expect(screen.getByText('— Sem ASO cadastrado')).toBeInTheDocument();
-    expect(screen.queryByText('Na meta')).not.toBeInTheDocument();
-    expect(screen.queryByText('Abaixo da meta')).not.toBeInTheDocument();
+    expect(screen.getByText('ESTÁVEL')).toBeInTheDocument();
   });
 
   it('renders Meta: 95% label', () => {

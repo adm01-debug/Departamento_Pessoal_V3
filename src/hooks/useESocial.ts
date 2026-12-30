@@ -176,7 +176,7 @@ export function useESocial() {
     salvarConfig: esocialService.salvarConfig,
     adicionarCertificado: adicionarCertificadoMutation.mutate,
     enviandoCertificado: adicionarCertificadoMutation.isPending,
-    excluirCertificado: excluirCertificadoMutation.mutateAsync,
+    excluirCertificado: excluirCertificadoMutation.mutate,
     excluindoCertificado: excluirCertificadoMutation.isPending,
     refreshLogs: () => queryClient.invalidateQueries({ queryKey: ['esocial-logs'] }),
     isSending: enviarMutation.isPending || reenviarMutation.isPending || gerarEventosMutation.isPending,

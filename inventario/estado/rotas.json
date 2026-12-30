@@ -7,7 +7,7 @@
     "itens_de_menu": 100,
     "urls_admin": 25,
     "urls_publicas": 10,
-    "hooks_distintos": 214,
+    "hooks_distintos": 217,
     "problemas": 0
   },
   "urls": [
@@ -1800,93 +1800,28 @@
           "rotulo": "ASO Digital"
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
         },
         {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
+      "edges": [],
       "rpcs": [
         "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
         "get_my_user_empresas",
-        "get_security_alerts_summary",
         "log_frontend_error",
         "set_own_default_empresa"
       ],
       "tabelas": [
         "asos",
-        "empresas",
-        "permissions",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
+        "empresas"
       ],
       "imports_quebrados": []
     },
@@ -1902,94 +1837,30 @@
           "rotulo": "CAT Eletrônica (S-2210)"
         }
       ],
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
+      "edges": [],
       "rpcs": [
         "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
         "get_my_user_empresas",
-        "get_security_alerts_summary",
         "log_frontend_error",
         "set_own_default_empresa",
         "sst_cat_dashboard"
       ],
       "tabelas": [
         "empresas",
-        "permissions",
         "sst_cat",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
+        "v_colaboradores_pii_projetada"
       ],
       "imports_quebrados": []
     },
@@ -2215,7 +2086,7 @@
           "rotulo": "Fichas de EPI"
         }
       ],
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 21,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2258,95 +2129,30 @@
           "rotulo": "Extintores (NR-23)"
         }
       ],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
+      "edges": [],
       "rpcs": [
         "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
         "get_my_user_empresas",
-        "get_security_alerts_summary",
         "log_frontend_error",
         "set_own_default_empresa",
         "sst_extintores_dashboard"
       ],
       "tabelas": [
         "empresas",
-        "permissions",
         "sst_extintores",
-        "sst_extintores_inspecoes",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
+        "sst_extintores_inspecoes"
       ],
       "imports_quebrados": []
     },
@@ -2362,7 +2168,7 @@
           "rotulo": "Idempotência"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2464,12 +2270,8 @@
           "rotulo": "Papéis de Acesso"
         }
       ],
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 33,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -2712,7 +2514,7 @@
           "rotulo": "Operação (Painel)"
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2822,90 +2624,28 @@
           "rotulo": "Divergências de Ponto"
         }
       ],
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 9,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
           "nome": "usePiiMask",
           "arquivo": "src/hooks/usePiiMask.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
+      "edges": [],
       "rpcs": [
         "admin_associar_usuario_empresa",
         "associar_pis_colaborador_afdt",
-        "comissao_pode_ver",
         "criar_batida_da_divergencia_afdt",
         "get_my_user_empresas",
-        "get_security_alerts_summary",
         "log_frontend_error",
         "resolver_divergencia_afdt",
         "set_own_default_empresa"
@@ -2913,9 +2653,7 @@
       "tabelas": [
         "afdt_divergencias",
         "empresas",
-        "permissions",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
+        "v_colaboradores_pii_projetada"
       ],
       "imports_quebrados": []
     },
@@ -2931,88 +2669,26 @@
           "rotulo": "Regimento Interno"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
           "nome": "usePiiMask",
           "arquivo": "src/hooks/usePiiMask.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
+      "edges": [],
       "rpcs": [
         "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
         "get_my_user_empresas",
-        "get_security_alerts_summary",
         "log_frontend_error",
         "record_pii_access",
         "set_own_default_empresa",
@@ -3023,10 +2699,7 @@
       ],
       "tabelas": [
         "empresas",
-        "permissions",
-        "sst_regimento_documentos",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
+        "sst_regimento_documentos"
       ],
       "imports_quebrados": []
     },
@@ -3042,95 +2715,16 @@
           "rotulo": "Segurança (Alertas)"
         }
       ],
-      "arquivos_lidos": 31,
-      "hooks": [
-        {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useEmpresas",
-          "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
-        }
-      ],
+      "arquivos_lidos": 7,
+      "hooks": [],
       "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
+      "edges": [],
       "rpcs": [
-        "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
-        "get_my_user_empresas",
-        "get_security_alerts_summary",
-        "log_frontend_error",
-        "resolve_security_alert",
-        "set_own_default_empresa"
+        "resolve_security_alert"
       ],
       "tabelas": [
-        "empresas",
-        "permissions",
         "sec_policy_regressions",
-        "security_alerts",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
+        "security_alerts"
       ],
       "imports_quebrados": []
     },
@@ -3146,93 +2740,28 @@
           "rotulo": "Dashboard SST"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
+      "edges": [],
       "rpcs": [
         "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
         "get_my_user_empresas",
-        "get_security_alerts_summary",
         "log_frontend_error",
         "set_own_default_empresa",
         "sst_dashboard_sla"
       ],
       "tabelas": [
-        "empresas",
-        "permissions",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
+        "empresas"
       ],
       "imports_quebrados": []
     },
@@ -3248,94 +2777,14 @@
           "rotulo": "Telemetria"
         }
       ],
-      "arquivos_lidos": 34,
-      "hooks": [
-        {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useEmpresas",
-          "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
-        }
-      ],
+      "arquivos_lidos": 9,
+      "hooks": [],
       "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
+      "edges": [],
       "rpcs": [
-        "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
-        "dp_telemetria_listar",
-        "get_my_user_empresas",
-        "get_security_alerts_summary",
-        "log_frontend_error",
-        "set_own_default_empresa"
+        "dp_telemetria_listar"
       ],
-      "tabelas": [
-        "empresas",
-        "permissions",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
-      ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -3352,10 +2801,6 @@
       ],
       "arquivos_lidos": 205,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAdmissaoWorkflow",
           "arquivo": "src/hooks/useAdmissaoWorkflow.ts"
@@ -3482,7 +2927,6 @@
         "admissao_anexar_documento_rh",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -3501,7 +2945,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -3716,12 +3159,8 @@
           "rotulo": "Afastamentos"
         }
       ],
-      "arquivos_lidos": 56,
+      "arquivos_lidos": 55,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAfastamentos",
           "arquivo": "src/hooks/useAfastamentos.ts"
@@ -4080,7 +3519,6 @@
         "admissao_anexar_documento_rh",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "complete_admission_esocial_event",
         "contrato_estender_expiracao",
@@ -4097,7 +3535,6 @@
         "get_audit_trail",
         "get_empresa_admin_ids",
         "get_my_user_empresas",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -4512,7 +3949,7 @@
           "rotulo": "Avaliação & Performance"
         }
       ],
-      "arquivos_lidos": 242,
+      "arquivos_lidos": 243,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4620,7 +4057,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -4636,7 +4072,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -4923,7 +4358,7 @@
           "rotulo": "Banco de Horas"
         }
       ],
-      "arquivos_lidos": 200,
+      "arquivos_lidos": 201,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5043,7 +4478,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -5059,7 +4493,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -5347,12 +4780,8 @@
           "rotulo": "Benefícios"
         }
       ],
-      "arquivos_lidos": 118,
+      "arquivos_lidos": 117,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -5436,7 +4865,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -5449,7 +4877,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -5623,7 +5050,7 @@
           "rotulo": "Rescisão"
         }
       ],
-      "arquivos_lidos": 43,
+      "arquivos_lidos": 42,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5739,10 +5166,6 @@
       "arquivos_lidos": 179,
       "hooks": [
         {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
-        {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
         },
@@ -5845,7 +5268,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -5861,7 +5283,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -6045,7 +5466,7 @@
           "rotulo": "Canal de Ética"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6149,7 +5570,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -6165,7 +5585,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -6346,7 +5765,7 @@
           "rotulo": "Cargos"
         }
       ],
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6363,18 +5782,29 @@
         {
           "nome": "useGenericCrud",
           "arquivo": "src/hooks/useGenericCrud.ts"
+        },
+        {
+          "nome": "useSubstitutosDoCargo",
+          "arquivo": "src/hooks/useSubstitutosDoCargo.ts"
+        },
+        {
+          "nome": "useSyncedState",
+          "arquivo": "src/hooks/useSyncedState.ts"
         }
       ],
       "buckets": [],
       "edges": [],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "definir_substitutos_do_cargo",
         "get_my_user_empresas",
         "log_frontend_error",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
       "tabelas": [
+        "cargos",
+        "cargos_substitutos",
         "empresas"
       ],
       "imports_quebrados": []
@@ -6391,7 +5821,7 @@
           "rotulo": "Centros de Custo"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6495,7 +5925,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -6511,7 +5940,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -6710,12 +6138,8 @@
         "/colaboradores/:id"
       ],
       "menu": [],
-      "arquivos_lidos": 233,
+      "arquivos_lidos": 232,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAfastamentosRecentes",
           "arquivo": "src/hooks/index.ts"
@@ -7110,7 +6534,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -7126,7 +6549,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -7313,7 +6735,7 @@
           "rotulo": "Colaboradores"
         }
       ],
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 43,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7371,7 +6793,8 @@
         "log_envio_relatorios",
         "relatorios_agendados",
         "saved_filters",
-        "v_colaboradores_pii_projetada"
+        "v_colaboradores_pii_projetada",
+        "vw_colaboradores_situacao_cadastro"
       ],
       "imports_quebrados": []
     },
@@ -7385,10 +6808,6 @@
       "menu": [],
       "arquivos_lidos": 186,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -7508,7 +6927,6 @@
         "admin_definir_pin_quiosque",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -7524,7 +6942,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -7705,11 +7122,11 @@
           "rotulo": "Comissões"
         }
       ],
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 38,
       "hooks": [
         {
           "nome": "useAuth",
-          "arquivo": "src/contexts/AuthContext.tsx"
+          "arquivo": "src/contexts/index.ts"
         },
         {
           "nome": "useBackGesture",
@@ -7800,6 +7217,7 @@
       ],
       "tabelas": [
         "cargos_publicos",
+        "comissao_destinos",
         "comissao_percentual_autorizados",
         "comissao_percentual_historico",
         "empresas",
@@ -7824,10 +7242,6 @@
       ],
       "arquivos_lidos": 177,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -7930,7 +7344,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -7946,7 +7359,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -8235,10 +7647,6 @@
       "arquivos_lidos": 198,
       "hooks": [
         {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
-        {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
         },
@@ -8364,7 +7772,6 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "autorizar_comissao_percentual",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ajustar",
         "comissao_pode_ver",
@@ -8372,6 +7779,8 @@
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
+        "definir_divisor_hora",
+        "definir_jornada_padrao",
         "editar_feedback_seguro",
         "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
@@ -8381,7 +7790,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -8508,6 +7916,7 @@
         "onboarding_tarefas",
         "onboarding_template_tarefas",
         "onboarding_templates",
+        "parametros_fiscais",
         "parametros_sistema",
         "pdi_plano_desenvolvimento",
         "periodos_aquisitivos",
@@ -8574,12 +7983,8 @@
           "rotulo": "Contabilidade"
         }
       ],
-      "arquivos_lidos": 107,
+      "arquivos_lidos": 106,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -8663,7 +8068,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -8676,7 +8080,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -8860,94 +8263,33 @@
           "rotulo": "Contratos Gerados"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
           "nome": "useSyncedState",
           "arquivo": "src/hooks/useSyncedState.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
         "contratos-trabalho"
       ],
       "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-contrato-pdf",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
+        "gerar-contrato-pdf"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
         "contrato_estender_expiracao",
         "contrato_gerar_token_assinatura",
         "contrato_revogar_token",
         "get_my_user_empresas",
-        "get_security_alerts_summary",
         "log_frontend_error",
         "record_pii_access",
         "set_own_default_empresa"
@@ -8957,9 +8299,7 @@
         "contrato_token_eventos",
         "contratos_gerados",
         "empresas",
-        "permissions",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
+        "v_colaboradores_pii_projetada"
       ],
       "imports_quebrados": []
     },
@@ -8975,15 +8315,11 @@
           "rotulo": "Modelos de Contrato"
         }
       ],
-      "arquivos_lidos": 37,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
         },
         {
           "nome": "useContratosAssinaturaKPI",
@@ -9004,77 +8340,20 @@
         {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [
         "contratos-trabalho"
       ],
       "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-contrato-pdf",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
+        "gerar-contrato-pdf"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
         "contrato_estender_expiracao",
         "contrato_gerar_token_assinatura",
         "contrato_revogar_token",
         "get_my_user_empresas",
-        "get_security_alerts_summary",
         "log_frontend_error",
         "set_own_default_empresa"
       ],
@@ -9083,13 +8362,10 @@
         "contrato_token_eventos",
         "contratos_gerados",
         "empresas",
-        "permissions",
-        "v_colaboradores_pii_projetada",
         "v_contrato_token_timeline",
         "v_contratos_assinatura_kpi",
         "v_contratos_tokens_pendentes",
-        "v_contratos_vencendo",
-        "versao_banco"
+        "v_contratos_vencendo"
       ],
       "imports_quebrados": []
     },
@@ -9105,7 +8381,7 @@
           "rotulo": "Controle de Acesso"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9209,7 +8485,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -9225,7 +8500,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -9409,10 +8683,6 @@
       "arquivos_lidos": 180,
       "hooks": [
         {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
-        {
           "nome": "useAuth",
           "arquivo": "src/contexts/index.ts"
         },
@@ -9518,7 +8788,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -9534,7 +8803,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -9718,12 +8986,8 @@
           "rotulo": "Dashboard Executivo"
         }
       ],
-      "arquivos_lidos": 80,
+      "arquivos_lidos": 77,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -9858,7 +9122,6 @@
         "get_my_user_empresas",
         "get_personnel_cost_projection",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "log_frontend_error",
         "record_pii_access",
@@ -9867,7 +9130,6 @@
       ],
       "tabelas": [
         "afastamentos",
-        "colaboradores",
         "conformidade_ponto_logs",
         "desligamentos",
         "empresas",
@@ -9900,7 +9162,7 @@
           "rotulo": "Dashboard"
         }
       ],
-      "arquivos_lidos": 78,
+      "arquivos_lidos": 76,
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -10006,7 +9268,6 @@
         "admin_associar_usuario_empresa",
         "get_my_user_empresas",
         "get_personnel_cost_projection",
-        "get_user_roles",
         "log_frontend_error",
         "record_pii_access",
         "registrar_auditoria",
@@ -10021,7 +9282,6 @@
         "beneficiarios_plano",
         "beneficiarios_seguro",
         "colaborador_beneficios",
-        "colaboradores",
         "config_afastamentos",
         "desligamentos",
         "documento_templates",
@@ -10092,11 +9352,15 @@
           "rotulo": "Departamentos"
         }
       ],
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/index.ts"
+        },
+        {
+          "nome": "useCargos",
+          "arquivo": "src/hooks/useCargos.ts"
         },
         {
           "nome": "useDepartamentos",
@@ -10144,10 +9408,6 @@
       ],
       "arquivos_lidos": 186,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -10254,7 +9514,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -10270,7 +9529,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -10468,12 +9726,8 @@
           "rotulo": "Desligamentos"
         }
       ],
-      "arquivos_lidos": 69,
+      "arquivos_lidos": 67,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -10604,15 +9858,11 @@
       "hooks": [
         {
           "nome": "useAuth",
-          "arquivo": "src/contexts/AuthContext.tsx"
+          "arquivo": "src/hooks/useAuth.ts"
         },
         {
           "nome": "useBackGesture",
           "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useColaboradorVinculo",
-          "arquivo": "src/hooks/useColaboradorVinculo.ts"
         },
         {
           "nome": "useEmpresa",
@@ -10708,7 +9958,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -10724,7 +9973,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -10748,7 +9996,6 @@
         "set_own_default_empresa",
         "sugerir_proxima_medida",
         "validar_potencial_avaliacao",
-        "vincular_colaborador_ao_usuario",
         "whatsapp_config_publica"
       ],
       "tabelas": [
@@ -11000,7 +10247,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -11013,7 +10259,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -11141,12 +10386,8 @@
         "/empresas/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 120,
+      "arquivos_lidos": 119,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -11242,7 +10483,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -11255,7 +10495,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -11427,10 +10666,6 @@
       "arquivos_lidos": 182,
       "hooks": [
         {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
-        {
           "nome": "useAtualizarEpi",
           "arquivo": "src/hooks/index.ts"
         },
@@ -11536,7 +10771,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -11552,7 +10786,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -11733,7 +10966,7 @@
           "rotulo": "Escalas"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11837,7 +11070,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -11853,7 +11085,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -12035,12 +11266,8 @@
           "rotulo": "eSocial"
         }
       ],
-      "arquivos_lidos": 52,
+      "arquivos_lidos": 51,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -12167,7 +11394,7 @@
           "rotulo": "Exames"
         }
       ],
-      "arquivos_lidos": 181,
+      "arquivos_lidos": 182,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12275,7 +11502,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -12291,7 +11517,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -12476,10 +11701,6 @@
       "arquivos_lidos": 177,
       "hooks": [
         {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
-        {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
         },
@@ -12581,7 +11802,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -12597,7 +11817,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -12778,7 +11997,7 @@
           "rotulo": "Feriados"
         }
       ],
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12884,12 +12103,8 @@
           "rotulo": "Férias"
         }
       ],
-      "arquivos_lidos": 149,
+      "arquivos_lidos": 153,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAlertasCriticosFerias",
           "arquivo": "src/hooks/ferias/useAlertasCriticosFerias.ts"
@@ -12945,6 +12160,10 @@
         {
           "nome": "useFeriasCursor",
           "arquivo": "src/hooks/useFeriasCursor.ts"
+        },
+        {
+          "nome": "useFeriasDaEquipe",
+          "arquivo": "src/hooks/ferias/useFeriasDaEquipe.ts"
         },
         {
           "nome": "useGenericCrud",
@@ -13048,20 +12267,20 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "assinar_aviso_ferias",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
+        "decidir_ferias_da_equipe",
         "editar_feedback_seguro",
         "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
+        "ferias_para_o_gestor_decidir",
         "finalizar_feedback",
         "get_audit_trail",
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -13092,6 +12311,7 @@
       "tabelas": [
         "afastamentos",
         "auditoria",
+        "ausencias_da_equipe",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -13197,15 +12417,11 @@
         "/ferias/programacao"
       ],
       "menu": [],
-      "arquivos_lidos": 47,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
         },
         {
           "nome": "useColaboradores",
@@ -13220,20 +12436,8 @@
           "arquivo": "src/hooks/useGenericCrud.ts"
         },
         {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
           "nome": "usePeriodosAquisitivos",
           "arquivo": "src/hooks/usePeriodosAquisitivos.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "useProgramacaoFerias",
@@ -13242,18 +12446,6 @@
         {
           "nome": "useProgramacaoMutations",
           "arquivo": "src/hooks/ferias/useProgramacaoFerias.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
         }
       ],
       "buckets": [],
@@ -13292,9 +12484,7 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
         "get_my_user_empresas",
-        "get_security_alerts_summary",
         "log_frontend_error",
         "programacao_ferias_aprovar_gestor",
         "programacao_ferias_aprovar_rh",
@@ -13309,9 +12499,7 @@
         "empresas",
         "ferias_programacao",
         "periodos_aquisitivos",
-        "permissions",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
+        "v_colaboradores_pii_projetada"
       ],
       "imports_quebrados": []
     },
@@ -13412,7 +12600,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -13425,7 +12612,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -13556,7 +12742,7 @@
           "rotulo": "Compliance Folha"
         }
       ],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13658,7 +12844,7 @@
         "/folha/calcular"
       ],
       "menu": [],
-      "arquivos_lidos": 225,
+      "arquivos_lidos": 234,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13789,23 +12975,24 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
+        "definir_divisor_hora",
+        "definir_jornada_padrao",
         "editar_feedback_seguro",
         "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
+        "folha_liquidos_negativos",
         "get_audit_trail",
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -13824,6 +13011,7 @@
         "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
+        "registrar_liquido_negativo",
         "rejeitar_despesa",
         "rpc_colaboradores_rh",
         "set_own_default_empresa",
@@ -13872,8 +13060,10 @@
         "dados_estagiario",
         "dados_estrangeiro",
         "deficiencias",
+        "departamentos",
         "dependentes",
         "dependentes_beneficios",
+        "desligamentos",
         "despesas",
         "despesas_aprovacoes_log",
         "documentos",
@@ -13932,6 +13122,7 @@
         "onboarding_tarefas",
         "onboarding_template_tarefas",
         "onboarding_templates",
+        "parametros_fiscais",
         "pdi_plano_desenvolvimento",
         "pensoes",
         "periodos_aquisitivos",
@@ -13999,7 +13190,7 @@
           "rotulo": "Folha de Pagamento"
         }
       ],
-      "arquivos_lidos": 78,
+      "arquivos_lidos": 79,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14101,11 +13292,15 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "comissao_pode_ver",
+        "definir_divisor_hora",
+        "definir_jornada_padrao",
+        "folha_liquidos_negativos",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
         "next_cnab_sequencial",
         "registrar_auditoria",
+        "registrar_liquido_negativo",
         "rpc_colaboradores_rh",
         "set_own_default_empresa"
       ],
@@ -14119,16 +13314,19 @@
         "colaboradores",
         "configuracoes",
         "contas_bancarias",
+        "departamentos",
         "empresas",
         "emprestimos_consignados",
         "esocial_lotes",
         "eventos_variaveis",
         "feriados",
+        "ferias",
         "folha_auditoria",
         "folha_itens",
         "folhas_pagamento",
         "holerites",
         "lancamentos_folha",
+        "parametros_fiscais",
         "pensoes",
         "permissions",
         "pix_itens",
@@ -14155,7 +13353,7 @@
           "rotulo": "Gerador de Documentos"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14239,6 +13437,8 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "comissao_pode_ver",
+        "definir_divisor_hora",
+        "definir_jornada_padrao",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -14246,7 +13446,9 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
+        "configuracoes",
         "empresas",
+        "parametros_fiscais",
         "permissions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
@@ -14265,12 +13467,8 @@
           "rotulo": "Governança de Dados"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 30,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuditConfig",
           "arquivo": "src/hooks/useAuditConfig.ts"
@@ -14385,7 +13583,7 @@
           "rotulo": "Holerites"
         }
       ],
-      "arquivos_lidos": 182,
+      "arquivos_lidos": 183,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14494,7 +13692,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -14693,7 +13890,7 @@
           "rotulo": "Horas Extras"
         }
       ],
-      "arquivos_lidos": 56,
+      "arquivos_lidos": 55,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14787,14 +13984,12 @@
         "comissao_pode_ver",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "log_frontend_error",
         "record_pii_access",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "permissions",
         "solicitacoes_hora_extra",
@@ -14815,7 +14010,7 @@
           "rotulo": "Importação"
         }
       ],
-      "arquivos_lidos": 39,
+      "arquivos_lidos": 38,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15051,6 +14246,10 @@
           "arquivo": "src/hooks/useColetoresPonto.ts"
         },
         {
+          "nome": "useDefinirNumeroRelogio",
+          "arquivo": "src/hooks/useColetoresPonto.ts"
+        },
+        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
         },
@@ -15131,6 +14330,7 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "comissao_pode_ver",
+        "definir_numero_relogio",
         "definir_tipo_dia_justificativa_relogio",
         "desvincular_funcionario_relogio",
         "gerar_token_coletor_ponto",
@@ -15173,7 +14373,7 @@
           "rotulo": "Jornadas"
         }
       ],
-      "arquivos_lidos": 48,
+      "arquivos_lidos": 52,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15194,6 +14394,10 @@
         {
           "nome": "useJornadaHorarios",
           "arquivo": "src/hooks/useNovasTabelas.ts"
+        },
+        {
+          "nome": "useJornadaPadrao",
+          "arquivo": "src/hooks/useJornadaPadrao.ts"
         },
         {
           "nome": "useJornadas",
@@ -15268,10 +14472,11 @@
         "aplicar_medida_folha_ponto",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
+        "definir_divisor_hora",
+        "definir_jornada_padrao",
         "enfileirar_esocial_medida_disciplinar",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "log_frontend_error",
         "medida_aprovar",
         "medida_arquivar",
@@ -15290,6 +14495,7 @@
         "batidas_ponto",
         "colaboradores",
         "colaboradores_publicos",
+        "configuracoes",
         "configuracoes_ponto",
         "empresas",
         "epis",
@@ -15302,6 +14508,7 @@
         "medidas_disciplinares_contestacao_anexos",
         "medidas_disciplinares_integracao",
         "medidas_disciplinares_workflow_log",
+        "parametros_fiscais",
         "periodos_ponto",
         "permissions",
         "registros_ponto",
@@ -15324,10 +14531,6 @@
       ],
       "arquivos_lidos": 184,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -15441,7 +14644,6 @@
         "admin_list_profiles",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -15457,7 +14659,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -15715,7 +14916,7 @@
           "rotulo": "Lotações"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15819,7 +15020,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -15835,7 +15035,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -16129,12 +15328,8 @@
           "rotulo": "Medidas Disciplinares"
         }
       ],
-      "arquivos_lidos": 195,
+      "arquivos_lidos": 194,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAtualizarMedidaDisciplinar",
           "arquivo": "src/hooks/useNovasTabelas.ts"
@@ -16261,7 +15456,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -16462,10 +15656,6 @@
       "arquivos_lidos": 177,
       "hooks": [
         {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
-        {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
         },
@@ -16567,7 +15757,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -16583,7 +15772,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -16821,12 +16009,8 @@
         "/notificacoes"
       ],
       "menu": [],
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 28,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -16937,10 +16121,6 @@
       "arquivos_lidos": 188,
       "hooks": [
         {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
-        {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
         },
@@ -17042,7 +16222,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -17058,7 +16237,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -17245,12 +16423,8 @@
           "rotulo": "Onboarding"
         }
       ],
-      "arquivos_lidos": 43,
+      "arquivos_lidos": 42,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAtualizarKit",
           "arquivo": "src/hooks/useJornadaOnboarding.ts"
@@ -17489,7 +16663,7 @@
           "rotulo": "Passivo Trabalhista"
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 38,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17569,6 +16743,7 @@
         "get_security_alerts_summary",
         "log_frontend_error",
         "record_pii_access",
+        "registrar_auditoria",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -17702,7 +16877,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -17718,7 +16892,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -18005,7 +17178,7 @@
           "rotulo": "Pesquisas de Clima"
         }
       ],
-      "arquivos_lidos": 186,
+      "arquivos_lidos": 187,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18113,7 +17286,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -18129,7 +17301,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -18310,12 +17481,8 @@
           "rotulo": "Cargos & Salários (PCS)"
         }
       ],
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 37,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -18449,12 +17616,8 @@
           "rotulo": "Planos de Saúde"
         }
       ],
-      "arquivos_lidos": 188,
+      "arquivos_lidos": 187,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -18561,7 +17724,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -18577,7 +17739,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -18840,10 +18001,6 @@
       "arquivos_lidos": 248,
       "hooks": [
         {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
-        {
           "nome": "useAuth",
           "arquivo": "src/contexts/index.ts"
         },
@@ -18964,7 +18121,6 @@
         "external-db-bridge",
         "fgts-digital",
         "gerar-aej",
-        "gerar-afd",
         "gerar-guias",
         "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
@@ -18990,7 +18146,6 @@
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "assinar_espelho_ponto",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "colaborador_usa_relogio",
         "comissao_pode_ver",
@@ -19007,7 +18162,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -19201,12 +18355,8 @@
           "rotulo": "Meu Portal"
         }
       ],
-      "arquivos_lidos": 118,
+      "arquivos_lidos": 117,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -19299,7 +18449,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -19312,7 +18461,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -19454,10 +18602,6 @@
       "arquivos_lidos": 209,
       "hooks": [
         {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
-        {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
         },
@@ -19567,7 +18711,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -19583,7 +18726,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -19769,7 +18911,7 @@
           "rotulo": "Promo Brindes"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19877,7 +19019,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -19893,7 +19034,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -20075,7 +19215,7 @@
           "rotulo": "Provisões"
         }
       ],
-      "arquivos_lidos": 107,
+      "arquivos_lidos": 106,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20160,7 +19300,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "comissao_pode_ver",
         "corrigir_batida_ponto",
         "criar_feedback_seguro",
@@ -20173,7 +19312,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -20308,10 +19446,6 @@
       "arquivos_lidos": 220,
       "hooks": [
         {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
-        {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
         },
@@ -20429,7 +19563,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -20445,7 +19578,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -20647,12 +19779,8 @@
           "rotulo": "Relatórios"
         }
       ],
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 41,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -20776,7 +19904,7 @@
           "rotulo": "Rubricas"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20880,7 +20008,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -20896,7 +20023,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -21073,12 +20199,8 @@
         "/seguranca"
       ],
       "menu": [],
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 35,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/AuthContext.tsx"
@@ -21192,12 +20314,8 @@
           "rotulo": "Seguros de Vida"
         }
       ],
-      "arquivos_lidos": 188,
+      "arquivos_lidos": 187,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/index.ts"
@@ -21304,7 +20422,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -21320,7 +20437,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -21534,7 +20650,7 @@
           "rotulo": "Sindicatos"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21638,7 +20754,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -21654,7 +20769,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -21840,12 +20954,8 @@
           "rotulo": "SST"
         }
       ],
-      "arquivos_lidos": 54,
+      "arquivos_lidos": 53,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/contexts/index.ts"
@@ -21982,7 +21092,7 @@
           "rotulo": "Times"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -22086,7 +21196,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -22102,7 +21211,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -22283,12 +21391,8 @@
           "rotulo": "Treinamentos"
         }
       ],
-      "arquivos_lidos": 236,
+      "arquivos_lidos": 235,
       "hooks": [
-        {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
@@ -22399,7 +21503,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -22415,7 +21518,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -22598,7 +21700,7 @@
           "rotulo": "Turnos & Escalas"
         }
       ],
-      "arquivos_lidos": 195,
+      "arquivos_lidos": 196,
       "hooks": [
         {
           "nome": "useAuth",
@@ -22718,7 +21820,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -22734,7 +21835,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -23024,10 +22124,6 @@
       "arquivos_lidos": 177,
       "hooks": [
         {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
-        {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
         },
@@ -23129,7 +22225,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -23145,7 +22240,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -23471,10 +22565,6 @@
       "arquivos_lidos": 181,
       "hooks": [
         {
-          "nome": "useAbaNaUrl",
-          "arquivo": "src/hooks/useAbaNaUrl.ts"
-        },
-        {
           "nome": "useAuth",
           "arquivo": "src/hooks/useAuth.ts"
         },
@@ -23580,7 +22670,6 @@
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
-        "cancelar_despesa_propria",
         "claim_admission_esocial_event",
         "comissao_pode_ver",
         "complete_admission_esocial_event",
@@ -23596,7 +22685,6 @@
         "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "get_user_roles",
         "listar_auditoria",
         "listar_historico_feedback",
         "log_frontend_error",
@@ -23773,50 +22861,6 @@
         "src/pages/ColaboradorDetalhesPage.tsx"
       ]
     },
-    "useAbaNaUrl": {
-      "arquivo": "src/hooks/useAbaNaUrl.ts",
-      "telas": [
-        "src/pages/AdministracaoPapeisPage.tsx",
-        "src/pages/AdmissoesPage.tsx",
-        "src/pages/AfastamentosPage.tsx",
-        "src/pages/BeneficiosPage.tsx",
-        "src/pages/CanalContabilidadePage.tsx",
-        "src/pages/ColaboradorDetalhesPage.tsx",
-        "src/pages/ColaboradorFormPage.tsx",
-        "src/pages/ComunicacaoInternaPage.tsx",
-        "src/pages/ConfiguracoesPage.tsx",
-        "src/pages/ContabilidadePage.tsx",
-        "src/pages/ConveniosPage.tsx",
-        "src/pages/DashboardExecutivoPage.tsx",
-        "src/pages/DescontosPage.tsx",
-        "src/pages/DesligamentosPage.tsx",
-        "src/pages/EPIsPage.tsx",
-        "src/pages/ESocialPage.tsx",
-        "src/pages/EmpresaFormPage.tsx",
-        "src/pages/FaltasPage.tsx",
-        "src/pages/FeriasPage.tsx",
-        "src/pages/GovernancaDadosPage.tsx",
-        "src/pages/LGPDPage.tsx",
-        "src/pages/MedidasDisciplinaresPage.tsx",
-        "src/pages/MovimentacoesPage.tsx",
-        "src/pages/NotificacoesPage.tsx",
-        "src/pages/ObrigacoesFiscaisPage.tsx",
-        "src/pages/OnboardingPage.tsx",
-        "src/pages/PlanoCargosSalariosPage.tsx",
-        "src/pages/PlanosSaudePage.tsx",
-        "src/pages/PontoPage.tsx",
-        "src/pages/PortalPage.tsx",
-        "src/pages/PremiacoesPage.tsx",
-        "src/pages/RecrutamentoPage.tsx",
-        "src/pages/RelatoriosPage.tsx",
-        "src/pages/SSTPage.tsx",
-        "src/pages/SegurancaPage.tsx",
-        "src/pages/SegurosVidaPage.tsx",
-        "src/pages/TreinamentosPage.tsx",
-        "src/pages/ValesPage.tsx",
-        "src/pages/WorkflowsPage.tsx"
-      ]
-    },
     "useAcessoBancarioAuditoria": {
       "arquivo": "src/hooks/useAcessoBancarioAuditoria.ts",
       "telas": [
@@ -23942,9 +22986,7 @@
         "src/pages/AdminOperacaoPage.tsx",
         "src/pages/AdminPontoDivergenciasPage.tsx",
         "src/pages/AdminRegimentoInternoPage.tsx",
-        "src/pages/AdminSecurityPage.tsx",
         "src/pages/AdminSstDashboardPage.tsx",
-        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -24047,19 +23089,11 @@
       "arquivo": "src/hooks/useBackGesture.ts",
       "telas": [
         "src/pages/AdminAgendamentoExamesPage.tsx",
-        "src/pages/AdminAsoWorkflowPage.tsx",
-        "src/pages/AdminCatPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
-        "src/pages/AdminExtintoresPage.tsx",
         "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
         "src/pages/AdminOperacaoPage.tsx",
-        "src/pages/AdminPontoDivergenciasPage.tsx",
-        "src/pages/AdminRegimentoInternoPage.tsx",
-        "src/pages/AdminSecurityPage.tsx",
-        "src/pages/AdminSstDashboardPage.tsx",
-        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -24082,8 +23116,6 @@
         "src/pages/ConferenciaCadastroPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
-        "src/pages/ContratoTemplatesPage.tsx",
-        "src/pages/ContratosGeradosPage.tsx",
         "src/pages/ControleAcessoPage.tsx",
         "src/pages/ConveniosPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
@@ -24099,7 +23131,6 @@
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
         "src/pages/FeriasPage.tsx",
-        "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/FinanceiroBancarioPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
@@ -24215,7 +23246,8 @@
         "src/pages/CargosPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradorFormPage.tsx",
-        "src/pages/DashboardExecutivoPage.tsx"
+        "src/pages/DashboardExecutivoPage.tsx",
+        "src/pages/DepartamentosPage.tsx"
       ]
     },
     "useCatColaborador": {
@@ -24233,7 +23265,6 @@
     "useColaboradorVinculo": {
       "arquivo": "src/hooks/useColaboradorVinculo.ts",
       "telas": [
-        "src/pages/DespesasPage.tsx",
         "src/pages/PortalPage.tsx"
       ]
     },
@@ -24441,6 +23472,12 @@
         "src/pages/ColaboradorDetalhesPage.tsx"
       ]
     },
+    "useDefinirNumeroRelogio": {
+      "arquivo": "src/hooks/useColetoresPonto.ts",
+      "telas": [
+        "src/pages/IntegracoesPage.tsx"
+      ]
+    },
     "useDepartamentos": {
       "arquivo": "src/hooks/useDepartamentos.ts",
       "telas": [
@@ -24590,9 +23627,7 @@
         "src/pages/AdminOperacaoPage.tsx",
         "src/pages/AdminPontoDivergenciasPage.tsx",
         "src/pages/AdminRegimentoInternoPage.tsx",
-        "src/pages/AdminSecurityPage.tsx",
         "src/pages/AdminSstDashboardPage.tsx",
-        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -24824,6 +23859,12 @@
         "src/pages/FeriasPage.tsx"
       ]
     },
+    "useFeriasDaEquipe": {
+      "arquivo": "src/hooks/ferias/useFeriasDaEquipe.ts",
+      "telas": [
+        "src/pages/FeriasPage.tsx"
+      ]
+    },
     "useFeriasResumoColaborador": {
       "arquivo": "src/hooks/useColaboradorDetalhes.ts",
       "telas": [
@@ -24930,19 +23971,11 @@
       "arquivo": "src/hooks/useGrupo.ts",
       "telas": [
         "src/pages/AdminAgendamentoExamesPage.tsx",
-        "src/pages/AdminAsoWorkflowPage.tsx",
-        "src/pages/AdminCatPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
-        "src/pages/AdminExtintoresPage.tsx",
         "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
         "src/pages/AdminOperacaoPage.tsx",
-        "src/pages/AdminPontoDivergenciasPage.tsx",
-        "src/pages/AdminRegimentoInternoPage.tsx",
-        "src/pages/AdminSecurityPage.tsx",
-        "src/pages/AdminSstDashboardPage.tsx",
-        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -24965,8 +23998,6 @@
         "src/pages/ConferenciaCadastroPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
-        "src/pages/ContratoTemplatesPage.tsx",
-        "src/pages/ContratosGeradosPage.tsx",
         "src/pages/ControleAcessoPage.tsx",
         "src/pages/ConveniosPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
@@ -24982,7 +24013,6 @@
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
         "src/pages/FeriasPage.tsx",
-        "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/FinanceiroBancarioPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
@@ -25094,6 +24124,12 @@
     },
     "useJornadaHorarios": {
       "arquivo": "src/hooks/useNovasTabelas.ts",
+      "telas": [
+        "src/pages/JornadasPage.tsx"
+      ]
+    },
+    "useJornadaPadrao": {
+      "arquivo": "src/hooks/useJornadaPadrao.ts",
       "telas": [
         "src/pages/JornadasPage.tsx"
       ]
@@ -25260,19 +24296,11 @@
       "arquivo": "src/hooks/useMountEffects.ts",
       "telas": [
         "src/pages/AdminAgendamentoExamesPage.tsx",
-        "src/pages/AdminAsoWorkflowPage.tsx",
-        "src/pages/AdminCatPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
-        "src/pages/AdminExtintoresPage.tsx",
         "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
         "src/pages/AdminOperacaoPage.tsx",
-        "src/pages/AdminPontoDivergenciasPage.tsx",
-        "src/pages/AdminRegimentoInternoPage.tsx",
-        "src/pages/AdminSecurityPage.tsx",
-        "src/pages/AdminSstDashboardPage.tsx",
-        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -25295,8 +24323,6 @@
         "src/pages/ConferenciaCadastroPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
-        "src/pages/ContratoTemplatesPage.tsx",
-        "src/pages/ContratosGeradosPage.tsx",
         "src/pages/ControleAcessoPage.tsx",
         "src/pages/ConveniosPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
@@ -25312,7 +24338,6 @@
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
         "src/pages/FeriasPage.tsx",
-        "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/FinanceiroBancarioPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
@@ -25387,19 +24412,11 @@
       "arquivo": "src/hooks/usePWA.ts",
       "telas": [
         "src/pages/AdminAgendamentoExamesPage.tsx",
-        "src/pages/AdminAsoWorkflowPage.tsx",
-        "src/pages/AdminCatPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
-        "src/pages/AdminExtintoresPage.tsx",
         "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
         "src/pages/AdminOperacaoPage.tsx",
-        "src/pages/AdminPontoDivergenciasPage.tsx",
-        "src/pages/AdminRegimentoInternoPage.tsx",
-        "src/pages/AdminSecurityPage.tsx",
-        "src/pages/AdminSstDashboardPage.tsx",
-        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -25422,8 +24439,6 @@
         "src/pages/ConferenciaCadastroPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
-        "src/pages/ContratoTemplatesPage.tsx",
-        "src/pages/ContratosGeradosPage.tsx",
         "src/pages/ControleAcessoPage.tsx",
         "src/pages/ConveniosPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
@@ -25439,7 +24454,6 @@
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
         "src/pages/FeriasPage.tsx",
-        "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/FinanceiroBancarioPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
@@ -25561,19 +24575,11 @@
       "arquivo": "src/hooks/usePermissions.ts",
       "telas": [
         "src/pages/AdminAgendamentoExamesPage.tsx",
-        "src/pages/AdminAsoWorkflowPage.tsx",
-        "src/pages/AdminCatPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
-        "src/pages/AdminExtintoresPage.tsx",
         "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
         "src/pages/AdminOperacaoPage.tsx",
-        "src/pages/AdminPontoDivergenciasPage.tsx",
-        "src/pages/AdminRegimentoInternoPage.tsx",
-        "src/pages/AdminSecurityPage.tsx",
-        "src/pages/AdminSstDashboardPage.tsx",
-        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -25596,8 +24602,6 @@
         "src/pages/ConferenciaCadastroPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
-        "src/pages/ContratoTemplatesPage.tsx",
-        "src/pages/ContratosGeradosPage.tsx",
         "src/pages/ControleAcessoPage.tsx",
         "src/pages/ConveniosPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
@@ -25613,7 +24617,6 @@
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
         "src/pages/FeriasPage.tsx",
-        "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/FinanceiroBancarioPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
@@ -25939,9 +24942,16 @@
         "src/pages/DashboardExecutivoPage.tsx"
       ]
     },
+    "useSubstitutosDoCargo": {
+      "arquivo": "src/hooks/useSubstitutosDoCargo.ts",
+      "telas": [
+        "src/pages/CargosPage.tsx"
+      ]
+    },
     "useSyncedState": {
       "arquivo": "src/hooks/useSyncedState.ts",
       "telas": [
+        "src/pages/CargosPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContratosGeradosPage.tsx",
@@ -25954,19 +24964,11 @@
       "arquivo": "src/hooks/useSystemHealth.ts",
       "telas": [
         "src/pages/AdminAgendamentoExamesPage.tsx",
-        "src/pages/AdminAsoWorkflowPage.tsx",
-        "src/pages/AdminCatPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
-        "src/pages/AdminExtintoresPage.tsx",
         "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
         "src/pages/AdminOperacaoPage.tsx",
-        "src/pages/AdminPontoDivergenciasPage.tsx",
-        "src/pages/AdminRegimentoInternoPage.tsx",
-        "src/pages/AdminSecurityPage.tsx",
-        "src/pages/AdminSstDashboardPage.tsx",
-        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -25989,8 +24991,6 @@
         "src/pages/ConferenciaCadastroPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
-        "src/pages/ContratoTemplatesPage.tsx",
-        "src/pages/ContratosGeradosPage.tsx",
         "src/pages/ControleAcessoPage.tsx",
         "src/pages/ConveniosPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
@@ -26007,7 +25007,6 @@
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
         "src/pages/FeriasPage.tsx",
-        "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/FinanceiroBancarioPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
@@ -26122,19 +25121,11 @@
       "arquivo": "src/hooks/useVeComissao.ts",
       "telas": [
         "src/pages/AdminAgendamentoExamesPage.tsx",
-        "src/pages/AdminAsoWorkflowPage.tsx",
-        "src/pages/AdminCatPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
-        "src/pages/AdminExtintoresPage.tsx",
         "src/pages/AdminIdempotenciaPage.tsx",
         "src/pages/AdminManutencaoObservabilidadePage.tsx",
         "src/pages/AdminOperacaoPage.tsx",
-        "src/pages/AdminPontoDivergenciasPage.tsx",
-        "src/pages/AdminRegimentoInternoPage.tsx",
-        "src/pages/AdminSecurityPage.tsx",
-        "src/pages/AdminSstDashboardPage.tsx",
-        "src/pages/AdminTelemetriaPage.tsx",
         "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
@@ -26157,8 +25148,6 @@
         "src/pages/ConferenciaCadastroPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ContabilidadePage.tsx",
-        "src/pages/ContratoTemplatesPage.tsx",
-        "src/pages/ContratosGeradosPage.tsx",
         "src/pages/ControleAcessoPage.tsx",
         "src/pages/ConveniosPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
@@ -26174,7 +25163,6 @@
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriadosPage.tsx",
         "src/pages/FeriasPage.tsx",
-        "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/FinanceiroBancarioPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",

@@ -57,7 +57,7 @@ export interface BarraFiltrosEscalasProps {
 
 /** Campo de busca com a mesma régua dos selects (altura/raio/tinta/fonte). */
 const CLASSE_BUSCA =
-  'min-w-[200px] flex-[3_1_220px] [&_input]:h-[38px] [&_input]:rounded-[10px] [&_input]:border-border [&_input]:bg-secondary/40 [&_input]:text-xs [&_input]:placeholder:text-xs';
+  'min-w-[200px] flex-[3_1_220px] [&_input]:h-[38px] [&_input]:rounded-[10px] [&_input]:border-border [&_input]:bg-secondary/40 [&_input]:text-[11px] [&_input]:placeholder:text-[11px]';
 
 /**
  * Botão "Mais filtros" na régua dos selects (38 px / raio 10 px / tinta
@@ -66,7 +66,7 @@ const CLASSE_BUSCA =
  * de que existe um painel atrás dele, sem virar um botão primário.
  */
 const CLASSE_MAIS_FILTROS =
-  'h-[38px] shrink-0 gap-[8px] rounded-[10px] border-border bg-secondary/40 px-[12px] text-xs font-medium transition-all duration-200 hover:border-primary/50 hover:bg-secondary/70 hover:shadow-glow';
+  'h-[38px] shrink-0 gap-[8px] rounded-[10px] border-border bg-secondary/40 px-[12px] text-[11px] font-medium transition-all duration-200 hover:border-primary/50 hover:bg-secondary/70 hover:shadow-glow';
 
 /**
  * Select DENTRO do painel "Mais filtros": mesma régua do controle da barra
@@ -78,7 +78,7 @@ const CLASSE_MAIS_FILTROS =
  * gatilho base do `SelectTrigger` já é `w-full`.
  */
 const CLASSE_SELECT_PAINEL =
-  'h-[38px] justify-between gap-[10px] rounded-[10px] border-border bg-secondary/40 px-[12px] text-left text-xs transition-colors hover:border-primary/40 hover:bg-secondary/70 [&>svg]:shrink-0';
+  'h-[32px] justify-between gap-[10px] rounded-[10px] border-border bg-secondary/40 px-[12px] text-left text-[11px] transition-colors hover:border-primary/40 hover:bg-secondary/70 [&>svg]:shrink-0';
 
 export function BarraFiltrosEscalas({
   filtros,
@@ -143,7 +143,7 @@ export function BarraFiltrosEscalas({
             <ListFilter className="h-[14px] w-[14px] shrink-0" aria-hidden />
             Mais filtros
             {avancados > 0 && (
-              <Badge variant="secondary" className="text-label h-6 min-w-6 justify-center px-1">
+              <Badge variant="secondary" className="text-[10px] h-5 min-w-5 justify-center px-1">
                 {avancados}
               </Badge>
             )}
@@ -174,17 +174,17 @@ export function BarraFiltrosEscalas({
               {avancados > 0 ? (
                 <Badge
                   variant="outline"
-                  className="h-6 border-primary/40 bg-primary/12 px-2 text-label font-medium text-primary"
+                  className="h-5 border-primary/40 bg-primary/12 px-2 text-[10px] font-medium text-primary"
                 >
                   {avancados} ativo{avancados > 1 ? 's' : ''}
                 </Badge>
               ) : (
-                <span className="text-xs text-muted-foreground">Nenhum ativo</span>
+                <span className="text-[10px] text-muted-foreground">Nenhum ativo</span>
               )}
             </div>
 
             <div className="space-y-2 border-t border-border pt-3">
-              <label className="block text-xs font-medium text-foreground" id="rotulo-status-escala">
+              <label className="block text-[11px] font-medium text-foreground" id="rotulo-status-escala">
                 Status da escala
               </label>
               <Select value={filtros.status} onValueChange={(valor) => atualizar({ status: valor })}>
@@ -207,9 +207,9 @@ export function BarraFiltrosEscalas({
             </div>
 
             <div className="space-y-2 border-t border-border pt-3">
-              <p className="text-xs font-medium text-foreground">Exibição</p>
+              <p className="text-[11px] font-medium text-foreground">Exibição</p>
               <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-border bg-secondary/30 px-3 py-2.5 transition-colors hover:border-primary/35 hover:bg-secondary/50">
-                <span className="min-w-0 text-xs text-muted-foreground">Só quem tem escala no período</span>
+                <span className="min-w-0 text-[11px] text-muted-foreground">Só quem tem escala no período</span>
                 <Checkbox
                   checked={filtros.somenteComEscala}
                   onCheckedChange={(valor) => atualizar({ somenteComEscala: valor === true })}
@@ -220,10 +220,10 @@ export function BarraFiltrosEscalas({
             </div>
 
             <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
-              <p className="text-xs text-muted-foreground">{totalLinhas} colaborador(es)</p>
+              <p className="text-[10px] text-muted-foreground">{totalLinhas} colaborador(es)</p>
               <Button
                 variant="ghost"
-                className="gap-1 rounded-lg px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
+                className="gap-1 rounded-lg px-2 text-[10px] font-medium text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
                 onClick={() => onFiltros({ ...FILTROS_ESCALAS_INICIAIS })}
               >
                 <X className="h-3 w-3" aria-hidden />

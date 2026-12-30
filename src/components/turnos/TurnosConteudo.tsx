@@ -88,7 +88,6 @@ import {
   type MembroEquipe,
   type TurnoRegistro,
 } from './turnosMetricas';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /** Alvo do diálogo de detalhes (dia + escalas do colaborador naquele dia). */
 interface AlvoDetalhes {
@@ -129,22 +128,13 @@ export function TurnosConteudo() {
   const periodo = useMemo(() => intervaloDoPeriodo(modo, ancora), [modo, ancora]);
   const anterior = useMemo(() => periodoAnterior(modo, ancora), [modo, ancora]);
 
-  const {
-    turnos,
-    escalasPeriodo,
-    escalasPeriodoAnterior,
-    escalasProximas,
-    equipe,
-    carregando,
-    erro,
-    recarregar,
-    invalidarEscalas,
-  } = useTurnosEscalas({
-    inicio: periodo.inicio,
-    fim: periodo.fim,
-    inicioAnterior: anterior.inicio,
-    fimAnterior: anterior.fim,
-  });
+  const { turnos, escalasPeriodo, escalasPeriodoAnterior, escalasProximas, equipe, carregando, invalidarEscalas } =
+    useTurnosEscalas({
+      inicio: periodo.inicio,
+      fim: periodo.fim,
+      inicioAnterior: anterior.inicio,
+      fimAnterior: anterior.fim,
+    });
 
   const escalasFiltradas = useMemo(() => filtrarEscalas(escalasPeriodo, filtros), [escalasPeriodo, filtros]);
   const escalasAnterioresFiltradas = useMemo(
@@ -303,13 +293,6 @@ export function TurnosConteudo() {
             status={status}
             totalLinhas={linhas.length}
           />
-
-          {erro ? (
-            <EstadoErroConsulta
-              titulo="Não foi possível carregar as escalas de turnos"
-              onTentarNovamente={() => void recarregar()}
-            />
-          ) : null}
 
           <div className="flex min-h-0 flex-1 flex-col">
             {/* A `key` reinicia a cascata SÓ quando a visão ou o período mudam:

@@ -61,9 +61,8 @@ describe('PesquisasClimaPage — mesmas janelas animadas do popup "Pendências"'
   });
 
   it('preserva as larguras, os textos e as ações de cada janela', () => {
-    // Larguras nomeadas (E074): `lg` substitui o `max-w-lg` solto e `md` o `max-w-md`.
-    expect(CODIGO).toMatch(/size="lg"/);
-    expect(CODIGO).toMatch(/size="md"/);
+    expect(CODIGO).toMatch(/className="max-w-lg"/);
+    expect(CODIGO).toMatch(/className="max-w-md"/);
 
     for (const rotulo of [
       'Acompanhamento',

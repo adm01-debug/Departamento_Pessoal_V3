@@ -224,7 +224,6 @@ export default function AdminDiagnosticoMigracaoPage() {
     <>
       <PageTitle title="Diagnóstico da Migração" description="Sanity-check pós-cutover Supabase" />
       <PageLayout
-        backTo="/configuracoes"
         title="Diagnóstico da Migração"
         description="Valida se o novo projeto responde a queries, edge functions, cron jobs, storage e integrações"
         icon={<Activity className="h-5 w-5 text-primary-foreground" />}
@@ -251,7 +250,7 @@ export default function AdminDiagnosticoMigracaoPage() {
         {/* Health monitor persistente */}
         <Card className="mb-6">
           <CardHeader className="pb-3">
-            <CardTitle className="text-heading flex items-center gap-2">
+            <CardTitle className="text-base flex items-center gap-2">
               <Activity className="h-4 w-4" /> Monitor de saúde contínuo (últimas {health.samples.length}/20 amostras)
             </CardTitle>
           </CardHeader>
@@ -299,7 +298,7 @@ export default function AdminDiagnosticoMigracaoPage() {
           {(['infra', 'tabelas', 'edge', 'cron', 'storage'] as const).map((cat) => (
             <Card key={cat}>
               <CardHeader>
-                <CardTitle className="text-heading capitalize">{cat}</CardTitle>
+                <CardTitle className="capitalize text-base">{cat}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
                 {grouped[cat].map((c) => (
@@ -323,7 +322,7 @@ export default function AdminDiagnosticoMigracaoPage() {
           {/* Circuit breakers */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-heading">Circuit breakers</CardTitle>
+              <CardTitle className="text-base">Circuit breakers</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               {(['resend', 'generic'] as const).map((k) => {

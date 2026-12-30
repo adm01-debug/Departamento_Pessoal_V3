@@ -34,7 +34,7 @@ describe('SSTResumoTab', () => {
 
     expect(screen.getByText(/tipico —/)).toBeInTheDocument();
     expect(screen.getByText('CAT inicial')).toBeInTheDocument();
-    expect(screen.getByText('Enviado')).toBeInTheDocument();
+    expect(screen.getByText('enviado')).toBeInTheDocument();
     expect(screen.queryByText('S99.9')).not.toBeInTheDocument();
   });
 

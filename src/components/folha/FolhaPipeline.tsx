@@ -39,7 +39,7 @@ function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; s
           className={cn(
             'relative p-3 xl:p-2 rounded-2xl border-2 transition-all',
             isDone ? 'bg-success/10 border-success/30' : 'bg-card border-border',
-            !isDone && index === 0 && 'border-primary/50 shadow-glow'
+            !isDone && index === 0 && 'border-primary/50 shadow-glow-sm'
           )}
         >
           <Icon className={cn('h-5 w-5', isDone ? 'text-success' : 'text-muted-foreground')} />
@@ -62,9 +62,9 @@ function PipelineStep({ step, status, index }: { step: (typeof stepConfig)[0]; s
       </div>
       <Badge
         variant="outline"
-        className={cn('text-badge shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
+        className={cn('shrink-0 rounded-full', isDone ? 'bg-success/10 text-success border-success/30' : '')}
       >
-        {st.label}
+        <span className="text-caption">{st.label}</span>
       </Badge>
     </motion.div>
   );
@@ -79,7 +79,7 @@ export function FolhaPipeline({ status, competencia }: FolhaPipelineProps) {
   return (
     <Card className="border rounded-2xl overflow-hidden">
       <CardHeader className="pb-3">
-        <CardTitle className="text-heading flex items-center gap-2.5 font-display">
+        <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
           <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
             <ArrowRight className="h-4 w-4 text-primary-foreground" />
           </div>

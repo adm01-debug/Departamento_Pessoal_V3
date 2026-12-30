@@ -36,6 +36,8 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { EdgeFunctionInvokeError } from '@/services/edgeFunctionsService';
 import { mensagemFechamento, codigoDoErro } from '@/utils/folha/mensagensFechamento';
 import { formatCurrency } from '@/utils/format';
+import { FeriasSemAprovacaoAviso } from '@/components/folha/FeriasSemAprovacaoAviso';
+import { LiquidoNegativoCard } from '@/components/folha/LiquidoNegativoCard';
 import { ForaDaFolhaAviso } from '@/components/folha/ForaDaFolhaAviso';
 import { DivisorHoraCard } from '@/components/settings/DivisorHoraCard';
 import { Card, CardContent } from '@/components/ui/card';
@@ -64,7 +66,6 @@ import {
   type FolhaResumo,
 } from './folhaResumo';
 import { ReabrirFolhaDialog } from '@/components/folha/ReabrirFolhaDialog';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 /* ─── Helpers ─── */
 function gerarCompetencias(): string[] {
@@ -163,12 +164,7 @@ export default function FolhaPagamentoPage() {
   const navigate = useNavigate();
   const competencias = useMemo(() => gerarCompetencias(), []);
   const [competencia, setCompetencia] = useState(getCompetenciaAtual());
-  const {
-    data: resumo,
-    isLoading,
-    refetch,
-    isError: erroResumo,
-  } = useFolhaResumo(competencia, empresaAtual?.id, empresaAtual);
+  const { data: resumo, isLoading, refetch } = useFolhaResumo(competencia, empresaAtual?.id, empresaAtual);
   const { data: proventosAnteriores } = useProventosAnteriores(competencia, empresaAtual?.id);
   const queryClient = useQueryClient();
   const [calcServidor, setCalcServidor] = useState(false);
@@ -338,19 +334,15 @@ export default function FolhaPagamentoPage() {
 
         <FolhaKPIs resumo={resumo} isLoading={isLoading} />
 
-        {!isLoading && erroResumo && (
-          <EstadoErroConsulta titulo="Não foi possível carregar a folha" onTentarNovamente={() => void refetch()} />
-        )}
-
-        {!isLoading && !erroResumo && (
-          <FolhaDashboard competencia={competencia} empresaId={empresaAtual?.id} resumo={resumo} />
-        )}
+        {!isLoading && <FolhaDashboard competencia={competencia} empresaId={empresaAtual?.id} resumo={resumo} />}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             {resumo && <FolhaPipeline status={resumo.status} competencia={competencia} />}
 
             <RecalculoProvisorioCard empresaId={empresaAtual?.id} />
+            <LiquidoNegativoCard folhaId={resumo?.id} quantos={resumo?.liquidosNegativos ?? 0} />
+            <FeriasSemAprovacaoAviso empresaId={empresaAtual?.id} competencia={competenciaDB} />
             <ForaDaFolhaAviso empresaId={empresaAtual?.id} />
 
             {!isLoading && resumo && (
@@ -383,7 +375,7 @@ export default function FolhaPagamentoPage() {
                 <Shield className="h-5 w-5 text-primary" />
                 <div>
                   <p className="text-xs font-bold">Cálculo Auditado</p>
-                  <p className="text-caption text-muted-foreground">Motor de cálculo validado pela Portaria 671 MTP.</p>
+                  <p className="text-[10px] text-muted-foreground">Motor de cálculo validado pela Portaria 671 MTP.</p>
                 </div>
               </CardContent>
             </Card>

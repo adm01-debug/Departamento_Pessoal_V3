@@ -24,21 +24,6 @@ import type { RescisaoResult } from './rescisaoCalc';
 
 export type TipoVerbaRescisoria = 'provento' | 'desconto';
 
-/** Avos do 13º como aparecem no TRCT e na tela: "12/12 + 1/12 do ano seguinte". */
-export function referencia13(r: Pick<RescisaoResult, 'meses13' | 'meses13AnoSeguinte' | 'decimoTerceiroPago'>): string {
-  const seguinte = r.meses13AnoSeguinte ? `${r.meses13AnoSeguinte}/12 do ano seguinte` : '';
-  if ((r.decimoTerceiroPago?.segunda ?? 0) > 0) return seguinte || '—';
-  return [`${r.meses13}/12`, seguinte].filter(Boolean).join(' + ');
-}
-
-/** Aviso do 13º pago acima do devido, que o cálculo não desconta sozinho. */
-export function avisoPagoAMais(r: Partial<Pick<RescisaoResult, 'decimoTerceiroPagoAMais'>> | null | undefined): string {
-  const valor = r?.decimoTerceiroPagoAMais ?? 0;
-  if (valor <= 0) return '';
-  const reais = valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  return `O 13º já pago passou do devido em ${reais}. Esse valor não foi descontado: o RH decide.`;
-}
-
 export interface VerbaRescisoria {
   codigo: string;
   descricao: string;
@@ -154,16 +139,6 @@ const LINHAS_DESCONTO: LinhaDef[] = [
     incide_inss: false,
     incide_irrf: false,
     incide_fgts: false,
-  },
-  {
-    campo: 'adiantamentoDecimoTerceiro',
-    codigo: 'ADIANTAMENTO_13',
-    descricao: '1ª parcela do 13º já paga',
-    tipo: 'desconto',
-    incide_inss: false,
-    incide_irrf: false,
-    // O FGTS desta parcela foi depositado quando ela saiu.
-    incide_fgts: true,
   },
   {
     campo: 'indenizacaoArt480',

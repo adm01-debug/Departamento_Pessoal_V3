@@ -52,7 +52,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { entradaCard } from '@/components/ui/entrada-cards';
 import { cn } from '@/lib/utils';
-import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { BarraAdesao } from './BarraAdesao';
 import {
   adesaoDe,
@@ -171,19 +170,12 @@ function MenuAcoes({
           </>
         )}
         <DropdownMenuSeparator />
-        <ConfirmDialog
-          trigger={
-            <DropdownMenuItem
-              onSelect={(event) => event.preventDefault()}
-              className="gap-2 text-[12px] text-destructive focus:text-destructive"
-            >
-              <Trash2 className="h-3.5 w-3.5" /> Excluir pesquisa
-            </DropdownMenuItem>
-          }
-          titulo={`Excluir a pesquisa ${pesquisa.titulo}?`}
-          descricao="O registro sai da lista e não pode ser recuperado."
-          onConfirm={() => onExcluir(pesquisa)}
-        />
+        <DropdownMenuItem
+          onClick={() => onExcluir(pesquisa)}
+          className="gap-2 text-[12px] text-destructive focus:text-destructive"
+        >
+          <Trash2 className="h-3.5 w-3.5" /> Excluir pesquisa
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

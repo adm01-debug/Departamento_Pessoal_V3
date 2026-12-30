@@ -19,6 +19,10 @@ import { toast } from 'sonner';
 /**
  * Gera AFD (Arquivo Fonte de Dados — Portaria MTP 671/2021).
  * Faz download local do arquivo .txt e exibe hash SHA-256 para conferência.
+ *
+ * GUARDADO, SEM BOTÃO (27/12/2026): o AFD que vale é o emitido pelo relógio. A tela
+ * mostra `ComoTirarAFDDialog` no lugar. Só volta se a empresa adotar registrador
+ * próprio (REP-P), que exige numeração, hash encadeado e registro no INPI.
  */
 export function GerarAFDDialog() {
   const { empresaAtual } = useEmpresas();

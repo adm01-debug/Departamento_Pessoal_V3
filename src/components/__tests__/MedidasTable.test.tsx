@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -51,44 +51,6 @@ vi.mock('@/components/ui/button', () => ({
 }));
 
 vi.mock('@/components/ui/table', () => ({
-  TableEmpty: ({
-    titulo,
-    descricao,
-    acao,
-    filtrado,
-    tituloFiltrado,
-    descricaoFiltrado,
-    onLimpar,
-    icon,
-    iconeFiltro,
-    ...rest
-  }: {
-    titulo?: string;
-    descricao?: string;
-    acao?: { label: string; onClick?: () => void };
-    filtrado?: boolean;
-    tituloFiltrado?: string;
-    descricaoFiltrado?: string;
-    onLimpar?: () => void;
-    icon?: unknown;
-    iconeFiltro?: unknown;
-  } & Record<string, unknown>) => {
-    const Icone = (filtrado ? iconeFiltro : icon) as ComponentType | null;
-    return (
-      <tr {...rest}>
-        <td>
-          <p>{filtrado ? (tituloFiltrado ?? 'Nenhum resultado com este filtro') : titulo}</p>
-          {(filtrado ? descricaoFiltrado : descricao) ? <p>{filtrado ? descricaoFiltrado : descricao}</p> : null}
-          {filtrado ? (
-            <button onClick={onLimpar}>Limpar filtro</button>
-          ) : acao ? (
-            <button onClick={acao.onClick}>{acao.label}</button>
-          ) : null}
-          {Icone ? <Icone /> : null}
-        </td>
-      </tr>
-    );
-  },
   Table: ({ children }: { children?: ReactNode }) => <table>{children}</table>,
   TableBody: ({ children }: { children?: ReactNode }) => <tbody>{children}</tbody>,
   TableCell: ({ children, ...rest }: { children?: ReactNode; [key: string]: unknown }) => <td {...rest}>{children}</td>,

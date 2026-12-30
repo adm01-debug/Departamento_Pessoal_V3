@@ -125,7 +125,7 @@ export function FolhaValidationAlerts({
     <Card className="border rounded-2xl overflow-hidden shadow-xs">
       <CardHeader className="pb-3 border-b border-border bg-muted/20">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-heading flex items-center gap-2.5 font-display">
+          <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
             <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary-glow">
               <Shield className="h-4 w-4 text-primary-foreground" />
             </div>
@@ -141,7 +141,7 @@ export function FolhaValidationAlerts({
           </div>
         </div>
       </CardHeader>
-      <CardContent className="p-4">
+      <CardContent className="pt-4">
         <div className="space-y-3">
           {alerts.map((a, i) => (
             <motion.div
@@ -170,7 +170,11 @@ export function FolhaValidationAlerts({
               </div>
               <div className="flex-1">
                 <p className="text-xs leading-tight">{a.msg}</p>
-                {a.type === 'critical' && <p className="text-overline opacity-70 mt-1 r ">Bloqueia Encerramento</p>}
+                {a.type === 'critical' && (
+                  <p className="text-[10px] opacity-70 mt-1 uppercase tracking-wider font-bold">
+                    Bloqueia Encerramento
+                  </p>
+                )}
               </div>
             </motion.div>
           ))}
@@ -183,7 +187,7 @@ export function FolhaValidationAlerts({
             >
               <CheckCircle className="h-8 w-8 text-success mx-auto mb-2" />
               <p className="font-display font-bold text-success text-sm">Folha de Excelência!</p>
-              <p className="text-caption text-success/80">Todos os critérios de auditoria foram atendidos.</p>
+              <p className="text-[11px] text-success/80">Todos os critérios de auditoria foram atendidos.</p>
             </motion.div>
           )}
         </div>

@@ -66,7 +66,7 @@ const PONTO_RISCO: Record<FiltroRiscoAjuste, string> = {
 };
 
 /** Título de seção do popover — a mesma régua do painel de detalhes. */
-const TITULO_SECAO = 'text-overline text-muted-foreground';
+const TITULO_SECAO = 'text-[10px] font-semibold uppercase tracking-wide text-muted-foreground';
 
 export function CentralAjustesBuscaFiltros({
   busca,
@@ -95,7 +95,7 @@ export function CentralAjustesBuscaFiltros({
           <Input
             aria-label="Buscar colaborador"
             placeholder="Buscar colaborador..."
-            className="h-[30px] w-full rounded-[10px] pl-[30px] text-caption"
+            className="h-[30px] w-full rounded-[10px] pl-[30px] text-[11px]"
             value={busca}
             onChange={(evento) => onBusca(evento.target.value)}
           />
@@ -103,11 +103,11 @@ export function CentralAjustesBuscaFiltros({
 
         <Popover>
           <PopoverTrigger asChild>
-            <Button size="sm" variant="outline" className="shrink-0 gap-[7px] rounded-[10px] text-[11px] font-semibold">
+            <Button variant="outline" className="shrink-0 gap-[7px] rounded-[10px] px-[12px] text-[11px] font-semibold">
               <SlidersHorizontal className="h-[14px] w-[14px]" aria-hidden />
               Filtros
               {filtrosAtivos > 0 && (
-                <Badge variant="default" size="sm" className="h-5 min-w-5 justify-center px-1 text-badge tabular-nums">
+                <Badge variant="default" size="sm" className="h-4 min-w-4 justify-center px-1 text-[10px] tabular-nums">
                   {filtrosAtivos}
                 </Badge>
               )}
@@ -151,7 +151,7 @@ export function CentralAjustesBuscaFiltros({
                       aria-pressed={ativo}
                       onClick={() => onRisco(opcao.valor)}
                       className={cn(
-                        'justify-start gap-1.5 px-2 text-[11px]',
+                        ' justify-start gap-1.5 px-2 text-[11px]',
                         ativo ? 'font-semibold text-foreground' : 'text-muted-foreground'
                       )}
                     >

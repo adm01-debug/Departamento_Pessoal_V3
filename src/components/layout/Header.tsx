@@ -62,7 +62,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
         >
           <Search className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
           <span className="text-body font-body text-muted-foreground/60 min-w-0 max-w-72 flex-1 text-left truncate">
-            Buscar telas e colaboradores{' '}
+            Busque por colaboradores, departamentos, processos...
           </span>
           <kbd className="hidden lg:inline-flex h-5 items-center gap-1 rounded border border-border bg-muted px-1.5 text-overline font-mono text-muted-foreground">
             ⌘K
@@ -73,7 +73,6 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
       <div className="flex shrink-0 items-center gap-3">
         {/* Sync Status Badge */}
         <div
-          title={`Banco: ${status === 'online' ? 'conectado' : status === 'slow' ? 'latência alta' : 'offline'}${latency !== null ? ` · ${latency}ms` : ''}`}
           className={cn(
             'hidden xl:flex whitespace-nowrap shrink-0 items-center gap-1.5 px-2 py-0.5 rounded-full border text-overline font-medium',
             status === 'online'

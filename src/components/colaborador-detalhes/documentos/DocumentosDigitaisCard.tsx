@@ -167,7 +167,7 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
             <Paperclip className="h-5 w-5 text-info mt-0.5" />
             <div>
               <p className="text-sm font-display font-medium">Gestão de Documentos Digitais</p>
-              <p className="text-caption text-muted-foreground mt-0.5">
+              <p className="text-[11px] text-muted-foreground mt-0.5">
                 Repositório central de arquivos e contratos do colaborador
               </p>
             </div>
@@ -261,11 +261,11 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="px-2 text-[11px] font-medium">Documento</TableHead>
-                  <TableHead className="px-2 text-[11px] font-medium text-center">Tipo</TableHead>
-                  <TableHead className="px-2 text-[11px] font-medium text-center">Upload em</TableHead>
-                  <TableHead className="px-2 text-[11px] font-medium text-center">Validade</TableHead>
-                  <TableHead className="px-2 text-[11px] font-medium text-right">Ações</TableHead>
+                  <TableHead className="h-8 px-2 text-[11px] font-medium">Documento</TableHead>
+                  <TableHead className="h-8 px-2 text-[11px] font-medium text-center">Tipo</TableHead>
+                  <TableHead className="h-8 px-2 text-[11px] font-medium text-center">Upload em</TableHead>
+                  <TableHead className="h-8 px-2 text-[11px] font-medium text-center">Validade</TableHead>
+                  <TableHead className="h-8 px-2 text-[11px] font-medium text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

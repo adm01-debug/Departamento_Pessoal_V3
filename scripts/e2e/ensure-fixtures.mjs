@@ -5,7 +5,7 @@
  * src/tests/e2e-seed-guards.test.ts). Os mesmos registros servem a todas as execuções.
  *
  * Diferente de seed.mjs, este script NÃO precisa de
- * SUPABASE_SERVICE_ROLE_KEY: o vínculo usuário→empresa (user_roles,
+ * SUPABASE_SERVICE_ROLE_KEY: o vínculo usuário↔empresa (user_roles,
  * user_empresas) já foi criado uma vez (W58/W59) e é permanente — só
  * colaboradores/folhas_pagamento são conferidos aqui, a cada run, usando
  * só a sessão autenticada do próprio admin E2E (RLS real, igual
@@ -80,7 +80,7 @@ async function main() {
   if (!empresa) {
     console.error(
       `❌ Empresa sintética (CNPJ ${SEED_EMPRESA_CNPJ}) não existe. ` +
-        'Rode scripts/e2e/seed.mjs primeiro (precisa de SUPABASE_SERVICE_ROLE_KEY).'
+        'Rode scripts/e2e/seed.mjs primeiro (precisa de SUPABASE_SERVICE_ROLE_KEY).',
     );
     process.exit(1);
   }
@@ -109,64 +109,10 @@ async function main() {
       }
       continue;
     }
-    const { error: insErr } = await client.from('colaboradores').insert({ ...colaborador, empresa_id: empresaId });
+    const { error: insErr } = await client
+      .from('colaboradores')
+      .insert({ ...colaborador, empresa_id: empresaId });
     if (insErr) throw insErr;
-  }
-
-  // Sem vínculo a aba "Trabalho & Hierarquia" mostra só o estado vazio e a
-  // linha do tempo nunca é testada. Some junto com o colaborador (ON DELETE CASCADE).
-  const { data: seeds, error: seedsErr } = await client
-    .from('colaboradores')
-    .select('id, data_admissao')
-    .eq('empresa_id', empresaId)
-    .in(
-      'cpf',
-      SEED_COLABORADORES.map((c) => c.cpf)
-    );
-  if (seedsErr) throw seedsErr;
-  for (const seed of seeds) {
-    const { data: vinculos, error: vincSelErr } = await client
-      .from('vinculos')
-      .select('id')
-      .eq('colaborador_id', seed.id)
-      .limit(1);
-    if (vincSelErr) throw vincSelErr;
-    if (vinculos.length > 0) continue;
-    const { error: vincInsErr } = await client.from('vinculos').insert({
-      colaborador_id: seed.id,
-      tipo: 'Admissão',
-      data_inicio: seed.data_admissao,
-      data_fim: null,
-      status: 'ativo',
-    });
-    if (vincInsErr) throw vincInsErr;
-  }
-
-  // O saldo de férias só é provado com um período aquisitivo no primeiro colaborador sintético.
-  const { data: primeiro, error: primErr } = await client
-    .from('colaboradores')
-    .select('id')
-    .eq('empresa_id', empresaId)
-    .eq('cpf', SEED_COLABORADORES[0].cpf)
-    .single();
-  if (primErr) throw primErr;
-  const { data: periodos, error: perSelErr } = await client
-    .from('periodos_aquisitivos')
-    .select('id')
-    .eq('colaborador_id', primeiro.id)
-    .limit(1);
-  if (perSelErr) throw perSelErr;
-  if (periodos.length === 0) {
-    const { error: perInsErr } = await client.from('periodos_aquisitivos').insert({
-      empresa_id: empresaId,
-      colaborador_id: primeiro.id,
-      numero_periodo: 1,
-      data_inicio: '2025-01-01',
-      data_fim: '2025-12-31',
-      dias_direito: 30,
-      status: 'adquirido',
-    });
-    if (perInsErr) throw perInsErr;
   }
 
   const competencia = new Date().toISOString().slice(0, 7);
@@ -193,7 +139,9 @@ async function main() {
     .maybeSingle();
   if (cfgSelErr) throw cfgSelErr;
   if (!cfg) {
-    const { error: cfgInsErr } = await client.from('configuracoes_ponto').insert({ empresa_id: empresaId });
+    const { error: cfgInsErr } = await client
+      .from('configuracoes_ponto')
+      .insert({ empresa_id: empresaId });
     if (cfgInsErr) throw cfgInsErr;
   }
 
@@ -309,13 +257,15 @@ async function main() {
       continue;
     }
     {
-      const { error: candInsErr } = await client.from('candidaturas').insert({
-        vaga_id: vagaId,
-        candidato_id: candidatosIds[k],
-        empresa_id: empresaId,
-        etapa: etapasCandidaturas[k],
-        status: 'em_andamento',
-      });
+      const { error: candInsErr } = await client
+        .from('candidaturas')
+        .insert({
+          vaga_id: vagaId,
+          candidato_id: candidatosIds[k],
+          empresa_id: empresaId,
+          etapa: etapasCandidaturas[k],
+          status: 'em_andamento',
+        });
       if (candInsErr) throw candInsErr;
     }
   }

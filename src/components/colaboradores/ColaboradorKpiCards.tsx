@@ -30,6 +30,7 @@ const STATUS_ICON: Record<string, { icon: LucideIcon; tone: string }> = {
   desligado: { icon: LogOut, tone: 'bg-destructive/10 text-destructive' },
   ferias: { icon: CalendarDays, tone: 'bg-info/10 text-info' },
   afastado: { icon: AlertTriangle, tone: 'bg-warning/10 text-warning' },
+  ausente: { icon: CalendarDays, tone: 'bg-info/10 text-info' },
 };
 const DEFAULT_STATUS_ICON = { icon: Users, tone: 'bg-muted/40 text-muted-foreground' };
 
@@ -74,9 +75,6 @@ export function ColaboradorKpiCards({
             onClick={() => onToggle(opt.value)}
             className={cn(
               'rounded-2xl border overflow-hidden text-left h-full transition-colors',
-              // E085: no celular a grade é de 2 colunas e o 5º indicador
-              // (i === 4) ficaria sozinho na última linha.
-              i === 4 && 'col-span-2 md:col-span-1',
               isActive
                 ? 'border-primary bg-primary/5 shadow-xs'
                 : 'border-border bg-card/50 hover:border-primary/20 hover:bg-card'

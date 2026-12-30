@@ -253,7 +253,7 @@ describe('colaboradorService.getSummary', () => {
   });
 
   it('returns total and per-status counts', async () => {
-    const counts = [5, 2, 1, 3]; // ativo, desligado, afastado, ferias
+    const counts = [5, 2, 1, 3, 4]; // ativo, desligado, afastado, ferias, ausente
     let callIdx = 0;
     mockFrom.mockImplementation(() => makeCountChain(counts[callIdx++]));
 
@@ -262,11 +262,12 @@ describe('colaboradorService.getSummary', () => {
     expect(summary.desligado).toBe(2);
     expect(summary.afastado).toBe(1);
     expect(summary.ferias).toBe(3);
-    expect(summary.total).toBe(11);
+    expect(summary.ausente).toBe(4);
+    expect(summary.total).toBe(15);
   });
 
   it('maps desligado to inativo for UI compatibility', async () => {
-    const counts = [0, 3, 0, 0]; // desligado=3
+    const counts = [0, 3, 0, 0, 0]; // desligado=3
     let callIdx = 0;
     mockFrom.mockImplementation(() => makeCountChain(counts[callIdx++]));
 
@@ -283,8 +284,8 @@ describe('colaboradorService.getSummary', () => {
   it('applies empresa_id filter to all queries when provided', async () => {
     mockFrom.mockImplementation(() => makeCountChain(0));
     await colaboradorService.getSummary('emp-1');
-    // All 4 chains have .eq called (first for status, second for empresa_id)
-    expect(mockFrom).toHaveBeenCalledTimes(4);
+    // All 5 chains have .eq called (first for status, second for empresa_id)
+    expect(mockFrom).toHaveBeenCalledTimes(5);
   });
 
   it('returns count 0 per status on DB error (graceful fallback)', async () => {

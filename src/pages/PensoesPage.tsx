@@ -1,6 +1,3 @@
-import { StatusBadge } from '@/components/ui/status-badge';
-import { rotulo } from '@/constants/rotulos';
-import { formatCurrency } from '@/utils/format';
 import { PageTitle } from '@/components/PageTitle';
 import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -8,14 +5,13 @@ import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { formatarCpfDigitacao } from '@/lib/masks';
 import { Input } from '@/components/ui/input';
-import { CPFInput } from '@/components/ui/cpf-input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
@@ -25,7 +21,6 @@ import { toast } from 'sonner';
 import { Pencil, Plus, Scale, Trash2 } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 const FORM_VAZIO = {
   colaborador_id: '',
@@ -83,7 +78,7 @@ export default function PensoesPage() {
 
   const empresaId = empresaAtual?.id;
 
-  const { data, isLoading, isError, refetch } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ['pensoes', empresaId],
     queryFn: async () => {
       // O banco ao vivo não tem `pensoes.empresa_id` (drift da migration
@@ -221,9 +216,9 @@ export default function PensoesPage() {
                 </div>
                 <div>
                   <Label htmlFor={idCampo3}>CPF Beneficiário</Label>
-                  <CPFInput
+                  <Input
                     value={form.cpf_beneficiario}
-                    onChange={(v) => setForm((p) => ({ ...p, cpf_beneficiario: v }))}
+                    onChange={(e) => setForm((p) => ({ ...p, cpf_beneficiario: e.target.value }))}
                     id={idCampo3}
                   />
                 </div>
@@ -305,14 +300,6 @@ export default function PensoesPage() {
               <div className="p-8 flex justify-center">
                 <Spinner />
               </div>
-            ) : isError ? (
-              <div className="p-4">
-                <EstadoErroConsulta
-                  variante="compacto"
-                  titulo="Não foi possível carregar as pensões"
-                  onTentarNovamente={() => void refetch()}
-                />
-              </div>
             ) : (
               <Table>
                 <TableHeader>
@@ -331,19 +318,17 @@ export default function PensoesPage() {
                     <TableRow key={r.id}>
                       <TableCell className="font-medium">{r.colaboradores?.nome_completo || '-'}</TableCell>
                       <TableCell>{r.beneficiario}</TableCell>
+                      <TableCell>{r.cpf_beneficiario ? pii.cpf(r.cpf_beneficiario) : '-'}</TableCell>
+                      <TableCell className="capitalize">{r.tipo || '-'}</TableCell>
                       <TableCell>
-                        {r.cpf_beneficiario
-                          ? pii.canViewPii
-                            ? formatarCpfDigitacao(r.cpf_beneficiario)
-                            : pii.cpf(r.cpf_beneficiario)
-                          : '-'}
-                      </TableCell>
-                      <TableCell>{rotulo(r.tipo)}</TableCell>
-                      <TableCell>
-                        {r.percentual ? `${r.percentual}%` : r.valor_fixo ? formatCurrency(r.valor_fixo) : '-'}
+                        {r.percentual
+                          ? `${r.percentual}%`
+                          : r.valor_fixo
+                            ? `R$ ${Number(r.valor_fixo).toLocaleString('pt-BR')}`
+                            : '-'}
                       </TableCell>
                       <TableCell>
-                        <StatusBadge status={r.ativo ? 'ativa' : 'inativa'} />
+                        <Badge variant={r.ativo ? 'default' : 'secondary'}>{r.ativo ? 'Ativa' : 'Inativa'}</Badge>
                       </TableCell>
                       <TableCell>
                         {podeGerir && (
@@ -367,7 +352,13 @@ export default function PensoesPage() {
                       </TableCell>
                     </TableRow>
                   ))}
-                  {!data?.length && <TableEmpty colSpan={7} titulo="Nenhuma pensão cadastrada" />}
+                  {!data?.length && (
+                    <TableRow>
+                      <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
+                        Nenhuma pensão cadastrada
+                      </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
             )}

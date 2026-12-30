@@ -344,7 +344,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
 
   if (disabled) {
     return (
-      <Card className="rounded-2xl border-border">
+      <Card className="rounded-2xl">
         <CardContent className="p-8 text-center text-muted-foreground">
           <AlertTriangle className="mx-auto h-8 w-8 mb-2 opacity-40" />
           <p className="font-body text-sm">Workflow Designer requer desktop</p>
@@ -356,7 +356,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
   return (
     <div className="flex gap-4 h-[600px]">
       {/* ── Toolbar / sidebar ─────────────────────────────── */}
-      <Card className="w-56 flex-shrink-0 rounded-2xl border-border overflow-hidden">
+      <Card className="w-56 flex-shrink-0 rounded-2xl overflow-hidden">
         <div className="bg-muted/30 px-3 py-2 border-b border-border">
           <p className="text-xs font-bold font-display text-muted-foreground uppercase tracking-wide">Elementos</p>
         </div>
@@ -374,7 +374,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
                   className={cn(
                     'w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0',
                     t.color,
-                    t.color === 'bg-destructive' ? 'text-destructive-foreground' : 'text-primary-foreground'
+                    'text-white'
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -417,7 +417,7 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
           <Button
             variant="ghost"
             size="sm"
-            className="w-full rounded-lg text-xs text-destructive"
+            className="w-full  rounded-lg text-xs text-destructive"
             onClick={() => {
               setNodes([]);
               setConnections([]);
@@ -497,19 +497,8 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
                         {conn.label}
                       </text>
                     )}
-                    {/* E132: o botão de remover aparece no toque e no foco, e é alcançável pelo teclado */}
-                    <g
-                      className="opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100"
-                      role="button"
-                      tabIndex={0}
-                      aria-label="Remover conexão"
-                      onKeyDown={(ev) => {
-                        if (ev.key === 'Enter' || ev.key === ' ') {
-                          ev.preventDefault();
-                          removeConnection(conn.id);
-                        }
-                      }}
-                    >
+                    {/* Hover: show delete */}
+                    <g className="opacity-0 group-hover:opacity-100 transition-opacity">
                       <circle
                         cx={(fromPos.x + toPos.x) / 2}
                         cy={(fromPos.y + toPos.y) / 2}
@@ -792,7 +781,11 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
 
         {/* ── Canvas controls overlay ─────────────────── */}
         <div className="absolute bottom-4 right-4 flex gap-2">
-          <Button size="sm" className="rounded-xl font-body shadow-lg" onClick={handleSave}>
+          <Button
+            size="sm"
+            className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body shadow-lg"
+            onClick={handleSave}
+          >
             <Save className="h-3 w-3 mr-1" />
             Salvar Workflow
           </Button>

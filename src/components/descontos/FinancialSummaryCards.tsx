@@ -23,7 +23,9 @@ export function FinancialSummaryCards({ emprestimos, adiantamentos, fmt }: Finan
       <Card className="bg-gradient-to-br from-primary/10 to-transparent border-primary/20">
         <CardHeader className="pb-2">
           <CardDescription>Empréstimos Ativos</CardDescription>
-          <p className="text-data">{emprestimos.filter((e: EmprestimoItem) => e.status === 'ativo').length}</p>
+          <CardTitle className="text-2xl">
+            {emprestimos.filter((e: EmprestimoItem) => e.status === 'ativo').length}
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -43,7 +45,9 @@ export function FinancialSummaryCards({ emprestimos, adiantamentos, fmt }: Finan
       <Card className="bg-gradient-to-br from-warning/10 to-transparent border-warning/20">
         <CardHeader className="pb-2">
           <CardDescription>Adiantamentos Pendentes</CardDescription>
-          <p className="text-data">{adiantamentos.filter((a: AdiantamentoItem) => a.status === 'pendente').length}</p>
+          <CardTitle className="text-2xl">
+            {adiantamentos.filter((a: AdiantamentoItem) => a.status === 'pendente').length}
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -61,7 +65,7 @@ export function FinancialSummaryCards({ emprestimos, adiantamentos, fmt }: Finan
       <Card className="bg-gradient-to-br from-info/10 to-transparent border-info/20">
         <CardHeader className="pb-2">
           <CardDescription>Alertas de Margem</CardDescription>
-          <p className="text-data">0</p>
+          <CardTitle className="text-2xl">0</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">

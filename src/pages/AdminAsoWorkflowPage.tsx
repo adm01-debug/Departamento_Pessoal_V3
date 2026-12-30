@@ -1,7 +1,4 @@
 import { useId, useMemo, useState } from 'react';
-import { PageLayout } from '@/components/layout';
-import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import { rotulo } from '@/constants/rotulos';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -16,7 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
-import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
 import { FileCheck, Clock, ShieldCheck, XCircle, Inbox, Archive, Stethoscope } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
@@ -81,12 +78,7 @@ export default function AdminAsoWorkflowPage() {
 
   const empresaId = empresaAtual?.id;
 
-  const {
-    data: asos,
-    isLoading,
-    isError,
-    refetch,
-  } = useQuery({
+  const { data: asos, isLoading } = useQuery({
     queryKey: ['aso-workflow', empresaId, filtroStatus],
     enabled: !!empresaId,
     queryFn: async () => {
@@ -169,15 +161,20 @@ export default function AdminAsoWorkflowPage() {
   };
 
   return (
-    <PageLayout
-      title="ASO Digital"
-      description="Workflow entre clínica parceira e RH — recebimento, validação e arquivamento"
-      backTo="/sst"
-    >
+    <div className="container mx-auto p-6 space-y-6">
+      <header className="flex items-start justify-between">
+        <div>
+          <h1 className="text-data tracking-tight">ASO Digital</h1>
+          <p className="text-muted-foreground mt-1">
+            Workflow entre clínica parceira e RH — recebimento, validação e arquivamento
+          </p>
+        </div>
+      </header>
+
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
-            <p className="text-label text-muted-foreground">Total</p>
+            <CardTitle className="text-sm font-medium text-muted-foreground">Total</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-data">{kpis.total}</div>
@@ -185,10 +182,10 @@ export default function AdminAsoWorkflowPage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <p className="text-label text-muted-foreground flex items-center gap-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
               <Clock className="h-4 w-4" />
               Aguardando RH
-            </p>
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-data">{kpis.pendentes_rh}</div>
@@ -196,10 +193,10 @@ export default function AdminAsoWorkflowPage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <p className="text-label text-muted-foreground flex items-center gap-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
               <Inbox className="h-4 w-4" />
               Para validar
-            </p>
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-data">{kpis.recebidos}</div>
@@ -207,10 +204,10 @@ export default function AdminAsoWorkflowPage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <p className="text-label text-muted-foreground flex items-center gap-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
               <ShieldCheck className="h-4 w-4" />
               Validados
-            </p>
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-data">{kpis.validados}</div>
@@ -242,12 +239,6 @@ export default function AdminAsoWorkflowPage() {
                 <Skeleton key={i} className="h-12 w-full" />
               ))}
             </div>
-          ) : isError ? (
-            <EstadoErroConsulta
-              variante="compacto"
-              titulo="Não foi possível carregar os ASOs"
-              onTentarNovamente={() => void refetch()}
-            />
           ) : (
             <Table>
               <TableHeader>
@@ -289,13 +280,11 @@ export default function AdminAsoWorkflowPage() {
                   );
                 })}
                 {(asos ?? []).length === 0 && (
-                  <TableEmpty
-                    colSpan={7}
-                    titulo="Nenhum ASO encontrado"
-                    descricao="Os ASOs chegam pela clínica após o exame."
-                    filtrado={filtroStatus !== 'todos'}
-                    onLimpar={() => setFiltroStatus('todos')}
-                  />
+                  <TableRow>
+                    <TableCell colSpan={7} className="text-center text-muted-foreground py-8">
+                      Nenhum ASO encontrado
+                    </TableCell>
+                  </TableRow>
                 )}
               </TableBody>
             </Table>
@@ -304,7 +293,7 @@ export default function AdminAsoWorkflowPage() {
       </Card>
 
       <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
-        <DialogContent size="lg">
+        <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>ASO — {selected?.colaboradores?.nome_completo}</DialogTitle>
           </DialogHeader>
@@ -315,16 +304,16 @@ export default function AdminAsoWorkflowPage() {
                   <Label className="text-muted-foreground" htmlFor={`tipo-label-${uid}`}>
                     Tipo
                   </Label>
-                  <div className="font-medium" id={`tipo-label-${uid}`}>
-                    {rotulo(selected.tipo)}
+                  <div className="capitalize font-medium" id={`tipo-label-${uid}`}>
+                    {selected.tipo}
                   </div>
                 </div>
                 <div>
                   <Label className="text-muted-foreground" htmlFor={`resultado-label-${uid}`}>
                     Resultado
                   </Label>
-                  <div className="font-medium" id={`resultado-label-${uid}`}>
-                    {rotulo(selected.resultado)}
+                  <div className="capitalize font-medium" id={`resultado-label-${uid}`}>
+                    {selected.resultado ?? '—'}
                   </div>
                 </div>
                 <div>
@@ -409,6 +398,6 @@ export default function AdminAsoWorkflowPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </PageLayout>
+    </div>
   );
 }

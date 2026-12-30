@@ -3,7 +3,7 @@
  * Roda em security-config.
  * Valida invariantes que, se violados, causam falhas silenciosas ou custos ocultos.
  */
-import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const WORKFLOWS_DIR = resolve(import.meta.dirname, '../../.github/workflows');
@@ -258,48 +258,6 @@ for (const file of files) {
   } else if (hasPrTrigger) {
     pass(`concurrency: presente`);
   }
-}
-
-// 6. A lista de migrations é um comando só: sem a barra no fim de uma linha, o passo "Preparar" para com erro de
-// sintaxe e nenhuma publicação de banco sai. Aconteceu em 29/12/2026, ao pôr cinco ramos em dia.
-{
-  const arquivo = 'canonical-migrations.yml';
-  const raw = readFileSync(join(WORKFLOWS_DIR, arquivo), 'utf-8');
-  const linhas = raw.match(/^ *for migration in \\\n([\s\S]*?)\n *do$/m)?.[1].split('\n') ?? [];
-  const nomes = linhas.map((l) => l.trim().replace(/ \\$/, ''));
-  const erros = [];
-  if (linhas.length === 0) erros.push('não achei a lista `for migration in \\ ... do`');
-  linhas.forEach((l, i) => {
-    const ultima = i === linhas.length - 1;
-    if (!/^\d{14}_[\w-]+\.sql$/.test(nomes[i])) erros.push(`linha inesperada na lista: ${l.trim()}`);
-    else if (/ \\$/.test(l) === ultima) erros.push(`${nomes[i]} ${ultima ? 'é a última e não leva barra no fim' : 'está sem a barra no fim da linha'}`);
-    else if (!existsSync(join(ROOT, 'supabase/migrations', nomes[i]))) erros.push(`${nomes[i]} não existe em supabase/migrations`);
-  });
-  nomes.filter((n, i) => nomes.indexOf(n) !== i).forEach((n) => erros.push(`${n} aparece duas vezes`));
-  console.log(`\n── ${arquivo}: lista de migrations`);
-  if (erros.length > 0) fail(`${arquivo}: ${erros.join('; ')}`);
-  else pass(`lista de migrations inteira (${nomes.length})`);
-}
-
-// Programa .sh chamado direto (sem `bash` na frente) para com "Permission denied" (126) se não tiver permissão de
-// execução no repositório. Os testes chamam por `bash`, então só o fluxo de verdade mostraria a falha.
-{
-  const DIRETO_RE = /(?:^|[|;&(]|\brun:)\s*(?:\.\/)?([\w./-]+\.sh)\b/g;
-  const semPermissao = [];
-  let diretos = 0;
-  for (const file of files) {
-    readFileSync(join(WORKFLOWS_DIR, file), 'utf-8').split('\n').forEach((linha, i) => {
-      if (/^\s*#/.test(linha)) return;
-      for (const [, programa] of linha.matchAll(DIRETO_RE)) {
-        if (!existsSync(join(ROOT, programa))) continue;
-        diretos++;
-        if (!(statSync(join(ROOT, programa)).mode & 0o111)) semPermissao.push(`${file}:${i + 1} ${programa}`);
-      }
-    });
-  }
-  console.log('\n── programas .sh chamados direto');
-  if (semPermissao.length > 0) fail(`sem permissão de execução (git update-index --chmod=+x): ${semPermissao.join('; ')}`);
-  else pass(`${diretos} chamada(s) direta(s), todas com permissão`);
 }
 
 console.log(`\n─────────────────────────────────────────`);

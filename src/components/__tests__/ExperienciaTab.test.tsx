@@ -59,7 +59,7 @@ describe('ExperienciaTab', () => {
   it('renders data fields when data exists', () => {
     vi.mocked(usePeriodoExperiencia).mockReturnValue({ data: MOCK_DATA, isLoading: false } as never);
     render(<ExperienciaTab colaboradorId="col-1" />);
-    expect(screen.getByText('01/01/2024')).toBeInTheDocument();
+    expect(screen.getByText('2024-01-01')).toBeInTheDocument();
     expect(screen.getByText('45+45')).toBeInTheDocument();
   });
 

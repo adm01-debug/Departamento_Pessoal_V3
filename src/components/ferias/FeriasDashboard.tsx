@@ -1,5 +1,4 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CORES_GRAFICO } from '@/components/ui/coresGrafico';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 import { format, eachMonthOfInterval, subMonths } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -8,12 +7,13 @@ import { Badge } from '@/components/ui/badge';
 import type { Ferias } from '@/types/entities';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { EIXO_GRAFICO, LEGENDA_GRAFICO } from '@/components/ui/eixoGrafico';
+import { dataLocal, todayLocalISO } from '@/utils/dateLocal';
 
 interface FeriasDashboardProps {
   data: Ferias[];
 }
 
-const COLORS = CORES_GRAFICO;
+const COLORS = ['#10b981', '#f59e0b', '#3b82f6', '#ef4444', '#8b5cf6', '#6366f1'];
 
 export function FeriasDashboard({ data }: FeriasDashboardProps) {
   // Prepara dados para gráfico de barras (últimos 6 meses)
@@ -25,7 +25,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
   const barData = last6Months.map((month) => {
     const monthStr = format(month, 'MMM', { locale: ptBR });
     const count = data.filter((f) => {
-      const d = new Date(f.data_inicio);
+      const d = dataLocal(f.data_inicio);
       return d.getMonth() === month.getMonth() && d.getFullYear() === month.getFullYear();
     }).length;
     return { name: monthStr, total: count };
@@ -44,28 +44,28 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
 
   // Próximos em gozo
   const proximos = [...data]
-    .filter((f) => new Date(f.data_inicio) >= new Date() && f.status === 'aprovada')
-    .sort((a, b) => new Date(a.data_inicio).getTime() - new Date(b.data_inicio).getTime())
+    .filter((f) => f.data_inicio >= todayLocalISO() && f.status === 'aprovada')
+    .sort((a, b) => dataLocal(a.data_inicio).getTime() - dataLocal(b.data_inicio).getTime())
     .slice(0, 5);
 
   return (
     <div className="grid gap-6 md:grid-cols-2">
-      <Card className="border-border shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
+      <Card className="shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
         <CardHeader className="pb-2">
-          <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+          <CardTitle className="text-sm font-display font-semibold flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <Calendar className="h-4 w-4 text-primary" /> Férias nos Últimos 6 Meses
           </CardTitle>
         </CardHeader>
-        <CardContent className="p-4 h-[300px]">
+        <CardContent className="h-[300px] pt-4">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={barData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="hsl(var(--chart-1))" stopOpacity={1} />
-                  <stop offset="100%" stopColor="hsl(var(--chart-1))" stopOpacity={0.6} />
+                  <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={1} />
+                  <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.6} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" opacity={0.5} />
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" opacity={0.5} />
               <XAxis dataKey="name" tickLine={false} axisLine={false} tick={EIXO_GRAFICO} />
               <YAxis tickLine={false} axisLine={false} tick={EIXO_GRAFICO} />
               <TooltipGrafico
@@ -83,13 +83,13 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
         </CardContent>
       </Card>
 
-      <Card className="border-border shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
+      <Card className="shadow-xs rounded-2xl overflow-hidden bg-gradient-to-b from-background to-muted/5">
         <CardHeader className="pb-2">
-          <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+          <CardTitle className="text-sm font-display font-semibold flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <AlertCircle className="h-4 w-4 text-primary" /> Distribuição por Status
           </CardTitle>
         </CardHeader>
-        <CardContent className="p-4 h-[300px]">
+        <CardContent className="h-[300px] pt-4">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie data={pieData} cx="50%" cy="50%" innerRadius={60} outerRadius={80} paddingAngle={5} dataKey="value">
@@ -105,16 +105,16 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
                 height={36}
                 wrapperStyle={LEGENDA_GRAFICO}
                 iconSize={8}
-                formatter={(v) => <span className="text-muted-foreground">{v}</span>}
+                formatter={(valor) => <span className="text-muted-foreground">{valor}</span>}
               />
             </PieChart>
           </ResponsiveContainer>
         </CardContent>
       </Card>
 
-      <Card className="border-border shadow-xs rounded-2xl md:col-span-2">
+      <Card className="shadow-xs rounded-2xl md:col-span-2">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-6">
-          <CardTitle className="text-heading font-display flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
+          <CardTitle className="text-sm font-display font-semibold flex items-center gap-2 text-muted-foreground uppercase tracking-wider">
             <User className="h-4 w-4 text-primary" /> Próximos Colaboradores em Gozo
           </CardTitle>
         </CardHeader>
@@ -139,7 +139,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
                         {f.colaborador?.nome_completo}
                       </p>
                       <p className="text-[11px] text-muted-foreground font-body">
-                        {format(new Date(f.data_inicio), 'dd/MM/yyyy')} — {format(new Date(f.data_fim), 'dd/MM/yyyy')}
+                        {format(dataLocal(f.data_inicio), 'dd/MM/yyyy')} — {format(dataLocal(f.data_fim), 'dd/MM/yyyy')}
                       </p>
                     </div>
                   </div>
