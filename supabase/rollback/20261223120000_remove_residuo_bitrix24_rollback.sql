@@ -38,9 +38,7 @@ BEGIN
   IF to_regclass('public.bitrix24_sync_logs') IS NOT NULL THEN
     COMMENT ON TABLE public.bitrix24_sync_logs IS NULL;
   END IF;
-  IF to_regclass('public.bitrix24_config_id_seq') IS NOT NULL THEN
-    COMMENT ON SEQUENCE public.bitrix24_config_id_seq IS NULL;
-  END IF;
+  -- Sem comentario na sequencia (dono diferente): nada a desfazer.
   IF EXISTS (SELECT 1 FROM pg_attribute
               WHERE attrelid = 'public.colaboradores'::regclass
                 AND attname = 'bitrix_id' AND NOT attisdropped) THEN

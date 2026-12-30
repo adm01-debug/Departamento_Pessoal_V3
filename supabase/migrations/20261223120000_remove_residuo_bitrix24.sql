@@ -79,11 +79,8 @@ BEGIN
       'descontinuada. Append-only preservado, sem novas gravacoes e fora da varredura '
       'de retencao (config_retencao.ativo = false).';
   END IF;
-  IF to_regclass('public.bitrix24_config_id_seq') IS NOT NULL THEN
-    COMMENT ON SEQUENCE public.bitrix24_config_id_seq IS
-      'RESIDUO MORTO desde 20261223120000 (RB-206): sequencia de bitrix24_config, '
-      'preservada por regra do dono.';
-  END IF;
+  -- A sequencia pertence a dono diferente do executor da migration: comentar
+  -- exigiria ser dono dela. A marca fica registrada aqui no repositorio.
   IF EXISTS (SELECT 1 FROM pg_attribute
               WHERE attrelid = 'public.colaboradores'::regclass
                 AND attname = 'bitrix_id' AND NOT attisdropped) THEN
