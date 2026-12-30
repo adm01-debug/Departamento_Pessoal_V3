@@ -81,9 +81,13 @@ BEGIN
   -- 3. Configuracao do sincronismo (webhook_url, agenda, flags de sync).
   IF to_regclass('public.bitrix24_config') IS NOT NULL THEN
     DROP TABLE public.bitrix24_config;
-    IF to_regclass('public.bitrix24_config_id_seq') IS NOT NULL THEN
-      EXECUTE 'DROP SEQUENCE public.bitrix24_config_id_seq';
-    END IF;
+  END IF;
+  -- Fora do IF da tabela de proposito: em producao a tabela ja tinha sido
+  -- dropada e a sequence ficou sobrando, com dono diferente da tabela
+  -- (supabase_admin x postgres). Amarrada ao IF da tabela ela nunca sairia e o
+  -- DDL parava com "must be owner of sequence".
+  IF to_regclass('public.bitrix24_config_id_seq') IS NOT NULL THEN
+    EXECUTE 'DROP SEQUENCE public.bitrix24_config_id_seq';
   END IF;
 END
 $rm$;
