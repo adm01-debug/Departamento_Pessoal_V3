@@ -7,6 +7,7 @@
 // os dois entravam na folha: quem trabalha em área insalubre ou perigosa
 // recebia o pagamento sem os adicionais que a lei manda pagar.
 import { roundCents } from './money.ts';
+import { type Referencia, salarioMinimo } from './tabelasLegais.ts';
 
 /** CLT art. 193, §1º — adicional de periculosidade é 30% do salário contratual. */
 export function calcularPericulosidade(salarioBase: number): number {
@@ -14,16 +15,9 @@ export function calcularPericulosidade(salarioBase: number): number {
   return roundCents(salarioBase * 0.3);
 }
 
-// CLT art. 192 — o adicional de insalubridade incide sobre o SALÁRIO MÍNIMO
-// (não sobre o salário contratual): 10% no grau mínimo, 20% no médio, 40% no
-// máximo. Mesma tabela por exercício de calcular-rescisao/motor.ts.
-const SALARIO_MINIMO_POR_ANO: Record<string, number> = {
-  '2024': 1412.0,
-  '2025': 1518.0,
-  '2026': 1621.0,
-  '2027': 1743.0, // Decreto nº 13.219/2026
-};
-
+// CLT art. 192 — o adicional de insalubridade incide sobre o SALÁRIO MÍNIMO da
+// competência (./tabelasLegais.ts), não sobre o salário contratual: 10% no grau
+// mínimo, 20% no médio, 40% no máximo.
 export type GrauInsalubridade = '10' | '20' | '40';
 
 const PERCENTUAL_POR_GRAU: Record<GrauInsalubridade, number> = {
@@ -38,23 +32,11 @@ export function normalizarGrauInsalubridade(valor: string | null | undefined): G
   return null;
 }
 
-/**
- * Fail-closed como o resto do motor: exercício sem mínimo homologado é erro
- * explícito, nunca o valor do ano errado.
- */
-export function salarioMinimoDoExercicio(ano: number): number {
-  const valor = SALARIO_MINIMO_POR_ANO[String(ano)];
-  if (!valor) {
-    throw new Error(`Salário mínimo não homologado para o exercício ${ano}`);
-  }
-  return valor;
-}
-
 export function calcularInsalubridade(
   grau: string | null | undefined,
-  ano: number,
+  referencia: Referencia,
 ): number {
   const normalizado = normalizarGrauInsalubridade(grau);
   if (!normalizado) return 0;
-  return roundCents(salarioMinimoDoExercicio(ano) * PERCENTUAL_POR_GRAU[normalizado]);
+  return roundCents(salarioMinimo(referencia) * PERCENTUAL_POR_GRAU[normalizado]);
 }

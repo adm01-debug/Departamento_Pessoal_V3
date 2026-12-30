@@ -26,20 +26,40 @@ describe('HoleritesTab', () => {
 
   it('renders competencia, líquido and signature status per holerite', () => {
     vi.mocked(useHoleritesColaborador).mockReturnValue({
-      data: [{ id: 'h1', competencia: '2026-01', total_liquido: 5000, total_proventos: 6000, assinado: true }],
+      data: [
+        {
+          id: 'h1',
+          competencia: '2026-01',
+          total_liquido: 5000,
+          total_proventos: 6000,
+          assinado: true,
+          tabelas_provisorias: [],
+        },
+      ],
       isLoading: false,
     } as any);
     render(<HoleritesTab colaboradorId="col-1" />);
     expect(screen.getByText(/2026\/01|2026-01|01\/2026/)).toBeInTheDocument();
     expect(screen.getByText('Assinado')).toBeInTheDocument();
+    expect(screen.queryByText('Provisório')).not.toBeInTheDocument();
   });
 
   it('shows pending signature badge when not signed', () => {
     vi.mocked(useHoleritesColaborador).mockReturnValue({
-      data: [{ id: 'h2', competencia: '2026-02', total_liquido: 100, total_proventos: 120, assinado: false }],
+      data: [
+        {
+          id: 'h2',
+          competencia: '2027-01',
+          total_liquido: 100,
+          total_proventos: 120,
+          assinado: false,
+          tabelas_provisorias: ['INSS'],
+        },
+      ],
       isLoading: false,
     } as any);
     render(<HoleritesTab colaboradorId="col-1" />);
     expect(screen.getByText('Pendente')).toBeInTheDocument();
+    expect(screen.getByText('Provisório')).toBeInTheDocument();
   });
 });

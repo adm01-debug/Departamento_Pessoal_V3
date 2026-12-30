@@ -19,8 +19,8 @@ Vale para todo cálculo de folha, férias, rescisão, 13º e encargos — front 
 | Verbas de pagamento (salário, horas extras, adicional, férias, 13º, rescisão) | **arredondar half-up** (0,005 sobe) | `roundCents` |
 | Soma de verbas já convertidas | inteiros de centavos | `somaCents` |
 
-O truncamento dos tributos já é o comportamento de `_shared/inss.ts`, `_shared/irrf.ts`
-e `src/calculators/impostos.ts` (soma em milésimos de centavo e truncagem única).
+O truncamento dos tributos já é o comportamento de `_shared/inss.ts` e `_shared/irrf.ts`, que
+a tela também usa (soma em milésimos de centavo e truncagem única).
 Não troque por `Math.round` só porque "arredondar é mais justo" — a norma manda truncar.
 
 ## Onde ficam as funções

@@ -26,41 +26,43 @@ comita e abre um PR com `gh pr create` — nunca abre PR vazio.
 
 <!-- REPORT:START -->
 
-> Última execução automática: 2026-12-23 (workflows-report.yml)
+> Última execução automática: 2026-12-30 (workflows-report.yml)
 
 # Relatório de Workflows
 
 | Workflow | Median (min) | P95 (min) | Runs |
 |----------|-------------|-----------|------|
-| Agendador Edge | 0 | 9 | 50 |
-| Automação local | 2 | 31 | 48 |
-| Branch Hygiene Audit | 4 | 8 | 11 |
-| Canonical Supabase — Edge Functions | 9 | 25 | 36 |
-| Canonical database — scoped migrations | 3 | 27 | 48 |
-| Canonical database — read-only security probes | 5 | 34155 | 26 |
+| Agendador Edge | 1 | 11 | 50 |
+| Automação local | 4 | 14 | 45 |
+| Banco pendente | 0 | 8 | 49 |
+| Branch Hygiene Audit | 4 | 8 | 12 |
+| Canonical Supabase — Edge Functions | 8 | 44 | 43 |
+| Canonical database — scoped migrations | 3 | 18 | 49 |
+| Canonical database — read-only security probes | 4 | 5316 | 26 |
 | Canonical database — read-only SQL diagnostic | 1 | 8 | 50 |
-| Continuous Integration & Delivery | 19 ⚠️ | 75 | 42 |
-| Contexto para agentes de IA (10 min) | 11 | 65 | 49 |
-| DB Migration Tests (PLANO_100) | 1 | 157083 | 34 |
-| Manual & Preview Deploy | 4 | 28 | 48 |
-| E2E Tests (Playwright) | 5 | 20 | 47 |
-| Gitleaks | 2 | 33 | 48 |
-| Grafo do Graphify (diario) | 2 | 2 | 1 |
-| Environment Healthcheck | 1 | 68 | 50 |
-| Inventário do estado real (semanal) | 1 | 16 | 11 |
+| Continuous Integration & Delivery | 21 ⚠️ | 49 | 37 |
+| Contexto para agentes de IA (10 min) | 7 | 34 | 50 |
+| DB Migration Tests (PLANO_100) | 2 | 157083 | 34 |
+| Manual & Preview Deploy | 5 | 12 | 45 |
+| E2E Tests (Playwright) | 6 | 12 | 45 |
+| Caminhos protegidos (CODEOWNERS) | 54 ⚠️ | 56 | 3 |
+| Gitleaks | 4 | 12 | 46 |
+| Grafo do Graphify (diario) | 3 | 46 | 8 |
+| Environment Healthcheck | 2 | 138 | 50 |
+| Inventário do estado real (semanal) | 1 | 16 | 12 |
 | .github/workflows/main.yml | 0 | 0 | 3 |
-| Notifica falha na main | 0 | 4 | 50 |
-| OSSF Scorecard | 1 | 2 | 10 |
-| Post-deploy smoke | 1 | 16 | 7 |
-| Ruleset sync | 0 | 7 | 22 |
-| Security Scan & Code Quality | 8 | 36 | 47 |
-| Settings Guard | 0 | 43 | 43 |
+| Notifica falha na main | 0 | 8 | 46 |
+| OSSF Scorecard | 1 | 2 | 11 |
+| Post-deploy smoke | 6 | 11 | 8 |
+| Ruleset sync | 0 | 27 | 29 |
+| Security Scan & Code Quality | 9 | 18 | 42 |
+| Settings Guard | 0 | 43 | 50 |
 | Temp Prettier Dump | 0 | 2 | 6 |
-| Workflow lint (actionlint) | 3 | 24 | 41 |
-| Workflows report | 1 | 16 | 10 |
+| Workflow lint (actionlint) | 11 | 40 | 46 |
+| Workflows report | 1 | 16 | 11 |
 | Copilot | 5 | 15 | 20 |
 | Copilot cloud agent | 2 | 2 | 2 |
-| Dependabot Updates | 7 | 94 | 47 |
+| Dependabot Updates | 8 | 94 | 47 |
 | Dependency Graph | 1 | 1 | 4 |
 
 <!-- REPORT:END -->
