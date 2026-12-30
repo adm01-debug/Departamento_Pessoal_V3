@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ff41aab90ade585cfffc388a06fe314b639b026a",
+  "commit": "4c56afdf1162b2e187f40155ef449da531a6d1ed",
   "branch": "main",
-  "data_commit": "2026-12-30T15:52:48Z",
+  "data_commit": "2026-12-30T19:34:12-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4c56afd",
+    "data": "2026-12-30",
+    "assunto": "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#2185)"
+   },
    {
     "sha": "ff41aab",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "ef62908",
     "data": "2026-12-29",
     "assunto": "feat(ponto,despesas): decisão por outra pessoa, login 503 e lote que se repete (DDL, não mergear sem o dono) (#2157)"
-   },
-   {
-    "sha": "05cc2f6",
-    "data": "2026-12-29",
-    "assunto": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático) (#1863) (#2069)"
    }
   ],
-  "arquivos_mudados_7d": 1474,
+  "arquivos_mudados_7d": 1473,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 281
+    "commits": 280
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 10
+    "commits": 11
    },
    {
     "autor": "github-actions[bot]",

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ff41aab90ade585cfffc388a06fe314b639b026a",
+  "sha": "4c56afdf1162b2e187f40155ef449da531a6d1ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-30 15:53 UTC",
+  "generated_at": "2026-12-30 23:11 UTC",
   "files_total": 5776,
   "code_files": 5019,
   "code_lines": 738346
@@ -433680,10 +433680,19 @@
   }
  },
  "git": {
-  "sha": "ff41aab90ade585cfffc388a06fe314b639b026a",
+  "sha": "4c56afdf1162b2e187f40155ef449da531a6d1ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "4c56afd",
+    "date": "2026-12-30",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#2185)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "ff41aab",
     "date": "2026-12-30",
@@ -434400,16 +434409,6 @@
      "src/pages/ProvisoesPage.tsx",
      "src/pages/SegurancaPage.tsx",
      "tailwind.config.js"
-    ]
-   },
-   {
-    "sha": "e009ca2",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(deps-dev): bump do grupo testing (2 atualizacoes) (#2150)",
-    "files": [
-     "package-lock.json",
-     "package.json"
     ]
    }
   ],
