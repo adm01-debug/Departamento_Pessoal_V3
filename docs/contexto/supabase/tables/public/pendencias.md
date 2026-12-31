@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 6 |
+| policies | 7 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -95,6 +95,16 @@
 | tipo | RESTRICTIVE |
 | roles | authenticated |
 | USING | `(is_admin(auth.uid()) OR pode_gerir_pessoas(empresa_id))` |
+| WITH CHECK |  |
+
+### `porta_da_equipe_le`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `( SELECT (COALESCE(is_admin(auth.uid()), false) OR COALESCE(has_role(auth.uid(), 'rh'::app_role), false)))` |
 | WITH CHECK |  |
 
 ### `view_pendencias`

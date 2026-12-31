@@ -31,6 +31,7 @@
 | 13 | `origem` | `text` | sim | `'site'::text` |  |  |
 | 14 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 15 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 16 | `resumo_para_gestor` | `text` | sim |  |  | Escrito pelo RH para o gestor da vaga ler. Sem CPF, telefone nem e-mail. |
 
 
 ## Constraints
@@ -39,6 +40,7 @@
 |---|---|---|---|---|---|
 | candidatos_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | candidatos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| candidatos_resumo_sem_contato | CHECK | `CHECK (resumo_para_gestor IS NULL OR length(resumo_para_gestor) <= 2000 AND resumo_para_gestor !~ '@'::text AND resumo_para_gestor !~ '\d{3}[.\s]?\d{3}[.\s]?\d{3}[-\s]?\d{2}'::text AND resumo_para_gestor !~ '\(?\d{2}\)?[\s.-]*9?\d{4}[\s.-]?\d{4}'::text)` |  |  | sim |
 | candidatos_valores_nao_negativos | CHECK | `CHECK ((pretensao_salarial IS NULL OR pretensao_salarial >= 0::numeric) AND (experiencia_anos IS NULL OR experiencia_anos >= 0))` |  |  | sim |
 
 

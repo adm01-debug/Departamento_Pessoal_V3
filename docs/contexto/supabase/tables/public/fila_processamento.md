@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -85,6 +85,16 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `((empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas)) AND (is_admin(auth.uid()) OR dp_e_gestor_ou_rh(auth.uid())))` |
+| WITH CHECK |  |
+
+### `porta_da_equipe_le`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT (COALESCE(is_admin(auth.uid()), false) OR COALESCE(has_role(auth.uid(), 'rh'::app_role), false))) OR (usuario_id = auth.uid()))` |
 | WITH CHECK |  |
 
 

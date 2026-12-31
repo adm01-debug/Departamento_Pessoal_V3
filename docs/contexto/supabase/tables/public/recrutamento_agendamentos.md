@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 8 |
+| policies | 9 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -89,6 +89,16 @@
 | roles | authenticated |
 | USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))` |
 | WITH CHECK | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))` |
+
+### `candidatos_do_setor`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT (COALESCE(is_admin(auth.uid()), false) OR COALESCE(has_role(auth.uid(), 'rh'::app_role), false))) OR (EXISTS ( SELECT 1    FROM candidaturas c   WHERE (c.id = recrutamento_agendamentos.candidatura_id))))` |
+| WITH CHECK | `(( SELECT (COALESCE(is_admin(auth.uid()), false) OR COALESCE(has_role(auth.uid(), 'rh'::app_role), false))) OR (EXISTS ( SELECT 1    FROM candidaturas c   WHERE (c.id = recrutamento_agendamentos.candidatura_id))))` |
 
 ### `recrutamento_agendamentos_delete`
 

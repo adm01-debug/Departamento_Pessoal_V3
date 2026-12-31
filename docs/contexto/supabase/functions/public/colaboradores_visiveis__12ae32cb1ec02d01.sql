@@ -14,7 +14,7 @@ AS $function$
   SELECT (jsonb_populate_record(NULL::public.colaboradores, jsonb_build_object(
             'id', c.id, 'empresa_id', c.empresa_id, 'user_id', c.user_id,
             'nome_completo', c.nome_completo, 'nome_social', c.nome_social, 'foto_url', c.foto_url,
-            'matricula', c.matricula, 'email_corporativo', c.email_corporativo, 'status', c.status,
+            'matricula', c.matricula, 'email_corporativo', c.email_corporativo, 'status', CASE WHEN c.status::text IN ('ferias', 'afastado') THEN 'ausente' ELSE c.status::text END,
             'cargo', c.cargo, 'cargo_id', c.cargo_id, 'departamento', c.departamento,
             'supervisor_id', c.supervisor_id, 'gestor_ferias_id', c.gestor_ferias_id, 'time_id', c.time_id,
             'unidade', c.unidade, 'local_trabalho', c.local_trabalho, 'local_trabalho_id', c.local_trabalho_id,
@@ -26,6 +26,6 @@ AS $function$
     FROM public.colaboradores c
    WHERE auth.role() = 'authenticated'
      AND c.user_id IS DISTINCT FROM auth.uid()
-     AND public.pode_gerir_pessoas(c.empresa_id)
+     AND public.sou_gestor_direto(c.id)
      AND NOT public.pode_gerir_rh(c.empresa_id);
 $function$

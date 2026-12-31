@@ -1369,6 +1369,10 @@ Uso e tamanho em `stats.md`.
 | public.sst_regimento_documentos | sst_regimento_documentos_pkey | btree | id | sim | sim |  |
 | public.sst_regimento_documentos | uniq_regimento_publicado | btree | empresa_id | sim | sim | `(status = 'PUBLICADO'::text)` |
 | public.sst_regimento_interno | sst_regimento_interno_pkey | btree | id | sim | sim |  |
+| public.sst_regimento_papel | idx_sst_regimento_papel_colaborador | btree | colaborador_id | não | sim |  |
+| public.sst_regimento_papel | idx_sst_regimento_papel_documento | btree | documento_id, colaborador_id | não | sim |  |
+| public.sst_regimento_papel | idx_sst_regimento_papel_empresa | btree | empresa_id | não | sim |  |
+| public.sst_regimento_papel | sst_regimento_papel_pkey | btree | id | sim | sim |  |
 | public.sst_riscos_ambientais | idx_sst_riscos_ambientais_local_id | btree | local_id | não | sim |  |
 | public.sst_riscos_ambientais | sst_riscos_ambientais_pkey | btree | id | sim | sim |  |
 | public.tarefas_onboarding | idx_tarefas_onboarding_admissao_id | btree | admissao_id | não | sim |  |

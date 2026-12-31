@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 7 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -94,6 +94,26 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
+| WITH CHECK |  |
+
+### `porta_da_equipe_inclui`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `false` |
+
+### `porta_da_equipe_le`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM despesas d   WHERE (d.id = despesas_aprovacoes_log.despesa_id)))` |
 | WITH CHECK |  |
 
 

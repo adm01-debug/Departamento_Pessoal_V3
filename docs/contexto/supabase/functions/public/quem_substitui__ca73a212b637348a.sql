@@ -9,7 +9,7 @@ DECLARE
   v_data date := COALESCE(_data, (now() AT TIME ZONE 'America/Sao_Paulo')::date);
 BEGIN
   SELECT * INTO v_pessoa FROM public.colaboradores c WHERE c.id = _colaborador_id;
-  IF NOT FOUND OR (auth.uid() IS NOT NULL AND NOT COALESCE(public.pode_gerir_pessoas(v_pessoa.empresa_id), false)) THEN
+  IF NOT FOUND OR (auth.uid() IS NOT NULL AND NOT (COALESCE(public.pode_gerir_rh(v_pessoa.empresa_id), false) OR COALESCE(public.sou_gestor_direto(v_pessoa.id), false))) THEN
     RAISE EXCEPTION 'Sem permissão para ver os substitutos desta pessoa.' USING ERRCODE = '42501';
   END IF;
   RETURN QUERY

@@ -62,7 +62,7 @@
 | comando | SELECT |
 | tipo | RESTRICTIVE |
 | roles | authenticated |
-| USING | `(EXISTS ( SELECT 1    FROM ferias f   WHERE (f.id = ferias_aprovacoes_log.ferias_id)))` |
+| USING | `((aprovador_id = auth.uid()) OR (EXISTS ( SELECT 1    FROM ferias f   WHERE ((f.id = ferias_aprovacoes_log.ferias_id) AND pode_gerir_rh(f.empresa_id)))))` |
 | WITH CHECK |  |
 
 

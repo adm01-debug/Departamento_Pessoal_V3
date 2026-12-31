@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 7 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -73,6 +73,46 @@
 | roles | authenticated |
 | USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))` |
 | WITH CHECK | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))` |
+
+### `porta_da_equipe_altera`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM inscricoes_cursos i   WHERE ((i.id = treinamento_feedback.inscricao_id) AND pode_gerir_rh(i.empresa_id))))` |
+| WITH CHECK |  |
+
+### `porta_da_equipe_exclui`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM inscricoes_cursos i   WHERE ((i.id = treinamento_feedback.inscricao_id) AND pode_gerir_rh(i.empresa_id))))` |
+| WITH CHECK |  |
+
+### `porta_da_equipe_inclui`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM inscricoes_cursos i   WHERE ((i.id = treinamento_feedback.inscricao_id) AND sou_o_colaborador(i.colaborador_id))))` |
+
+### `porta_da_equipe_le`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM inscricoes_cursos i   WHERE ((i.id = treinamento_feedback.inscricao_id) AND (pode_gerir_rh(i.empresa_id) OR sou_o_colaborador(i.colaborador_id)))))` |
+| WITH CHECK |  |
 
 
 ## Triggers

@@ -79,7 +79,7 @@
 | tipo | RESTRICTIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(pode_gerir_rh(empresa_id) OR sou_o_colaborador(colaborador_id))` |
+| WITH CHECK | `sou_o_colaborador(colaborador_id)` |
 
 ### `rh_ou_propria`
 

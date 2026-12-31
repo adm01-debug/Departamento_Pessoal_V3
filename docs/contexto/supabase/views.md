@@ -47,6 +47,39 @@ SELECT jobid,
    FROM cron.job j;
 ```
 
+## public.ausencias_da_equipe (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções | security_invoker=false, security_barrier=true |
+| depende de | public.afastamentos, public.colaboradores_publicos, public.ferias |
+| populada | n/a |
+| comentário | Ausencias por pessoa: so nome e datas. RH ve a empresa; gestor, quem responde a ele; os demais, a si mesmos. Nao acrescentar tipo, motivo, situacao nem valor: diria quem esta afastado por saude. |
+
+
+```sql
+SELECT p.id AS colaborador_id,
+    p.empresa_id,
+    p.nome_completo,
+    a.data_inicio,
+    a.data_fim
+   FROM ( SELECT f.colaborador_id,
+            f.data_inicio,
+            f.data_fim
+           FROM ferias f
+          WHERE NOT COALESCE(f.cancelado, false) AND (f.status::text = ANY (ARRAY['aprovada'::character varying, 'agendada'::character varying, 'em_gozo'::character varying, 'concluida'::character varying]::text[]))
+        UNION
+         SELECT s.colaborador_id,
+            s.data_inicio,
+            COALESCE(s.data_fim_real, s.data_fim_prevista) AS "coalesce"
+           FROM afastamentos s
+          WHERE s.status = ANY (ARRAY['ativo'::status_afastamento, 'prorrogado'::status_afastamento, 'encerrado'::status_afastamento])) a
+     JOIN colaboradores_publicos p ON p.id = a.colaborador_id
+  WHERE auth.uid() IS NULL AND (CURRENT_USER = ANY (ARRAY['postgres'::name, 'service_role'::name, 'supabase_admin'::name])) OR pode_gerir_rh(p.empresa_id) OR sou_o_colaborador(p.id) OR sou_gestor_direto(p.id);
+```
+
 ## public.cargos_publicos (view)
 
 | campo | valor |
@@ -80,7 +113,7 @@ SELECT id,
 | opções | security_invoker=false, security_barrier=true |
 | depende de | public.colaboradores |
 | populada | n/a |
-| comentário | Diretorio de trabalho: id, nome, cargo, setor, situacao, foto e matricula. RH e gestor veem a empresa; os demais, a si mesmos. Nao acrescentar dado pessoal. |
+| comentário | Diretorio de trabalho: id, nome, cargo, setor, situacao, foto e matricula. RH ve a empresa; gestor, quem responde a ele; os demais, a si mesmos. Para quem nao e do RH, ferias e afastado aparecem como ausente. Nao acrescentar dado pessoal. |
 
 
 ```sql
@@ -89,11 +122,14 @@ SELECT id,
     nome_completo,
     cargo,
     departamento,
-    status,
+        CASE
+            WHEN (status::text = ANY (ARRAY['ferias'::text, 'afastado'::text])) AND CURRENT_USER = 'authenticated'::name AND user_id IS DISTINCT FROM auth.uid() AND NOT COALESCE(pode_gerir_rh(empresa_id), false) THEN 'ausente'::text::status_colaborador
+            ELSE status
+        END AS status,
     foto_url,
     matricula
    FROM colaboradores c
-  WHERE (CURRENT_USER = ANY (ARRAY['postgres'::name, 'service_role'::name, 'supabase_admin'::name])) OR CURRENT_USER = 'authenticated'::name AND (user_id = auth.uid() OR pode_gerir_pessoas(empresa_id));
+  WHERE (CURRENT_USER = ANY (ARRAY['postgres'::name, 'service_role'::name, 'supabase_admin'::name])) OR CURRENT_USER = 'authenticated'::name AND (user_id = auth.uid() OR pode_gerir_rh(empresa_id) OR sou_gestor_direto(id));
 ```
 
 ## public.contas_bancarias_decrypted (view)
@@ -2341,8 +2377,12 @@ SELECT id AS colaborador_id,
 ```sql
 SELECT empresa_id,
     count(*) AS total_colaboradores,
-    count(*) FILTER (WHERE status = 'ativo'::status_colaborador) AS ativos,
-    count(*) FILTER (WHERE status = 'afastado'::status_colaborador) AS afastados
+    count(*) FILTER (WHERE status::text = 'ativo'::text) AS ativos,
+        CASE
+            WHEN count(*) FILTER (WHERE status::text = 'ausente'::text) = 0 THEN count(*) FILTER (WHERE status::text = 'afastado'::text)
+            ELSE NULL::bigint
+        END AS afastados,
+    count(*) FILTER (WHERE status::text = ANY (ARRAY['ferias'::text, 'afastado'::text, 'ausente'::text])) AS ausentes
    FROM colaboradores_publicos
   GROUP BY empresa_id;
 ```

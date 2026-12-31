@@ -183,6 +183,7 @@
 | chk_colaboradores_email_corp_formato | CHECK | `CHECK (email_corporativo IS NULL OR email_corporativo ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'::text) NOT VALID` |  |  | não |
 | chk_colaboradores_email_formato | CHECK | `CHECK (email IS NULL OR email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'::text) NOT VALID` |  |  | não |
 | chk_colaboradores_email_pes_formato | CHECK | `CHECK (email_pessoal IS NULL OR email_pessoal ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'::text) NOT VALID` |  |  | não |
+| colaboradores_ausente_nao_se_grava | CHECK | `CHECK (status::text <> 'ausente'::text)` |  |  | sim |
 | colaboradores_cargo_id_fkey | FOREIGN KEY | `FOREIGN KEY (cargo_id) REFERENCES cargos(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | colaboradores_categoria_trabalhador_id_fkey | FOREIGN KEY | `FOREIGN KEY (categoria_trabalhador_id) REFERENCES categorias_trabalhador(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_centro_custo_id_fkey | FOREIGN KEY | `FOREIGN KEY (centro_custo_id) REFERENCES centros_custo(id)` | NO ACTION | NO ACTION | sim |
@@ -318,6 +319,7 @@
 | public.sst_incidentes | sst_incidentes_colaborador_id_fkey | colaborador_id | SET NULL |
 | public.sst_ordens_servico | sst_ordens_servico_colaborador_id_fkey | colaborador_id | SET NULL |
 | public.sst_regimento_assinaturas | sst_regimento_assinaturas_colaborador_id_fkey | colaborador_id | CASCADE |
+| public.sst_regimento_papel | sst_regimento_papel_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.times | times_lider_id_fkey | lider_id | NO ACTION |
 | public.transferencias | transferencias_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.trct | trct_colaborador_id_fkey | colaborador_id | CASCADE |

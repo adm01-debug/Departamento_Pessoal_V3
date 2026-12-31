@@ -9,7 +9,7 @@ BEGIN
   IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado'; END IF;
   SELECT * INTO v_medida FROM public.medidas_disciplinares WHERE id = _medida_id;
   IF NOT FOUND THEN RAISE EXCEPTION 'medida não encontrada'; END IF;
-  IF NOT (COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) OR (v_medida.status_workflow = 'aguardando_gestor' AND COALESCE(public.pode_gerir_pessoas(v_medida.empresa_id), false))) THEN
+  IF NOT (COALESCE(public.is_admin(v_uid), false) OR (COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) AND NOT public.sou_esta_pessoa(v_medida.colaborador_id))) THEN
     RAISE EXCEPTION 'acesso negado';
   END IF;
   v_requer_juridico := v_medida.tipo IN ('suspensao','justa_causa')

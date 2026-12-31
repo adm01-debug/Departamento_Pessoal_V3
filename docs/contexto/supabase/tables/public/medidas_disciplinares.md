@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 7 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -168,6 +168,26 @@
 | roles | authenticated |
 | USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
 | WITH CHECK | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
+
+### `medida_por_outra_pessoa_altera`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT is_admin(auth.uid()) AS is_admin) OR (NOT sou_esta_pessoa(colaborador_id)))` |
+| WITH CHECK | `(( SELECT is_admin(auth.uid()) AS is_admin) OR (NOT sou_esta_pessoa(colaborador_id)))` |
+
+### `medida_por_outra_pessoa_exclui`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT is_admin(auth.uid()) AS is_admin) OR (NOT sou_esta_pessoa(colaborador_id)))` |
+| WITH CHECK |  |
 
 ### `medidas_disciplinares_manage`
 

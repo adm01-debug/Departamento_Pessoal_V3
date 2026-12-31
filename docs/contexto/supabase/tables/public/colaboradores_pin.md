@@ -22,6 +22,8 @@
 | 4 | `locked_until` | `timestamp with time zone` | sim |  |  |  |
 | 5 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 6 | `updated_by` | `uuid` | sim |  |  |  |
+| 7 | `conferido_por` | `uuid` | sim |  |  |  |
+| 8 | `conferido_em` | `timestamp with time zone` | sim |  |  |  |
 
 
 ## Constraints

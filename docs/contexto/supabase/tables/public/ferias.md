@@ -10,7 +10,7 @@
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
-| usada por views | public.mv_ferias_balance, public.mv_saldo_ferias, public.v_ferias_adiant13_elegibilidade, public.v_ferias_alerta_pagamento_d2, public.v_ferias_alertas_criticos, public.v_ferias_folha_reconciliacao, public.vw_ferias_resumo |
+| usada por views | public.ausencias_da_equipe, public.mv_ferias_balance, public.mv_saldo_ferias, public.v_ferias_adiant13_elegibilidade, public.v_ferias_alerta_pagamento_d2, public.v_ferias_alertas_criticos, public.v_ferias_folha_reconciliacao, public.vw_ferias_resumo |
 
 
 ## Colunas
@@ -226,6 +226,7 @@
 | audit_ferias | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_change |
 | audit_status_change | AFTER | UPDATE | ROW | enabled | public.trg_audit_status_change |
 | ferias_bloquear_gozo_sem_pagamento | BEFORE | UPDATE | ROW | enabled | public.trg_ferias_bloquear_gozo_sem_pagamento |
+| ferias_registrar_decisao_do_rh | AFTER | UPDATE | ROW | enabled | public.ferias_registrar_decisao_do_rh |
 | ferias_status_transition | BEFORE | UPDATE | ROW | enabled | public.trg_ferias_status_transition |
 | tr_update_ferias_status | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_update_ferias_status_by_date |
 | trg_audit_delete_ferias | BEFORE | DELETE | ROW | enabled | public.audit_delete_operation |

@@ -10,6 +10,7 @@ DECLARE
   v_meses        integer := LEAST(GREATEST(COALESCE(p_meses, 12), 1), 36);
   v_corte        date    := CURRENT_DATE - (v_dias - 1);
   v_primeiro_mes date    := (date_trunc('month', CURRENT_DATE) - make_interval(months => v_meses - 1))::date;
+  v_rh           boolean;
   v_result       jsonb;
 BEGIN
   IF auth.uid() IS NULL THEN
@@ -22,6 +23,8 @@ BEGIN
     RAISE EXCEPTION 'Sem acesso aos indicadores da empresa %', p_empresa_id
       USING ERRCODE = '42501';
   END IF;
+
+  v_rh := COALESCE(public.pode_gerir_rh(p_empresa_id), false);
 
   v_result := jsonb_build_object(
     'periodo', jsonb_build_object(
@@ -56,12 +59,18 @@ BEGIN
       SELECT jsonb_agg(jsonb_build_object(
                'data', h.snapshot_date,
                'departamento', COALESCE(h.departamento, 'Sem departamento'),
-               'status', COALESCE(h.status::text, 'sem status'),
+               'status', h.status,
                'total', h.headcount
-             ) ORDER BY h.snapshot_date, h.departamento, h.status)
-        FROM public.mv_headcount_daily h
-       WHERE h.empresa_id = p_empresa_id
-         AND h.snapshot_date >= v_corte
+             ) ORDER BY h.snapshot_date, h.departamento, h.ordem)
+        FROM (
+          SELECT m.snapshot_date, m.departamento, s.status, MIN(m.status) AS ordem, SUM(m.headcount) AS headcount
+            FROM public.mv_headcount_daily m
+            CROSS JOIN LATERAL (SELECT CASE WHEN NOT v_rh AND m.status::text IN ('ferias', 'afastado') THEN 'ausente'
+                                            ELSE COALESCE(m.status::text, 'sem status') END AS status) s
+           WHERE m.empresa_id = p_empresa_id
+             AND m.snapshot_date >= v_corte
+           GROUP BY m.snapshot_date, m.departamento, s.status
+        ) h
     ), '[]'::jsonb),
 
     'cadastros_por_departamento', COALESCE((
@@ -69,8 +78,9 @@ BEGIN
                'departamento', d.departamento,
                'total', d.total,
                'ativos', d.ativos,
-               'em_ferias', d.em_ferias,
-               'afastados', d.afastados,
+               'em_ferias', CASE WHEN v_rh THEN d.em_ferias END,
+               'afastados', CASE WHEN v_rh THEN d.afastados END,
+               'ausentes', CASE WHEN NOT v_rh THEN d.em_ferias + d.afastados END,
                'desligados', d.desligados
              ) ORDER BY d.total DESC, d.departamento)
         FROM (
@@ -88,7 +98,7 @@ BEGIN
     ), '[]'::jsonb),
 
     -- Afastamentos por mês e tipo: volume, dias corridos e média de duração.
-    'absenteismo', COALESCE((
+    'absenteismo', CASE WHEN v_rh THEN COALESCE((
       SELECT jsonb_agg(jsonb_build_object(
                'mes', to_char(a.mes, 'YYYY-MM'),
                'tipo', COALESCE(a.tipo_afastamento::text, 'Não informado'),
@@ -101,11 +111,33 @@ BEGIN
         FROM public.mv_afastamento_summary a
        WHERE a.empresa_id = p_empresa_id
          AND a.mes >= v_primeiro_mes
-    ), '[]'::jsonb),
+    ), '[]'::jsonb)
+    -- Quem não é do RH recebe, por mês, o total de ausencias_da_equipe: quantas e quantos dias.
+    ELSE COALESCE((
+      SELECT jsonb_agg(jsonb_build_object(
+               'mes', to_char(m.mes, 'YYYY-MM'),
+               'tipo', NULL,
+               'total', m.total,
+               'dias_totais', m.dias,
+               'media_dias', ROUND(m.dias::numeric / m.total, 1),
+               'em_andamento', m.em_andamento,
+               'encerrados', m.encerrados
+             ) ORDER BY m.mes DESC)
+        FROM (
+          SELECT date_trunc('month', a.data_inicio)::date AS mes, COUNT(*) AS total,
+                 SUM(GREATEST(COALESCE(a.data_fim, CURRENT_DATE) - a.data_inicio + 1, 1)) AS dias,
+                 COUNT(*) FILTER (WHERE CURRENT_DATE BETWEEN a.data_inicio AND COALESCE(a.data_fim, CURRENT_DATE)) AS em_andamento,
+                 COUNT(*) FILTER (WHERE a.data_fim < CURRENT_DATE) AS encerrados
+            FROM public.ausencias_da_equipe a
+           WHERE a.empresa_id = p_empresa_id
+             AND a.data_inicio BETWEEN v_primeiro_mes AND CURRENT_DATE
+           GROUP BY 1
+        ) m
+    ), '[]'::jsonb) END,
 
     -- Saldo de férias por colaborador, direto do banco (inclui anos
     -- trabalhados e gozos nos últimos 12 meses).
-    'ferias_saldo', COALESCE((
+    'ferias_saldo', CASE WHEN v_rh THEN COALESCE((
       SELECT jsonb_agg(jsonb_build_object(
                'colaborador_id', f.colaborador_id,
                'nome', f.colaborador_nome,
@@ -117,9 +149,31 @@ BEGIN
              ) ORDER BY f.saldo_dias DESC, f.colaborador_nome)
         FROM public.mv_ferias_balance f
        WHERE f.empresa_id = p_empresa_id
-    ), '[]'::jsonb),
+    ), '[]'::jsonb)
+    -- Quem não é do RH: a mesma conta de mv_ferias_balance, na hora, só com quem está ativo e responde a ele.
+    ELSE COALESCE((
+      SELECT jsonb_agg(jsonb_build_object(
+               'colaborador_id', s.id,
+               'nome', s.nome_completo,
+               'departamento', COALESCE(s.departamento, 'Sem departamento'),
+               'admissao', s.data_admissao,
+               'saldo_dias', s.saldo_dias,
+               'anos_trabalhados', s.anos,
+               'gozos_12m', NULL
+             ) ORDER BY s.saldo_dias DESC, s.nome_completo)
+        FROM (
+          SELECT c.id, c.nome_completo, c.departamento, c.data_admissao,
+                 EXTRACT(year FROM age(now(), c.data_admissao)) AS anos,
+                 GREATEST(0, EXTRACT(year FROM age(now(), c.data_admissao)) * 30 - COALESCE((
+                   SELECT SUM(g.dias_gozo) FROM public.ferias g
+                    WHERE g.colaborador_id = c.id
+                      AND g.status IN ('aprovada', 'agendada', 'programada', 'em_gozo', 'concluida')), 0)) AS saldo_dias
+            FROM public.colaboradores c
+           WHERE c.empresa_id = p_empresa_id AND c.status = 'ativo' AND public.sou_gestor_direto(c.id)
+        ) s
+    ), '[]'::jsonb) END,
 
-    'ferias_resumo', (
+    'ferias_resumo', CASE WHEN v_rh THEN (
       SELECT jsonb_build_object(
                'colaboradores', COUNT(*),
                'saldo_total_dias', COALESCE(SUM(f.saldo_dias), 0),
@@ -130,7 +184,25 @@ BEGIN
              )
         FROM public.mv_ferias_balance f
        WHERE f.empresa_id = p_empresa_id
-    )
+    ) ELSE (
+      SELECT jsonb_build_object(
+               'colaboradores', COUNT(*),
+               'saldo_total_dias', COALESCE(SUM(s.saldo_dias), 0),
+               'saldo_medio_dias', COALESCE(ROUND(AVG(s.saldo_dias)::numeric, 1), 0),
+               'acima_30_dias', COUNT(*) FILTER (WHERE s.saldo_dias > 30),
+               'sem_gozo_12m', NULL
+             )
+        FROM (
+          SELECT c.id, c.nome_completo, c.departamento, c.data_admissao,
+                 EXTRACT(year FROM age(now(), c.data_admissao)) AS anos,
+                 GREATEST(0, EXTRACT(year FROM age(now(), c.data_admissao)) * 30 - COALESCE((
+                   SELECT SUM(g.dias_gozo) FROM public.ferias g
+                    WHERE g.colaborador_id = c.id
+                      AND g.status IN ('aprovada', 'agendada', 'programada', 'em_gozo', 'concluida')), 0)) AS saldo_dias
+            FROM public.colaboradores c
+           WHERE c.empresa_id = p_empresa_id AND c.status = 'ativo' AND public.sou_gestor_direto(c.id)
+        ) s
+    ) END
   );
 
   -- Última execução do refresh diário (cron job 71). O schema cron não existe

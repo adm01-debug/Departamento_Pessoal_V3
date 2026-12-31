@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 7 |
+| policies | 8 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -36,6 +36,8 @@
 | 18 | `grau_parentesco` | `text` | sim |  |  |  |
 | 19 | `incapacidade_fisica_mental` | `boolean` | sim | `false` |  |  |
 | 20 | `data_inicio_vigencia` | `date` | sim | `now()` |  |  |
+| 21 | `arquivado_em` | `timestamp with time zone` | sim |  |  | Quando saiu das telas e dos calculos. Leitura com a conta de servico: filtrar arquivado_em nulo. |
+| 22 | `arquivado_por` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
@@ -109,6 +111,16 @@
 | USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
 | WITH CHECK | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role)))` |
 
+### `dependente_arquivado_nao_aparece`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(arquivado_em IS NULL)` |
+| WITH CHECK |  |
+
 ### `dependentes_rh_manage`
 
 | campo | valor |
@@ -144,6 +156,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| aa_dependente_arquiva | BEFORE | DELETE | ROW | enabled | public.fn_dependente_arquiva |
+| audit_dependentes | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_change |
 | trg_audit_delete_dependentes | BEFORE | DELETE | ROW | enabled | public.audit_delete_operation |
 | zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
 | zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |

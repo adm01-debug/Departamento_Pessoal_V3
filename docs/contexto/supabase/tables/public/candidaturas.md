@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -121,6 +121,16 @@
 | USING | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))` |
 | WITH CHECK | `( SELECT (is_admin(auth.uid()) OR has_role(auth.uid(), 'rh'::app_role) OR has_role(auth.uid(), 'gestor'::app_role)))` |
 
+### `candidatos_do_setor`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `vejo_candidatos_da_vaga(vaga_id)` |
+| WITH CHECK | `vejo_candidatos_da_vaga(vaga_id)` |
+
 
 ## Triggers
 
@@ -129,6 +139,7 @@
 | set_candidaturas_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | tr_update_candidatura_history | BEFORE | UPDATE | ROW | enabled | public.fn_update_candidatura_history |
 | tr_updated_at_candidaturas | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_candidatura_quem_inscreve | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_candidatura_quem_inscreve |
 | zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
 | zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
 | zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |

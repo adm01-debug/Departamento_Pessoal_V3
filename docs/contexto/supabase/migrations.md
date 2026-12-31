@@ -1374,4 +1374,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229101000 | [quem_grava_cadastros_e_registros](migrations/20261229101000_quem_grava_cadastros_e_registros.sql) | 1 |
 | 20261229102000 | [leitura_de_registro_de_pessoa](migrations/20261229102000_leitura_de_registro_de_pessoa.sql) | 1 |
 | 20261229103000 | [paineis_e_funcoes_por_papel](migrations/20261229103000_paineis_e_funcoes_por_papel.sql) | 1 |
+| 20261229120000 | [ausencias_da_equipe](migrations/20261229120000_ausencias_da_equipe.sql) | 1 |
+| 20261229121000 | [gestor_decide_ferias_da_equipe](migrations/20261229121000_gestor_decide_ferias_da_equipe.sql) | 1 |
+| 20261229122000 | [gestor_so_pela_porta_da_equipe](migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql) | 1 |
+| 20261229123000 | [criterio_unico_do_gestor](migrations/20261229123000_criterio_unico_do_gestor.sql) | 1 |
+| 20261229124000 | [candidatos_regimento_e_dependente](migrations/20261229124000_candidatos_regimento_e_dependente.sql) | 1 |
 | 20261229130000 | [situacao_de_acesso](migrations/20261229130000_situacao_de_acesso.sql) | 1 |

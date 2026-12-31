@@ -71,6 +71,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.auditoria_logs | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.auditoria_logs | dp_mcp_role | SELECT |
 | public.auditoria_logs | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.ausencias_da_equipe | authenticated | SELECT |
+| public.ausencias_da_equipe | dp_mcp_role | SELECT |
+| public.ausencias_da_equipe | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.auth_gov_br_sessions | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.auth_gov_br_sessions | dp_mcp_role | SELECT |
 | public.auth_gov_br_sessions | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1120,6 +1123,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.sst_regimento_interno | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.sst_regimento_interno | dp_mcp_role | SELECT |
 | public.sst_regimento_interno | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.sst_regimento_papel | authenticated | INSERT, SELECT |
+| public.sst_regimento_papel | dp_mcp_role | SELECT |
+| public.sst_regimento_papel | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.sst_riscos_ambientais | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.sst_riscos_ambientais | dp_mcp_role | SELECT |
 | public.sst_riscos_ambientais | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

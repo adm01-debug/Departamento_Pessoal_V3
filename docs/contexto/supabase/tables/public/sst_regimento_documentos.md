@@ -45,6 +45,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.sst_regimento_assinaturas | sst_regimento_assinaturas_documento_id_fkey | documento_id | CASCADE |
+| public.sst_regimento_papel | sst_regimento_papel_documento_id_fkey | documento_id | CASCADE |
 
 
 ## Índices

@@ -50,7 +50,7 @@ BEGIN
 
   IF v_ok THEN
     UPDATE public.colaboradores_pin
-      SET failed_attempts = 0, locked_until = NULL
+      SET failed_attempts = 0, locked_until = NULL, conferido_por = v_uid, conferido_em = now()
       WHERE colaborador_id = p_colaborador_id;
     DELETE FROM public.colaboradores_pin_origem WHERE colaborador_id = p_colaborador_id;
     RETURN true;

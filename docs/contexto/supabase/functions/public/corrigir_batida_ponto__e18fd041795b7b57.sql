@@ -10,7 +10,7 @@ DECLARE
   v_nova uuid;
 BEGIN
   SELECT * INTO v FROM public.batidas_ponto WHERE id = p_batida_id FOR UPDATE;
-  IF NOT FOUND OR NOT public.pode_decidir_ajuste_ponto(v.empresa_id, v.colaborador_id) THEN
+  IF NOT FOUND OR NOT (COALESCE(public.pode_gerir_rh(v.empresa_id), false) AND public.pode_decidir_ajuste_ponto(v.empresa_id, v.colaborador_id)) THEN
     RAISE EXCEPTION 'Sem permissão para corrigir esta batida.' USING ERRCODE = '42501';
   END IF;
   IF length(v_motivo) < 5 THEN

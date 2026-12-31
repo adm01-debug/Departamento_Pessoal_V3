@@ -11,7 +11,7 @@ BEGIN
     SELECT empresa_id INTO v_empresa_id FROM public.colaboradores WHERE id = p_colaborador_id;
     IF NOT (public.sou_o_colaborador(p_colaborador_id)
             OR public.pode_gerir_rh(v_empresa_id)
-            OR public.pode_gerir_pessoas(v_empresa_id)) THEN
+            OR COALESCE(public.sou_gestor_direto(p_colaborador_id), false)) THEN
         RAISE EXCEPTION 'Sem permissão para este saldo de banco de horas';
     END IF;
 

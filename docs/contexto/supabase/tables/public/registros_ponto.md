@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 9 |
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
@@ -29,7 +29,7 @@
 | 10 | `horas_trabalhadas` | `interval` | sim |  |  |  |
 | 11 | `horas_extras` | `interval` | sim | `'00:00:00'::interval` |  |  |
 | 12 | `horas_falta` | `interval` | sim | `'00:00:00'::interval` |  |  |
-| 13 | `tipo_dia` | `character varying(20)` | sim | `'normal'::character varying` |  |  |
+| 13 | `tipo_dia` | `character varying(20)` | sim | `'normal'::character varying` |  | normal, feriado, compensado, folga ou ausente. Nao gravar o motivo da ausencia aqui: o gestor le esta linha. |
 | 14 | `justificativa` | `text` | sim |  |  |  |
 | 15 | `aprovado` | `boolean` | sim | `false` |  |  |
 | 16 | `aprovado_por` | `uuid` | sim |  |  |  |
@@ -74,7 +74,7 @@
 | registros_ponto_colaborador_id_fkey | FOREIGN KEY | `FOREIGN KEY (colaborador_id) REFERENCES colaboradores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | registros_ponto_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id)` | NO ACTION | NO ACTION | sim |
 | registros_ponto_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| registros_ponto_tipo_dia_check | CHECK | `CHECK (tipo_dia::text = ANY (ARRAY['normal'::character varying::text, 'feriado'::character varying::text, 'compensado'::character varying::text, 'folga'::character varying::text, 'falta'::character varying::text, 'atestado'::character varying::text, 'ferias'::character varying::text, 'licenca'::character varying::text]))` |  |  | sim |
+| registros_ponto_tipo_dia_check | CHECK | `CHECK (tipo_dia::text = ANY (ARRAY['normal'::text, 'feriado'::text, 'compensado'::text, 'folga'::text, 'ausente'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -101,6 +101,46 @@
 
 
 ## Policies (RLS)
+
+### `porta_da_equipe_altera`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT (COALESCE(is_admin(auth.uid()), false) OR COALESCE(has_role(auth.uid(), 'rh'::app_role), false))) OR (sou_o_colaborador(colaborador_id) AND false))` |
+| WITH CHECK | `(( SELECT (COALESCE(is_admin(auth.uid()), false) OR COALESCE(has_role(auth.uid(), 'rh'::app_role), false))) OR (sou_o_colaborador(colaborador_id) AND false))` |
+
+### `porta_da_equipe_exclui`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT (COALESCE(is_admin(auth.uid()), false) OR COALESCE(has_role(auth.uid(), 'rh'::app_role), false))) OR (sou_o_colaborador(colaborador_id) AND false))` |
+| WITH CHECK |  |
+
+### `porta_da_equipe_inclui`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(( SELECT (COALESCE(is_admin(auth.uid()), false) OR COALESCE(has_role(auth.uid(), 'rh'::app_role), false))) OR (sou_o_colaborador(colaborador_id) AND false))` |
+
+### `porta_da_equipe_le`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT (COALESCE(is_admin(auth.uid()), false) OR COALESCE(has_role(auth.uid(), 'rh'::app_role), false))) OR sou_o_colaborador(colaborador_id))` |
+| WITH CHECK |  |
 
 ### `registros_ponto_restrito_delete`
 

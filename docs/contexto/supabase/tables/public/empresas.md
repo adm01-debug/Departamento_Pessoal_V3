@@ -224,6 +224,7 @@
 | public.sst_extintores_inspecoes | sst_extintores_inspecoes_empresa_id_fkey | empresa_id | CASCADE |
 | public.sst_regimento_assinaturas | sst_regimento_assinaturas_empresa_id_fkey | empresa_id | CASCADE |
 | public.sst_regimento_documentos | sst_regimento_documentos_empresa_id_fkey | empresa_id | CASCADE |
+| public.sst_regimento_papel | sst_regimento_papel_empresa_id_fkey | empresa_id | CASCADE |
 | public.times | times_empresa_id_fkey | empresa_id | NO ACTION |
 | public.training_image_requests | training_image_requests_empresa_id_fkey | empresa_id | CASCADE |
 | public.training_images | training_images_empresa_id_fkey | empresa_id | CASCADE |

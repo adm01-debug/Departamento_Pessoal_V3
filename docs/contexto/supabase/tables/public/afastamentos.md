@@ -10,7 +10,7 @@
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
-| usada por views | public.mv_afastamento_summary |
+| usada por views | public.ausencias_da_equipe, public.mv_afastamento_summary |
 
 
 ## Colunas

@@ -24,7 +24,7 @@ BEGIN
   IF NOT COALESCE(public.sou_o_colaborador(_colaborador_id)
                   OR (v_user_id IS NOT NULL AND v_user_id = auth.uid())
                   OR public.pode_gerir_rh(v_empresa_id)
-                  OR public.pode_gerir_pessoas(v_empresa_id), false) THEN
+                  OR public.sou_gestor_direto(_colaborador_id), false) THEN
     RAISE EXCEPTION 'Sem permissão para consultar este colaborador' USING ERRCODE = '42501';
   END IF;
 

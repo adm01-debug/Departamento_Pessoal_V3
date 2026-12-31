@@ -27,9 +27,9 @@ BEGIN
     RAISE EXCEPTION 'Tipo de batida inválido.' USING ERRCODE = '22023';
   END IF;
   IF NOT (public.sou_o_colaborador(p_colaborador_id)
-          OR public.pode_gerir_rh(p_empresa_id)
-          OR public.pode_gerir_pessoas(p_empresa_id)) THEN
-    RAISE EXCEPTION 'Sem permissao para registrar ponto deste colaborador';
+          OR (v_motivo IS NULL AND public.usar_pin_conferido(p_colaborador_id))
+          OR (v_motivo IS NOT NULL AND COALESCE(public.pode_gerir_rh(p_empresa_id), false))) THEN
+    RAISE EXCEPTION 'Só a própria pessoa bate o ponto. No quiosque, com o PIN dela.' USING ERRCODE = '42501';
   END IF;
 
   -- Vale o relógio do servidor. Data e hora informadas só entram como correção: com motivo, e por quem pode

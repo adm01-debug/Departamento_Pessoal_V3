@@ -540,6 +540,9 @@
 | public.sst_regimento_assinaturas | documento_id | public.sst_regimento_documentos | id | CASCADE | NO ACTION |
 | public.sst_regimento_assinaturas | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.sst_regimento_documentos | empresa_id | public.empresas | id | CASCADE | NO ACTION |
+| public.sst_regimento_papel | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
+| public.sst_regimento_papel | documento_id | public.sst_regimento_documentos | id | CASCADE | NO ACTION |
+| public.sst_regimento_papel | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.sst_riscos_ambientais | local_id | public.locais_trabalho | id | CASCADE | NO ACTION |
 | public.tarefas_onboarding | admissao_id | public.admissoes | id | CASCADE | NO ACTION |
 | public.tarefas_onboarding | responsavel_id | auth.users | id | SET NULL | NO ACTION |

@@ -11,7 +11,7 @@ BEGIN
   IF NOT public.user_belongs_to_empresa(auth.uid(), r.empresa_id) THEN
     RAISE EXCEPTION 'Sem permissão de escopo' USING ERRCODE='42501';
   END IF;
-  IF NOT (public.has_role(auth.uid(),'gestor') OR public.has_role(auth.uid(),'rh') OR public.has_role(auth.uid(),'admin')) THEN
+  IF NOT ((COALESCE(public.sou_gestor_direto(r.colaborador_id), false) AND r.status::text IN ('rascunho', 'sugerido_gestor')) OR public.has_role(auth.uid(),'rh') OR public.has_role(auth.uid(),'admin')) THEN
     RAISE EXCEPTION 'Sem permissão' USING ERRCODE='42501';
   END IF;
   IF r.status IN ('convertido','cancelado') THEN

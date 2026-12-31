@@ -20,7 +20,7 @@ AS $function$
              WHERE m.id::text = split_part(split_part(_nome, '/', 2), '.', 1) AND public.sou_o_colaborador(m.colaborador_id)))
       -- {empresa}/{despesa}/...: quem aprova (gestor) e quem pediu
       OR (_bucket = 'comprovantes-despesas' AND (
-            COALESCE(public.pode_gerir_pessoas(public.storage_path_empresa_id(_nome)), false)
+            EXISTS (SELECT 1 FROM public.despesas g WHERE g.id::text = split_part(_nome, '/', 2) AND public.sou_gestor_direto(g.colaborador_id))
             OR EXISTS (SELECT 1 FROM public.despesas d
                         WHERE d.id::text = split_part(_nome, '/', 2) AND public.sou_o_colaborador(d.colaborador_id))));
 $function$
