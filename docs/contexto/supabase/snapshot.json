@@ -102804,9 +102804,13 @@
             {
               "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228130000_calendario_por_unidade.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.calendario_horas_uteis_entre",
@@ -102893,9 +102897,13 @@
             {
               "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228130000_calendario_por_unidade.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -103854,9 +103862,13 @@
             {
               "file": "supabase/migrations/20261225130000_carga_colaboradores_bitrix.verify.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261228175000_desligamento_repetido_avisa.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.colaboradores_leitura",
@@ -104094,9 +104106,13 @@
             {
               "file": "supabase/migrations/20261215150000_colaborador_cargo_e_ferias_eventos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228175000_desligamento_repetido_avisa.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -105494,9 +105510,13 @@
             {
               "file": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -107568,9 +107588,13 @@
             {
               "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261228130000_calendario_por_unidade.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.calendario_eh_dia_util",
@@ -107606,9 +107630,13 @@
             {
               "file": "supabase/migrations/20260722195951_7d493333-193e-4c56-8e76-b7bbbcd65e83.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228130000_calendario_por_unidade.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.trg_ferias_validar_inicio"
@@ -107651,9 +107679,13 @@
             {
               "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261228130000_calendario_por_unidade.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.calendario_feriados",
@@ -108946,9 +108978,13 @@
             {
               "file": "supabase/migrations/20261227170000_editar_feriado_volta_a_gravar.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228175000_desligamento_repetido_avisa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 14,
+          "code_total_files": 15,
           "cron": [],
           "db": [
             "public.colaboradores_publicar_evento",
@@ -110225,9 +110261,13 @@
             {
               "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.corrigir_batida_ponto",
@@ -110267,9 +110307,13 @@
             {
               "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.corrigir_batida_ponto",
@@ -111826,9 +111870,17 @@
             {
               "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -115115,7 +115167,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 112,
+          "code_total_files": 113,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -115481,9 +115533,13 @@
             {
               "file": "supabase/migrations/20261228092000_divisor_da_hora_por_data.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228100000_estrutura_por_cargo.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 13,
           "cron": [],
           "db": [],
           "triggers": [
@@ -117437,9 +117493,13 @@
             {
               "file": "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.aprovar_despesa",
@@ -117854,11 +117914,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql",
-              "hits": 4
+              "file": "supabase/migrations/20261228100000_estrutura_por_cargo.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 31,
+          "code_total_files": 33,
           "cron": [],
           "db": [
             "public.aprovar_despesa",
@@ -118083,7 +118143,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 86,
+          "code_total_files": 89,
           "cron": [],
           "db": [
             "public.admin_definir_pin_quiosque",
@@ -118341,9 +118401,13 @@
             {
               "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.registrar_batida_ponto"
@@ -118489,9 +118553,13 @@
             {
               "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.processar_ajuste_aprovado",
@@ -118627,9 +118695,13 @@
             {
               "file": "supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.ponto_rep_converter_dia"
@@ -118664,9 +118736,13 @@
             {
               "file": "supabase/migrations/20261227093000_relogio_pessoa_em_duas_sedes.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.ponto_rep_converter_dia",
@@ -119143,9 +119219,13 @@
             {
               "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.fn_ajuste_aprovado_vira_batida"
@@ -120941,9 +121021,13 @@
             {
               "file": "supabase/migrations/20260722101753_35b6be04-0274-4e97-986f-1e45f18286ed.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -121683,9 +121767,13 @@
             {
               "file": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -123437,6 +123525,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql",
               "hits": 2
             },
@@ -123445,7 +123537,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 25,
+          "code_total_files": 26,
           "cron": [],
           "db": [
             "public.cancelar_despesa_propria",
