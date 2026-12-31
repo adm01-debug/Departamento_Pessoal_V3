@@ -8379,6 +8379,8 @@ export type Database = {
           nome_fantasia: string | null
           numero: string | null
           ordem_exibicao: number | null
+          prazo_cidade: string | null
+          prazo_uf: string | null
           rat: number | null
           razao_social: string
           regime_tributario: Database["public"]["Enums"]["regime_tributario"]
@@ -8411,6 +8413,8 @@ export type Database = {
           nome_fantasia?: string | null
           numero?: string | null
           ordem_exibicao?: number | null
+          prazo_cidade?: string | null
+          prazo_uf?: string | null
           rat?: number | null
           razao_social: string
           regime_tributario?: Database["public"]["Enums"]["regime_tributario"]
@@ -8443,6 +8447,8 @@ export type Database = {
           nome_fantasia?: string | null
           numero?: string | null
           ordem_exibicao?: number | null
+          prazo_cidade?: string | null
+          prazo_uf?: string | null
           rat?: number | null
           razao_social?: string
           regime_tributario?: Database["public"]["Enums"]["regime_tributario"]
