@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d1cd2c8c12` · branch `main` · 2026-12-31 22:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `915ae2deef` · branch `main` · 2026-12-31 22:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6380,7 +6380,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `admin` | `supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql` |
 
-## K. Testes como especificação (13494 testes em 1223 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13495 testes em 1223 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

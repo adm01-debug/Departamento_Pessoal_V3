@@ -9580,11 +9580,11 @@
   {
    "arquivo": "src/services/__tests__/pontoOfflineService.teto.test.ts",
    "tipo": "unit",
-   "linhas": 81,
+   "linhas": 99,
    "testa": [
     "src/services/pontoOfflineService.ts"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/services/__tests__/pontoOfflineService.webLocks.test.ts",

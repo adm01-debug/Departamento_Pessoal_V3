@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d1cd2c8c12c45672b6e3dd3ae4d2f40df76a330b",
+  "sha": "915ae2deef31b36bde2ee93407a3fb62d94e6c87",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-31 22:16 UTC",
+  "generated_at": "2026-12-31 22:32 UTC",
   "files_total": 5807,
   "code_files": 5047,
-  "code_lines": 741269
+  "code_lines": 741290
  },
  "version": "1.3.2",
- "facts_hash": "86ed9aae39661608",
+ "facts_hash": "0bfec7efe7e9cf47",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -127660,7 +127660,7 @@
   {
    "module": "src/services",
    "files": 261,
-   "lines": 53300,
+   "lines": 53321,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -250033,6 +250033,10 @@
    {
     "file": "src/services/__tests__/pontoOfflineService.teto.test.ts",
     "name": "reduz a fila e ancora a batida nova quando o localStorage está sem cota"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.teto.test.ts",
+    "name": "com a fila cheia de recusadas, a batida nova entra e sai a recusada mais antiga"
    },
    {
     "file": "src/services/__tests__/pontoOfflineService.webLocks.test.ts",
@@ -402321,7 +402325,7 @@
   },
   "src/services/pontoOfflineService.ts": {
    "path": "src/services/pontoOfflineService.ts",
-   "lines": 718,
+   "lines": 721,
    "exports": [
     "const TAMANHO_LOTE",
     "const RETENCAO_MAX_DIAS",
@@ -406522,12 +406526,13 @@
   },
   "src/services/__tests__/pontoOfflineService.teto.test.ts": {
    "path": "src/services/__tests__/pontoOfflineService.teto.test.ts",
-   "lines": 81,
+   "lines": 99,
    "is_test": true,
    "tests": [
     "pontoOfflineService.queueRegistro — teto da fila local",
     "mantém a fila no teto e descarta os registros mais antigos",
-    "reduz a fila e ancora a batida nova quando o localStorage está sem cota"
+    "reduz a fila e ancora a batida nova quando o localStorage está sem cota",
+    "com a fila cheia de recusadas, a batida nova entra e sai a recusada mais antiga"
    ]
   },
   "src/services/__tests__/pontoOfflineService.webLocks.test.ts": {
@@ -436004,10 +436009,20 @@
   }
  },
  "git": {
-  "sha": "d1cd2c8c12c45672b6e3dd3ae4d2f40df76a330b",
+  "sha": "915ae2deef31b36bde2ee93407a3fb62d94e6c87",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "915ae2d",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: fila offline de ponto cheia não descarta a batida nova (#2221)",
+    "files": [
+     "src/services/__tests__/pontoOfflineService.teto.test.ts",
+     "src/services/pontoOfflineService.ts"
+    ]
+   },
    {
     "sha": "d1cd2c8",
     "date": "2026-12-31",
@@ -436598,20 +436613,6 @@
      "src/pages/PassivoTrabalhistaPage.tsx",
      "tailwind.config.js"
     ]
-   },
-   {
-    "sha": "e7cd874",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(design): registro de ponto no topo e grade dos gráficos no token (PLANO-150 E091, E096) (#2164)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/ponto/PontoClockRegister.tsx",
-     "src/components/ponto/PontoUltimasBatidasCard.tsx",
-     "src/components/ponto/PontoWeekSummary.tsx",
-     "src/pages/AfastamentosPage.tsx",
-     "src/pages/PontoPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -436668,10 +436669,6 @@
     2
    ],
    [
-    "src/pages/PontoPage.tsx",
-    2
-   ],
-   [
     "supabase/functions/calcular-ferias/index.ts",
     2
    ],
@@ -436693,6 +436690,10 @@
    ],
    [
     "graphify-out/manifest.json",
+    2
+   ],
+   [
+    "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
     2
    ]
   ]
