@@ -673,6 +673,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'vaga_id',
   ],
   cargo_faixas_salariais: ['cargo_id', 'created_at', 'id', 'nivel', 'updated_at', 'valor_maximo', 'valor_minimo'],
+
   cargos: [
     'ativo',
     'cbo',
@@ -687,6 +688,16 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'salario_base',
     'updated_at',
     'version',
+    'substituicao',
+    'tipo_contrato_padrao',
+  ],
+  cargos_substitutos: [
+    'cargo_id',
+    'created_at',
+    'empresa_id',
+    'id',
+    'ordem',
+    'substituto_id',
   ],
   catalogo_cursos: [
     'ativo',
@@ -1016,6 +1027,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'user_id',
     'version',
     'whatsapp',
+    'empregador_id',
   ],
   colaboradores_conferencia: [
     'aberta_em',
@@ -1220,6 +1232,14 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'telefone_trabalho',
     'updated_at',
   ],
+  comissao_destinos: [
+    'definido_por',
+    'destino',
+    'empresa_id',
+    'id',
+    'tipo_contrato',
+    'updated_at',
+  ],
   contrato_assinatura_tokens: [
     'assinado_ip',
     'assinado_ua',
@@ -1418,7 +1438,23 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'nome',
     'responsavel_id',
     'updated_at',
+    'cargo_chefe_id',
+    'cidade',
+    'expediente_dias',
+    'expediente_entrada',
+    'expediente_intervalo_minutos',
+    'expediente_saida',
+    'uf',
   ],
+  departamentos_de_para: [
+    'created_at',
+    'departamento_id',
+    'empresa_id',
+    'id',
+    'nome_origem',
+    'origem',
+  ],
+
   dependentes: [
     'colaborador_id',
     'cpf',
