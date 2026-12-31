@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5c766f2952` · branch `main` · 2026-12-31 21:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d1cd2c8c12` · branch `main` · 2026-12-31 22:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `provisoes_mensais` | Usuários podem ver provisões da sua empresa | SELECT | authenticated | permissive | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |  |
 | `provisoes_mensais` | Usuários podem inserir provisões na sua empresa | INSERT | authenticated | permissive |  | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |
 | `provisoes_mensais` | Usuários podem atualizar provisões da sua empresa | UPDATE | authenticated | permissive | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |  |
-| … +1023 linhas — lista completa em `context.json` | | | | | | |
+| … +1045 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `desligamentos` | `salario_base` | default 0 |
 | `desligamentos` | `saldo_salario` | default 0 |
 | `desligamentos` | `aviso_previo` | default 0 |
-| … +4870 linhas — lista completa em `context.json` | | |
+| … +4879 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -761,6 +761,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_ajuste_aprovado_vira_batida | AFTER UPDATE OF STATUS | `solicitacoes_ajuste_ponto` | `fn_ajuste_aprovado_vira_batida` | `NEW.status IN ('aprovada', 'estornada') AND NEW.status IS DISTINCT FROM OLD.status` |
 | audit_cargos_substitutos | AFTER INSERT OR UPDATE OR DELETE | `cargos_substitutos` | `log_audit_change` |  |
 | audit_comissao_destinos | AFTER INSERT OR UPDATE OR DELETE | `comissao_destinos` | `log_audit_change` |  |
+| trg_regimento_papel_registra | BEFORE INSERT | `sst_regimento_papel` | `fn_regimento_papel_registra` |  |
 | trg_evento_inbox_processar | AFTER INSERT | `evento_inbox` | `evento_inbox_ao_receber` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
@@ -922,8 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_bump_contab_thread | AFTER INSERT | `contabilidade_mensagens` | `trg_contab_msg_bump_thread` |  |
 | trg_candidatura_set_empresa | BEFORE INSERT OR UPDATE OF "VAGA_ID", "EMPRESA_ID" | `candidaturas` | `fn_candidatura_set_empresa` |  |
 | trg_catalogo_infracoes_updated_at | BEFORE UPDATE | `catalogo_infracoes` | `tg_catalogo_infracoes_updated_at` |  |
-| trg_clinicas_horarios_upd | BEFORE UPDATE | `clinicas_partners_horarios` | `update_updated_at_column` |  |
-| … +226 linhas — lista completa em `context.json` | | | | |
+| … +227 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1069,9 +1069,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `desvincular_funcionario_relogio` | Sem permissao para desvincular este funcionario do relogio | `supabase/migrations/20261121221000_ponto_rep_vinculos.sql` |
 | `definir_tipo_dia_justificativa_relogio` | Sessao obrigatoria | `supabase/migrations/20261121221000_ponto_rep_vinculos.sql` |
 | `definir_tipo_dia_justificativa_relogio` | Sem permissao para alterar esta justificativa do relogio | `supabase/migrations/20261121221000_ponto_rep_vinculos.sql` |
-| `colaborador_usa_relogio_por_id` | Sessão obrigatória | `supabase/migrations/20261121222000_batidas_relogio_protecao.sql` |
-| `colaborador_usa_relogio_por_id` | Colaborador não encontrado | `supabase/migrations/20261121222000_batidas_relogio_protecao.sql` |
-| `colaborador_usa_relogio_por_id` | Sem permissão para consultar este colaborador | `supabase/migrations/20261121222000_batidas_relogio_protecao.sql` |
 | `proteger_batida_relogio` | Batida de origem relógio só pode ser gravada pela integração do relógio. | `supabase/migrations/20261121222000_batidas_relogio_protecao.sql` |
 | `proteger_batida_relogio` | Batida do relógio não pode ser %: corrija no Ponto AtecSoft. | `supabase/migrations/20261121222000_batidas_relogio_protecao.sql` |
 | `proteger_batida_relogio` | A origem relógio só pode ser atribuída pela integração do relógio. | `supabase/migrations/20261121222000_batidas_relogio_protecao.sql` |
@@ -1083,8 +1080,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `reprocessar_ponto_relogio` | Sem permissao para reprocessar o ponto desta empresa | `supabase/migrations/20261123090000_ponto_rep_converter_batidas.sql` |
 | `agendar_dreno_fila_notificacoes` | pg_net sem http_post(text,jsonb,jsonb,jsonb,integer): sem pg_net nao ha como o cron chamar a funcao. | `supabase/migrations/20261123180000_dreno_fila_notificacoes_cron.sql` |
 | `prevent_empty_empresa_id` | empresa_id cannot be an empty string | `supabase/migrations/20261125200000_fix_prevent_empty_empresa_id_uuid_cast.sql` |
-| `get_indicadores_pessoal` | Indicadores de pessoal exigem usuário autenticado | `supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql` |
-| `get_indicadores_pessoal` | Sem acesso aos indicadores da empresa % | `supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql` |
 | `admissao_salvar_dados` | token invalido ou expirado | `supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql` |
 | `admissao_marcar_documentos` | token invalido ou expirado | `supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql` |
 | `admissao_assinar_contrato` | token invalido ou expirado | `supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql` |
@@ -1095,9 +1090,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `admissao_registrar_documento` | path de documento fora do escopo da admissao | `supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql` |
 | `whatsapp_config_protege_segredo` | api_key de whatsapp_config so e gravavel por salvar_whatsapp_config() | `supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql` |
 | `whatsapp_config_protege_segredo` | api_key de whatsapp_config so e gravavel por salvar_whatsapp_config() | `supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql` |
-| `verificar_pin_quiosque` | SEM_ACESSO_AO_COLABORADOR | `supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql` |
-| `verificar_pin_quiosque` | PIN_BLOQUEADO | `supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql` |
-| `verificar_pin_quiosque` | PIN_BLOQUEADO | `supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql` |
 | `admin_remove_user_role` | Apenas administradores podem gerenciar papéis de usuário | `supabase/migrations/20261204090000_admin_remove_user_role.sql` |
 | `admin_remove_user_role` | Um administrador não pode remover o próprio perfil de administrador | `supabase/migrations/20261204090000_admin_remove_user_role.sql` |
 | `admin_remove_user_role` | O sistema precisa de pelo menos um administrador; conceda o perfil a outra pessoa antes de remover | `supabase/migrations/20261204090000_admin_remove_user_role.sql` |
@@ -1225,11 +1217,19 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `bloquear_aprovacao_ponto_sem_rh` | registro aprovado: só RH/gestor altera | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `bloquear_aprovacao_ponto_sem_rh` | Somente RH/admin pode aprovar registro de ponto | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `fn_batida_desconsiderar` | Esta batida já foi corrigida. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
-| `corrigir_batida_ponto` | Sem permissão para corrigir esta batida. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
-| `corrigir_batida_ponto` | Informe o motivo da correção. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
-| `corrigir_batida_ponto` | Tipo de batida inválido. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
-| `corrigir_batida_ponto` | Esta batida já foi corrigida. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
-| … +443 linhas — lista completa em `context.json` | | |
+| `fn_ajuste_ponto_decisao` | O pedido de ajuste nao muda de pessoa nem de empresa | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
+| `fn_ajuste_ponto_decisao` | So a pessoa muda o proprio pedido, e enquanto ele esta pendente | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
+| `fn_despesa_decisao_protegida` | A despesa não troca de pessoa nem de empresa. Cancele esta e lance outra. | `supabase/migrations/20261227182000_decisao_exige_login_ligado.sql` |
+| `fn_despesa_decisao_protegida` | Despesa paga ou já na folha não volta atrás. Para corrigir, lance outra. | `supabase/migrations/20261227182000_decisao_exige_login_ligado.sql` |
+| `fn_despesa_decisao_protegida` | Quem lançou a despesa não aprova. Decide outra pessoa do RH ou o administrador. | `supabase/migrations/20261227182000_decisao_exige_login_ligado.sql` |
+| `fn_despesa_decisao_protegida` | A despesa começa pendente e sem aprovação. | `supabase/migrations/20261227182000_decisao_exige_login_ligado.sql` |
+| `fn_despesa_decisao_protegida` | A despesa só é aprovada ou rejeitada pelos botões Aprovar e Rejeitar. | `supabase/migrations/20261227182000_decisao_exige_login_ligado.sql` |
+| `fn_despesa_decisao_protegida` | O valor e a data de uma despesa cancelada, paga ou já na folha não mudam. | `supabase/migrations/20261227182000_decisao_exige_login_ligado.sql` |
+| `fn_despesa_decisao_protegida` | Só o RH integra despesa à folha, e só depois de aprovada. | `supabase/migrations/20261227182000_decisao_exige_login_ligado.sql` |
+| `fn_despesa_decisao_protegida` | Só despesa aprovada pode ser marcada como paga. | `supabase/migrations/20261227182000_decisao_exige_login_ligado.sql` |
+| `fn_hora_extra_decisao_protegida` | A hora extra não troca de pessoa nem de empresa. Exclua esta e faça outra. | `supabase/migrations/20261227182000_decisao_exige_login_ligado.sql` |
+| `fn_hora_extra_decisao_protegida` | Quem lançou a hora extra não aprova. Decide outra pessoa do RH ou o administrador. | `supabase/migrations/20261227182000_decisao_exige_login_ligado.sql` |
+| … +460 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3023,13 +3023,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `dp_mcp_config_safe` | `SELECT c.config_key, c.description, c.updated_at, public.dp_mcp_config_chave_sensivel(c.config_key) AS sensivel, (c.config_val IS NOT NULL AND btrim(c.config_val) <> '') AS valor_definido, length(c.config_val) AS tamanho_valor, CASE WHEN public.dp_mcp_config_chave_sensivel(c.config_key) THEN NULL::t …` |
 | `auditoria_ci.cron_jobs` | `SELECT j.jobid, j.jobname, j.schedule, j.active, j.username, (SELECT coalesce(jsonb_agg(DISTINCT m[1] ORDER BY m[1]), '[]'::jsonb) FROM regexp_matches(j.command, '((?:public\|net\|cron)\.[a-z_0-9]+)\s*\(', 'g') AS m) AS funcoes FROM cron.job j` |
 | `auditoria_ci.cron_job_run_details` | `SELECT d.jobid, d.runid, d.status, d.start_time, d.end_time, d.username, d.database FROM cron.job_run_details d` |
-| `colaboradores_publicos` | `SELECT c.id, c.empresa_id, c.nome_completo, c.cargo, c.departamento, c.status, c.foto_url, c.matricula FROM public.colaboradores c WHERE current_user IN ('postgres', 'service_role', 'supabase_admin') OR (current_user = 'authenticated' AND (c.user_id = auth.uid() OR public.pode_gerir_pessoas(c.empres …` |
+| `colaboradores_publicos` | `SELECT c.id, c.empresa_id, c.nome_completo, c.cargo, c.departamento, CASE WHEN c.status::text IN ('ferias', 'afastado') AND current_user = 'authenticated' AND c.user_id IS DISTINCT FROM auth.uid() AND NOT COALESCE(public.pode_gerir_rh(c.empresa_id), false) THEN ('ausente'::text)::public.status_colab …` |
 | `evento_fila_saude` | `select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falh …` |
 | `evento_fila_motivos` | `select 'sem_destino'::text as motivo, null::text as destino, count(*)::bigint as quantidade, min(f.criado_em) as mais_antiga from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null group by 1 union all select 'entrega_morta', e.destino, count(*), min(e.proxi …` |
 | `evento_rota_saude` | `select d.nome as destino, d.ativo, case when not d.ativo then 'desligado' when t.status is null then 'sem_teste' when t.status = 'entregue' then 'ok' when t.status in ('pendente', 'enviando') and t.ultimo_erro is null then 'aguardando' else 'falhando' end as situacao, t.pedido_em as ultimo_teste_em, …` |
 | `evento_rota_entrada` | `select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem` |
 | `vw_colaboradores_situacao_cadastro` | `SELECT c.id AS colaborador_id, c.empresa_id, c.nome_completo, c.status, c.cadastro_incompleto, array_remove(ARRAY[ CASE WHEN c.cpf IS NULL THEN 'cpf' END, CASE WHEN c.nome_mae IS NULL THEN 'nome_mae' END, CASE WHEN c.data_admissao IS NULL THEN 'data_admissao' END, CASE WHEN c.tipo_contrato IS NULL T …` |
 | `cargos_publicos` | `SELECT g.id, g.empresa_id, g.nome, g.departamento_id, g.cbo, g.nivel_hierarquico, g.ativo FROM public.cargos g WHERE current_user IN ('postgres', 'service_role', 'supabase_admin') OR (current_user = 'authenticated' AND public.pertence_a_empresa(g.empresa_id))` |
+| `ausencias_da_equipe` | `SELECT p.id AS colaborador_id, p.empresa_id, p.nome_completo, a.data_inicio, a.data_fim FROM (SELECT f.colaborador_id, f.data_inicio, f.data_fim FROM public.ferias f WHERE NOT COALESCE(f.cancelado, false) AND f.status IN ('aprovada', 'agendada', 'em_gozo', 'concluida') UNION SELECT s.colaborador_id, …` |
 | `vw_chaves_sem_dono` | `select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()` |
 
 ### G.3 Funções de cálculo/decisão no código
@@ -5848,6 +5849,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `FROM generate_series(p_de, p_ate, interval '1 day') AS g` | `supabase/migrations/20261228130000_calendario_por_unidade.sql` |
 | `v_fim date := (date_trunc('month', v_hoje) + interval '2 months' - interval '1 day')::date;` | `supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql` |
 | `AND n.entidade_id = r.empresa_id AND n.created_at > now() - interval '6 days');` | `supabase/migrations/20261228172000_usa_sistema_e_email_corporativo.sql` |
+| `WHERE colaborador_id = _colaborador_id AND conferido_por = auth.uid() AND conferido_em > now() - interval '2 minutes';` | `supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -5860,8 +5862,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_espera interval[] := array[interval '30 seconds', interval '1 minute', interval '2 minutes', interval '4 minutes'];` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `v_resta := p_horas * interval '1 hour';` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `v_fim := (v_inicio + interval '1 month' - interval '1 day')::date;` | `supabase/rebaseline/20260902_secdef_authz_remediation.sql` |
-| `IF v_data IS NULL OR v_hora IS NULL OR (v_data + v_hora) > (now() AT TIME ZONE 'America/Sao_Paulo') + interval '5 minutes' THEN` | `supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql` |
-| … +6 linhas — lista completa em `context.json` | |
+| … +11 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -7058,4 +7059,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Regra do módulo: TODOS os controles executam a ação que prometem, nos DOIS | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | arquivos de mock — as fixtures continuam intocadas e são apenas a BASE. | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | * Reinicializa SOMENTE o que foi alterado na vitrine (criados, patches e | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1593 linhas — lista completa em `context.json` | |
+| … +1594 linhas — lista completa em `context.json` | |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5c766f2952c0830e2204e6ab2c6a78cb53248655",
+  "commit": "d1cd2c8c12c45672b6e3dd3ae4d2f40df76a330b",
   "branch": "main",
-  "data_commit": "2026-12-31T21:16:25Z",
+  "data_commit": "2026-12-31T18:57:20-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "d1cd2c8",
+    "data": "2026-12-31",
+    "assunto": "fix(banco): criterio unico do gestor entra completo, com o tipo de sst_regimento_papel (#2225)"
+   },
    {
     "sha": "5c766f2",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "50aca41",
     "data": "2026-12-30",
     "assunto": "feat(colaboradores): leitura entre sistemas diz quem saiu e quando (#2138)"
-   },
-   {
-    "sha": "72f7fbb",
-    "data": "2026-12-30",
-    "assunto": "ci: guarda de configuração exige a trava de banco pelo nome (#2118)"
    }
   ],
-  "arquivos_mudados_7d": 1544,
+  "arquivos_mudados_7d": 1559,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -210,11 +210,11 @@
     "mudancas": 21
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 18
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 19
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "package-lock.json",
     "mudancas": 18
    },
    {
@@ -226,11 +226,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 14
+    "arquivo": "src/schemas/tableColumns.ts",
+    "mudancas": 15
    },
    {
-    "arquivo": "src/schemas/tableColumns.ts",
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 14
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5774,
+  "arquivos_total": 5789,
   "arquivos_codigo": 3208,
-  "linhas_codigo": 609142,
+  "linhas_codigo": 609207,
   "rotas": 128,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -325,8 +325,8 @@
   "componentes": 788,
   "hooks": 158,
   "edge_functions": 80,
-  "tabelas": 466,
-  "migrations": 1706,
+  "tabelas": 467,
+  "migrations": 1716,
   "cron_jobs": 47,
   "testes": 1274,
   "workflows": 24,
@@ -1336,7 +1336,7 @@
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 29580
+   "linhas": 29635
   },
   "src/lib": {
    "arquivos": 55,
@@ -1360,7 +1360,7 @@
   },
   "src/schemas": {
    "arquivos": 45,
-   "linhas": 10811
+   "linhas": 10821
   },
   "src/services": {
    "arquivos": 261,
@@ -1426,11 +1426,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 28062
+   "linhas": 28117
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4611
+   "linhas": 4621
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1785,6 +1785,7 @@
    "backup_logs",
    "beneficios",
    "blocked_ips",
+   "candidatos",
    "cargos",
    "ciencia_rate_limits",
    "cnab_remessas",
@@ -1856,6 +1857,7 @@
    "treinamentos",
    "trilhas_aprendizado",
    "turnos",
+   "vagas",
    "workflows_execucoes"
   ],
   "rpcs_sem_definicao": [

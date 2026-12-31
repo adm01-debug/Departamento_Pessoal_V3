@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5c766f2952c0830e2204e6ab2c6a78cb53248655` (2026-12-31T21:16:25Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d1cd2c8c12c45672b6e3dd3ae4d2f40df76a330b` (2026-12-31T18:57:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2881), SQL (1826), Markdown (473), JavaScript (319), Shell (78), JSON (64), YAML (59), Python (9)
+- linguagens: TypeScript (2881), SQL (1841), Markdown (473), JavaScript (319), Shell (78), JSON (64), YAML (59), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5774 |
+| arquivos_total | 5789 |
 | arquivos_codigo | 3208 |
-| linhas_codigo | 609142 |
+| linhas_codigo | 609207 |
 | rotas | 128 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -45,8 +45,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 788 |
 | hooks | 158 |
 | edge_functions | 80 |
-| tabelas | 466 |
-| migrations | 1706 |
+| tabelas | 467 |
+| migrations | 1716 |
 | cron_jobs | 47 |
 | testes | 1274 |
 | workflows | 24 |
@@ -431,7 +431,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 13 — ex.: cbo, cnae, curriculos_arquivos
 - tabelas_usadas_sem_definicao: 0
-- tabelas_com_drift_migration_vs_types: 87 — ex.: admissao_tokens, admissoes, afastamentos
+- tabelas_com_drift_migration_vs_types: 89 — ex.: admissao_tokens, admissoes, afastamentos
 - rpcs_sem_definicao: 6 — ex.: complete_admission_esocial_event, drenar_fila_limpeza_lgpd, fail_admission_esocial_event
 - componentes_orfaos: 6 — ex.: src/components/colaboradores/CadastrosPendentesCard.tsx, src/components/departamentos/ExpedienteDoDepartamento.tsx, src/components/ferias/HorasSemPontoDialog.tsx
 - componentes_com_nome_duplicado: 20 — ex.: AlertasRHWidget, CadastroIncompletoWidget, CamposCustomizadosTab
@@ -441,21 +441,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40509 nós · 90567 arestas · 3750 comunidades · grafo do commit `5c766f29`
-- comunidades maiores: @tanstack/react-query (646), button.tsx (645), useEmpresas (632), lucide-react (614), cn (518), canonical_schema.sql (502), 20260831_corrected_public.sql (492), createErrorResponse (447), vitest (435), ref_node_fs (376), tabelasLegais.ts (374), ColaboradorDetalhesPage.tsx (256)
+- 40610 nós · 90678 arestas · 3722 comunidades · grafo do commit `d1cd2c8c`
+- comunidades maiores: vitest (704), client.ts (651), cn (541), canonical_schema.sql (502), react (498), 20260831_corrected_public.sql (492), useEmpresas (394), ref_node_fs (388), createErrorResponse (356), framer-motion (270), react-router-dom (248), RewardsSimulator.tsx (238)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), formatCurrency() (src/utils/format.ts), formatDateLocalISO() (src/utils/dateLocal.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/canonical-migrations.yml (52)
+- .github/workflows/canonical-migrations.yml (53)
 - docs/qa/05-PROGRESSO.md (28)
 - package.json (21)
+- src/integrations/supabase/types.ts (19)
 - package-lock.json (18)
-- src/integrations/supabase/types.ts (18)
 - scripts/automation.config.json (17)
 - docs/auditoria-design/PLANO-150.md (16)
+- src/schemas/tableColumns.ts (15)
 - inventario/estado/rotas.json (14)
-- src/schemas/tableColumns.ts (14)
 - .github/workflows/ci.yml (13)
 - supabase/functions/external-db-bridge/validation.test.ts (13)
 - supabase/functions/external-db-bridge/validation.ts (13)
@@ -729,6 +729,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-31 `d1cd2c8` fix(banco): criterio unico do gestor entra completo, com o tipo de sst_regimento_papel (#2225)
 - 2026-12-31 `5c766f2` chore(limpeza): remover codigo sem uso e unificar mascaras (E120) (#2237)
 - 2026-12-31 `7a6b907` fix(banco): tabelas novas da estrutura por cargo entram na guarda de excluídos (#2219)
 - 2026-12-31 `30c670b` feat(ponto): a pessoa pede, acompanha e cancela o ajuste do proprio ponto (#2232)
@@ -743,7 +744,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `c45255e` fix(férias): aviso de pagamento chega uma vez por fase, não todo dia (#2119)
 - 2026-12-30 `4c56afd` chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#2185)
 - 2026-12-30 `ff41aab` feat(rescisao): 13º do ano já pago, avo do ano seguinte e base do FGTS (#2197)
-- 2026-12-30 `37248b6` feat(jornadas): tela da jornada semanal por data, ligada de ponta a ponta (#2194)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

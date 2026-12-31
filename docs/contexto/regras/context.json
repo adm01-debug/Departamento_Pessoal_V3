@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5c766f2952c0830e2204e6ab2c6a78cb53248655",
+  "sha": "d1cd2c8c12c45672b6e3dd3ae4d2f40df76a330b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-31 21:56 UTC",
-  "files_total": 5792,
-  "code_files": 5032,
-  "code_lines": 739044
+  "generated_at": "2026-12-31 22:16 UTC",
+  "files_total": 5807,
+  "code_files": 5047,
+  "code_lines": 741269
  },
  "version": "1.3.2",
- "facts_hash": "2ac1bfda1e3bc84d",
+ "facts_hash": "86ed9aae39661608",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,7 +422,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1826,
+   ".sql": 1841,
    ".ts": 1512,
    ".tsx": 1369,
    ".mjs": 297,
@@ -27559,7 +27559,8 @@
      "constraint registros_ponto_colaborador_id_data_key UNIQUE (\"colaborador_id\", \"data\")",
      "constraint registros_ponto_pkey PRIMARY KEY (\"id\")",
      "constraint registros_ponto_colaborador_id_fkey FOREIGN KEY (\"colaborador_id\") REFERENCES \"public\".\"colaboradores\"(\"id\") ON DELETE CASCADE",
-     "constraint registros_ponto_empresa_id_fkey FOREIGN KEY (\"empresa_id\") REFERENCES \"public\".\"empresas\"(\"id\")"
+     "constraint registros_ponto_empresa_id_fkey FOREIGN KEY (\"empresa_id\") REFERENCES \"public\".\"empresas\"(\"id\")",
+     "constraint registros_ponto_tipo_dia_check CHECK (tipo_dia::text = ANY (ARRAY['normal'::varchar::text, 'feriado'::varchar::text, 'compensado'::varchar::text, 'folga'::varchar::text, 'falta'::varchar::text, 'atestado'::varchar::text, 'ferias'::varchar::text, 'licenca'::varchar::text]))"
     ],
     "src": "supabase/rebaseline/20260831_corrected_public.sql",
     "comment": "[P0-001] RLS tenant-scoped via JOIN colaboradores.",
@@ -44222,6 +44223,70 @@
     "comment": "Decisão do RH sobre cada líquido negativo da folha. Só cresce: gravada por registrar_liquido_negativo.",
     "origin": "migration"
    },
+   "sst_regimento_papel": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+     },
+     {
+      "name": "empresa_id",
+      "type": "uuid NOT NULL REFERENCES public.empresas(id) ON DELETE CASCADE",
+      "fk": "empresas.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+     },
+     {
+      "name": "documento_id",
+      "type": "uuid NOT NULL REFERENCES public.sst_regimento_documentos(id) ON DELETE CASCADE",
+      "fk": "sst_regimento_documentos.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+     },
+     {
+      "name": "colaborador_id",
+      "type": "uuid NOT NULL REFERENCES public.colaboradores(id) ON DELETE CASCADE",
+      "fk": "colaboradores.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+     },
+     {
+      "name": "assinado_em",
+      "type": "date NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+     },
+     {
+      "name": "anexo",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+     },
+     {
+      "name": "registrado_por",
+      "type": "uuid NOT NULL DEFAULT auth.uid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+     },
+     {
+      "name": "registrado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql",
+    "comment": "Regimento interno assinado em papel, registrado pelo RH com o anexo. Nao conta como assinatura da pessoa.",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -56415,16 +56480,6 @@
     "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
    },
    {
-    "name": "ferias_que_a_pessoa_le",
-    "table": "ferias_aprovacoes_log",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "restrictive",
-    "using": "EXISTS (SELECT 1 FROM public.ferias f WHERE f.id = ferias_id)",
-    "check": "",
-    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
-   },
-   {
     "name": "empresa_da_campanha",
     "table": "premiacoes_pagamentos",
     "cmd": "ALL",
@@ -56595,16 +56650,6 @@
     "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
    },
    {
-    "name": "assina_em_nome_proprio",
-    "table": "sst_regimento_assinaturas",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "restrictive",
-    "using": "",
-    "check": "public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
-    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
-   },
-   {
     "name": "responde_em_nome_proprio",
     "table": "pesquisas_respostas",
     "cmd": "INSERT",
@@ -56723,6 +56768,226 @@
     "using": "public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
     "check": "",
     "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "conformidade_ponto_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "check": "",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "pendencias",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "check": "",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "workflows_execucoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false)) OR solicitante_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "fila_processamento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false)) OR usuario_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "despesas_aprovacoes_log",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.despesas d WHERE d.id = despesa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "name": "porta_da_equipe_inclui",
+    "table": "despesas_aprovacoes_log",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "false",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "pesquisas_respostas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false)) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_inclui",
+    "table": "pesquisas_respostas",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "colaborador_id IS NULL OR public.sou_o_colaborador(colaborador_id)",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_altera",
+    "table": "pesquisas_respostas",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "check": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_exclui",
+    "table": "pesquisas_respostas",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "check": "",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "treinamento_feedback",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = inscricao_id AND (public.pode_gerir_rh(i.empresa_id) OR public.sou_o_colaborador(i.colaborador_id)))",
+    "check": "",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_inclui",
+    "table": "treinamento_feedback",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "EXISTS (SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = inscricao_id AND public.sou_o_colaborador(i.colaborador_id))",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_altera",
+    "table": "treinamento_feedback",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = inscricao_id AND public.pode_gerir_rh(i.empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_exclui",
+    "table": "treinamento_feedback",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = inscricao_id AND public.pode_gerir_rh(i.empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "folha_auditoria",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "check": "",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_inclui",
+    "table": "folha_auditoria",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "vaga_do_setor_altera",
+    "table": "vagas",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.vejo_candidatos_da_vaga(id)",
+    "check": "",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "name": "vaga_do_setor_exclui",
+    "table": "vagas",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.vejo_candidatos_da_vaga(id)",
+    "check": "",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "name": "candidatos_do_setor",
+    "table": "candidaturas",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.vejo_candidatos_da_vaga(vaga_id)",
+    "check": "public.vejo_candidatos_da_vaga(vaga_id)",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "name": "rh_ou_propria_le",
+    "table": "sst_regimento_papel",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "name": "rh_registra",
+    "table": "sst_regimento_papel",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.pode_gerir_rh(empresa_id)",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "name": "dependente_arquivado_nao_aparece",
+    "table": "dependentes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "arquivado_em IS NULL",
+    "check": "",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -59843,6 +60108,26 @@
     "using": "empresa_id in (select public.get_user_empresas(auth.uid()))",
     "check": "",
     "src": "supabase/rollback/20261027090000_ninebox_reconciliacao_incremental_rollback.sql"
+   },
+   {
+    "name": "ferias_que_a_pessoa_le",
+    "table": "ferias_aprovacoes_log",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.ferias f WHERE f.id = ferias_id)",
+    "check": "",
+    "src": "supabase/rollback/20261229121000_gestor_decide_ferias_da_equipe_rollback.sql"
+   },
+   {
+    "name": "assina_em_nome_proprio",
+    "table": "sst_regimento_assinaturas",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
+    "src": "supabase/rollback/20261229124000_candidatos_regimento_e_dependente_rollback.sql"
    }
   ],
   "triggers": [
@@ -61087,6 +61372,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261228100000_estrutura_por_cargo.sql"
+   },
+   {
+    "name": "trg_regimento_papel_registra",
+    "when": "BEFORE INSERT",
+    "table": "sst_regimento_papel",
+    "function": "fn_regimento_papel_registra",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -66458,16 +66752,20 @@
     "tables": []
    },
    "get_colaborador_banco_horas": {
-    "args": "\"p_colaborador_id\" \"uuid\"",
+    "args": "p_colaborador_id uuid",
     "returns": "integer",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_saldo_total INTEGER := 0; BEGIN SELECT COALESCE(SUM( EXTRACT(EPOCH FROM (COALESCE(horas_extras, '00:00:00'::interval) - COALESCE(horas_falta, '00:00:00'::interval))) / 60 )::INTEGER, 0) INTO v_saldo_total FROM public.registros_ponto WHERE colaborador_id = p_colaborador_id AND aprovado = true; RETURN v_saldo_total; END;",
-    "raises": [],
+    "search_path": true,
+    "body": "DECLARE v_saldo_total INTEGER := 0; v_empresa_id uuid; BEGIN SELECT empresa_id INTO v_empresa_id FROM public.colaboradores WHERE id = p_colaborador_id; IF NOT (public.sou_o_colaborador(p_colaborador_id) OR public.pode_gerir_rh(v_empresa_id) OR public.pode_gerir_pessoas(v_empresa_id)) THEN RAISE EXCEPTION 'Sem permissão para este saldo de banco de horas'; END IF; SELECT COALESCE(SUM( EXTRACT(EPOCH FROM (COALESCE(horas_extras, '00:00:00'::interval) - COALESCE(horas_falta, '00:00:00'::interval))) / 60 )::INTEGER, 0) INTO v_saldo_total FROM public.registros_ponto WHERE colaborador_id = p_colaborador_id AND aprovado = true; RETURN v_saldo_total; END;",
+    "raises": [
+     "Sem permissão para este saldo de banco de horas"
+    ],
     "tables": [
+     "colaboradores",
      "registros_ponto",
+     "v_empresa_id",
      "v_saldo_total"
     ]
    },
@@ -67015,13 +67313,13 @@
     ]
    },
    "medida_aprovar": {
-    "args": "\"_medida_id\" \"uuid\", \"_observacao\" \"text\" DEFAULT NULL::\"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_medida_id uuid, _observacao text DEFAULT NULL::text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_medida record; v_uid uuid := auth.uid(); v_prox text; v_requer_juridico boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado'; END IF; SELECT * INTO v_medida FROM public.medidas_disciplinares WHERE id = _medida_id; IF NOT FOUND THEN RAISE EXCEPTION 'medida não encontrada'; END IF; IF NOT public.user_belongs_to_empresa(v_uid, v_medida.empresa_id) THEN RAISE EXCEPTION 'acesso negado'; END IF; v_requer_juridico := v_medida.tipo IN ('suspensao','justa_causa') OR v_medida.gravidade IN ('grave','gravissima'); IF v_medida.status_workflow = 'aguardando_gestor' THEN v_prox := 'aguardando_rh'; UPDATE public.medidas_disciplinares SET status_workflow = v_prox, aprovado_gestor_ …",
+    "search_path": true,
+    "body": "DECLARE v_medida record; v_uid uuid := auth.uid(); v_prox text; v_requer_juridico boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado'; END IF; SELECT * INTO v_medida FROM public.medidas_disciplinares WHERE id = _medida_id; IF NOT FOUND THEN RAISE EXCEPTION 'medida não encontrada'; END IF; IF NOT (COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) OR (v_medida.status_workflow = 'aguardando_gestor' AND COALESCE(public.pode_gerir_pessoas(v_medida.empresa_id), false))) THEN RAISE EXCEPTION 'acesso negado'; END IF; v_requer_juridico := v_medida.tipo IN ('suspensao','justa_causa') OR v_medida.gravidade IN ('grave','gravissima'); IF v_medida.status_workflow = 'aguardando_ …",
     "raises": [
      "não autenticado",
      "medida não encontrada",
@@ -67164,13 +67462,13 @@
     ]
    },
    "medida_rejeitar": {
-    "args": "\"_medida_id\" \"uuid\", \"_motivo\" \"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_medida_id uuid, _motivo text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_medida record; v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado'; END IF; IF _motivo IS NULL OR length(trim(_motivo)) < 5 THEN RAISE EXCEPTION 'motivo da rejeição obrigatório (mín. 5 caracteres)'; END IF; SELECT * INTO v_medida FROM public.medidas_disciplinares WHERE id = _medida_id; IF NOT FOUND THEN RAISE EXCEPTION 'medida não encontrada'; END IF; IF NOT public.user_belongs_to_empresa(v_uid, v_medida.empresa_id) THEN RAISE EXCEPTION 'acesso negado'; END IF; IF v_medida.status_workflow NOT IN ('aguardando_gestor','aguardando_rh','aguardando_juridico') THEN RAISE EXCEPTION 'só é possível rejeitar medidas em fluxo de aprovação'; END IF; UPDATE p …",
+    "search_path": true,
+    "body": "DECLARE v_medida record; v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado'; END IF; IF _motivo IS NULL OR length(trim(_motivo)) < 5 THEN RAISE EXCEPTION 'motivo da rejeição obrigatório (mín. 5 caracteres)'; END IF; SELECT * INTO v_medida FROM public.medidas_disciplinares WHERE id = _medida_id; IF NOT FOUND THEN RAISE EXCEPTION 'medida não encontrada'; END IF; IF NOT (COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) OR (v_medida.status_workflow = 'aguardando_gestor' AND COALESCE(public.pode_gerir_pessoas(v_medida.empresa_id), false))) THEN RAISE EXCEPTION 'acesso negado'; END IF; IF v_medida.status_workflow NOT IN ('aguardando_gestor','aguardand …",
     "raises": [
      "não autenticado",
      "motivo da rejeição obrigatório (mín. 5 caracteres)",
@@ -67412,12 +67710,12 @@
     ]
    },
    "programacao_ferias_aprovar_gestor": {
-    "args": "\"_id\" \"uuid\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_id uuid",
+    "returns": "ferias_programacao",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE r public.ferias_programacao; BEGIN SELECT * INTO r FROM public.ferias_programacao WHERE id = _id FOR UPDATE; IF r.id IS NULL THEN RAISE EXCEPTION 'Programação não encontrada' USING ERRCODE='P0002'; END IF; IF NOT public.user_belongs_to_empresa(auth.uid(), r.empresa_id) THEN RAISE EXCEPTION 'Sem permissão de escopo' USING ERRCODE='42501'; END IF; IF NOT (public.has_role(auth.uid(),'gestor') OR public.has_role(auth.uid(),'rh') OR public.has_role(auth.uid(),'admin')) THEN RAISE EXCEPTION 'Apenas gestor/RH pode aprovar' USING ERRCODE='42501'; END IF; IF r.status NOT IN ('sugerido_gestor','rascunho') THEN RAISE EXCEPTION 'Status atual não permite aprovação do gestor: %', r.status USING ER …",
     "raises": [
      "Programação não encontrada",
@@ -67475,17 +67773,18 @@
     ]
    },
    "programacao_ferias_mover": {
-    "args": "\"_id\" \"uuid\", \"_novo_mes\" integer, \"_nova_data_inicio\" \"date\" DEFAULT NULL::\"date\"",
-    "returns": "TABLE(\"programacao\" \"public\".\"ferias_programacao\", \"aviso\" \"text\")",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_id uuid, _novo_mes integer, _nova_data_inicio date DEFAULT NULL::date",
+    "returns": "TABLE(programacao ferias_programacao, aviso text)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE r public.ferias_programacao; v_aviso TEXT := NULL; v_limite DATE; BEGIN IF _novo_mes < 1 OR _novo_mes > 12 THEN RAISE EXCEPTION 'mês inválido' USING ERRCODE='22023'; END IF; SELECT * INTO r FROM public.ferias_programacao WHERE id = _id FOR UPDATE; IF r.id IS NULL THEN RAISE EXCEPTION 'Programação não encontrada' USING ERRCODE='P0002'; END IF; IF NOT public.user_belongs_to_empresa(auth.uid(), r.empresa_id) THEN RAISE EXCEPTION 'Sem permissão de escopo' USING ERRCODE='42501'; END IF; IF r.status IN ('convertido','cancelado','rejeitado') THEN RAISE EXCEPTION 'Não é possível mover programação no status %', r.status USING ERRCODE='22023'; END IF; IF r.periodo_aquisitivo_id IS NOT NULL THE …",
+    "search_path": true,
+    "body": "DECLARE r public.ferias_programacao; v_aviso TEXT := NULL; v_limite DATE; BEGIN IF _novo_mes < 1 OR _novo_mes > 12 THEN RAISE EXCEPTION 'mês inválido' USING ERRCODE='22023'; END IF; SELECT * INTO r FROM public.ferias_programacao WHERE id = _id FOR UPDATE; IF r.id IS NULL THEN RAISE EXCEPTION 'Programação não encontrada' USING ERRCODE='P0002'; END IF; IF NOT public.user_belongs_to_empresa(auth.uid(), r.empresa_id) THEN RAISE EXCEPTION 'Sem permissão de escopo' USING ERRCODE='42501'; END IF; IF NOT (public.has_role(auth.uid(),'gestor') OR public.has_role(auth.uid(),'rh') OR public.has_role(auth.uid(),'admin')) THEN RAISE EXCEPTION 'Apenas gestor/RH pode mover' USING ERRCODE='42501'; END IF; IF …",
     "raises": [
      "mês inválido",
      "Programação não encontrada",
      "Sem permissão de escopo",
+     "Apenas gestor/RH pode mover",
      "Não é possível mover programação no status %"
     ],
     "tables": [
@@ -67497,12 +67796,12 @@
     ]
    },
    "programacao_ferias_rejeitar": {
-    "args": "\"_id\" \"uuid\", \"_motivo\" \"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_id uuid, _motivo text",
+    "returns": "ferias_programacao",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE r public.ferias_programacao; BEGIN SELECT * INTO r FROM public.ferias_programacao WHERE id = _id FOR UPDATE; IF r.id IS NULL THEN RAISE EXCEPTION 'Programação não encontrada' USING ERRCODE='P0002'; END IF; IF NOT public.user_belongs_to_empresa(auth.uid(), r.empresa_id) THEN RAISE EXCEPTION 'Sem permissão de escopo' USING ERRCODE='42501'; END IF; IF NOT (public.has_role(auth.uid(),'gestor') OR public.has_role(auth.uid(),'rh') OR public.has_role(auth.uid(),'admin')) THEN RAISE EXCEPTION 'Sem permissão' USING ERRCODE='42501'; END IF; IF r.status IN ('convertido','cancelado') THEN RAISE EXCEPTION 'Programação já finalizada: %', r.status USING ERRCODE='22023'; END IF; UPDATE public.ferias …",
     "raises": [
      "Programação não encontrada",
@@ -67903,9 +68202,9 @@
    },
    "registrar_batida_ponto": {
     "args": "p_colaborador_id uuid, p_empresa_id uuid, p_data date, p_hora time without time zone, p_tipo text, p_origem text DEFAULT 'web'::text, p_latitude numeric DEFAULT NULL::numeric, p_longitude numeric DEFA …",
-    "returns": "public.batidas_ponto",
+    "returns": "batidas_ponto",
     "lang": "plpgsql",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_ordem integer; v_batida public.batidas_ponto; v_real_empresa_id uuid; v_config public.configuracoes_ponto; v_local public.locais_trabalho; v_local_id uuid; v_dentro boolean := true; v_distancia numeric; v_data date := p_data; v_hora time := p_hora; v_motivo text := NULLIF(btrim(p_metadata ->> 'motivo_ajuste'), ''); BEGIN SELECT empresa_id, local_trabalho_id INTO v_real_empresa_id, v_local_id FROM public.colaboradores WHERE id = p_colaborador_id; IF v_real_empresa_id IS NULL OR v_real_empresa_id <> p_empresa_id THEN RAISE EXCEPTION 'Empresa informada nao corresponde ao colaborador'; END IF; IF p_tipo IS NULL OR p_tipo NOT IN ('entrada', 'saida') THEN RAISE EXCEPTION 'Tipo de batida …",
@@ -70941,7 +71240,7 @@
     "args": "p_colaborador_id uuid, p_pin text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_row public.colaboradores_pin%ROWTYPE; v_uid uuid := auth.uid(); v_empresa_id uuid; v_origem text; v_tent public.colaboradores_pin_origem%ROWTYPE; v_origens_bloqueadas integer; v_ok boolean; BEGIN IF v_uid IS NOT NULL THEN SELECT c.empresa_id INTO v_empresa_id FROM public.colaboradores c WHERE c.id = p_colaborador_id; IF v_empresa_id IS NULL OR NOT EXISTS ( SELECT 1 FROM public.get_user_empresas(v_uid) ue WHERE ue = v_empresa_id ) THEN RAISE EXCEPTION 'SEM_ACESSO_AO_COLABORADOR' USING ERRCODE = 'P0001'; END IF; END IF; SELECT * INTO v_row FROM public.colaboradores_pin WHERE colaborador_id = p_colaborador_id; IF NOT FOUND THEN RETURN false; END IF; IF v_row.locked_until IS NOT NULL A …",
@@ -71709,7 +72008,7 @@
     "args": "_colaborador_id uuid",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_empresa_id uuid; v_user_id uuid; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sessão obrigatória' USING ERRCODE = '42501'; END IF; SELECT c.empresa_id, c.user_id INTO v_empresa_id, v_user_id FROM public.colaboradores c WHERE c.id = _colaborador_id; IF v_empresa_id IS NULL THEN RAISE EXCEPTION 'Colaborador não encontrado' USING ERRCODE = '42501'; END IF; IF NOT COALESCE(public.sou_o_colaborador(_colaborador_id) OR (v_user_id IS NOT NULL AND v_user_id = auth.uid()) OR public.pode_gerir_rh(v_empresa_id) OR public.pode_gerir_pessoas(v_empresa_id), false) THEN RAISE EXCEPTION 'Sem permissão para consultar este colaborador' USING ERRCODE = '42501'; END IF; RETURN public.ponto_rep_co …",
@@ -71946,10 +72245,10 @@
     "args": "p_empresa_id uuid, p_dias integer DEFAULT 90, p_meses integer DEFAULT 12",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql",
+    "src": "supabase/rollback/20261229120000_ausencias_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_dias integer := LEAST(GREATEST(COALESCE(p_dias, 90), 7), 1095); v_meses integer := LEAST(GREATEST(COALESCE(p_meses, 12), 1), 36); v_corte date := CURRENT_DATE - (v_dias - 1); v_primeiro_mes date := (date_trunc('month', CURRENT_DATE) - make_interval(months => v_meses - 1))::date; v_result jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Indicadores de pessoal exigem usuário autenticado' USING ERRCODE = '42501'; END IF; IF p_empresa_id IS NULL OR NOT public.user_belongs_to_empresa(auth.uid(), p_empresa_id) THEN RAISE EXCEPTION 'Sem acesso aos indicadores da empresa %', p_empresa_id USING ERRCODE = '42501'; END IF; v_result := jsonb_build_object( 'periodo', jsonb_build_object( …",
+    "body": "DECLARE v_dias integer := LEAST(GREATEST(COALESCE(p_dias, 90), 7), 1095); v_meses integer := LEAST(GREATEST(COALESCE(p_meses, 12), 1), 36); v_corte date := CURRENT_DATE - (v_dias - 1); v_primeiro_mes date := (date_trunc('month', CURRENT_DATE) - make_interval(months => v_meses - 1))::date; v_result jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Indicadores de pessoal exigem usuário autenticado' USING ERRCODE = '42501'; END IF; IF p_empresa_id IS NULL OR NOT COALESCE(public.pode_gerir_pessoas(p_empresa_id), false) THEN RAISE EXCEPTION 'Sem acesso aos indicadores da empresa %', p_empresa_id USING ERRCODE = '42501'; END IF; v_result := jsonb_build_object( 'periodo', jsonb_build_object( …",
     "raises": [
      "Indicadores de pessoal exigem usuário autenticado",
      "Sem acesso aos indicadores da empresa %"
@@ -73394,12 +73693,12 @@
    },
    "colaboradores_visiveis": {
     "args": "",
-    "returns": "SETOF public.colaboradores",
+    "returns": "SETOF colaboradores",
     "lang": "sql",
-    "src": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT c.* FROM public.colaboradores c WHERE auth.role() = 'service_role' OR (auth.role() IS NULL AND session_user IN ('postgres', 'supabase_admin')) OR c.user_id = auth.uid() OR public.pode_gerir_rh(c.empresa_id) UNION ALL SELECT (jsonb_populate_record(NULL::public.colaboradores, jsonb_build_object( 'id', c.id, 'empresa_id', c.empresa_id, 'user_id', c.user_id, 'nome_completo', c.nome_completo, 'nome_social', c.nome_social, 'foto_url', c.foto_url, 'matricula', c.matricula, 'email_corporativo', c.email_corporativo, 'status', c.status, 'cargo', c.cargo, 'cargo_id', c.cargo_id, 'departamento', c.departamento, 'supervisor_id', c.supervisor_id, 'gestor_ferias_id', c.gestor_ferias_id, 'time_id', c …",
+    "body": "SELECT c.* FROM public.colaboradores c WHERE auth.role() = 'service_role' OR (auth.role() IS NULL AND session_user IN ('postgres', 'supabase_admin')) OR c.user_id = auth.uid() OR public.pode_gerir_rh(c.empresa_id) UNION ALL SELECT (jsonb_populate_record(NULL::public.colaboradores, jsonb_build_object( 'id', c.id, 'empresa_id', c.empresa_id, 'user_id', c.user_id, 'nome_completo', c.nome_completo, 'nome_social', c.nome_social, 'foto_url', c.foto_url, 'matricula', c.matricula, 'email_corporativo', c.email_corporativo, 'status', CASE WHEN c.status::text IN ('ferias', 'afastado') THEN 'ausente' ELSE c.status::text END, 'cargo', c.cargo, 'cargo_id', c.cargo_id, 'departamento', c.departamento, 'supe …",
     "raises": [],
     "tables": [
      "auth",
@@ -73410,7 +73709,7 @@
     "args": "_bucket text, _nome text",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT COALESCE(public.pode_gerir_rh(public.storage_path_empresa_id(_nome)), false) OR EXISTS (SELECT 1 FROM public.admissoes a WHERE a.id = public.storage_path_admissao_id(_nome) AND public.pode_gerir_rh(a.empresa_id)) OR EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id::text = split_part(_nome, '/', 2) AND c.user_id = auth.uid()) OR (_bucket = 'ferias-avisos' AND EXISTS ( SELECT 1 FROM public.ferias f WHERE f.id::text = split_part(split_part(_nome, '/', 2), '.', 1) AND public.sou_o_colaborador(f.colaborador_id))) OR (_bucket IN ('medidas-contestacoes', 'medidas-disciplinares') AND EXISTS ( SELECT 1 FROM public.medidas_disciplinares m WHERE m.id::text = split_part(split_part(_nome, ' …",
@@ -73440,10 +73739,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "BEGIN IF auth.role() = 'authenticated' AND NOT COALESCE(public.pode_gerir_pessoas(OLD.empresa_id), false) AND to_jsonb(NEW) - ARRAY['comprovante_url', 'updated_at'] IS DISTINCT FROM to_jsonb(OLD) - ARRAY['comprovante_url', 'updated_at'] THEN RAISE EXCEPTION 'na propria despesa so o comprovante muda' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
+    "body": "DECLARE v_livres text[] := ARRAY['comprovante_url', 'updated_at']; BEGIN IF current_user <> 'authenticated' AND OLD.status IN ('rascunho', 'pendente') AND NEW.status = 'cancelado' THEN v_livres := v_livres || ARRAY['status']; END IF; IF auth.role() = 'authenticated' AND NOT COALESCE(public.pode_gerir_pessoas(OLD.empresa_id), false) AND to_jsonb(NEW) - v_livres IS DISTINCT FROM to_jsonb(OLD) - v_livres THEN RAISE EXCEPTION 'na propria despesa so o comprovante muda' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
     "raises": [
      "na propria despesa so o comprovante muda"
     ],
@@ -73752,13 +74051,12 @@
     "args": "_empresa_id uuid, _colaborador_id uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT COALESCE(public.pode_gerir_rh(_empresa_id), false) OR (COALESCE(public.pode_gerir_pessoas(_empresa_id), false) AND NOT COALESCE(public.sou_o_colaborador(_colaborador_id), false) AND NOT EXISTS (SELECT 1 FROM public.colaboradores c JOIN auth.users u ON u.id = auth.uid() WHERE c.id = _colaborador_id AND lower(btrim(u.email)) IN (lower(btrim(c.email)), lower(btrim(c.email_corporativo)))));",
+    "body": "SELECT COALESCE(public.is_admin(auth.uid()), false) OR ((COALESCE(public.pode_gerir_rh(_empresa_id), false) OR COALESCE(public.pode_gerir_pessoas(_empresa_id), false)) AND EXISTS (SELECT 1 FROM public.colaboradores eu WHERE eu.user_id = auth.uid() AND eu.status::text <> 'desligado') AND NOT public.sou_esta_pessoa(_colaborador_id));",
     "raises": [],
     "tables": [
-     "auth",
      "colaboradores"
     ]
    },
@@ -73810,10 +74108,10 @@
     ]
    },
    "corrigir_batida_ponto": {
-    "args": "p_batida_id uuid, p_motivo text, p_hora time DEFAULT NULL, p_tipo text DEFAULT NULL",
-    "returns": "public.batidas_ponto",
+    "args": "p_batida_id uuid, p_motivo text, p_hora time without time zone DEFAULT NULL::time without time zone, p_tipo text DEFAULT NULL::text",
+    "returns": "batidas_ponto",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v public.batidas_ponto; v_motivo text := btrim(COALESCE(p_motivo, '')); v_nova uuid; BEGIN SELECT * INTO v FROM public.batidas_ponto WHERE id = p_batida_id FOR UPDATE; IF NOT FOUND OR NOT public.pode_decidir_ajuste_ponto(v.empresa_id, v.colaborador_id) THEN RAISE EXCEPTION 'Sem permissão para corrigir esta batida.' USING ERRCODE = '42501'; END IF; IF length(v_motivo) < 5 THEN RAISE EXCEPTION 'Informe o motivo da correção.' USING ERRCODE = '22023'; END IF; IF p_tipo IS NOT NULL AND p_tipo NOT IN ('entrada', 'saida') THEN RAISE EXCEPTION 'Tipo de batida inválido.' USING ERRCODE = '22023'; END IF; IF v.desconsiderada_em IS NOT NULL THEN RAISE EXCEPTION 'Esta batida já foi corrigida.' US …",
@@ -73886,6 +74184,26 @@
     "body": "SELECT _status IN ('ativo', 'ferias', 'afastado') OR (_status = 'pendente' AND COALESCE(_metadata ->> 'situacao_na_carga', '') IN ('ativo', 'ferias', 'afastado'));",
     "raises": [],
     "tables": []
+   },
+   "fn_regimento_papel_registra": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NOT NULL AND NOT COALESCE(public.pode_gerir_rh(NEW.empresa_id), false) THEN RAISE EXCEPTION 'Só o RH registra o regimento assinado em papel.' USING ERRCODE = '42501'; END IF; NEW.registrado_por := COALESCE(auth.uid(), NEW.registrado_por); NEW.registrado_em := now(); IF NEW.assinado_em > (now() AT TIME ZONE 'America/Sao_Paulo')::date THEN RAISE EXCEPTION 'A data da assinatura em papel não pode ser futura.' USING ERRCODE = '22023'; END IF; IF NOT EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = NEW.colaborador_id AND c.empresa_id = NEW.empresa_id) OR NOT EXISTS (SELECT 1 FROM public.sst_regimento_documentos d WHERE d.id = NEW.documento_id AND d.empresa_id = NEW. …",
+    "raises": [
+     "Só o RH registra o regimento assinado em papel.",
+     "A data da assinatura em papel não pode ser futura.",
+     "Pessoa ou regimento vigente não encontrado nesta empresa.",
+     "Anexe o regimento assinado em papel."
+    ],
+    "tables": [
+     "colaboradores",
+     "sst_regimento_documentos",
+     "storage"
+    ]
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -82702,6 +83020,30 @@
     "src": "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql"
    },
    {
+    "name": "idx_sst_regimento_papel_documento",
+    "table": "sst_regimento_papel",
+    "columns": "documento_id, colaborador_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "name": "idx_sst_regimento_papel_colaborador",
+    "table": "sst_regimento_papel",
+    "columns": "colaborador_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "name": "idx_sst_regimento_papel_empresa",
+    "table": "sst_regimento_papel",
+    "columns": "empresa_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -83734,8 +84076,8 @@
     "src": "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql"
    },
    "colaboradores_publicos": {
-    "body": "SELECT c.id, c.empresa_id, c.nome_completo, c.cargo, c.departamento, c.status, c.foto_url, c.matricula FROM public.colaboradores c WHERE current_user IN ('postgres', 'service_role', 'supabase_admin') OR (current_user = 'authenticated' AND (c.user_id = auth.uid() OR public.pode_gerir_pessoas(c.empresa_id)))",
-    "src": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql"
+    "body": "SELECT c.id, c.empresa_id, c.nome_completo, c.cargo, c.departamento, CASE WHEN c.status::text IN ('ferias', 'afastado') AND current_user = 'authenticated' AND c.user_id IS DISTINCT FROM auth.uid() AND NOT COALESCE(public.pode_gerir_rh(c.empresa_id), false) THEN ('ausente'::text)::public.status_colaborador ELSE c.status END AS status, c.foto_url, c.matricula FROM public.colaboradores c WHERE current_user IN ('postgres', 'service_role', 'supabase_admin') OR (current_user = 'authenticated' AND (c.user_id = auth.uid() OR public.pode_gerir_pessoas(c.empresa_id)))",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
    },
    "evento_fila_saude": {
     "body": "select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null) as sem_destino, coalesce(round(extract(epoch from (now() - min(o.ocorrido_em) filter (where e.status in ('pendente', 'erro', 'enviando')))) / 60.0, 2), 0) as idade_minutos from public.evento_destinos d left join public.outbox_entregas …",
@@ -83760,6 +84102,10 @@
    "cargos_publicos": {
     "body": "SELECT g.id, g.empresa_id, g.nome, g.departamento_id, g.cbo, g.nivel_hierarquico, g.ativo FROM public.cargos g WHERE current_user IN ('postgres', 'service_role', 'supabase_admin') OR (current_user = 'authenticated' AND public.pertence_a_empresa(g.empresa_id))",
     "src": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql"
+   },
+   "ausencias_da_equipe": {
+    "body": "SELECT p.id AS colaborador_id, p.empresa_id, p.nome_completo, a.data_inicio, a.data_fim FROM (SELECT f.colaborador_id, f.data_inicio, f.data_fim FROM public.ferias f WHERE NOT COALESCE(f.cancelado, false) AND f.status IN ('aprovada', 'agendada', 'em_gozo', 'concluida') UNION SELECT s.colaborador_id, s.data_inicio, COALESCE(s.data_fim_real, s.data_fim_prevista) FROM public.afastamentos s WHERE s.status IN ('ativo', 'prorrogado', 'encerrado')) a JOIN public.colaboradores_publicos p ON p.id = a.colaborador_id",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
    },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
@@ -85485,6 +85831,16 @@
    "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.verify.sql",
    "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
    "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.verify.sql",
+   "supabase/migrations/20261229120000_ausencias_da_equipe.sql",
+   "supabase/migrations/20261229120000_ausencias_da_equipe.verify.sql",
+   "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql",
+   "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.verify.sql",
+   "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql",
+   "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.verify.sql",
+   "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql",
+   "supabase/migrations/20261229123000_criterio_unico_do_gestor.verify.sql",
+   "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql",
+   "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.verify.sql",
    "supabase/migrations/20261229130000_situacao_de_acesso.sql",
    "supabase/migrations/20261229130000_situacao_de_acesso.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -85527,6 +85883,11 @@
    "supabase/rollback/20261228172000_usa_sistema_e_email_corporativo_rollback.sql",
    "supabase/rollback/20261228175000_desligamento_repetido_avisa_rollback.sql",
    "supabase/rollback/20261228180000_colaborador_de_teste_rollback.sql",
+   "supabase/rollback/20261229120000_ausencias_da_equipe_rollback.sql",
+   "supabase/rollback/20261229121000_gestor_decide_ferias_da_equipe_rollback.sql",
+   "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
+   "supabase/rollback/20261229123000_criterio_unico_do_gestor_rollback.sql",
+   "supabase/rollback/20261229124000_candidatos_regimento_e_dependente_rollback.sql",
    "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql",
    "supabase/seeds/bancos_seed.sql",
    "supabase/seeds/cargos_seed.sql",
@@ -86027,6 +86388,7 @@
    "comissao_destinos": "forced",
    "departamentos_de_para": "forced",
    "folha_liquido_negativo": "enabled",
+   "sst_regimento_papel": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -102547,6 +102909,230 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "ausencias_da_equipe",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229120000_ausencias_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "ausencias_da_equipe",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229120000_ausencias_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sou_gestor_direto",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229120000_ausencias_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sou_gestor_direto",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229120000_ausencias_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_indicadores_pessoal",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229120000_ausencias_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_indicadores_pessoal",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229120000_ausencias_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ferias_para_o_gestor_decidir",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "decidir_ferias_da_equipe",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ferias_registrar_decisao_do_rh",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ferias_para_o_gestor_decidir",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "decidir_ferias_da_equipe",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_ajuste_do_dia_decisao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "usar_pin_conferido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pedidos_da_equipe",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "decidir_pedido_da_equipe",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pedidos_da_equipe",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "decidir_pedido_da_equipe",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "vejo_candidatos_da_vaga",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "vejo_candidatos_da_vaga",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_vaga_quem_pediu",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_candidatura_quem_inscreve",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "candidatos_das_minhas_vagas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "candidatos_das_minhas_vagas",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sst_regimento_papel",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "sst_regimento_papel",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "sst_regimento_papel",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_regimento_papel_registra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_dependente_arquiva",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "vw_colaboradores_completo",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
@@ -105527,21 +106113,6 @@
     "src": "supabase/migrations/20261121221000_ponto_rep_vinculos.sql"
    },
    {
-    "function": "colaborador_usa_relogio_por_id",
-    "msg": "Sessão obrigatória",
-    "src": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql"
-   },
-   {
-    "function": "colaborador_usa_relogio_por_id",
-    "msg": "Colaborador não encontrado",
-    "src": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql"
-   },
-   {
-    "function": "colaborador_usa_relogio_por_id",
-    "msg": "Sem permissão para consultar este colaborador",
-    "src": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql"
-   },
-   {
     "function": "proteger_batida_relogio",
     "msg": "Batida de origem relógio só pode ser gravada pela integração do relógio.",
     "src": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql"
@@ -105597,16 +106168,6 @@
     "src": "supabase/migrations/20261125200000_fix_prevent_empty_empresa_id_uuid_cast.sql"
    },
    {
-    "function": "get_indicadores_pessoal",
-    "msg": "Indicadores de pessoal exigem usuário autenticado",
-    "src": "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql"
-   },
-   {
-    "function": "get_indicadores_pessoal",
-    "msg": "Sem acesso aos indicadores da empresa %",
-    "src": "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql"
-   },
-   {
     "function": "admissao_salvar_dados",
     "msg": "token invalido ou expirado",
     "src": "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql"
@@ -105655,21 +106216,6 @@
     "function": "whatsapp_config_protege_segredo",
     "msg": "api_key de whatsapp_config so e gravavel por salvar_whatsapp_config()",
     "src": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql"
-   },
-   {
-    "function": "verificar_pin_quiosque",
-    "msg": "SEM_ACESSO_AO_COLABORADOR",
-    "src": "supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql"
-   },
-   {
-    "function": "verificar_pin_quiosque",
-    "msg": "PIN_BLOQUEADO",
-    "src": "supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql"
-   },
-   {
-    "function": "verificar_pin_quiosque",
-    "msg": "PIN_BLOQUEADO",
-    "src": "supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql"
    },
    {
     "function": "admin_remove_user_role",
@@ -106307,31 +106853,6 @@
     "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
    },
    {
-    "function": "corrigir_batida_ponto",
-    "msg": "Sem permissão para corrigir esta batida.",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
-   },
-   {
-    "function": "corrigir_batida_ponto",
-    "msg": "Informe o motivo da correção.",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
-   },
-   {
-    "function": "corrigir_batida_ponto",
-    "msg": "Tipo de batida inválido.",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
-   },
-   {
-    "function": "corrigir_batida_ponto",
-    "msg": "Esta batida já foi corrigida.",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
-   },
-   {
-    "function": "corrigir_batida_ponto",
-    "msg": "A correção é igual à batida atual.",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
-   },
-   {
     "function": "fn_ajuste_ponto_decisao",
     "msg": "O pedido de ajuste nao muda de pessoa nem de empresa",
     "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
@@ -106585,6 +107106,81 @@
     "function": "colaborador_teste_situacao",
     "msg": "Não é um colaborador de teste.",
     "src": "supabase/migrations/20261228180000_colaborador_de_teste.sql"
+   },
+   {
+    "function": "decidir_ferias_da_equipe",
+    "msg": "Este pedido de férias não está na sua equipe.",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "function": "decidir_ferias_da_equipe",
+    "msg": "Informe se aprova ou recusa.",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "function": "decidir_ferias_da_equipe",
+    "msg": "Este pedido já foi decidido. Atualize a lista.",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "function": "decidir_ferias_da_equipe",
+    "msg": "Escreva o motivo da recusa, de 10 a 500 letras.",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "function": "fn_ajuste_do_dia_decisao",
+    "msg": "O ajuste não troca de pessoa nem de dia.",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "function": "fn_ajuste_do_dia_decisao",
+    "msg": "Este dia de ponto não é da pessoa do ajuste.",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "function": "fn_ajuste_do_dia_decisao",
+    "msg": "O ajuste é decidido por outra pessoa do RH ou pelo administrador.",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "function": "decidir_pedido_da_equipe",
+    "msg": "Este pedido não espera a sua decisão. Atualize a lista.",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "function": "decidir_pedido_da_equipe",
+    "msg": "Informe se aprova ou recusa.",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "function": "decidir_pedido_da_equipe",
+    "msg": "Escreva o motivo da recusa, de 10 a 500 letras.",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "function": "fn_candidatura_quem_inscreve",
+    "msg": "Quem inscreve candidato em vaga é o RH.",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "function": "fn_regimento_papel_registra",
+    "msg": "Só o RH registra o regimento assinado em papel.",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "function": "fn_regimento_papel_registra",
+    "msg": "A data da assinatura em papel não pode ser futura.",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "function": "fn_regimento_papel_registra",
+    "msg": "Pessoa ou regimento vigente não encontrado nesta empresa.",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "function": "fn_regimento_papel_registra",
+    "msg": "Anexe o regimento assinado em papel.",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
    },
    {
     "function": "acesso_pode",
@@ -107277,26 +107873,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "medida_aprovar",
-    "msg": "não autenticado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_aprovar",
-    "msg": "medida não encontrada",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_aprovar",
-    "msg": "acesso negado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_aprovar",
-    "msg": "status atual não permite aprovação (%)",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "medida_arquivar",
     "msg": "não autenticado",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
@@ -107402,31 +107978,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "medida_rejeitar",
-    "msg": "não autenticado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_rejeitar",
-    "msg": "motivo da rejeição obrigatório (mín. 5 caracteres)",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_rejeitar",
-    "msg": "medida não encontrada",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_rejeitar",
-    "msg": "acesso negado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_rejeitar",
-    "msg": "só é possível rejeitar medidas em fluxo de aprovação",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "medida_responder_contestacao",
     "msg": "not_authenticated",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
@@ -107502,26 +108053,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "programacao_ferias_aprovar_gestor",
-    "msg": "Programação não encontrada",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_aprovar_gestor",
-    "msg": "Sem permissão de escopo",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_aprovar_gestor",
-    "msg": "Apenas gestor/RH pode aprovar",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_aprovar_gestor",
-    "msg": "Status atual não permite aprovação do gestor: %",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "programacao_ferias_aprovar_rh",
     "msg": "Programação não encontrada",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
@@ -107564,46 +108095,6 @@
    {
     "function": "programacao_ferias_converter",
     "msg": "Programação já convertida",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_mover",
-    "msg": "mês inválido",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_mover",
-    "msg": "Programação não encontrada",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_mover",
-    "msg": "Sem permissão de escopo",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_mover",
-    "msg": "Não é possível mover programação no status %",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_rejeitar",
-    "msg": "Programação não encontrada",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_rejeitar",
-    "msg": "Sem permissão de escopo",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_rejeitar",
-    "msg": "Sem permissão",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_rejeitar",
-    "msg": "Programação já finalizada: %",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
@@ -108262,11 +108753,6 @@
     "src": "supabase/rollback/20261027090000_ninebox_reconciliacao_incremental_rollback.sql"
    },
    {
-    "function": "fn_despesa_propria_so_comprovante",
-    "msg": "na propria despesa so o comprovante muda",
-    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
-   },
-   {
     "function": "vincular_colaborador_ao_usuario",
     "msg": "Autenticação obrigatória",
     "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
@@ -108329,36 +108815,6 @@
    {
     "function": "fn_batida_de_correcao",
     "msg": "Já existe % às % neste dia.",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
-   },
-   {
-    "function": "registrar_batida_ponto",
-    "msg": "Empresa informada nao corresponde ao colaborador",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
-   },
-   {
-    "function": "registrar_batida_ponto",
-    "msg": "Tipo de batida inválido.",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
-   },
-   {
-    "function": "registrar_batida_ponto",
-    "msg": "Sem permissao para registrar ponto deste colaborador",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
-   },
-   {
-    "function": "registrar_batida_ponto",
-    "msg": "Horário diferente do atual é pedido de ajuste de ponto.",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
-   },
-   {
-    "function": "registrar_batida_ponto",
-    "msg": "Informe data e hora que já passaram.",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
-   },
-   {
-    "function": "registrar_batida_ponto",
-    "msg": "Período de ponto fechado: a batida não pode ser incluída.",
     "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
    },
    {
@@ -108540,6 +108996,221 @@
     "function": "trg_ferias_validar_inicio",
     "msg": "%",
     "src": "supabase/rollback/20261228130000_calendario_por_unidade_rollback.sql"
+   },
+   {
+    "function": "get_indicadores_pessoal",
+    "msg": "Indicadores de pessoal exigem usuário autenticado",
+    "src": "supabase/rollback/20261229120000_ausencias_da_equipe_rollback.sql"
+   },
+   {
+    "function": "get_indicadores_pessoal",
+    "msg": "Sem acesso aos indicadores da empresa %",
+    "src": "supabase/rollback/20261229120000_ausencias_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_aprovar_gestor",
+    "msg": "Programação não encontrada",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_aprovar_gestor",
+    "msg": "Sem permissão de escopo",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_aprovar_gestor",
+    "msg": "Apenas gestor/RH pode aprovar",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_aprovar_gestor",
+    "msg": "Status atual não permite aprovação do gestor: %",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_mover",
+    "msg": "mês inválido",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_mover",
+    "msg": "Programação não encontrada",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_mover",
+    "msg": "Sem permissão de escopo",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_mover",
+    "msg": "Apenas gestor/RH pode mover",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_mover",
+    "msg": "Não é possível mover programação no status %",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_rejeitar",
+    "msg": "Programação não encontrada",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_rejeitar",
+    "msg": "Sem permissão de escopo",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_rejeitar",
+    "msg": "Sem permissão",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_rejeitar",
+    "msg": "Programação já finalizada: %",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "get_colaborador_banco_horas",
+    "msg": "Sem permissão para este saldo de banco de horas",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "colaborador_usa_relogio_por_id",
+    "msg": "Sessão obrigatória",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "colaborador_usa_relogio_por_id",
+    "msg": "Colaborador não encontrado",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "colaborador_usa_relogio_por_id",
+    "msg": "Sem permissão para consultar este colaborador",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "fn_despesa_propria_so_comprovante",
+    "msg": "na propria despesa so o comprovante muda",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_aprovar",
+    "msg": "não autenticado",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_aprovar",
+    "msg": "medida não encontrada",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_aprovar",
+    "msg": "acesso negado",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_aprovar",
+    "msg": "status atual não permite aprovação (%)",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_rejeitar",
+    "msg": "não autenticado",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_rejeitar",
+    "msg": "motivo da rejeição obrigatório (mín. 5 caracteres)",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_rejeitar",
+    "msg": "medida não encontrada",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_rejeitar",
+    "msg": "acesso negado",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_rejeitar",
+    "msg": "só é possível rejeitar medidas em fluxo de aprovação",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "corrigir_batida_ponto",
+    "msg": "Sem permissão para corrigir esta batida.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "corrigir_batida_ponto",
+    "msg": "Informe o motivo da correção.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "corrigir_batida_ponto",
+    "msg": "Tipo de batida inválido.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "corrigir_batida_ponto",
+    "msg": "Esta batida já foi corrigida.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "corrigir_batida_ponto",
+    "msg": "A correção é igual à batida atual.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "verificar_pin_quiosque",
+    "msg": "SEM_ACESSO_AO_COLABORADOR",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "verificar_pin_quiosque",
+    "msg": "PIN_BLOQUEADO",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "verificar_pin_quiosque",
+    "msg": "PIN_BLOQUEADO",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "registrar_batida_ponto",
+    "msg": "Empresa informada nao corresponde ao colaborador",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "registrar_batida_ponto",
+    "msg": "Tipo de batida inválido.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "registrar_batida_ponto",
+    "msg": "Sem permissao para registrar ponto deste colaborador",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "registrar_batida_ponto",
+    "msg": "Horário diferente do atual é pedido de ajuste de ponto.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "registrar_batida_ponto",
+    "msg": "Informe data e hora que já passaram.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "registrar_batida_ponto",
+    "msg": "Período de ponto fechado: a batida não pode ser incluída.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
    }
   ],
   "seed": [
@@ -108928,6 +109599,11 @@
    "column:empresas.prazo_cidade": "Cidade dos prazos de quem nao informa lugar. Vazio: contam os feriados de todas as unidades.",
    "table:folha_liquido_negativo": "Decisão do RH sobre cada líquido negativo da folha. Só cresce: gravada por registrar_liquido_negativo.",
    "column:colaboradores.usa_sistema": "A pessoa usa algum sistema da empresa? Vazio = ninguem respondeu. Sim pede e-mail corporativo.",
+   "column:registros_ponto.tipo_dia": "normal, feriado, compensado, folga ou ausente. Nao gravar o motivo da ausencia aqui: o gestor le esta linha.",
+   "column:vagas.solicitada_por": "Conta que pediu a vaga. Vazio nas vagas anteriores a esta coluna.",
+   "column:candidatos.resumo_para_gestor": "Escrito pelo RH para o gestor da vaga ler. Sem CPF, telefone nem e-mail.",
+   "table:sst_regimento_papel": "Regimento interno assinado em papel, registrado pelo RH com o anexo. Nao conta como assinatura da pessoa.",
+   "column:dependentes.arquivado_em": "Quando saiu das telas e dos calculos. Leitura com a conta de servico: filtrar arquivado_em nulo.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -126879,7 +127555,7 @@
   {
    "module": "src/schemas",
    "files": 45,
-   "lines": 10811,
+   "lines": 10821,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -127961,8 +128637,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1706,
-   "lines": 135084,
+   "files": 1716,
+   "lines": 136397,
    "tables": [
     "colaboradores",
     "documentos",
@@ -128096,8 +128772,8 @@
   },
   {
    "module": "supabase/rollback",
-   "files": 31,
-   "lines": 3859,
+   "files": 36,
+   "lines": 4761,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -128134,6 +128810,11 @@
     "supabase/rollback/20261228172000_usa_sistema_e_email_corporativo_rollback.sql",
     "supabase/rollback/20261228175000_desligamento_repetido_avisa_rollback.sql",
     "supabase/rollback/20261228180000_colaborador_de_teste_rollback.sql",
+    "supabase/rollback/20261229120000_ausencias_da_equipe_rollback.sql",
+    "supabase/rollback/20261229121000_gestor_decide_ferias_da_equipe_rollback.sql",
+    "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
+    "supabase/rollback/20261229123000_criterio_unico_do_gestor_rollback.sql",
+    "supabase/rollback/20261229124000_candidatos_regimento_e_dependente_rollback.sql",
     "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql"
    ]
   },
@@ -136260,7 +136941,8 @@
     "ferias_programacao",
     "colaboradores_pin",
     "ponto_espelhos_papel",
-    "colaboradores_pin_origem"
+    "colaboradores_pin_origem",
+    "sst_regimento_papel"
    ],
    "empresas": [
     "ferias_reconciliacao_logs",
@@ -136331,6 +137013,7 @@
     "sst_extintores_inspecoes",
     "sst_regimento_assinaturas",
     "sst_regimento_documentos",
+    "sst_regimento_papel",
     "vaga_etapas",
     "vagas",
     "webhooks",
@@ -136562,7 +137245,8 @@
     "sst_extintores_inspecoes"
    ],
    "sst_regimento_documentos": [
-    "sst_regimento_assinaturas"
+    "sst_regimento_assinaturas",
+    "sst_regimento_papel"
    ],
    "locais_trabalho": [
     "sst_riscos_ambientais"
@@ -136830,6 +137514,7 @@
    "sst_epis",
    "sst_exames",
    "sst_regimento_interno",
+   "sst_regimento_papel",
    "tarefa_anexos",
    "tarefa_carteira",
    "tarefa_checklist",
@@ -153739,6 +154424,10 @@
    {
     "file": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql",
     "text": "INTO v_config FROM public.configuracoes_ponto WHERE empresa_id = p_empresa_id LIMIT 1;"
+   },
+   {
+    "file": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
+    "text": "INTO v_config FROM public.configuracoes_ponto WHERE empresa_id = p_empresa_id LIMIT 1;"
    }
   ],
   "db_constraints": [
@@ -168873,6 +169562,11 @@
     "rule": "constraint registros_ponto_empresa_id_fkey FOREIGN KEY (\"empresa_id\") REFERENCES \"public\".\"empresas\"(\"id\")"
    },
    {
+    "table": "registros_ponto",
+    "column": "(tabela)",
+    "rule": "constraint registros_ponto_tipo_dia_check CHECK (tipo_dia::text = ANY (ARRAY['normal'::varchar::text, 'feriado'::varchar::text, 'compensado'::varchar::text, 'folga'::varchar::text, 'falta'::varchar::text, 'atestado'::varchar::text, 'ferias'::varchar::text, 'licenca'::varchar::text]))"
+   },
+   {
     "table": "portal_notificacoes_settings",
     "column": "id",
     "rule": "default \"gen_random_uuid\"()"
@@ -178520,6 +179214,46 @@
    {
     "table": "folha_liquido_negativo",
     "column": "decidido_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "sst_regimento_papel",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "sst_regimento_papel",
+    "column": "empresa_id",
+    "rule": "obrigatório; FK → empresas.id ON DELETE CASCADE"
+   },
+   {
+    "table": "sst_regimento_papel",
+    "column": "documento_id",
+    "rule": "obrigatório; FK → sst_regimento_documentos.id ON DELETE CASCADE"
+   },
+   {
+    "table": "sst_regimento_papel",
+    "column": "colaborador_id",
+    "rule": "obrigatório; FK → colaboradores.id ON DELETE CASCADE"
+   },
+   {
+    "table": "sst_regimento_papel",
+    "column": "assinado_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sst_regimento_papel",
+    "column": "anexo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sst_regimento_papel",
+    "column": "registrado_por",
+    "rule": "default auth.uid()"
+   },
+   {
+    "table": "sst_regimento_papel",
+    "column": "registrado_em",
     "rule": "default now()"
    },
    {
@@ -203409,6 +204143,10 @@
     "line": "AND n.entidade_id = r.empresa_id AND n.created_at > now() - interval '6 days');"
    },
    {
+    "file": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql",
+    "line": "WHERE colaborador_id = _colaborador_id AND conferido_por = auth.uid() AND conferido_em > now() - interval '2 minutes';"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -203483,6 +204221,22 @@
    {
     "file": "supabase/rollback/20261228172000_usa_sistema_e_email_corporativo_rollback.sql",
     "line": "AND n.entidade_id = r.empresa_id AND n.created_at > now() - interval '6 days');"
+   },
+   {
+    "file": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
+    "line": "CASE WHEN 1 >= 5 THEN now() + interval '5 minutes' ELSE NULL END"
+   },
+   {
+    "file": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
+    "line": "IF v_data IS NULL OR v_hora IS NULL OR (v_data + v_hora) > (now() AT TIME ZONE 'America/Sao_Paulo') + interval '5 minutes' THEN"
+   },
+   {
+    "file": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
+    "line": "THEN now() + interval '5 minutes' ELSE NULL END"
+   },
+   {
+    "file": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
+    "line": "THEN now() + interval '5 minutes' ELSE NULL END,"
    }
   ],
   "percents": [
@@ -269399,16 +270153,6 @@
     "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
    },
    {
-    "name": "ferias_que_a_pessoa_le",
-    "table": "ferias_aprovacoes_log",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "restrictive",
-    "using": "EXISTS (SELECT 1 FROM public.ferias f WHERE f.id = ferias_id)",
-    "check": "",
-    "src": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql"
-   },
-   {
     "name": "empresa_da_campanha",
     "table": "premiacoes_pagamentos",
     "cmd": "ALL",
@@ -269579,16 +270323,6 @@
     "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
    },
    {
-    "name": "assina_em_nome_proprio",
-    "table": "sst_regimento_assinaturas",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "restrictive",
-    "using": "",
-    "check": "public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
-    "src": "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql"
-   },
-   {
     "name": "responde_em_nome_proprio",
     "table": "pesquisas_respostas",
     "cmd": "INSERT",
@@ -269707,6 +270441,226 @@
     "using": "public.is_admin(auth.uid()) OR public.pode_gerir_rh(empresa_id)",
     "check": "",
     "src": "supabase/migrations/20261229102000_leitura_de_registro_de_pessoa.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "conformidade_ponto_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "check": "",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "pendencias",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "check": "",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "workflows_execucoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false)) OR solicitante_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "fila_processamento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false)) OR usuario_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "despesas_aprovacoes_log",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.despesas d WHERE d.id = despesa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "name": "porta_da_equipe_inclui",
+    "table": "despesas_aprovacoes_log",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "false",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "pesquisas_respostas",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false)) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_inclui",
+    "table": "pesquisas_respostas",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "colaborador_id IS NULL OR public.sou_o_colaborador(colaborador_id)",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_altera",
+    "table": "pesquisas_respostas",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "check": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_exclui",
+    "table": "pesquisas_respostas",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "check": "",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "treinamento_feedback",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = inscricao_id AND (public.pode_gerir_rh(i.empresa_id) OR public.sou_o_colaborador(i.colaborador_id)))",
+    "check": "",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_inclui",
+    "table": "treinamento_feedback",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "EXISTS (SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = inscricao_id AND public.sou_o_colaborador(i.colaborador_id))",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_altera",
+    "table": "treinamento_feedback",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = inscricao_id AND public.pode_gerir_rh(i.empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_exclui",
+    "table": "treinamento_feedback",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = inscricao_id AND public.pode_gerir_rh(i.empresa_id))",
+    "check": "",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_le",
+    "table": "folha_auditoria",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "check": "",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "porta_da_equipe_inclui",
+    "table": "folha_auditoria",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "(SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
+    "src": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql"
+   },
+   {
+    "name": "vaga_do_setor_altera",
+    "table": "vagas",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.vejo_candidatos_da_vaga(id)",
+    "check": "",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "name": "vaga_do_setor_exclui",
+    "table": "vagas",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.vejo_candidatos_da_vaga(id)",
+    "check": "",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "name": "candidatos_do_setor",
+    "table": "candidaturas",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.vejo_candidatos_da_vaga(vaga_id)",
+    "check": "public.vejo_candidatos_da_vaga(vaga_id)",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "name": "rh_ou_propria_le",
+    "table": "sst_regimento_papel",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
+    "check": "",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "name": "rh_registra",
+    "table": "sst_regimento_papel",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.pode_gerir_rh(empresa_id)",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "name": "dependente_arquivado_nao_aparece",
+    "table": "dependentes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "arquivado_em IS NULL",
+    "check": "",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -272827,6 +273781,26 @@
     "using": "empresa_id in (select public.get_user_empresas(auth.uid()))",
     "check": "",
     "src": "supabase/rollback/20261027090000_ninebox_reconciliacao_incremental_rollback.sql"
+   },
+   {
+    "name": "ferias_que_a_pessoa_le",
+    "table": "ferias_aprovacoes_log",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "EXISTS (SELECT 1 FROM public.ferias f WHERE f.id = ferias_id)",
+    "check": "",
+    "src": "supabase/rollback/20261229121000_gestor_decide_ferias_da_equipe_rollback.sql"
+   },
+   {
+    "name": "assina_em_nome_proprio",
+    "table": "sst_regimento_assinaturas",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "",
+    "check": "public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
+    "src": "supabase/rollback/20261229124000_candidatos_regimento_e_dependente_rollback.sql"
    }
   ],
   "db_triggers": [
@@ -274071,6 +275045,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261228100000_estrutura_por_cargo.sql"
+   },
+   {
+    "name": "trg_regimento_papel_registra",
+    "when": "BEFORE INSERT",
+    "table": "sst_regimento_papel",
+    "function": "fn_regimento_papel_registra",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -279442,16 +280425,20 @@
     "tables": []
    },
    "get_colaborador_banco_horas": {
-    "args": "\"p_colaborador_id\" \"uuid\"",
+    "args": "p_colaborador_id uuid",
     "returns": "integer",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_saldo_total INTEGER := 0; BEGIN SELECT COALESCE(SUM( EXTRACT(EPOCH FROM (COALESCE(horas_extras, '00:00:00'::interval) - COALESCE(horas_falta, '00:00:00'::interval))) / 60 )::INTEGER, 0) INTO v_saldo_total FROM public.registros_ponto WHERE colaborador_id = p_colaborador_id AND aprovado = true; RETURN v_saldo_total; END;",
-    "raises": [],
+    "search_path": true,
+    "body": "DECLARE v_saldo_total INTEGER := 0; v_empresa_id uuid; BEGIN SELECT empresa_id INTO v_empresa_id FROM public.colaboradores WHERE id = p_colaborador_id; IF NOT (public.sou_o_colaborador(p_colaborador_id) OR public.pode_gerir_rh(v_empresa_id) OR public.pode_gerir_pessoas(v_empresa_id)) THEN RAISE EXCEPTION 'Sem permissão para este saldo de banco de horas'; END IF; SELECT COALESCE(SUM( EXTRACT(EPOCH FROM (COALESCE(horas_extras, '00:00:00'::interval) - COALESCE(horas_falta, '00:00:00'::interval))) / 60 )::INTEGER, 0) INTO v_saldo_total FROM public.registros_ponto WHERE colaborador_id = p_colaborador_id AND aprovado = true; RETURN v_saldo_total; END;",
+    "raises": [
+     "Sem permissão para este saldo de banco de horas"
+    ],
     "tables": [
+     "colaboradores",
      "registros_ponto",
+     "v_empresa_id",
      "v_saldo_total"
     ]
    },
@@ -279999,13 +280986,13 @@
     ]
    },
    "medida_aprovar": {
-    "args": "\"_medida_id\" \"uuid\", \"_observacao\" \"text\" DEFAULT NULL::\"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_medida_id uuid, _observacao text DEFAULT NULL::text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_medida record; v_uid uuid := auth.uid(); v_prox text; v_requer_juridico boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado'; END IF; SELECT * INTO v_medida FROM public.medidas_disciplinares WHERE id = _medida_id; IF NOT FOUND THEN RAISE EXCEPTION 'medida não encontrada'; END IF; IF NOT public.user_belongs_to_empresa(v_uid, v_medida.empresa_id) THEN RAISE EXCEPTION 'acesso negado'; END IF; v_requer_juridico := v_medida.tipo IN ('suspensao','justa_causa') OR v_medida.gravidade IN ('grave','gravissima'); IF v_medida.status_workflow = 'aguardando_gestor' THEN v_prox := 'aguardando_rh'; UPDATE public.medidas_disciplinares SET status_workflow = v_prox, aprovado_gestor_ …",
+    "search_path": true,
+    "body": "DECLARE v_medida record; v_uid uuid := auth.uid(); v_prox text; v_requer_juridico boolean; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado'; END IF; SELECT * INTO v_medida FROM public.medidas_disciplinares WHERE id = _medida_id; IF NOT FOUND THEN RAISE EXCEPTION 'medida não encontrada'; END IF; IF NOT (COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) OR (v_medida.status_workflow = 'aguardando_gestor' AND COALESCE(public.pode_gerir_pessoas(v_medida.empresa_id), false))) THEN RAISE EXCEPTION 'acesso negado'; END IF; v_requer_juridico := v_medida.tipo IN ('suspensao','justa_causa') OR v_medida.gravidade IN ('grave','gravissima'); IF v_medida.status_workflow = 'aguardando_ …",
     "raises": [
      "não autenticado",
      "medida não encontrada",
@@ -280148,13 +281135,13 @@
     ]
    },
    "medida_rejeitar": {
-    "args": "\"_medida_id\" \"uuid\", \"_motivo\" \"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_medida_id uuid, _motivo text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_medida record; v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado'; END IF; IF _motivo IS NULL OR length(trim(_motivo)) < 5 THEN RAISE EXCEPTION 'motivo da rejeição obrigatório (mín. 5 caracteres)'; END IF; SELECT * INTO v_medida FROM public.medidas_disciplinares WHERE id = _medida_id; IF NOT FOUND THEN RAISE EXCEPTION 'medida não encontrada'; END IF; IF NOT public.user_belongs_to_empresa(v_uid, v_medida.empresa_id) THEN RAISE EXCEPTION 'acesso negado'; END IF; IF v_medida.status_workflow NOT IN ('aguardando_gestor','aguardando_rh','aguardando_juridico') THEN RAISE EXCEPTION 'só é possível rejeitar medidas em fluxo de aprovação'; END IF; UPDATE p …",
+    "search_path": true,
+    "body": "DECLARE v_medida record; v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado'; END IF; IF _motivo IS NULL OR length(trim(_motivo)) < 5 THEN RAISE EXCEPTION 'motivo da rejeição obrigatório (mín. 5 caracteres)'; END IF; SELECT * INTO v_medida FROM public.medidas_disciplinares WHERE id = _medida_id; IF NOT FOUND THEN RAISE EXCEPTION 'medida não encontrada'; END IF; IF NOT (COALESCE(public.pode_gerir_rh(v_medida.empresa_id), false) OR (v_medida.status_workflow = 'aguardando_gestor' AND COALESCE(public.pode_gerir_pessoas(v_medida.empresa_id), false))) THEN RAISE EXCEPTION 'acesso negado'; END IF; IF v_medida.status_workflow NOT IN ('aguardando_gestor','aguardand …",
     "raises": [
      "não autenticado",
      "motivo da rejeição obrigatório (mín. 5 caracteres)",
@@ -280396,12 +281383,12 @@
     ]
    },
    "programacao_ferias_aprovar_gestor": {
-    "args": "\"_id\" \"uuid\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_id uuid",
+    "returns": "ferias_programacao",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE r public.ferias_programacao; BEGIN SELECT * INTO r FROM public.ferias_programacao WHERE id = _id FOR UPDATE; IF r.id IS NULL THEN RAISE EXCEPTION 'Programação não encontrada' USING ERRCODE='P0002'; END IF; IF NOT public.user_belongs_to_empresa(auth.uid(), r.empresa_id) THEN RAISE EXCEPTION 'Sem permissão de escopo' USING ERRCODE='42501'; END IF; IF NOT (public.has_role(auth.uid(),'gestor') OR public.has_role(auth.uid(),'rh') OR public.has_role(auth.uid(),'admin')) THEN RAISE EXCEPTION 'Apenas gestor/RH pode aprovar' USING ERRCODE='42501'; END IF; IF r.status NOT IN ('sugerido_gestor','rascunho') THEN RAISE EXCEPTION 'Status atual não permite aprovação do gestor: %', r.status USING ER …",
     "raises": [
      "Programação não encontrada",
@@ -280459,17 +281446,18 @@
     ]
    },
    "programacao_ferias_mover": {
-    "args": "\"_id\" \"uuid\", \"_novo_mes\" integer, \"_nova_data_inicio\" \"date\" DEFAULT NULL::\"date\"",
-    "returns": "TABLE(\"programacao\" \"public\".\"ferias_programacao\", \"aviso\" \"text\")",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_id uuid, _novo_mes integer, _nova_data_inicio date DEFAULT NULL::date",
+    "returns": "TABLE(programacao ferias_programacao, aviso text)",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE r public.ferias_programacao; v_aviso TEXT := NULL; v_limite DATE; BEGIN IF _novo_mes < 1 OR _novo_mes > 12 THEN RAISE EXCEPTION 'mês inválido' USING ERRCODE='22023'; END IF; SELECT * INTO r FROM public.ferias_programacao WHERE id = _id FOR UPDATE; IF r.id IS NULL THEN RAISE EXCEPTION 'Programação não encontrada' USING ERRCODE='P0002'; END IF; IF NOT public.user_belongs_to_empresa(auth.uid(), r.empresa_id) THEN RAISE EXCEPTION 'Sem permissão de escopo' USING ERRCODE='42501'; END IF; IF r.status IN ('convertido','cancelado','rejeitado') THEN RAISE EXCEPTION 'Não é possível mover programação no status %', r.status USING ERRCODE='22023'; END IF; IF r.periodo_aquisitivo_id IS NOT NULL THE …",
+    "search_path": true,
+    "body": "DECLARE r public.ferias_programacao; v_aviso TEXT := NULL; v_limite DATE; BEGIN IF _novo_mes < 1 OR _novo_mes > 12 THEN RAISE EXCEPTION 'mês inválido' USING ERRCODE='22023'; END IF; SELECT * INTO r FROM public.ferias_programacao WHERE id = _id FOR UPDATE; IF r.id IS NULL THEN RAISE EXCEPTION 'Programação não encontrada' USING ERRCODE='P0002'; END IF; IF NOT public.user_belongs_to_empresa(auth.uid(), r.empresa_id) THEN RAISE EXCEPTION 'Sem permissão de escopo' USING ERRCODE='42501'; END IF; IF NOT (public.has_role(auth.uid(),'gestor') OR public.has_role(auth.uid(),'rh') OR public.has_role(auth.uid(),'admin')) THEN RAISE EXCEPTION 'Apenas gestor/RH pode mover' USING ERRCODE='42501'; END IF; IF …",
     "raises": [
      "mês inválido",
      "Programação não encontrada",
      "Sem permissão de escopo",
+     "Apenas gestor/RH pode mover",
      "Não é possível mover programação no status %"
     ],
     "tables": [
@@ -280481,12 +281469,12 @@
     ]
    },
    "programacao_ferias_rejeitar": {
-    "args": "\"_id\" \"uuid\", \"_motivo\" \"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "args": "_id uuid, _motivo text",
+    "returns": "ferias_programacao",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE r public.ferias_programacao; BEGIN SELECT * INTO r FROM public.ferias_programacao WHERE id = _id FOR UPDATE; IF r.id IS NULL THEN RAISE EXCEPTION 'Programação não encontrada' USING ERRCODE='P0002'; END IF; IF NOT public.user_belongs_to_empresa(auth.uid(), r.empresa_id) THEN RAISE EXCEPTION 'Sem permissão de escopo' USING ERRCODE='42501'; END IF; IF NOT (public.has_role(auth.uid(),'gestor') OR public.has_role(auth.uid(),'rh') OR public.has_role(auth.uid(),'admin')) THEN RAISE EXCEPTION 'Sem permissão' USING ERRCODE='42501'; END IF; IF r.status IN ('convertido','cancelado') THEN RAISE EXCEPTION 'Programação já finalizada: %', r.status USING ERRCODE='22023'; END IF; UPDATE public.ferias …",
     "raises": [
      "Programação não encontrada",
@@ -280887,9 +281875,9 @@
    },
    "registrar_batida_ponto": {
     "args": "p_colaborador_id uuid, p_empresa_id uuid, p_data date, p_hora time without time zone, p_tipo text, p_origem text DEFAULT 'web'::text, p_latitude numeric DEFAULT NULL::numeric, p_longitude numeric DEFA …",
-    "returns": "public.batidas_ponto",
+    "returns": "batidas_ponto",
     "lang": "plpgsql",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_ordem integer; v_batida public.batidas_ponto; v_real_empresa_id uuid; v_config public.configuracoes_ponto; v_local public.locais_trabalho; v_local_id uuid; v_dentro boolean := true; v_distancia numeric; v_data date := p_data; v_hora time := p_hora; v_motivo text := NULLIF(btrim(p_metadata ->> 'motivo_ajuste'), ''); BEGIN SELECT empresa_id, local_trabalho_id INTO v_real_empresa_id, v_local_id FROM public.colaboradores WHERE id = p_colaborador_id; IF v_real_empresa_id IS NULL OR v_real_empresa_id <> p_empresa_id THEN RAISE EXCEPTION 'Empresa informada nao corresponde ao colaborador'; END IF; IF p_tipo IS NULL OR p_tipo NOT IN ('entrada', 'saida') THEN RAISE EXCEPTION 'Tipo de batida …",
@@ -283925,7 +284913,7 @@
     "args": "p_colaborador_id uuid, p_pin text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_row public.colaboradores_pin%ROWTYPE; v_uid uuid := auth.uid(); v_empresa_id uuid; v_origem text; v_tent public.colaboradores_pin_origem%ROWTYPE; v_origens_bloqueadas integer; v_ok boolean; BEGIN IF v_uid IS NOT NULL THEN SELECT c.empresa_id INTO v_empresa_id FROM public.colaboradores c WHERE c.id = p_colaborador_id; IF v_empresa_id IS NULL OR NOT EXISTS ( SELECT 1 FROM public.get_user_empresas(v_uid) ue WHERE ue = v_empresa_id ) THEN RAISE EXCEPTION 'SEM_ACESSO_AO_COLABORADOR' USING ERRCODE = 'P0001'; END IF; END IF; SELECT * INTO v_row FROM public.colaboradores_pin WHERE colaborador_id = p_colaborador_id; IF NOT FOUND THEN RETURN false; END IF; IF v_row.locked_until IS NOT NULL A …",
@@ -284693,7 +285681,7 @@
     "args": "_colaborador_id uuid",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_empresa_id uuid; v_user_id uuid; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sessão obrigatória' USING ERRCODE = '42501'; END IF; SELECT c.empresa_id, c.user_id INTO v_empresa_id, v_user_id FROM public.colaboradores c WHERE c.id = _colaborador_id; IF v_empresa_id IS NULL THEN RAISE EXCEPTION 'Colaborador não encontrado' USING ERRCODE = '42501'; END IF; IF NOT COALESCE(public.sou_o_colaborador(_colaborador_id) OR (v_user_id IS NOT NULL AND v_user_id = auth.uid()) OR public.pode_gerir_rh(v_empresa_id) OR public.pode_gerir_pessoas(v_empresa_id), false) THEN RAISE EXCEPTION 'Sem permissão para consultar este colaborador' USING ERRCODE = '42501'; END IF; RETURN public.ponto_rep_co …",
@@ -284930,10 +285918,10 @@
     "args": "p_empresa_id uuid, p_dias integer DEFAULT 90, p_meses integer DEFAULT 12",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql",
+    "src": "supabase/rollback/20261229120000_ausencias_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_dias integer := LEAST(GREATEST(COALESCE(p_dias, 90), 7), 1095); v_meses integer := LEAST(GREATEST(COALESCE(p_meses, 12), 1), 36); v_corte date := CURRENT_DATE - (v_dias - 1); v_primeiro_mes date := (date_trunc('month', CURRENT_DATE) - make_interval(months => v_meses - 1))::date; v_result jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Indicadores de pessoal exigem usuário autenticado' USING ERRCODE = '42501'; END IF; IF p_empresa_id IS NULL OR NOT public.user_belongs_to_empresa(auth.uid(), p_empresa_id) THEN RAISE EXCEPTION 'Sem acesso aos indicadores da empresa %', p_empresa_id USING ERRCODE = '42501'; END IF; v_result := jsonb_build_object( 'periodo', jsonb_build_object( …",
+    "body": "DECLARE v_dias integer := LEAST(GREATEST(COALESCE(p_dias, 90), 7), 1095); v_meses integer := LEAST(GREATEST(COALESCE(p_meses, 12), 1), 36); v_corte date := CURRENT_DATE - (v_dias - 1); v_primeiro_mes date := (date_trunc('month', CURRENT_DATE) - make_interval(months => v_meses - 1))::date; v_result jsonb; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Indicadores de pessoal exigem usuário autenticado' USING ERRCODE = '42501'; END IF; IF p_empresa_id IS NULL OR NOT COALESCE(public.pode_gerir_pessoas(p_empresa_id), false) THEN RAISE EXCEPTION 'Sem acesso aos indicadores da empresa %', p_empresa_id USING ERRCODE = '42501'; END IF; v_result := jsonb_build_object( 'periodo', jsonb_build_object( …",
     "raises": [
      "Indicadores de pessoal exigem usuário autenticado",
      "Sem acesso aos indicadores da empresa %"
@@ -286378,12 +287366,12 @@
    },
    "colaboradores_visiveis": {
     "args": "",
-    "returns": "SETOF public.colaboradores",
+    "returns": "SETOF colaboradores",
     "lang": "sql",
-    "src": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT c.* FROM public.colaboradores c WHERE auth.role() = 'service_role' OR (auth.role() IS NULL AND session_user IN ('postgres', 'supabase_admin')) OR c.user_id = auth.uid() OR public.pode_gerir_rh(c.empresa_id) UNION ALL SELECT (jsonb_populate_record(NULL::public.colaboradores, jsonb_build_object( 'id', c.id, 'empresa_id', c.empresa_id, 'user_id', c.user_id, 'nome_completo', c.nome_completo, 'nome_social', c.nome_social, 'foto_url', c.foto_url, 'matricula', c.matricula, 'email_corporativo', c.email_corporativo, 'status', c.status, 'cargo', c.cargo, 'cargo_id', c.cargo_id, 'departamento', c.departamento, 'supervisor_id', c.supervisor_id, 'gestor_ferias_id', c.gestor_ferias_id, 'time_id', c …",
+    "body": "SELECT c.* FROM public.colaboradores c WHERE auth.role() = 'service_role' OR (auth.role() IS NULL AND session_user IN ('postgres', 'supabase_admin')) OR c.user_id = auth.uid() OR public.pode_gerir_rh(c.empresa_id) UNION ALL SELECT (jsonb_populate_record(NULL::public.colaboradores, jsonb_build_object( 'id', c.id, 'empresa_id', c.empresa_id, 'user_id', c.user_id, 'nome_completo', c.nome_completo, 'nome_social', c.nome_social, 'foto_url', c.foto_url, 'matricula', c.matricula, 'email_corporativo', c.email_corporativo, 'status', CASE WHEN c.status::text IN ('ferias', 'afastado') THEN 'ausente' ELSE c.status::text END, 'cargo', c.cargo, 'cargo_id', c.cargo_id, 'departamento', c.departamento, 'supe …",
     "raises": [],
     "tables": [
      "auth",
@@ -286394,7 +287382,7 @@
     "args": "_bucket text, _nome text",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT COALESCE(public.pode_gerir_rh(public.storage_path_empresa_id(_nome)), false) OR EXISTS (SELECT 1 FROM public.admissoes a WHERE a.id = public.storage_path_admissao_id(_nome) AND public.pode_gerir_rh(a.empresa_id)) OR EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id::text = split_part(_nome, '/', 2) AND c.user_id = auth.uid()) OR (_bucket = 'ferias-avisos' AND EXISTS ( SELECT 1 FROM public.ferias f WHERE f.id::text = split_part(split_part(_nome, '/', 2), '.', 1) AND public.sou_o_colaborador(f.colaborador_id))) OR (_bucket IN ('medidas-contestacoes', 'medidas-disciplinares') AND EXISTS ( SELECT 1 FROM public.medidas_disciplinares m WHERE m.id::text = split_part(split_part(_nome, ' …",
@@ -286424,10 +287412,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "BEGIN IF auth.role() = 'authenticated' AND NOT COALESCE(public.pode_gerir_pessoas(OLD.empresa_id), false) AND to_jsonb(NEW) - ARRAY['comprovante_url', 'updated_at'] IS DISTINCT FROM to_jsonb(OLD) - ARRAY['comprovante_url', 'updated_at'] THEN RAISE EXCEPTION 'na propria despesa so o comprovante muda' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
+    "body": "DECLARE v_livres text[] := ARRAY['comprovante_url', 'updated_at']; BEGIN IF current_user <> 'authenticated' AND OLD.status IN ('rascunho', 'pendente') AND NEW.status = 'cancelado' THEN v_livres := v_livres || ARRAY['status']; END IF; IF auth.role() = 'authenticated' AND NOT COALESCE(public.pode_gerir_pessoas(OLD.empresa_id), false) AND to_jsonb(NEW) - v_livres IS DISTINCT FROM to_jsonb(OLD) - v_livres THEN RAISE EXCEPTION 'na propria despesa so o comprovante muda' USING ERRCODE = '42501'; END IF; RETURN NEW; END",
     "raises": [
      "na propria despesa so o comprovante muda"
     ],
@@ -286736,13 +287724,12 @@
     "args": "_empresa_id uuid, _colaborador_id uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT COALESCE(public.pode_gerir_rh(_empresa_id), false) OR (COALESCE(public.pode_gerir_pessoas(_empresa_id), false) AND NOT COALESCE(public.sou_o_colaborador(_colaborador_id), false) AND NOT EXISTS (SELECT 1 FROM public.colaboradores c JOIN auth.users u ON u.id = auth.uid() WHERE c.id = _colaborador_id AND lower(btrim(u.email)) IN (lower(btrim(c.email)), lower(btrim(c.email_corporativo)))));",
+    "body": "SELECT COALESCE(public.is_admin(auth.uid()), false) OR ((COALESCE(public.pode_gerir_rh(_empresa_id), false) OR COALESCE(public.pode_gerir_pessoas(_empresa_id), false)) AND EXISTS (SELECT 1 FROM public.colaboradores eu WHERE eu.user_id = auth.uid() AND eu.status::text <> 'desligado') AND NOT public.sou_esta_pessoa(_colaborador_id));",
     "raises": [],
     "tables": [
-     "auth",
      "colaboradores"
     ]
    },
@@ -286794,10 +287781,10 @@
     ]
    },
    "corrigir_batida_ponto": {
-    "args": "p_batida_id uuid, p_motivo text, p_hora time DEFAULT NULL, p_tipo text DEFAULT NULL",
-    "returns": "public.batidas_ponto",
+    "args": "p_batida_id uuid, p_motivo text, p_hora time without time zone DEFAULT NULL::time without time zone, p_tipo text DEFAULT NULL::text",
+    "returns": "batidas_ponto",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v public.batidas_ponto; v_motivo text := btrim(COALESCE(p_motivo, '')); v_nova uuid; BEGIN SELECT * INTO v FROM public.batidas_ponto WHERE id = p_batida_id FOR UPDATE; IF NOT FOUND OR NOT public.pode_decidir_ajuste_ponto(v.empresa_id, v.colaborador_id) THEN RAISE EXCEPTION 'Sem permissão para corrigir esta batida.' USING ERRCODE = '42501'; END IF; IF length(v_motivo) < 5 THEN RAISE EXCEPTION 'Informe o motivo da correção.' USING ERRCODE = '22023'; END IF; IF p_tipo IS NOT NULL AND p_tipo NOT IN ('entrada', 'saida') THEN RAISE EXCEPTION 'Tipo de batida inválido.' USING ERRCODE = '22023'; END IF; IF v.desconsiderada_em IS NOT NULL THEN RAISE EXCEPTION 'Esta batida já foi corrigida.' US …",
@@ -286870,6 +287857,26 @@
     "body": "SELECT _status IN ('ativo', 'ferias', 'afastado') OR (_status = 'pendente' AND COALESCE(_metadata ->> 'situacao_na_carga', '') IN ('ativo', 'ferias', 'afastado'));",
     "raises": [],
     "tables": []
+   },
+   "fn_regimento_papel_registra": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF auth.uid() IS NOT NULL AND NOT COALESCE(public.pode_gerir_rh(NEW.empresa_id), false) THEN RAISE EXCEPTION 'Só o RH registra o regimento assinado em papel.' USING ERRCODE = '42501'; END IF; NEW.registrado_por := COALESCE(auth.uid(), NEW.registrado_por); NEW.registrado_em := now(); IF NEW.assinado_em > (now() AT TIME ZONE 'America/Sao_Paulo')::date THEN RAISE EXCEPTION 'A data da assinatura em papel não pode ser futura.' USING ERRCODE = '22023'; END IF; IF NOT EXISTS (SELECT 1 FROM public.colaboradores c WHERE c.id = NEW.colaborador_id AND c.empresa_id = NEW.empresa_id) OR NOT EXISTS (SELECT 1 FROM public.sst_regimento_documentos d WHERE d.id = NEW.documento_id AND d.empresa_id = NEW. …",
+    "raises": [
+     "Só o RH registra o regimento assinado em papel.",
+     "A data da assinatura em papel não pode ser futura.",
+     "Pessoa ou regimento vigente não encontrado nesta empresa.",
+     "Anexe o regimento assinado em papel."
+    ],
+    "tables": [
+     "colaboradores",
+     "sst_regimento_documentos",
+     "storage"
+    ]
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -289266,21 +290273,6 @@
     "src": "supabase/migrations/20261121221000_ponto_rep_vinculos.sql"
    },
    {
-    "function": "colaborador_usa_relogio_por_id",
-    "msg": "Sessão obrigatória",
-    "src": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql"
-   },
-   {
-    "function": "colaborador_usa_relogio_por_id",
-    "msg": "Colaborador não encontrado",
-    "src": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql"
-   },
-   {
-    "function": "colaborador_usa_relogio_por_id",
-    "msg": "Sem permissão para consultar este colaborador",
-    "src": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql"
-   },
-   {
     "function": "proteger_batida_relogio",
     "msg": "Batida de origem relógio só pode ser gravada pela integração do relógio.",
     "src": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql"
@@ -289336,16 +290328,6 @@
     "src": "supabase/migrations/20261125200000_fix_prevent_empty_empresa_id_uuid_cast.sql"
    },
    {
-    "function": "get_indicadores_pessoal",
-    "msg": "Indicadores de pessoal exigem usuário autenticado",
-    "src": "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql"
-   },
-   {
-    "function": "get_indicadores_pessoal",
-    "msg": "Sem acesso aos indicadores da empresa %",
-    "src": "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql"
-   },
-   {
     "function": "admissao_salvar_dados",
     "msg": "token invalido ou expirado",
     "src": "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql"
@@ -289394,21 +290376,6 @@
     "function": "whatsapp_config_protege_segredo",
     "msg": "api_key de whatsapp_config so e gravavel por salvar_whatsapp_config()",
     "src": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql"
-   },
-   {
-    "function": "verificar_pin_quiosque",
-    "msg": "SEM_ACESSO_AO_COLABORADOR",
-    "src": "supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql"
-   },
-   {
-    "function": "verificar_pin_quiosque",
-    "msg": "PIN_BLOQUEADO",
-    "src": "supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql"
-   },
-   {
-    "function": "verificar_pin_quiosque",
-    "msg": "PIN_BLOQUEADO",
-    "src": "supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql"
    },
    {
     "function": "admin_remove_user_role",
@@ -290046,31 +291013,6 @@
     "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
    },
    {
-    "function": "corrigir_batida_ponto",
-    "msg": "Sem permissão para corrigir esta batida.",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
-   },
-   {
-    "function": "corrigir_batida_ponto",
-    "msg": "Informe o motivo da correção.",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
-   },
-   {
-    "function": "corrigir_batida_ponto",
-    "msg": "Tipo de batida inválido.",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
-   },
-   {
-    "function": "corrigir_batida_ponto",
-    "msg": "Esta batida já foi corrigida.",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
-   },
-   {
-    "function": "corrigir_batida_ponto",
-    "msg": "A correção é igual à batida atual.",
-    "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
-   },
-   {
     "function": "fn_ajuste_ponto_decisao",
     "msg": "O pedido de ajuste nao muda de pessoa nem de empresa",
     "src": "supabase/migrations/20261227160000_gravacoes_que_falhavam.sql"
@@ -290324,6 +291266,81 @@
     "function": "colaborador_teste_situacao",
     "msg": "Não é um colaborador de teste.",
     "src": "supabase/migrations/20261228180000_colaborador_de_teste.sql"
+   },
+   {
+    "function": "decidir_ferias_da_equipe",
+    "msg": "Este pedido de férias não está na sua equipe.",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "function": "decidir_ferias_da_equipe",
+    "msg": "Informe se aprova ou recusa.",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "function": "decidir_ferias_da_equipe",
+    "msg": "Este pedido já foi decidido. Atualize a lista.",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "function": "decidir_ferias_da_equipe",
+    "msg": "Escreva o motivo da recusa, de 10 a 500 letras.",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "function": "fn_ajuste_do_dia_decisao",
+    "msg": "O ajuste não troca de pessoa nem de dia.",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "function": "fn_ajuste_do_dia_decisao",
+    "msg": "Este dia de ponto não é da pessoa do ajuste.",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "function": "fn_ajuste_do_dia_decisao",
+    "msg": "O ajuste é decidido por outra pessoa do RH ou pelo administrador.",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "function": "decidir_pedido_da_equipe",
+    "msg": "Este pedido não espera a sua decisão. Atualize a lista.",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "function": "decidir_pedido_da_equipe",
+    "msg": "Informe se aprova ou recusa.",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "function": "decidir_pedido_da_equipe",
+    "msg": "Escreva o motivo da recusa, de 10 a 500 letras.",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "function": "fn_candidatura_quem_inscreve",
+    "msg": "Quem inscreve candidato em vaga é o RH.",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "function": "fn_regimento_papel_registra",
+    "msg": "Só o RH registra o regimento assinado em papel.",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "function": "fn_regimento_papel_registra",
+    "msg": "A data da assinatura em papel não pode ser futura.",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "function": "fn_regimento_papel_registra",
+    "msg": "Pessoa ou regimento vigente não encontrado nesta empresa.",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "function": "fn_regimento_papel_registra",
+    "msg": "Anexe o regimento assinado em papel.",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
    },
    {
     "function": "acesso_pode",
@@ -291016,26 +292033,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "medida_aprovar",
-    "msg": "não autenticado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_aprovar",
-    "msg": "medida não encontrada",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_aprovar",
-    "msg": "acesso negado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_aprovar",
-    "msg": "status atual não permite aprovação (%)",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "medida_arquivar",
     "msg": "não autenticado",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
@@ -291141,31 +292138,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "medida_rejeitar",
-    "msg": "não autenticado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_rejeitar",
-    "msg": "motivo da rejeição obrigatório (mín. 5 caracteres)",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_rejeitar",
-    "msg": "medida não encontrada",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_rejeitar",
-    "msg": "acesso negado",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "medida_rejeitar",
-    "msg": "só é possível rejeitar medidas em fluxo de aprovação",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "medida_responder_contestacao",
     "msg": "not_authenticated",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
@@ -291241,26 +292213,6 @@
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
-    "function": "programacao_ferias_aprovar_gestor",
-    "msg": "Programação não encontrada",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_aprovar_gestor",
-    "msg": "Sem permissão de escopo",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_aprovar_gestor",
-    "msg": "Apenas gestor/RH pode aprovar",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_aprovar_gestor",
-    "msg": "Status atual não permite aprovação do gestor: %",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
     "function": "programacao_ferias_aprovar_rh",
     "msg": "Programação não encontrada",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
@@ -291303,46 +292255,6 @@
    {
     "function": "programacao_ferias_converter",
     "msg": "Programação já convertida",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_mover",
-    "msg": "mês inválido",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_mover",
-    "msg": "Programação não encontrada",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_mover",
-    "msg": "Sem permissão de escopo",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_mover",
-    "msg": "Não é possível mover programação no status %",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_rejeitar",
-    "msg": "Programação não encontrada",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_rejeitar",
-    "msg": "Sem permissão de escopo",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_rejeitar",
-    "msg": "Sem permissão",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql"
-   },
-   {
-    "function": "programacao_ferias_rejeitar",
-    "msg": "Programação já finalizada: %",
     "src": "supabase/rebaseline/20260831_corrected_public.sql"
    },
    {
@@ -292001,11 +292913,6 @@
     "src": "supabase/rollback/20261027090000_ninebox_reconciliacao_incremental_rollback.sql"
    },
    {
-    "function": "fn_despesa_propria_so_comprovante",
-    "msg": "na propria despesa so o comprovante muda",
-    "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
-   },
-   {
     "function": "vincular_colaborador_ao_usuario",
     "msg": "Autenticação obrigatória",
     "src": "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
@@ -292068,36 +292975,6 @@
    {
     "function": "fn_batida_de_correcao",
     "msg": "Já existe % às % neste dia.",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
-   },
-   {
-    "function": "registrar_batida_ponto",
-    "msg": "Empresa informada nao corresponde ao colaborador",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
-   },
-   {
-    "function": "registrar_batida_ponto",
-    "msg": "Tipo de batida inválido.",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
-   },
-   {
-    "function": "registrar_batida_ponto",
-    "msg": "Sem permissao para registrar ponto deste colaborador",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
-   },
-   {
-    "function": "registrar_batida_ponto",
-    "msg": "Horário diferente do atual é pedido de ajuste de ponto.",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
-   },
-   {
-    "function": "registrar_batida_ponto",
-    "msg": "Informe data e hora que já passaram.",
-    "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
-   },
-   {
-    "function": "registrar_batida_ponto",
-    "msg": "Período de ponto fechado: a batida não pode ser incluída.",
     "src": "supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql"
    },
    {
@@ -292279,6 +293156,221 @@
     "function": "trg_ferias_validar_inicio",
     "msg": "%",
     "src": "supabase/rollback/20261228130000_calendario_por_unidade_rollback.sql"
+   },
+   {
+    "function": "get_indicadores_pessoal",
+    "msg": "Indicadores de pessoal exigem usuário autenticado",
+    "src": "supabase/rollback/20261229120000_ausencias_da_equipe_rollback.sql"
+   },
+   {
+    "function": "get_indicadores_pessoal",
+    "msg": "Sem acesso aos indicadores da empresa %",
+    "src": "supabase/rollback/20261229120000_ausencias_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_aprovar_gestor",
+    "msg": "Programação não encontrada",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_aprovar_gestor",
+    "msg": "Sem permissão de escopo",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_aprovar_gestor",
+    "msg": "Apenas gestor/RH pode aprovar",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_aprovar_gestor",
+    "msg": "Status atual não permite aprovação do gestor: %",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_mover",
+    "msg": "mês inválido",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_mover",
+    "msg": "Programação não encontrada",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_mover",
+    "msg": "Sem permissão de escopo",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_mover",
+    "msg": "Apenas gestor/RH pode mover",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_mover",
+    "msg": "Não é possível mover programação no status %",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_rejeitar",
+    "msg": "Programação não encontrada",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_rejeitar",
+    "msg": "Sem permissão de escopo",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_rejeitar",
+    "msg": "Sem permissão",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "programacao_ferias_rejeitar",
+    "msg": "Programação já finalizada: %",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "get_colaborador_banco_horas",
+    "msg": "Sem permissão para este saldo de banco de horas",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "colaborador_usa_relogio_por_id",
+    "msg": "Sessão obrigatória",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "colaborador_usa_relogio_por_id",
+    "msg": "Colaborador não encontrado",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "colaborador_usa_relogio_por_id",
+    "msg": "Sem permissão para consultar este colaborador",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "fn_despesa_propria_so_comprovante",
+    "msg": "na propria despesa so o comprovante muda",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_aprovar",
+    "msg": "não autenticado",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_aprovar",
+    "msg": "medida não encontrada",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_aprovar",
+    "msg": "acesso negado",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_aprovar",
+    "msg": "status atual não permite aprovação (%)",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_rejeitar",
+    "msg": "não autenticado",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_rejeitar",
+    "msg": "motivo da rejeição obrigatório (mín. 5 caracteres)",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_rejeitar",
+    "msg": "medida não encontrada",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_rejeitar",
+    "msg": "acesso negado",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "medida_rejeitar",
+    "msg": "só é possível rejeitar medidas em fluxo de aprovação",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "corrigir_batida_ponto",
+    "msg": "Sem permissão para corrigir esta batida.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "corrigir_batida_ponto",
+    "msg": "Informe o motivo da correção.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "corrigir_batida_ponto",
+    "msg": "Tipo de batida inválido.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "corrigir_batida_ponto",
+    "msg": "Esta batida já foi corrigida.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "corrigir_batida_ponto",
+    "msg": "A correção é igual à batida atual.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "verificar_pin_quiosque",
+    "msg": "SEM_ACESSO_AO_COLABORADOR",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "verificar_pin_quiosque",
+    "msg": "PIN_BLOQUEADO",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "verificar_pin_quiosque",
+    "msg": "PIN_BLOQUEADO",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "registrar_batida_ponto",
+    "msg": "Empresa informada nao corresponde ao colaborador",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "registrar_batida_ponto",
+    "msg": "Tipo de batida inválido.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "registrar_batida_ponto",
+    "msg": "Sem permissao para registrar ponto deste colaborador",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "registrar_batida_ponto",
+    "msg": "Horário diferente do atual é pedido de ajuste de ponto.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "registrar_batida_ponto",
+    "msg": "Informe data e hora que já passaram.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
+   },
+   {
+    "function": "registrar_batida_ponto",
+    "msg": "Período de ponto fechado: a batida não pode ser incluída.",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
    }
   ],
   "db_generated": [
@@ -292606,8 +293698,8 @@
     "src": "supabase/migrations/20261211200000_ci_auditor_leitura_cron.sql"
    },
    "colaboradores_publicos": {
-    "body": "SELECT c.id, c.empresa_id, c.nome_completo, c.cargo, c.departamento, c.status, c.foto_url, c.matricula FROM public.colaboradores c WHERE current_user IN ('postgres', 'service_role', 'supabase_admin') OR (current_user = 'authenticated' AND (c.user_id = auth.uid() OR public.pode_gerir_pessoas(c.empresa_id)))",
-    "src": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql"
+    "body": "SELECT c.id, c.empresa_id, c.nome_completo, c.cargo, c.departamento, CASE WHEN c.status::text IN ('ferias', 'afastado') AND current_user = 'authenticated' AND c.user_id IS DISTINCT FROM auth.uid() AND NOT COALESCE(public.pode_gerir_rh(c.empresa_id), false) THEN ('ausente'::text)::public.status_colaborador ELSE c.status END AS status, c.foto_url, c.matricula FROM public.colaboradores c WHERE current_user IN ('postgres', 'service_role', 'supabase_admin') OR (current_user = 'authenticated' AND (c.user_id = auth.uid() OR public.pode_gerir_pessoas(c.empresa_id)))",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
    },
    "evento_fila_saude": {
     "body": "select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null) as sem_destino, coalesce(round(extract(epoch from (now() - min(o.ocorrido_em) filter (where e.status in ('pendente', 'erro', 'enviando')))) / 60.0, 2), 0) as idade_minutos from public.evento_destinos d left join public.outbox_entregas …",
@@ -292632,6 +293724,10 @@
    "cargos_publicos": {
     "body": "SELECT g.id, g.empresa_id, g.nome, g.departamento_id, g.cbo, g.nivel_hierarquico, g.ativo FROM public.cargos g WHERE current_user IN ('postgres', 'service_role', 'supabase_admin') OR (current_user = 'authenticated' AND public.pertence_a_empresa(g.empresa_id))",
     "src": "supabase/migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql"
+   },
+   "ausencias_da_equipe": {
+    "body": "SELECT p.id AS colaborador_id, p.empresa_id, p.nome_completo, a.data_inicio, a.data_fim FROM (SELECT f.colaborador_id, f.data_inicio, f.data_fim FROM public.ferias f WHERE NOT COALESCE(f.cancelado, false) AND f.status IN ('aprovada', 'agendada', 'em_gozo', 'concluida') UNION SELECT s.colaborador_id, s.data_inicio, COALESCE(s.data_fim_real, s.data_fim_prevista) FROM public.afastamentos s WHERE s.status IN ('ativo', 'prorrogado', 'encerrado')) a JOIN public.colaboradores_publicos p ON p.id = a.colaborador_id",
+    "src": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql"
    },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
@@ -299013,19 +300109,23 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: EXISTS (SELECT 1 FROM public.vagas v WHERE v.id = candidaturas.vaga_id AND v.empresa_id IN (SELECT public.get_user_empresas(a",
-     "authenticated: EXISTS ( SELECT 1 FROM public.vagas v WHERE v.id = candidaturas.vaga_id AND v.empresa_id = public.get_auth_empresa_id() )"
+     "authenticated: EXISTS ( SELECT 1 FROM public.vagas v WHERE v.id = candidaturas.vaga_id AND v.empresa_id = public.get_auth_empresa_id() )",
+     "authenticated: public.vejo_candidatos_da_vaga(vaga_id)"
     ],
     "INSERT": [
      "authenticated: EXISTS (SELECT 1 FROM public.vagas v WHERE v.id = candidaturas.vaga_id AND v.empresa_id IN (SELECT public.get_user_empresas(a",
-     "authenticated: EXISTS ( SELECT 1 FROM public.vagas v WHERE v.id = candidaturas.vaga_id AND v.empresa_id = public.get_auth_empresa_id() )"
+     "authenticated: EXISTS ( SELECT 1 FROM public.vagas v WHERE v.id = candidaturas.vaga_id AND v.empresa_id = public.get_auth_empresa_id() )",
+     "authenticated: public.vejo_candidatos_da_vaga(vaga_id)"
     ],
     "UPDATE": [
      "authenticated: EXISTS (SELECT 1 FROM public.vagas v WHERE v.id = candidaturas.vaga_id AND v.empresa_id IN (SELECT public.get_user_empresas(a",
-     "authenticated: EXISTS ( SELECT 1 FROM public.vagas v WHERE v.id = candidaturas.vaga_id AND v.empresa_id = public.get_auth_empresa_id() )"
+     "authenticated: EXISTS ( SELECT 1 FROM public.vagas v WHERE v.id = candidaturas.vaga_id AND v.empresa_id = public.get_auth_empresa_id() )",
+     "authenticated: public.vejo_candidatos_da_vaga(vaga_id)"
     ],
     "DELETE": [
      "authenticated: EXISTS (SELECT 1 FROM public.vagas v WHERE v.id = candidaturas.vaga_id AND v.empresa_id IN (SELECT public.get_user_empresas(a",
-     "authenticated: EXISTS ( SELECT 1 FROM public.vagas v WHERE v.id = candidaturas.vaga_id AND v.empresa_id = public.get_auth_empresa_id() )"
+     "authenticated: EXISTS ( SELECT 1 FROM public.vagas v WHERE v.id = candidaturas.vaga_id AND v.empresa_id = public.get_auth_empresa_id() )",
+     "authenticated: public.vejo_candidatos_da_vaga(vaga_id)"
     ]
    },
    "cargo_faixas_salariais": {
@@ -299724,6 +300824,7 @@
     "rls": "enabled",
     "SELECT": [
      "public: empresa_id IS NULL OR public.pertence_a_empresa(empresa_id)",
+     "authenticated: (SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
      "authenticated: (\"empresa_id\" IN ( SELECT \"public\".\"get_user_empresas\"(\"auth\".\"uid\"()) AS \"get_user_empresas\"))"
     ],
     "INSERT": [],
@@ -300108,6 +301209,7 @@
      "authenticated: public.sou_o_colaborador(colaborador_id)",
      "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = dependentes.colaborador_id AND public.pode_gerir_rh(c.empresa_id) ",
      "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = dependentes.colaborador_id AND public.pode_gerir_pessoas(c.empresa",
+     "authenticated: arquivado_em IS NULL",
      "authenticated: EXISTS ( SELECT 1 FROM public.colaboradores c WHERE c.id = dependentes.colaborador_id AND public.pode_gerir_rh(c.empresa_id) ",
      "authenticated: public.sou_o_colaborador(colaborador_id)"
     ],
@@ -300198,10 +301300,12 @@
    "despesas_aprovacoes_log": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: empresa_id IN (SELECT get_user_empresas(auth.uid()))"
+     "authenticated: empresa_id IN (SELECT get_user_empresas(auth.uid()))",
+     "authenticated: EXISTS (SELECT 1 FROM public.despesas d WHERE d.id = despesa_id)"
     ],
     "INSERT": [
-     "authenticated: empresa_id IN (SELECT get_user_empresas(auth.uid())) AND usuario_id = auth.uid()"
+     "authenticated: empresa_id IN (SELECT get_user_empresas(auth.uid())) AND usuario_id = auth.uid()",
+     "authenticated: false"
     ],
     "UPDATE": [],
     "DELETE": []
@@ -301102,8 +302206,8 @@
    "ferias_aprovacoes_log": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: EXISTS (SELECT 1 FROM public.ferias f WHERE f.id = ferias_id)",
-     "public: (\"auth\".\"uid\"() IN ( SELECT \"user_roles\".\"user_id\" FROM \"public\".\"user_roles\" WHERE (\"user_roles\".\"role\" = ANY (ARRAY['admin'::\"publ"
+     "public: (\"auth\".\"uid\"() IN ( SELECT \"user_roles\".\"user_id\" FROM \"public\".\"user_roles\" WHERE (\"user_roles\".\"role\" = ANY (ARRAY['admin'::\"publ",
+     "authenticated: EXISTS (SELECT 1 FROM public.ferias f WHERE f.id = ferias_id)"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -301231,7 +302335,8 @@
      "public: auth.uid() = usuario_id",
      "authenticated: auth.uid() = usuario_id AND empresa_id IN (SELECT public.get_user_empresas(auth.uid()))",
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) AND ( public.is_admin(auth.uid()) OR public.dp_e_gestor_ou_rh(aut",
-     "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) AND public.is_admin(auth.uid())"
+     "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid())) AND public.is_admin(auth.uid())",
+     "authenticated: (SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false)) "
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -301250,11 +302355,13 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: EXISTS ( SELECT 1 FROM public.folhas_pagamento f WHERE f.id = folha_auditoria.folha_id AND f.empresa_id IN (SELECT public.get",
-     "public: EXISTS ( SELECT 1 FROM public.folhas_pagamento f WHERE f.id = folha_auditoria.folha_id AND (f.empresa_id IS NULL OR public.pertence_"
+     "public: EXISTS ( SELECT 1 FROM public.folhas_pagamento f WHERE f.id = folha_auditoria.folha_id AND (f.empresa_id IS NULL OR public.pertence_",
+     "authenticated: (SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))"
     ],
     "INSERT": [
      "authenticated: ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'rh'::public.app_role) ) AND EXISTS ( ",
-     "public: EXISTS ( SELECT 1 FROM public.folhas_pagamento f WHERE f.id = folha_auditoria.folha_id AND (f.empresa_id IS NULL OR public.pertence_"
+     "public: EXISTS ( SELECT 1 FROM public.folhas_pagamento f WHERE f.id = folha_auditoria.folha_id AND (f.empresa_id IS NULL OR public.pertence_",
+     "authenticated: (SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))"
     ],
     "UPDATE": [],
     "DELETE": []
@@ -302759,6 +303866,7 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: public.is_admin(auth.uid()) OR public.pode_gerir_pessoas(empresa_id)",
+     "authenticated: (SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))",
      "authenticated: (\"empresa_id\" IN ( SELECT \"public\".\"get_user_empresas\"(\"auth\".\"uid\"()) AS \"get_user_empresas\"))"
     ],
     "INSERT": [
@@ -302949,20 +304057,24 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: EXISTS ( SELECT 1 FROM public.pesquisas p WHERE p.id = pesquisa_id AND p.empresa_id IN (SELECT public.get_user_empresas(auth.",
-     "authenticated: public.is_admin(auth.uid()) OR pesquisa_id IN ( SELECT id FROM public.pesquisas WHERE empresa_id IN (SELECT public.get_user_e"
+     "authenticated: public.is_admin(auth.uid()) OR pesquisa_id IN ( SELECT id FROM public.pesquisas WHERE empresa_id IN (SELECT public.get_user_e",
+     "authenticated: (SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false)) "
     ],
     "INSERT": [
      "authenticated: EXISTS ( SELECT 1 FROM public.pesquisas p WHERE p.id = pesquisa_id AND p.empresa_id IN (SELECT public.get_user_empresas(auth.",
      "authenticated: public.is_admin(auth.uid()) OR pesquisa_id IN ( SELECT id FROM public.pesquisas WHERE empresa_id IN (SELECT public.get_user_e",
-     "authenticated: (SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role) OR public.has_role(auth.uid(), 'ges"
+     "authenticated: (SELECT public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'rh'::public.app_role) OR public.has_role(auth.uid(), 'ges",
+     "authenticated: colaborador_id IS NULL OR public.sou_o_colaborador(colaborador_id)"
     ],
     "UPDATE": [
      "authenticated: EXISTS ( SELECT 1 FROM public.pesquisas p WHERE p.id = pesquisa_id AND p.empresa_id IN (SELECT public.get_user_empresas(auth.",
-     "authenticated: public.is_admin(auth.uid()) OR pesquisa_id IN ( SELECT id FROM public.pesquisas WHERE empresa_id IN (SELECT public.get_user_e"
+     "authenticated: public.is_admin(auth.uid()) OR pesquisa_id IN ( SELECT id FROM public.pesquisas WHERE empresa_id IN (SELECT public.get_user_e",
+     "authenticated: (SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))"
     ],
     "DELETE": [
      "authenticated: EXISTS ( SELECT 1 FROM public.pesquisas p WHERE p.id = pesquisa_id AND p.empresa_id IN (SELECT public.get_user_empresas(auth.",
-     "authenticated: public.is_admin(auth.uid()) OR pesquisa_id IN ( SELECT id FROM public.pesquisas WHERE empresa_id IN (SELECT public.get_user_e"
+     "authenticated: public.is_admin(auth.uid()) OR pesquisa_id IN ( SELECT id FROM public.pesquisas WHERE empresa_id IN (SELECT public.get_user_e",
+     "authenticated: (SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false))"
     ]
    },
    "pii_access_alerts": {
@@ -304318,8 +305430,8 @@
      "authenticated: (\"empresa_id\" IN ( SELECT \"user_empresas\".\"empresa_id\" FROM \"public\".\"user_empresas\" WHERE (\"user_empresas\".\"user_id\" = \"auth"
     ],
     "INSERT": [
-     "authenticated: public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)",
-     "authenticated: (\"empresa_id\" IN ( SELECT \"user_empresas\".\"empresa_id\" FROM \"public\".\"user_empresas\" WHERE (\"user_empresas\".\"user_id\" = \"auth"
+     "authenticated: (\"empresa_id\" IN ( SELECT \"user_empresas\".\"empresa_id\" FROM \"public\".\"user_empresas\" WHERE (\"user_empresas\".\"user_id\" = \"auth",
+     "authenticated: public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)"
     ],
     "UPDATE": [],
     "DELETE": []
@@ -304355,6 +305467,17 @@
     "DELETE": [
      "authenticated: ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'rh'::public.app_role) ) AND empresa_i"
     ]
+   },
+   "sst_regimento_papel": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.pode_gerir_rh(empresa_id) OR public.sou_o_colaborador(colaborador_id)"
+    ],
+    "INSERT": [
+     "authenticated: public.pode_gerir_rh(empresa_id)"
+    ],
+    "UPDATE": [],
+    "DELETE": []
    },
    "sst_riscos_ambientais": {
     "rls": "enabled",
@@ -304977,21 +306100,25 @@
     "SELECT": [
      "authenticated: inscricao_id IN ( SELECT ic.id FROM public.inscricoes_cursos ic JOIN public.colaboradores c ON c.id = ic.colaborador_id WHERE",
      "authenticated: EXISTS ( SELECT 1 FROM public.inscricoes_cursos ic WHERE ic.id = treinamento_feedback.inscricao_id AND public.pertence_a_empr",
+     "authenticated: EXISTS (SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = inscricao_id AND (public.pode_gerir_rh(i.empresa_id) OR public.",
      "authenticated: EXISTS ( SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = treinamento_feedback.inscricao_id AND ( public.pode_gerir_rh(i"
     ],
     "INSERT": [
      "authenticated: inscricao_id IN ( SELECT ic.id FROM public.inscricoes_cursos ic JOIN public.colaboradores c ON c.id = ic.colaborador_id WHERE",
      "authenticated: EXISTS ( SELECT 1 FROM public.inscricoes_cursos ic WHERE ic.id = treinamento_feedback.inscricao_id AND public.pertence_a_empr",
+     "authenticated: EXISTS (SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = inscricao_id AND public.sou_o_colaborador(i.colaborador_id))",
      "authenticated: EXISTS ( SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = treinamento_feedback.inscricao_id AND ( public.pode_gerir_rh(i"
     ],
     "UPDATE": [
      "authenticated: inscricao_id IN ( SELECT ic.id FROM public.inscricoes_cursos ic JOIN public.colaboradores c ON c.id = ic.colaborador_id WHERE",
      "authenticated: EXISTS ( SELECT 1 FROM public.inscricoes_cursos ic WHERE ic.id = treinamento_feedback.inscricao_id AND public.pertence_a_empr",
+     "authenticated: EXISTS (SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = inscricao_id AND public.pode_gerir_rh(i.empresa_id))",
      "authenticated: EXISTS ( SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = treinamento_feedback.inscricao_id AND ( public.pode_gerir_rh(i"
     ],
     "DELETE": [
      "authenticated: inscricao_id IN ( SELECT ic.id FROM public.inscricoes_cursos ic JOIN public.colaboradores c ON c.id = ic.colaborador_id WHERE",
      "authenticated: EXISTS ( SELECT 1 FROM public.inscricoes_cursos ic WHERE ic.id = treinamento_feedback.inscricao_id AND public.pertence_a_empr",
+     "authenticated: EXISTS (SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = inscricao_id AND public.pode_gerir_rh(i.empresa_id))",
      "authenticated: EXISTS ( SELECT 1 FROM public.inscricoes_cursos i WHERE i.id = treinamento_feedback.inscricao_id AND ( public.pode_gerir_rh(i"
     ]
    },
@@ -305299,10 +306426,12 @@
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))"
     ],
     "UPDATE": [
-     "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))"
+     "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))",
+     "authenticated: public.vejo_candidatos_da_vaga(id)"
     ],
     "DELETE": [
-     "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))"
+     "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))",
+     "authenticated: public.vejo_candidatos_da_vaga(id)"
     ]
    },
    "vales_alimentacao": {
@@ -305634,7 +306763,8 @@
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))",
      "authenticated: workflow_id IN ( SELECT id FROM public.workflows_definicoes WHERE empresa_id IN (SELECT public.get_user_empresa_ids()) )",
      "authenticated: EXISTS ( SELECT 1 FROM public.workflows_definicoes w WHERE w.id = workflows_execucoes.workflow_id AND w.empresa_id = public.g",
-     "authenticated: public.pode_gerir_rh(empresa_id) OR solicitante_id = auth.uid() OR (entidade_tipo <> 'admissao' AND public.pode_gerir_pessoas"
+     "authenticated: public.pode_gerir_rh(empresa_id) OR solicitante_id = auth.uid() OR (entidade_tipo <> 'admissao' AND public.pode_gerir_pessoas",
+     "authenticated: (SELECT COALESCE(public.is_admin(auth.uid()), false) OR COALESCE(public.has_role(auth.uid(), 'rh'::public.app_role), false)) "
     ],
     "INSERT": [
      "authenticated: empresa_id IN (SELECT public.get_user_empresas(auth.uid()))",
@@ -306322,6 +307452,10 @@
    "supabase/migrations/20261228172000_usa_sistema_e_email_corporativo.sql",
    "supabase/migrations/20261228180000_colaborador_de_teste.sql",
    "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql",
+   "supabase/migrations/20261229120000_ausencias_da_equipe.sql",
+   "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql",
+   "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql",
+   "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql",
    "supabase/migrations/20261229130000_situacao_de_acesso.sql",
    "supabase/migrations/20261229130000_situacao_de_acesso.verify.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -306338,6 +307472,8 @@
    "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql",
    "supabase/rollback/20261228125000_contrato_limite_de_tentativas_rollback.sql",
    "supabase/rollback/20261228130000_calendario_por_unidade_rollback.sql",
+   "supabase/rollback/20261229120000_ausencias_da_equipe_rollback.sql",
+   "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
    "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql",
    "supabase/tests/ferias_embed.test.ts",
    "supabase/tests/migration_consistency.test.ts",
@@ -306555,6 +307691,7 @@
    "fn_pensoes_set_empresa",
    "fn_promocao_corrige_historico",
    "fn_recalcular_dobra_e_alertas",
+   "fn_regimento_papel_registra",
    "fn_relogio_confirma_lancamento",
    "fn_revogar_espelho_ao_alterar_batida",
    "fn_sync_holerite_from_folha_item",
@@ -323329,6 +324466,230 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "ausencias_da_equipe",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229120000_ausencias_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "ausencias_da_equipe",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229120000_ausencias_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sou_gestor_direto",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229120000_ausencias_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sou_gestor_direto",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229120000_ausencias_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_indicadores_pessoal",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229120000_ausencias_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_indicadores_pessoal",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229120000_ausencias_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ferias_para_o_gestor_decidir",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "decidir_ferias_da_equipe",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ferias_registrar_decisao_do_rh",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ferias_para_o_gestor_decidir",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "decidir_ferias_da_equipe",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_ajuste_do_dia_decisao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "usar_pin_conferido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pedidos_da_equipe",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "decidir_pedido_da_equipe",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pedidos_da_equipe",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "decidir_pedido_da_equipe",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "vejo_candidatos_da_vaga",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "vejo_candidatos_da_vaga",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_vaga_quem_pediu",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_candidatura_quem_inscreve",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "candidatos_das_minhas_vagas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "candidatos_das_minhas_vagas",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sst_regimento_papel",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "sst_regimento_papel",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "sst_regimento_papel",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_regimento_papel_registra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fn_dependente_arquiva",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "vw_colaboradores_completo",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
@@ -326268,6 +327629,7 @@
    "comissao_destinos",
    "departamentos_de_para",
    "folha_liquido_negativo",
+   "sst_regimento_papel",
    "feedbacks_360_aprovacoes_gestor",
    "feedbacks_360_consolidacoes"
   ],
@@ -328254,6 +329616,7 @@
     "created_at"
    ],
    "folha_liquido_negativo": [],
+   "sst_regimento_papel": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -331139,13 +332502,6 @@
    },
    {
     "kind": "segurança",
-    "msg": "função `get_colaborador_banco_horas` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
     "msg": "função `get_cron_jobs_health` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
@@ -331286,13 +332642,6 @@
    },
    {
     "kind": "segurança",
-    "msg": "função `medida_aprovar` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
     "msg": "função `medida_arquivar` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
@@ -331329,13 +332678,6 @@
    {
     "kind": "segurança",
     "msg": "função `medida_registrar_ciencia_publica` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `medida_rejeitar` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
     ]
@@ -331412,13 +332754,6 @@
    },
    {
     "kind": "segurança",
-    "msg": "função `programacao_ferias_aprovar_gestor` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
     "msg": "função `programacao_ferias_aprovar_rh` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
@@ -331427,20 +332762,6 @@
    {
     "kind": "segurança",
     "msg": "função `programacao_ferias_converter` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `programacao_ferias_mover` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `programacao_ferias_rejeitar` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
     ]
@@ -332071,7 +333392,7 @@
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "433/527 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …"
+   "433/528 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …"
   ]
  },
  "manual": [],
@@ -395105,7 +396426,7 @@
   },
   "src/schemas/tableColumns.ts": {
    "path": "src/schemas/tableColumns.ts",
-   "lines": 4611,
+   "lines": 4621,
    "exports": [
     "const TABLE_COLUMNS"
    ],
@@ -434034,6 +435355,53 @@
    "path": "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.verify.sql",
    "lines": 17
   },
+  "supabase/migrations/20261229120000_ausencias_da_equipe.sql": {
+   "path": "supabase/migrations/20261229120000_ausencias_da_equipe.sql",
+   "lines": 352,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261229120000_ausencias_da_equipe.verify.sql": {
+   "path": "supabase/migrations/20261229120000_ausencias_da_equipe.verify.sql",
+   "lines": 32
+  },
+  "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql": {
+   "path": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql",
+   "lines": 137,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.verify.sql": {
+   "path": "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.verify.sql",
+   "lines": 19
+  },
+  "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql": {
+   "path": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql",
+   "lines": 331,
+   "temporal": [
+    "WHERE colaborador_id = _colaborador_id AND conferido_por = auth.uid() AND conferido_em > now() - interval '2 minutes';"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.verify.sql": {
+   "path": "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.verify.sql",
+   "lines": 47
+  },
+  "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql": {
+   "path": "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql",
+   "lines": 99
+  },
+  "supabase/migrations/20261229123000_criterio_unico_do_gestor.verify.sql": {
+   "path": "supabase/migrations/20261229123000_criterio_unico_do_gestor.verify.sql",
+   "lines": 11
+  },
+  "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql": {
+   "path": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql",
+   "lines": 244,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.verify.sql": {
+   "path": "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.verify.sql",
+   "lines": 41
+  },
   "supabase/migrations/20261229130000_situacao_de_acesso.sql": {
    "path": "supabase/migrations/20261229130000_situacao_de_acesso.sql",
    "lines": 23,
@@ -434269,6 +435637,37 @@
   "supabase/rollback/20261228180000_colaborador_de_teste_rollback.sql": {
    "path": "supabase/rollback/20261228180000_colaborador_de_teste_rollback.sql",
    "lines": 15
+  },
+  "supabase/rollback/20261229120000_ausencias_da_equipe_rollback.sql": {
+   "path": "supabase/rollback/20261229120000_ausencias_da_equipe_rollback.sql",
+   "lines": 236,
+   "uses_service_role": true
+  },
+  "supabase/rollback/20261229121000_gestor_decide_ferias_da_equipe_rollback.sql": {
+   "path": "supabase/rollback/20261229121000_gestor_decide_ferias_da_equipe_rollback.sql",
+   "lines": 10
+  },
+  "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql": {
+   "path": "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
+   "lines": 614,
+   "rule_comments": [
+    "INTO v_config FROM public.configuracoes_ponto WHERE empresa_id = p_empresa_id LIMIT 1;"
+   ],
+   "temporal": [
+    "CASE WHEN 1 >= 5 THEN now() + interval '5 minutes' ELSE NULL END",
+    "IF v_data IS NULL OR v_hora IS NULL OR (v_data + v_hora) > (now() AT TIME ZONE 'America/Sao_Paulo') + interval '5 minutes' THEN",
+    "THEN now() + interval '5 minutes' ELSE NULL END",
+    "THEN now() + interval '5 minutes' ELSE NULL END,"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/rollback/20261229123000_criterio_unico_do_gestor_rollback.sql": {
+   "path": "supabase/rollback/20261229123000_criterio_unico_do_gestor_rollback.sql",
+   "lines": 11
+  },
+  "supabase/rollback/20261229124000_candidatos_regimento_e_dependente_rollback.sql": {
+   "path": "supabase/rollback/20261229124000_candidatos_regimento_e_dependente_rollback.sql",
+   "lines": 31
   },
   "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql": {
    "path": "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql",
@@ -434605,10 +436004,36 @@
   }
  },
  "git": {
-  "sha": "5c766f2952c0830e2204e6ab2c6a78cb53248655",
+  "sha": "d1cd2c8c12c45672b6e3dd3ae4d2f40df76a330b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "d1cd2c8",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(banco): criterio unico do gestor entra completo, com o tipo de sst_regimento_papel (#2225)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "src/integrations/supabase/types.ts",
+     "src/schemas/tableColumns.ts",
+     "supabase/migrations/20261229120000_ausencias_da_equipe.sql",
+     "supabase/migrations/20261229120000_ausencias_da_equipe.verify.sql",
+     "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.sql",
+     "supabase/migrations/20261229121000_gestor_decide_ferias_da_equipe.verify.sql",
+     "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.sql",
+     "supabase/migrations/20261229122000_gestor_so_pela_porta_da_equipe.verify.sql",
+     "supabase/migrations/20261229123000_criterio_unico_do_gestor.sql",
+     "supabase/migrations/20261229123000_criterio_unico_do_gestor.verify.sql",
+     "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.sql",
+     "supabase/migrations/20261229124000_candidatos_regimento_e_dependente.verify.sql",
+     "supabase/rollback/20261229120000_ausencias_da_equipe_rollback.sql",
+     "supabase/rollback/20261229121000_gestor_decide_ferias_da_equipe_rollback.sql",
+     "supabase/rollback/20261229122000_gestor_so_pela_porta_da_equipe_rollback.sql",
+     "supabase/rollback/20261229123000_criterio_unico_do_gestor_rollback.sql",
+     "supabase/rollback/20261229124000_candidatos_regimento_e_dependente_rollback.sql"
+    ]
+   },
    {
     "sha": "5c766f2",
     "date": "2026-12-31",
@@ -435187,39 +436612,20 @@
      "src/pages/AfastamentosPage.tsx",
      "src/pages/PontoPage.tsx"
     ]
-   },
-   {
-    "sha": "c7e2ae0",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(colaboradores): tela de conferencia das diferencas e do cadastro incompleto (E231) (#2176)",
-    "files": [
-     "docs/evidencias/e231-conferencia-cadastro.png",
-     "inventario/estado/rotas.json",
-     "src/App.tsx",
-     "src/components/colaboradores/ColaboradorTable.tsx",
-     "src/components/conferencia-cadastro/CadastrosIncompletos.tsx",
-     "src/components/conferencia-cadastro/DiferencasDaPessoa.tsx",
-     "src/components/conferencia-cadastro/DiferencasResolvidas.tsx",
-     "src/components/conferencia-cadastro/__tests__/camposCadastro.test.ts",
-     "src/components/conferencia-cadastro/camposCadastro.ts",
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/__tests__/AppSidebar.menu.test.ts",
-     "src/pages/ConferenciaCadastroPage.tsx",
-     "src/pages/__tests__/ConferenciaCadastroPage.test.tsx",
-     "src/services/__tests__/conferenciaCadastroService.test.ts",
-     "src/services/conferenciaCadastroService.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    4
+    5
    ],
    [
     "src/integrations/supabase/types.ts",
-    4
+    5
+   ],
+   [
+    "src/schemas/tableColumns.ts",
+    3
    ],
    [
     "supabase/functions/_shared/tabelasLegais.ts",
@@ -435287,10 +436693,6 @@
    ],
    [
     "graphify-out/manifest.json",
-    2
-   ],
-   [
-    "inventario/estado/rotas.json",
     2
    ]
   ]
