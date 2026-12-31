@@ -1,0 +1,14 @@
+fix: preservar a fila de ponto quando a descriptografia falha
+
+Quando `ponto_offline_queue` no localStorage não podia ser descriptografada,
+o blob era apagado sem deixar rastro: a batida sumia e ninguém conseguia
+investigar. Agora o conteúdo bruto é copiado para
+`ponto_offline_queue_corrompida_<timestamp>` (mantendo no máximo 3 cópias),
+o log registra apenas o tamanho do blob (sem dado pessoal) e a sincronização
+devolve `filaIlegivel: true` para a UI avisar o colaborador em vez de exibir
+o genérico "1 batida não pôde ser sincronizada".
+
+Mesmo tratamento no caminho de `queueRegistro`, que também podia perder a
+fila local.
+
+Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
