@@ -317,8 +317,6 @@ export const CONTRATOS: Record<string, Contrato> = {
     ['empresaId', 'folhaId', 'version', 'motivo'],
   ),
   relatorio: schema({ tipo: 'folha', empresaId: E, competencia: COMP }, ['tipo', 'empresaId', 'competencia']),
-  // Desligada (410): só confere se o corpo é JSON e ignora o conteúdo.
-  'sincronizar-bitrix': semEntrada,
   'tabelas-dominio': schema({ type: 'cbo' }, ['type'], {
     invalidos: [['ano fora da faixa', { type: 'inss', ano: 1900 }, 'ano']],
   }),

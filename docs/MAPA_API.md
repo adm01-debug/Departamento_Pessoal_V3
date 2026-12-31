@@ -28,7 +28,7 @@ pelo bridge (`POST /functions/v1/external-db-bridge`), que aplica:
 | `calcular-folha`, `fechar-folha`, `calcular-13-salario`, `calcular-ferias`, `calcular-provisoes` | JWT + CSRF + authz + idempotência | ✅ núcleo fiscal | — |
 | `gerar-holerite`, `distribuir-holerites`, `gerar-guias`, `cnab-remessa`, `pix-lote`, `fgts-digital`, `dctfweb`, `enviar-esocial` | JWT + CSRF | ✅ endurecidas | eSocial/FGTS/DCTF em modo simulação até credenciais |
 | `processar-ponto`, `processar-ponto-offline`, `validar-biometria` | JWT + assinatura HMAC (offline) | 🟡 parcial | biometria real pendente |
-| `sincronizar-bitrix` | JWT | 🟡 parcial | ver E-062…E-065 |
+| `sincronizar-bitrix` | — | ❌ **removida** (E118, 31/12/2026) | Bitrix24 desligado (RB-206); cadastro é no DP; histórico em tag `arquivo/2026-12-31/sincronizar-bitrix-e118` |
 | `migrate-helper` | — | ❌ **removida** (A-015, 30/08/2026) | exfiltrava credenciais |
 
 Demais funções: ver `docs/auditoria/estado/08-edge-functions.md` (inventário

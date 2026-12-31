@@ -59,9 +59,11 @@ producao (regra 8) e deve ser feita por migration com sidecar `.verify.sql`:
 2. `ALTER TABLE public.colaboradores DROP COLUMN bitrix_id,
    DROP COLUMN bitrix_sync_status, DROP COLUMN bitrix_ultima_sync`
    (0 de 16 preenchidos).
-3. Remover `supabase/functions/sincronizar-bitrix/` (edge descontinuada +
-   `_legado` + teste), preservando o arquivo historico em tag `arquivo/*`
-   antes de apagar.
+3. ~~Remover `supabase/functions/sincronizar-bitrix/`~~ **FEITO em 31/12/2026**
+   (E118): pasta removida, tag `arquivo/2026-12-31/sincronizar-bitrix-e118`
+   com o historico, entrada tirada de `_shared/contratos/registro.ts`, e o
+   `docs/MAPA_API.md` / `08-edge-functions.md` atualizados. Falta apagar a
+   funcao no projeto Supabase (depende do dono: e deploy).
 4. Manter `_shared/sanitize.ts` e seus testes: a higiene contra credencial
    vazada em URL vale para qualquer integracao, nao so para o Bitrix24.
 
