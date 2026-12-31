@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4c56afdf1162b2e187f40155ef449da531a6d1ed",
+  "commit": "c45255e93802cda809624d13db6461c750387674",
   "branch": "main",
-  "data_commit": "2026-12-30T19:34:12-03:00",
+  "data_commit": "2026-12-30T21:00:04-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "c45255e",
+    "data": "2026-12-30",
+    "assunto": "fix(férias): aviso de pagamento chega uma vez por fase, não todo dia (#2119)"
+   },
    {
     "sha": "4c56afd",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "796d70b",
     "data": "2026-12-29",
     "assunto": "fix(banco,login): lote de migrations volta a rodar, e Sair não mostra sessão expirada (#2167)"
-   },
-   {
-    "sha": "ef62908",
-    "data": "2026-12-29",
-    "assunto": "feat(ponto,despesas): decisão por outra pessoa, login 503 e lote que se repete (DDL, não mergear sem o dono) (#2157)"
    }
   ],
-  "arquivos_mudados_7d": 1473,
+  "arquivos_mudados_7d": 1476,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5758,
+  "arquivos_total": 5761,
   "arquivos_codigo": 3219,
   "linhas_codigo": 611668,
   "rotas": 127,
@@ -326,7 +326,7 @@
   "hooks": 163,
   "edge_functions": 80,
   "tabelas": 462,
-  "migrations": 1690,
+  "migrations": 1692,
   "cron_jobs": 46,
   "testes": 1278,
   "workflows": 24,

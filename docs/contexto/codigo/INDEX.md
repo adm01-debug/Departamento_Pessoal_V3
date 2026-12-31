@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4c56afdf1162b2e187f40155ef449da531a6d1ed` (2026-12-30T19:34:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c45255e93802cda809624d13db6461c750387674` (2026-12-30T21:00:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2887), SQL (1802), Markdown (472), JavaScript (324), Shell (77), JSON (64), YAML (59), Python (9)
+- linguagens: TypeScript (2887), SQL (1805), Markdown (472), JavaScript (324), Shell (77), JSON (64), YAML (59), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5758 |
+| arquivos_total | 5761 |
 | arquivos_codigo | 3219 |
 | linhas_codigo | 611668 |
 | rotas | 127 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 163 |
 | edge_functions | 80 |
 | tabelas | 462 |
-| migrations | 1690 |
+| migrations | 1692 |
 | cron_jobs | 46 |
 | testes | 1278 |
 | workflows | 24 |
@@ -439,13 +439,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40418 nós · 90591 arestas · 3645 comunidades · grafo do commit `4c56afdf`
-- comunidades maiores: lucide-react (671), @tanstack/react-query (595), button.tsx (544), cn (515), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (427), ref_node_fs (401), App.tsx (370), createErrorResponse (351), client.ts (349), react (276)
+- 40433 nós · 90603 arestas · 3647 comunidades · grafo do commit `c45255e9`
+- comunidades maiores: @tanstack/react-query (859), cn (799), button.tsx (620), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (474), ref_node_fs (375), createErrorResponse (331), AvaliacaoPage.tsx (305), App.tsx (297), format.ts (276), react (251)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), formatCurrency() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/canonical-migrations.yml (50)
+- .github/workflows/canonical-migrations.yml (51)
 - docs/qa/05-PROGRESSO.md (28)
 - package.json (20)
 - package-lock.json (18)
@@ -725,6 +725,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-30 `c45255e` fix(férias): aviso de pagamento chega uma vez por fase, não todo dia (#2119)
 - 2026-12-30 `4c56afd` chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#2185)
 - 2026-12-30 `ff41aab` feat(rescisao): 13º do ano já pago, avo do ano seguinte e base do FGTS (#2197)
 - 2026-12-30 `37248b6` feat(jornadas): tela da jornada semanal por data, ligada de ponta a ponta (#2194)
@@ -739,7 +740,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `50aca41` feat(colaboradores): leitura entre sistemas diz quem saiu e quando (#2138)
 - 2026-12-30 `72f7fbb` ci: guarda de configuração exige a trava de banco pelo nome (#2118)
 - 2026-12-29 `04d3897` fix(design): fecha a cauda de bordas fracas que sobrou do painel executivo (#2182)
-- 2026-12-29 `e765afc` fix(design): painel executivo, indicadores, provisoes e seguranca leem os mesmos tokens (era #2169) (#2181)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

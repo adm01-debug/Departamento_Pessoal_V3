@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(férias): aviso de pagamento chega uma vez por fase, não todo dia (#2119)",
    "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#2185)",
    "feat(rescisao): 13º do ano já pago, avo do ano seguinte e base do FGTS (#2197)",
    "feat(jornadas): tela da jornada semanal por data, ligada de ponta a ponta (#2194)",
-   "fix(design): centro das colunas Identificacao e Posicao na lista de colaboradores (E014) (#2195)",
-   "feat(folha): tabelas legais por competência, férias na folha do mês e divisor 210 (substitui a #2095) (#2183)"
+   "fix(design): centro das colunas Identificacao e Posicao na lista de colaboradores (E014) (#2195)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

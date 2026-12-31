@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4c56afdf1162b2e187f40155ef449da531a6d1ed",
+  "sha": "c45255e93802cda809624d13db6461c750387674",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-30 23:11 UTC",
-  "files_total": 5776,
-  "code_files": 5019,
-  "code_lines": 738346
+  "generated_at": "2026-12-31 00:04 UTC",
+  "files_total": 5779,
+  "code_files": 5022,
+  "code_lines": 738506
  },
  "version": "1.3.2",
- "facts_hash": "517e01678fab422a",
+ "facts_hash": "f134ac7a05cdc10c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -421,7 +421,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1802,
+   ".sql": 1805,
    ".ts": 1522,
    ".tsx": 1365,
    ".mjs": 297,
@@ -66867,14 +66867,15 @@
    },
    "notificar_ferias_pagamento_d5": {
     "args": "",
-    "returns": "integer",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "returns": "INTEGER",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228170000_aviso_pagamento_ferias_sem_repetir_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_alerta RECORD; v_user RECORD; v_count INT := 0; v_titulo TEXT; v_msg TEXT; BEGIN FOR v_alerta IN SELECT id, empresa_id, colaborador_id, data_inicio, dias_ate_inicio, severidade FROM public.v_ferias_alerta_pagamento_d2 WHERE severidade IN ('atencao','critico','violacao_grave') LOOP v_titulo := CASE v_alerta.severidade WHEN 'violacao_grave' THEN '🚨 Férias iniciada SEM pagamento (Art. 145 CLT)' WHEN 'critico' THEN '⚠️ Pagamento de férias vence em ≤2 dias (Art. 145)' ELSE 'ℹ️ Pagamento de férias vence em ≤5 dias' END; v_msg := format( 'Colaborador %s — início %s (em %s dia(s)). Confirme o pagamento no painel de Férias.', v_alerta.colaborador_id, to_char(v_alerta.data_inicio, 'DD/MM/YYY …",
     "raises": [],
     "tables": [
+     "auth",
      "logs_sistema",
      "notificacoes",
      "user_empresas",
@@ -84951,6 +84952,8 @@
    "supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.verify.sql",
    "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.sql",
    "supabase/migrations/20261228160000_folha_liquido_negativo_com_decisao.verify.sql",
+   "supabase/migrations/20261228170000_aviso_pagamento_ferias_sem_repetir.sql",
+   "supabase/migrations/20261228170000_aviso_pagamento_ferias_sem_repetir.verify.sql",
    "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql",
    "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.verify.sql",
    "supabase/migrations/20261229101000_quem_grava_cadastros_e_registros.sql",
@@ -84993,6 +84996,7 @@
    "supabase/rollback/20261228140000_jornada_padrao_por_data_rollback.sql",
    "supabase/rollback/20261228150000_aviso_ferias_sem_aprovacao_rollback.sql",
    "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql",
+   "supabase/rollback/20261228170000_aviso_pagamento_ferias_sem_repetir_rollback.sql",
    "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql",
    "supabase/seeds/bancos_seed.sql",
    "supabase/seeds/cargos_seed.sql",
@@ -101473,6 +101477,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "notificar_ferias_pagamento_d5",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228170000_aviso_pagamento_ferias_sem_repetir.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "vw_colaboradores_completo",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
@@ -103573,6 +103585,14 @@
     "objkind": "function",
     "roles": "anon, authenticated, service_role",
     "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notificar_ferias_pagamento_d5",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollback/20261228170000_aviso_pagamento_ferias_sem_repetir_rollback.sql"
    },
    {
     "kind": "revoke",
@@ -126843,8 +126863,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1690,
-   "lines": 132816,
+   "files": 1692,
+   "lines": 132913,
    "tables": [
     "colaboradores",
     "documentos",
@@ -126978,8 +126998,8 @@
   },
   {
    "module": "supabase/rollback",
-   "files": 23,
-   "lines": 2720,
+   "files": 24,
+   "lines": 2783,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -127008,6 +127028,7 @@
     "supabase/rollback/20261228140000_jornada_padrao_por_data_rollback.sql",
     "supabase/rollback/20261228150000_aviso_ferias_sem_aprovacao_rollback.sql",
     "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql",
+    "supabase/rollback/20261228170000_aviso_pagamento_ferias_sem_repetir_rollback.sql",
     "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql"
    ]
   },
@@ -279758,14 +279779,15 @@
    },
    "notificar_ferias_pagamento_d5": {
     "args": "",
-    "returns": "integer",
-    "lang": "",
-    "src": "supabase/rebaseline/20260831_corrected_public.sql",
+    "returns": "INTEGER",
+    "lang": "plpgsql",
+    "src": "supabase/rollback/20261228170000_aviso_pagamento_ferias_sem_repetir_rollback.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_alerta RECORD; v_user RECORD; v_count INT := 0; v_titulo TEXT; v_msg TEXT; BEGIN FOR v_alerta IN SELECT id, empresa_id, colaborador_id, data_inicio, dias_ate_inicio, severidade FROM public.v_ferias_alerta_pagamento_d2 WHERE severidade IN ('atencao','critico','violacao_grave') LOOP v_titulo := CASE v_alerta.severidade WHEN 'violacao_grave' THEN '🚨 Férias iniciada SEM pagamento (Art. 145 CLT)' WHEN 'critico' THEN '⚠️ Pagamento de férias vence em ≤2 dias (Art. 145)' ELSE 'ℹ️ Pagamento de férias vence em ≤5 dias' END; v_msg := format( 'Colaborador %s — início %s (em %s dia(s)). Confirme o pagamento no painel de Férias.', v_alerta.colaborador_id, to_char(v_alerta.data_inicio, 'DD/MM/YYY …",
     "raises": [],
     "tables": [
+     "auth",
      "logs_sistema",
      "notificacoes",
      "user_empresas",
@@ -322076,6 +322098,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "notificar_ferias_pagamento_d5",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228170000_aviso_pagamento_ferias_sem_repetir.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "vw_colaboradores_completo",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
@@ -324176,6 +324206,14 @@
     "objkind": "function",
     "roles": "anon, authenticated, service_role",
     "src": "supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notificar_ferias_pagamento_d5",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollback/20261228170000_aviso_pagamento_ferias_sem_repetir_rollback.sql"
    },
    {
     "kind": "revoke",
@@ -330001,13 +330039,6 @@
    {
     "kind": "segurança",
     "msg": "função `notificar_divergencias_afdt` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rebaseline/20260831_corrected_public.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `notificar_ferias_pagamento_d5` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/rebaseline/20260831_corrected_public.sql"
     ]
@@ -433113,6 +433144,14 @@
    "lines": 23,
    "uses_service_role": true
   },
+  "supabase/migrations/20261228170000_aviso_pagamento_ferias_sem_repetir.sql": {
+   "path": "supabase/migrations/20261228170000_aviso_pagamento_ferias_sem_repetir.sql",
+   "lines": 86
+  },
+  "supabase/migrations/20261228170000_aviso_pagamento_ferias_sem_repetir.verify.sql": {
+   "path": "supabase/migrations/20261228170000_aviso_pagamento_ferias_sem_repetir.verify.sql",
+   "lines": 11
+  },
   "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql": {
    "path": "supabase/migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql",
    "lines": 43,
@@ -433344,6 +433383,10 @@
   "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql": {
    "path": "supabase/rollback/20261228160000_folha_liquido_negativo_com_decisao_rollback.sql",
    "lines": 17
+  },
+  "supabase/rollback/20261228170000_aviso_pagamento_ferias_sem_repetir_rollback.sql": {
+   "path": "supabase/rollback/20261228170000_aviso_pagamento_ferias_sem_repetir_rollback.sql",
+   "lines": 63
   },
   "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql": {
    "path": "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql",
@@ -433680,10 +433723,22 @@
   }
  },
  "git": {
-  "sha": "4c56afdf1162b2e187f40155ef449da531a6d1ed",
+  "sha": "c45255e93802cda809624d13db6461c750387674",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "c45255e",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(férias): aviso de pagamento chega uma vez por fase, não todo dia (#2119)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261228170000_aviso_pagamento_ferias_sem_repetir.sql",
+     "supabase/migrations/20261228170000_aviso_pagamento_ferias_sem_repetir.verify.sql",
+     "supabase/rollback/20261228170000_aviso_pagamento_ferias_sem_repetir_rollback.sql"
+    ]
+   },
    {
     "sha": "4c56afd",
     "date": "2026-12-30",
@@ -434364,110 +434419,36 @@
      "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.sql",
      "supabase/migrations/20261229103000_paineis_e_funcoes_por_papel.verify.sql"
     ]
-   },
-   {
-    "sha": "b504789",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(design): consolida lote de design pendente (#1943 #1946 #1940 #2019) (#2144)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/admissoes/AdmissoesDashboard.tsx",
-     "src/components/banco-horas/EvolucaoSaldoCard.tsx",
-     "src/components/banco-horas/SituacaoSaldosCard.tsx",
-     "src/components/beneficios/BeneficiosDashboard.tsx",
-     "src/components/colaborador-detalhes/BeneficiosTab.tsx",
-     "src/components/dashboard/DashboardHeader.tsx",
-     "src/components/dashboard/HeadcountOverviewCard.tsx",
-     "src/components/dashboard/WorkforceHealthScore.tsx",
-     "src/components/dashboard/analytics/widgets.tsx",
-     "src/components/desligamentos/TurnoverChart.tsx",
-     "src/components/ferias/FeriasDashboard.tsx",
-     "src/components/folha/FolhaDashboard.tsx",
-     "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
-     "src/components/horas-extras/__tests__/PadroesVisuaisSolicitacoes.test.tsx",
-     "src/components/layout/MobileQuickActions.tsx",
-     "src/components/layout/PageLayout.tsx",
-     "src/components/metabase/MetabaseEmbed.tsx",
-     "src/components/ponto/CentralAjustesCabecalho.tsx",
-     "src/components/ponto/GestaoPontoAnalytics.tsx",
-     "src/components/ponto/GestaoRegistrosPonto.tsx",
-     "src/components/ponto/PontoCharts.tsx",
-     "src/components/portal/PortalRegimentoCard.tsx",
-     "src/components/premiacoes/RewardsSimulator.tsx",
-     "src/components/relatorios/RelatoriosAnalyticsTab.tsx",
-     "src/components/settings/SystemHealthTab.tsx",
-     "src/components/sst/SSTExamesTab.tsx",
-     "src/components/turnos/CabecalhoTurnos.tsx",
-     "src/components/workflows/WorkflowDesigner.tsx",
-     "src/index.css",
-     "src/pages/AdminEpisFichasPage.tsx",
-     "src/pages/DashboardExecutivoPage.tsx",
-     "src/pages/IndicadoresPessoalPage.tsx",
-     "src/pages/MedidasAnalyticsPage.tsx",
-     "src/pages/PassivoTrabalhistaPage.tsx",
-     "src/pages/ProvisoesPage.tsx",
-     "src/pages/SegurancaPage.tsx",
-     "tailwind.config.js"
-    ]
    }
   ],
   "hot_files": [
    [
+    ".github/workflows/canonical-migrations.yml",
+    7
+   ],
+   [
     "src/integrations/supabase/types.ts",
     6
-   ],
-   [
-    ".github/workflows/canonical-migrations.yml",
-    6
-   ],
-   [
-    "src/components/beneficios/BeneficiosDashboard.tsx",
-    5
-   ],
-   [
-    "src/components/metabase/MetabaseEmbed.tsx",
-    5
-   ],
-   [
-    "src/pages/PassivoTrabalhistaPage.tsx",
-    5
-   ],
-   [
-    "src/pages/ProvisoesPage.tsx",
-    5
    ],
    [
     "supabase/functions/external-db-bridge/validation.test.ts",
     4
    ],
    [
-    "src/components/ferias/FeriasDashboard.tsx",
+    "src/components/beneficios/BeneficiosDashboard.tsx",
     4
    ],
    [
-    "src/components/ponto/GestaoPontoAnalytics.tsx",
+    "src/components/metabase/MetabaseEmbed.tsx",
     4
    ],
    [
-    "src/pages/DashboardExecutivoPage.tsx",
+    "src/pages/PassivoTrabalhistaPage.tsx",
     4
    ],
    [
-    "src/pages/IndicadoresPessoalPage.tsx",
+    "src/pages/ProvisoesPage.tsx",
     4
-   ],
-   [
-    "docs/auditoria-design/PLANO-150.md",
-    4
-   ],
-   [
-    "src/components/turnos/CabecalhoTurnos.tsx",
-    4
-   ],
-   [
-    "src/components/desligamentos/TurnoverChart.tsx",
-    3
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
@@ -434478,20 +434459,48 @@
     3
    ],
    [
-    "tailwind.config.js",
+    "src/components/ferias/FeriasDashboard.tsx",
     3
    ],
    [
-    "src/components/admissoes/AdmissoesDashboard.tsx",
+    "src/components/ponto/GestaoPontoAnalytics.tsx",
     3
    ],
    [
-    "src/components/premiacoes/RewardsSimulator.tsx",
+    "src/pages/DashboardExecutivoPage.tsx",
     3
    ],
    [
-    "src/components/workflows/WorkflowDesigner.tsx",
+    "src/pages/IndicadoresPessoalPage.tsx",
     3
+   ],
+   [
+    "docs/auditoria-design/PLANO-150.md",
+    3
+   ],
+   [
+    "src/components/turnos/CabecalhoTurnos.tsx",
+    3
+   ],
+   [
+    "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
+    2
+   ],
+   [
+    "src/components/desligamentos/DesligamentoDetailSheet.tsx",
+    2
+   ],
+   [
+    "src/components/desligamentos/TurnoverChart.tsx",
+    2
+   ],
+   [
+    "src/pages/CalculadoraRescisaoPage.tsx",
+    2
+   ],
+   [
+    "src/utils/__tests__/rescisaoCalc.test.ts",
+    2
    ]
   ]
  }
