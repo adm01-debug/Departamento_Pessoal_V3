@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ce0556fc3fe1807b41b312527d429367ea41addb",
+  "sha": "05b2c97e0e606b5d84da6b2b86f948e154469657",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-31 12:41 UTC",
+  "generated_at": "2026-12-31 13:20 UTC",
   "files_total": 5805,
   "code_files": 5046,
-  "code_lines": 742062
+  "code_lines": 742095
  },
  "version": "1.3.2",
- "facts_hash": "161eaa33c0f67b2f",
+ "facts_hash": "83849d9cd914a013",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -126023,7 +126023,7 @@
   {
    "module": "src/components",
    "files": 1371,
-   "lines": 262118,
+   "lines": 262115,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -127972,7 +127972,7 @@
   {
    "module": "supabase/functions",
    "files": 403,
-   "lines": 50650,
+   "lines": 50686,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -258953,6 +258953,10 @@
     "name": "calcular-folha: férias sem recibo calculado responde 422 e não grava nada"
    },
    {
+    "file": "supabase/functions/calcular-folha/ferias.test.ts",
+    "name": "calcular-folha: quem está de férias recebe uma vez só, com ou sem as linhas da contabilidade"
+   },
+   {
     "file": "supabase/functions/calcular-folha/holerites.test.ts",
     "name": "holerites e folha_itens fecham com os mesmos totais"
    },
@@ -359064,7 +359068,7 @@
   },
   "src/components/dashboard/WorkforceHealthScore.tsx": {
    "path": "src/components/dashboard/WorkforceHealthScore.tsx",
-   "lines": 265,
+   "lines": 264,
    "exports": [
     "function WorkforceHealthScore"
    ],
@@ -371253,7 +371257,7 @@
   },
   "src/components/settings/ConfiguracoesGeraisTab.tsx": {
    "path": "src/components/settings/ConfiguracoesGeraisTab.tsx",
-   "lines": 405,
+   "lines": 403,
    "exports": [
     "function ConfiguracoesGeraisTab"
    ],
@@ -419148,19 +419152,20 @@
   },
   "supabase/functions/calcular-folha/ferias.test.ts": {
    "path": "supabase/functions/calcular-folha/ferias.test.ts",
-   "lines": 70,
+   "lines": 106,
    "is_test": true,
    "doc": "Roda a função de verdade, contra um Supabase de mentira: 30 dias de férias em 01/2027 com a 1ª parcela do 13º. As linhas que o banco gera das férias não entram de novo, e quem está com o cadastro em 'ferias' continua na folha.",
    "calc_fns": [
     {
      "name": "calcular",
-     "params": "ferias: unknown",
-     "body": "return await chamar(handler, { papel: 'rh', corpo: { empresa_id: EMPRESA, competencia: '2027-01' }, linhas: (a: Acesso) => { if (a.tabela === 'colaboradores') return [pessoa]; if (a.tabela === 'ferias') return [ferias]; if (a.tabela === 'eventos_variaveis') { return [{ colaborador_id: PESSOA, valor: 3000, origem_ferias_id: 'x', rubrica: { codigo: '1050', descricao: 'Férias', tipo: 'provento' } }]; } if (a.tabela.endsWith('qa198_folha_cabecalho')) return { id: 'folha-1' }; return []; }, });"
+     "params": "ferias: unknown, lancamentos: unknown[] = [LINHA_DAS_FERIAS]",
+     "body": "return await chamar(handler, { papel: 'rh', corpo: { empresa_id: EMPRESA, competencia: '2027-01' }, linhas: (a: Acesso) => { if (a.tabela === 'colaboradores') return [pessoa]; if (a.tabela === 'ferias') return [ferias]; if (a.tabela === 'eventos_variaveis') return lancamentos; if (a.tabela.endsWith('qa198_folha_cabecalho')) return { id: 'folha-1' }; return []; }, });"
     }
    ],
    "tests": [
     "calcular-folha: mês de férias paga só o dia trabalhado e grava os avisos",
-    "calcular-folha: férias sem recibo calculado responde 422 e não grava nada"
+    "calcular-folha: férias sem recibo calculado responde 422 e não grava nada",
+    "calcular-folha: quem está de férias recebe uma vez só, com ou sem as linhas da contabilidade"
    ]
   },
   "supabase/functions/calcular-folha/holerites.test.ts": {
@@ -436480,10 +436485,25 @@
   }
  },
  "git": {
-  "sha": "ce0556fc3fe1807b41b312527d429367ea41addb",
+  "sha": "05b2c97e0e606b5d84da6b2b86f948e154469657",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "05b2c97",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: corrige telas de holerite, folha, afastamento e configurações (#2213)",
+    "files": [
+     "src/components/afastamentos/AfastamentoTimeline.tsx",
+     "src/components/dashboard/WorkforceHealthScore.tsx",
+     "src/components/layout/PageLayout.tsx",
+     "src/components/settings/ConfiguracoesGeraisTab.tsx",
+     "src/pages/FolhaPage.tsx",
+     "src/pages/HoleritesPage.tsx",
+     "supabase/functions/calcular-folha/ferias.test.ts"
+    ]
+   },
    {
     "sha": "ce0556f",
     "date": "2026-12-31",
@@ -437103,80 +437123,19 @@
      "src/integrations/supabase/client.ts",
      "src/lib/saidaPedida.ts"
     ]
-   },
-   {
-    "sha": "ef62908",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ponto,despesas): decisão por outra pessoa, login 503 e lote que se repete (DDL, não mergear sem o dono) (#2157)",
-    "files": [
-     ".github/workflows/banco-pendente.yml",
-     ".github/workflows/canonical-migrations.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/healthcheck.yml",
-     ".github/workflows/notifica-falha-main.yml",
-     ".github/workflows/post-deploy-smoke.yml",
-     "e2e/public/login.spec.ts",
-     "scripts/automation.config.json",
-     "scripts/ci/banco-pendente.mjs",
-     "scripts/db/psql-lote.sh",
-     "scripts/healthcheck.sh",
-     "scripts/tests/asserts-acesso-gestor.sql",
-     "scripts/tests/asserts-decisao-por-outra-pessoa.sql",
-     "scripts/tests/asserts-gravacoes.sql",
-     "scripts/tests/banco-pendente.test.mjs",
-     "scripts/tests/healthcheck-pausado.test.mjs",
-     "scripts/tests/psql-lote.test.mjs",
-     "src/components/ponto/decisaoAjuste.ts",
-     "src/contexts/AuthContext.tsx",
-     "src/hooks/usePontoMelhorado.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/DespesasPage.tsx",
-     "src/pages/LoginPage.tsx",
-     "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
-     "src/pages/__tests__/LoginPage.erros.test.tsx",
-     "src/services/__tests__/bancoHorasService.test.ts",
-     "src/services/__tests__/batidasPontoService.test.ts",
-     "src/services/__tests__/despesaService.test.ts",
-     "src/services/__tests__/horaExtraService.test.ts",
-     "src/services/bancoHorasService.ts",
-     "src/services/batidasPontoService.ts",
-     "src/services/despesaService.ts",
-     "src/services/horaExtraService.ts",
-     "src/utils/__tests__/quemDecide.test.ts",
-     "src/utils/quemDecide.ts",
-     "supabase/functions/_shared/supabaseFalso.ts",
-     "supabase/functions/auth-login/falhaDoAuth.test.ts",
-     "supabase/functions/auth-login/falhaDoAuth.ts",
-     "supabase/functions/auth-login/index.ts",
-     "supabase/functions/external-db-bridge/validation.test.ts",
-     "supabase/functions/external-db-bridge/validation.ts",
-     "supabase/functions/importacao/index.ts",
-     "supabase/functions/importacao/papel.test.ts",
-     "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.sql",
-     "supabase/migrations/20261227181000_decisao_so_por_outra_pessoa.verify.sql",
-     "supabase/migrations/20261227182000_decisao_exige_login_ligado.sql",
-     "supabase/migrations/20261227182000_decisao_exige_login_ligado.verify.sql",
-     "supabase/rollback/20261227181000_decisao_so_por_outra_pessoa_rollback.sql",
-     "supabase/rollback/20261227182000_decisao_exige_login_ligado_rollback.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    6
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    6
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.test.ts",
     5
    ],
    [
-    "supabase/functions/external-db-bridge/validation.ts",
+    "src/integrations/supabase/types.ts",
+    5
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.test.ts",
     4
    ],
    [
@@ -437197,6 +437156,10 @@
    ],
    [
     "src/schemas/tableColumns.ts",
+    3
+   ],
+   [
+    "supabase/functions/external-db-bridge/validation.ts",
     3
    ],
    [
@@ -437224,23 +437187,23 @@
     3
    ],
    [
+    "src/components/dashboard/WorkforceHealthScore.tsx",
+    2
+   ],
+   [
+    "src/components/layout/PageLayout.tsx",
+    2
+   ],
+   [
+    "src/pages/HoleritesPage.tsx",
+    2
+   ],
+   [
+    "supabase/functions/calcular-folha/ferias.test.ts",
+    2
+   ],
+   [
     "graphify-out/GRAPH_REPORT.md",
-    2
-   ],
-   [
-    "graphify-out/manifest.json",
-    2
-   ],
-   [
-    "inventario/estado/rotas.json",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
-    2
-   ],
-   [
-    "src/App.tsx",
     2
    ]
   ]

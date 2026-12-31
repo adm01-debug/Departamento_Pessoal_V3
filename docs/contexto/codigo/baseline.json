@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ce0556fc3fe1807b41b312527d429367ea41addb",
+  "commit": "05b2c97e0e606b5d84da6b2b86f948e154469657",
   "branch": "main",
-  "data_commit": "2026-12-31T09:03:10-03:00",
+  "data_commit": "2026-12-31T09:55:59-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "05b2c97",
+    "data": "2026-12-31",
+    "assunto": "fix: corrige telas de holerite, folha, afastamento e configurações (#2213)"
+   },
    {
     "sha": "ce0556f",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "6ec85c9",
     "data": "2026-12-29",
     "assunto": "fix(contrato): leitura e assinatura por link usam a mesma conferência (DDL, não mergear sem o dono) (#2170)"
-   },
-   {
-    "sha": "33cca2e",
-    "data": "2026-12-29",
-    "assunto": "fix(design): 13 etapas do PLANO-150 — avisos, selects, rodapés mobile, tipografia duplicada e camadas z-index (#2162)"
    }
   ],
   "arquivos_mudados_7d": 1500,
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 152
+    "mudancas": 151
    },
    {
     "pasta": "src/components/treinamentos",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 103
+    "mudancas": 104
    },
    {
     "pasta": "src/components/folha",
@@ -262,10 +262,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/services/edgeFunctionsService.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
     "mudancas": 9
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/IndicadoresPessoalPage.tsx",
     "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/ProvisoesPage.tsx",
+    "mudancas": 9
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5787,
   "arquivos_codigo": 3222,
-  "linhas_codigo": 612165,
+  "linhas_codigo": 612198,
   "rotas": 128,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1336,7 +1336,7 @@
   },
   "src/components": {
    "arquivos": 1371,
-   "linhas": 262118
+   "linhas": 262115
   },
   "src/constants": {
    "arquivos": 15,
@@ -1412,7 +1412,7 @@
   },
   "supabase/functions": {
    "arquivos": 403,
-   "linhas": 50650
+   "linhas": 50686
   },
   "supabase/tests": {
    "arquivos": 3,

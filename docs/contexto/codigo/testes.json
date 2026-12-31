@@ -11153,12 +11153,12 @@
   {
    "arquivo": "supabase/functions/calcular-folha/ferias.test.ts",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 106,
    "testa": [
     "supabase/functions/_shared/supabaseFalso.ts",
     "supabase/functions/calcular-folha/index.ts"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/calcular-folha/holerites.test.ts",

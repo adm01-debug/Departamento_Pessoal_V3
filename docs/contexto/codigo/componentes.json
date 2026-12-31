@@ -3436,7 +3436,7 @@
     "WorkforceHealthScore"
    ],
    "export_default": null,
-   "linhas": 265,
+   "linhas": 264,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -8075,7 +8075,7 @@
     "ConfiguracoesGeraisTab"
    ],
    "export_default": null,
-   "linhas": 405,
+   "linhas": 403,
    "dominio": "components/settings",
    "hooks_locais": [],
    "tabelas": [
