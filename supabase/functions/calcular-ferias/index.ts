@@ -281,4 +281,6 @@ export async function handler(req: Request): Promise<Response> {
     try { captureException(err, { fn: 'calcular-ferias' }); } catch { /* noop */ }
     return createErrorResponse('Erro interno no cálculo de férias', 500, 'INTERNAL_SERVER_ERROR');
   }
-});
+}
+
+if (import.meta.main) Deno.serve(handler);
