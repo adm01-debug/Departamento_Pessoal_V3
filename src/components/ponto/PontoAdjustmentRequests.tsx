@@ -143,8 +143,10 @@ export function PontoAdjustmentRequests() {
       if (!empresaId) return [];
       const { data, error } = await supabase
         .from('solicitacoes_ajuste_ponto')
-        .select('*, colaborador:colaboradores_publicos(nome_completo)')
+        .select('*, colaborador:colaboradores(nome_completo)')
         .eq('empresa_id', empresaId)
+        // Pedido que a própria pessoa cancelou não espera decisão de ninguém.
+        .or('status.is.null,status.neq.cancelada')
         .order('created_at', { ascending: false });
       if (error) throw error;
       return (data || []) as unknown as SolicitacaoAjustePonto[];
