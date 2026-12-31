@@ -18,6 +18,9 @@ export interface Departamento {
   departamento_pai_id?: string;
   ativo?: boolean;
   empresa_id?: string;
+  expediente_dias?: number[] | null;
+  expediente_entrada?: string | null;
+  expediente_saida?: string | null;
   created_at?: string;
 }
 
