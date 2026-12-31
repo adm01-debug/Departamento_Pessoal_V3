@@ -53,6 +53,8 @@ O que a releitura encontrou:
 - **Perda real:** a prova "falta lançada recalcula o período de férias", de `claude/fix-periodos-ferias-rh-261228-1750`. Volta na PR 2220. A regra nunca saiu (`20261029000000_gaps_v2_verificacao.sql:30-63`).
 - **Fora das PRs de origem, só em tag:** 1a9a8f975 (PR 2200: a visão mantém as 3 colunas `bitrix_*`, regra do dono) e 94012791a (PR 2201: o desfazer recria as 11 views dependentes; sem isso o `DROP VIEW` falha). As branches foram apagadas por outro agente.
 - **Defeitos deixados por junções:** botões de editar e excluir invisíveis no teclado em 7 telas (`opacity-100` colado na classe seguinte, desde a 962d8e744) e "N?o foi poss?vel" na agenda de férias. PRs 2214 e 2220. Falta `AuditoriaPage.tsx:256`, em uso na PR 2216.
+- **PR #2183:** segundo a PR 2207, ela apagou por engano trabalho de 27/12. As 288 linhas aceitas como "trocadas" foram relidas: 3 citam essa PR, e nenhuma é perda. As regras de `claude/fix-13-irrf-verbas-261227-0950` estão em `_shared/avos.ts:16`, `_shared/decimoTerceiroRescisao.ts:71-72` e `_shared/salarioFamilia.ts:18`. Um teste não existe mais, o da recusa sem tabela de INSS: a regra virou "provisória" (`_shared/tabelasLegais.ts:26`).
+- **PR 2198 não é cópia da 2207:** 1.174 linhas dela não estão na `main` nem na 2207. Não fechar sem trazer o que falta.
 - **Banco:** a simulação das 8 migrations pendentes reprovou (run 351) porque a `20261228100000` cria 3 tabelas fora da guarda de excluídos. Correção na PR 2219, à espera do dono.
 
 ## Fora de escopo
