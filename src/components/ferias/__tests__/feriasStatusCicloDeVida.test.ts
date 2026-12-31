@@ -43,7 +43,6 @@ describe('ferias.status: o app fala a lingua do ciclo de vida', () => {
       'src/pages/FeriasPage.tsx',
       'src/hooks/useExecutiveDashboard.ts',
       'src/components/ferias/CalendarioFerias.tsx',
-      'src/components/ferias/FeriasRelatorioDialog.tsx',
     ];
     for (const arquivo of arquivos) {
       const texto = ler(arquivo);
