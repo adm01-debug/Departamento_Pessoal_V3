@@ -106,7 +106,10 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
             return;
           }
         }
-        await atualizar({ id: departamento.id, data: { nome: form.nome.trim(), ativo: form.ativo, ...expedienteData() } });
+        await atualizar({
+          id: departamento.id,
+          data: { nome: form.nome.trim(), ativo: form.ativo, ...expedienteData() },
+        });
       } else {
         await criar({ ...form, ...expedienteData() });
       }

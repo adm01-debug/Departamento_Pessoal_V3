@@ -542,12 +542,11 @@ export default function FeriasPage() {
                 </div>
               </>
             )}
-            <PedidosDaEquipe
-              tipos={['programacao_ferias', 'ajuste_ponto', 'hora_extra']}
-              titulo="Pedidos da equipe"
-            />
+            <PedidosDaEquipe tipos={['programacao_ferias', 'ajuste_ponto', 'hora_extra']} titulo="Pedidos da equipe" />
           </TabsContent>
-          <TabsContent value="calendario">            <div className="grid gap-6">
+          <TabsContent value="calendario">
+            {' '}
+            <div className="grid gap-6">
               <CalendarioFerias />
               <AusenciasDaEquipe />
             </div>

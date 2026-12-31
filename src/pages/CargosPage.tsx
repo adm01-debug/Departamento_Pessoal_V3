@@ -93,8 +93,7 @@ export default function CargosPage() {
 
   const substitutosMudaram = (id: string) =>
     !!substitutosGravados &&
-    (substitutosGravados.juntos !== substitutos.juntos ||
-      substitutosGravados.ids.join() !== substitutos.ids.join()) &&
+    (substitutosGravados.juntos !== substitutos.juntos || substitutosGravados.ids.join() !== substitutos.ids.join()) &&
     id === editing?.id;
 
   const openNovo = useCallback(() => {
