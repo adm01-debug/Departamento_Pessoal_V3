@@ -1,5 +1,9 @@
 -- Desfaz a 20261228125000: assinatura e leitura do contrato voltam ao corpo da 20261228120000, sem o limite de CPF errado.
 -- A coluna erros_cpf fica: guarda a contagem de cada link. Link ja bloqueado volta a aceitar tentativa.
+-- Transacao obrigatoria: a recusa (RAISE EXCEPTION) cancela tudo; sem isto o psql seguia
+-- e executava os comandos seguintes. Rodar com: psql -v ON_ERROR_STOP=1 --single-transaction
+\set ON_ERROR_STOP on
+BEGIN;
 
 CREATE OR REPLACE FUNCTION public.contrato_assinar_por_token(p_token text, p_cpf text, p_nome_completo text, p_ip inet DEFAULT NULL::inet, p_user_agent text DEFAULT NULL::text)
  RETURNS jsonb
@@ -161,3 +165,5 @@ $function$;
 
 DROP FUNCTION IF EXISTS public.contrato_conferir_cpf(uuid, text, inet);
 DROP FUNCTION IF EXISTS public.contrato_endereco_de_quem_chama(inet);
+
+COMMIT;

@@ -1,4 +1,9 @@
 -- Desfaz a 20261227182000: volta as regras anteriores e retira os gatilhos e a funcao de cancelar.
+-- Transacao obrigatoria: a recusa (RAISE EXCEPTION) cancela tudo; sem isto o psql seguia
+-- e executava os comandos seguintes. Rodar com: psql -v ON_ERROR_STOP=1 --single-transaction
+\set ON_ERROR_STOP on
+BEGIN;
+
 DROP TRIGGER IF EXISTS trg_despesa_decisao_protegida ON public.despesas;
 DROP TRIGGER IF EXISTS trg_hora_extra_decisao_protegida ON public.solicitacoes_hora_extra;
 DROP TRIGGER IF EXISTS trg_banco_horas_pessoa_da_empresa ON public.banco_horas;
@@ -97,3 +102,5 @@ $function$
 DROP FUNCTION IF EXISTS public.sou_esta_pessoa(uuid);
 DROP FUNCTION IF EXISTS public.identidade_e_minha(uuid, text, text[]);
 DROP FUNCTION IF EXISTS public.quem_pediu();
+
+COMMIT;
