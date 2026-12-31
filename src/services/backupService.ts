@@ -1,6 +1,7 @@
 import { supabase } from '@/integrations/supabase/client';
 import { formatDateLocalISO } from '@/utils/dateLocal';
 import { csvEscapeCell } from '@/utils/csv';
+import { formatBytes } from '@/lib/utils';
 
 export interface BackupRecord {
   id: string;
@@ -100,12 +101,6 @@ async function fetchBackupTables(empresaId: string, tables?: readonly string[]) 
   const targetTables = resolveTargetTables(tables);
   const results = await Promise.all(targetTables.map((table) => fetchTableData(table, empresaId)));
   return { targetTables, results };
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 export async function exportarBackupCSV(

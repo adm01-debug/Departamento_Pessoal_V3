@@ -5248,16 +5248,17 @@ Nos textos, um número entre parênteses, como (0846), é o final de um ID da li
 - **Escopo, NÃO fazer:** Não remover o que tiver chamador real, nem useFeriasCursor (usado no calendário); não apagar tabela; não refatorar telas; não excluir edge publicada por fora do processo.
 - **Arquivos e objetos:** `src/utils/cursorPagination.ts`; `src/calculators/folhaCompleta.ts`; `src/errors/AppError.ts`; `src/lib/utils.ts`; `src/lib/masks.ts`; `src/components/ui/cnpj-input.tsx`; `src/components/ui/phone-input.tsx`; `src/components/ui/cep-input.tsx`; `src/hooks/useNovasTabelas.ts`; `src/services/tabelas/rhService.ts`; `scripts/index.js`; `package.json`
 - **Checklist de conclusão:**
-  - [ ] npm run typecheck, npm run lint:ci e npx vitest run terminam com código 0
-  - [ ] Teste dos 3 campos: digitar 11 dígitos em telefone produz o mesmo texto de maskPhone
-  - [ ] npm run graph:setup existe (npm run lista o script)
-  - [ ] npm run audit:bundle não aumenta em relação à main
-  - [ ] Gate de automação local (automation-local.yml) verde após tirar os geradores
+  - [x] npm run typecheck, npm run lint:ci e npx vitest run terminam com código 0
+  - [x] Teste dos 3 campos: digitar 11 dígitos em telefone produz o mesmo texto de maskPhone
+  - [x] npm run graph:setup existe (npm run lista o script)
+  - [x] npm run audit:bundle não aumenta em relação à main
+  - [x] Gate de automação local (automation-local.yml) verde após tirar os geradores
   - [ ] PR mergeada na base com CI verde (link)
   - [ ] Deploy confirmado: Vercel em Ready no SHA do merge
   - [ ] Comportamento verificado em produção com consulta, log ou requisição real colada na PR
-  - [ ] Inventário atualizado: os 41 IDs de E120 na seção 7 → resolvido (E120)
+  - [x] Inventário atualizado: os 41 IDs de E120 na seção 7 → resolvido (E120)
 - **Evidência a anexar:** Tabela órfão → resultado do grep e saídas dos comandos.
+- **Execução (E120, 31/12/2026):** branch `claude/chore-e120-codigo-sem-uso-261231-1615` (commit no ramo, sem PR — ordem 10591 do mural aguarda a #2219 entrar; DP com 23 PRs > limite 20). Local: typecheck ok, typecheck:tests ok, `vitest run` 250 arquivos/2802 testes ok, `eslint` 0 erros, `lint:ci` 0, prettier ok, `build` ok, `automation doctor --static` healthy, `automation test` ok, `audit:bundle` dentro do orçamento (js 8322 ≤ 8806 KB). Máscaras: `maskCNPJ`/`maskPhone`/`maskCEP` de `src/lib/masks.ts` (teste `src/components/ui/__tests__/mascaras-inputs.test.tsx`); `formatBytes` do `backupService` passou a usar `src/lib/utils.ts`. `stat-card.tsx` mantido (uso real em `ConferenciaCadastroPage.tsx`); `useFeriasCursor`, `calcularAdicionalNoturno` e `calcularDescontoVT` mantidos (uso real). Pendente: PR/CI/deploy/produção.
 - **Rollback:** Reverter a PR ou o commit do grupo afetado; nada foi apagado do banco.
 - **Se travar:** Apareceu um uso real: tirar o item do lote, registrar onde é usado e seguir com o resto.
 
