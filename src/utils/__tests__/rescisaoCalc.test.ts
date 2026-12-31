@@ -941,6 +941,7 @@ describe('calcularRescisao — basesCalculo', () => {
     expect(aliquotaEfetiva({ descricao: 'x', base: 0, encargo: 0 })).toBe(0);
   });
 });
+<<<<<<< HEAD
 
 // Mesmo caso de supabase/functions/calcular-rescisao/motor.test.ts, com as contas lá:
 // tela e servidor dão o mesmo valor. Pessoa fictícia.
@@ -1043,3 +1044,40 @@ describe('13º já pago e avo do ano seguinte', () => {
     expect(referencia13({ meses13: 5 })).toBe('5/12');
   });
 });
+||||||| 451674af61
+=======
+
+// Mesmo caso de supabase/functions/calcular-rescisao/motor.test.ts, com as contas lá:
+// tela e servidor dão o mesmo valor. Pessoa fictícia.
+describe('rescisão de exemplo em 08/2026: R$ 4.500, 3 anos e meio, sem justa causa', () => {
+  it('bate com a conta à mão, com o seguro-desemprego de 2026', async () => {
+    const r = await calcularRescisao({
+      salario: 4500,
+      dataAdmissao: '2023-02-06',
+      dataDesligamento: '2026-08-20',
+      tipo: 'sem_justa_causa',
+      avisoTrabalhado: false,
+      feriasVencidas: false,
+      saldoFGTS: 14000,
+      dependentes: 1,
+    });
+    expect(r).toMatchObject({
+      saldoSalario: 2903.23,
+      diasAviso: 39,
+      avisoIndenizado: 5850,
+      feriasProporcionais: 3000,
+      tercoFerias: 1000,
+      decimoTerceiro: 3375,
+      totalProventos: 16128.23,
+      inss: 530.55,
+      irrf: 0,
+      totalLiquido: 15597.68,
+      fgtsRescisao: 970.25,
+      multaFGTS: 5988.1,
+    });
+    // Acima de R$ 3.703,99 vale o teto de 2026, e não o de 2024 (R$ 2.313,74).
+    expect(r.seguroDesemprego).toMatchObject({ elegivel: true, parcelas: 5, valorParcela: 2518.65 });
+    expect(r.tabelasProvisorias).toBeUndefined();
+  });
+});
+>>>>>>> origin/claude/feat-lote3-261229-1055

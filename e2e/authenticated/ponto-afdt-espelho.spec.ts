@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
  * E2E — Fluxo AFDT (Portaria MTP 671/2021) + Assinatura de Espelho de Ponto.
  *
  * Cobertura:
- *  1. Página de Ponto renderiza triggers de Importar AFDT e Gerar AEJ.
+ *  1. Página de Ponto renderiza triggers de Importar AFD e Gerar AEJ.
  *  2. Dialog de importação AFDT abre, valida arquivo obrigatório, e exibe seletor de tipo.
  *  3. Dialog de geração AEJ abre e exige competência.
  *  4. Página /admin/ponto/divergencias renderiza KPIs e filtros sem runtime errors.
@@ -23,7 +23,7 @@ test.describe('Ponto — AFDT & Assinatura de Espelho', () => {
     await expect(page).toHaveURL(/\/ponto/);
 
     // Triggers principais visíveis no header
-    await expect(page.getByRole('button', { name: /Importar AFDT/i }).first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('button', { name: /Importar AFD/i }).first()).toBeVisible({ timeout: 15_000 });
     await expect(page.getByRole('button', { name: /AEJ|Gerar AEJ/i }).first()).toBeVisible();
 
     expect(errs, `Runtime errors: ${errs.join('\n')}`).toHaveLength(0);
@@ -32,7 +32,7 @@ test.describe('Ponto — AFDT & Assinatura de Espelho', () => {
   test('dialog de importação AFDT abre com seletor de tipo', async ({ page }) => {
     await page.goto('/ponto');
     await page
-      .getByRole('button', { name: /Importar AFDT/i })
+      .getByRole('button', { name: /Importar AFD/i })
       .first()
       .click();
 

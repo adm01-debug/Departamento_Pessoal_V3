@@ -70,7 +70,7 @@ SELECT pg_temp.confere('ponto: ordem, selo do banco e hash do aparelho guardado'
   FROM public.batidas_ponto WHERE colaborador_id='00000000-0000-4000-8000-0000000000c9' AND data='2026-12-15';
 SELECT pg_temp.confere('ponto: consolidado do dia', (SELECT total_batidas=3 AND entrada_1='08:01' AND saida_1='12:00' AND entrada_2='13:00' FROM public.registros_ponto WHERE colaborador_id='00000000-0000-4000-8000-0000000000c9' AND data='2026-12-15'), NULL);
 SELECT pg_temp.confere('ponto: tipo que nao existe e recusado', r ~ 'Tipo de batida', r) FROM (SELECT pg_temp.tenta('4', pg_temp.bate('c4','08:00','xpto')) r) t;
-SELECT pg_temp.confere('ponto: mesma batida duas vezes e recusada', r ~ 'duplicate key', r) FROM (SELECT pg_temp.tenta('2', pg_temp.bate('c4','08:00','entrada','de novo')) r) t;
+SELECT pg_temp.confere('ponto: mesma batida duas vezes e recusada', r ~ 'Já existe entrada às 08:00', r) FROM (SELECT pg_temp.tenta('2', pg_temp.bate('c4','08:00','entrada','de novo')) r) t;
 
 -- medida disciplinar: contestar, responder e dar ciencia pelo link
 SET LOCAL session_replication_role=replica;
@@ -235,7 +235,7 @@ EXCEPTION WHEN OTHERS THEN RESET ROLE; RETURN SQLERRM; END $$;
 SELECT pg_temp.confere('relogio: dia pela metade', r='2', r) FROM (SELECT pg_temp.relogio('2026-12-11','[{"pos":"E1","hora":"08:00"},{"pos":"E2","hora":"13:00"}]') r) t;
 SELECT pg_temp.tenta('2', replace(pg_temp.bate('c9',h,'saida','faltou'),'2026-12-15','2026-12-11')) IS NOT NULL FROM unnest(ARRAY['12:00','18:00']) h;
 SELECT pg_temp.confere('relogio: a batida que chega depois da correcao entra', r='1', r) FROM (SELECT pg_temp.relogio('2026-12-11','[{"pos":"E1","hora":"08:00"},{"pos":"E2","hora":"13:00"},{"pos":"S2","hora":"17:00"}]') r) t;
-SELECT pg_temp.confere('relogio: confirmar o horario ja lancado nao derruba o dia', r='1', r) FROM (SELECT pg_temp.relogio('2026-12-11','[{"pos":"E1","hora":"08:00"},{"pos":"E2","hora":"13:00"},{"pos":"S2","hora":"17:00"},{"pos":"E3","hora":"17:30"},{"pos":"S3","hora":"18:00"}]') r) t;
+SELECT pg_temp.confere('relogio: confirmar o horario ja lancado nao derruba o dia', r='2', r) FROM (SELECT pg_temp.relogio('2026-12-11','[{"pos":"E1","hora":"08:00"},{"pos":"E2","hora":"13:00"},{"pos":"S2","hora":"17:00"},{"pos":"E3","hora":"17:30"},{"pos":"S3","hora":"18:00"}]') r) t;
 SELECT pg_temp.confere('relogio: resumo do dia misto pela hora', pg_temp.dia('c9','2026-12-11')='6: 08:00:00-12:00:00 13:00:00-17:00:00 17:30:00-18:00:00', pg_temp.dia('c9','2026-12-11'));
 SELECT pg_temp.confere('sem internet: a chave de servico continua gravando', count(*)=1, count(*)::text) FROM public.batidas_ponto WHERE origem='offline';
 SET LOCAL session_replication_role=replica; DELETE FROM public.ponto_rep_funcionarios WHERE codigo=7; SET LOCAL session_replication_role=origin;

@@ -1,5 +1,5 @@
-// Parser AFDT/ACJEF/AEJ - Portaria MTP 671/2021 (ex-1510/2009)
-// Recebe { conteudo: string, nome_arquivo: string, tipo?: 'AFDT'|'ACJEF'|'AEJ' }
+// Leitura do arquivo do relógio (AFD, e os antigos AFDT/ACJEF): ver ./leitura.ts.
+// Recebe { conteudo: string, nome_arquivo: string, tipo?: 'AFD'|'AFDT'|'ACJEF'|'AEJ' }
 // Retorna { importacao_id, total_linhas, total_registros, total_erros }
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
@@ -8,7 +8,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { corsHeaders, validateRequest } from '../_shared/contract.ts';
 import { uuidPg } from '../_shared/schemas/common.ts';
-import { offsetHorarioBrasilia } from './offsetHorario.ts';
+import { lerArquivoDoRelogio } from './leitura.ts';
 
 // Medido em 27/12/2026: 3 MB (~87 mil marcações) usa ~1 s de CPU e ~200 MB; 10 MB
 // estoura os limites da Edge Function (2 s de CPU, 256 MB).
@@ -19,7 +19,7 @@ const MAX_CORPO = 4 * 1024 * 1024;
 const BodySchema = z.object({
   conteudo: z.string().min(1, 'conteudo obrigatório'),
   nome_arquivo: z.string().nullish(),
-  tipo: z.enum(['AFDT', 'ACJEF', 'AEJ']).nullish(),
+  tipo: z.enum(['AFD', 'AFDT', 'ACJEF', 'AEJ']).nullish(),
   empresa_id: uuidPg('empresa_id deve ser um UUID'),
 });
 
@@ -34,95 +34,6 @@ async function sha256(text: string) {
   const buf = new TextEncoder().encode(text);
   const hash = await crypto.subtle.digest('SHA-256', buf);
   return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-function parseData(ddmmaaaa: string): string | null {
-  if (!/^\d{8}$/.test(ddmmaaaa)) return null;
-  const d = ddmmaaaa.slice(0, 2);
-  const m = ddmmaaaa.slice(2, 4);
-  const y = ddmmaaaa.slice(4, 8);
-  return `${y}-${m}-${d}`;
-}
-
-function parseHora(hhmm: string): string | null {
-  if (!/^\d{4}$/.test(hhmm)) return null;
-  return `${hhmm.slice(0, 2)}:${hhmm.slice(2, 4)}:00`;
-}
-
-interface ParsedRow {
-  nsr: number | null;
-  tipo_registro: string;
-  linha_numero: number;
-  data_hora_marcacao: string | null;
-  cpf: string | null;
-  pis: string | null;
-  conteudo_original: string;
-  erro: string | null;
-}
-
-// AFDT tipo 3 (marcação): NSR(9) + Tipo(1='3') + Data(8) + Hora(4) + PIS(12)
-// Header tipo 1 e trailler tipo 9 são ignorados aqui, mas metadados extraídos.
-function parseAFDT(text: string): { rows: ParsedRow[]; cnpj: string | null; dtIni: string | null; dtFim: string | null } {
-  const rows: ParsedRow[] = [];
-  let cnpj: string | null = null;
-  let dtIni: string | null = null;
-  let dtFim: string | null = null;
-
-  const lines = text.split(/\r?\n/);
-  lines.forEach((raw, idx) => {
-    const line = raw.trim();
-    if (!line) return;
-    // NSR são os primeiros 9 dígitos
-    const nsrStr = line.slice(0, 9);
-    const tipo = line.slice(9, 10);
-    const nsr = /^\d+$/.test(nsrStr) ? parseInt(nsrStr, 10) : null;
-
-    if (tipo === '1') {
-      // Header AFDT: NSR(9)+Tipo(1)+TipoIdent(1)+Ident(14)+Razao(150)+DtIni(8)+DtFim(8)+DtGer(8)+HrGer(4)
-      const ident = line.slice(11, 25).replace(/\D/g, '');
-      cnpj = ident || null;
-      dtIni = parseData(line.slice(175, 183));
-      dtFim = parseData(line.slice(183, 191));
-      return;
-    }
-    if (tipo === '9') return; // trailler
-
-    if (tipo === '3') {
-      const dataStr = line.slice(10, 18);
-      const horaStr = line.slice(18, 22);
-      const pis = line.slice(22, 34).replace(/\D/g, '');
-      const d = parseData(dataStr);
-      const h = parseHora(horaStr);
-      // Offset vem da hora legal vigente na data (horário de verão 2008-2019
-      // era -02:00), não de um "-03:00" fixo.
-      const isoTs = d && h ? `${d}T${h}${offsetHorarioBrasilia(`${d}T${h}`)}` : null;
-      rows.push({
-        nsr,
-        tipo_registro: '3',
-        linha_numero: idx + 1,
-        data_hora_marcacao: isoTs,
-        cpf: null,
-        pis: pis || null,
-        conteudo_original: line,
-        erro: isoTs && pis ? null : 'Data/hora/PIS inválidos',
-      });
-      return;
-    }
-
-    // Tipos 2/4/5/7 (inclusão/alteração/ajuste) — armazenados como raw para auditoria
-    rows.push({
-      nsr,
-      tipo_registro: tipo,
-      linha_numero: idx + 1,
-      data_hora_marcacao: null,
-      cpf: null,
-      pis: null,
-      conteudo_original: line,
-      erro: null,
-    });
-  });
-
-  return { rows, cnpj, dtIni, dtFim };
 }
 
 serve(async (req: Request): Promise<Response> => {
@@ -155,7 +66,7 @@ serve(async (req: Request): Promise<Response> => {
   if (_pe) return _pe;
   const { conteudo, empresa_id: empresaId } = entrada!;
   const nomeArquivo = (entrada!.nome_arquivo ?? 'arquivo.txt').slice(0, 255);
-  const tipo = entrada!.tipo ?? 'AFDT';
+  const tipo = entrada!.tipo ?? 'AFD';
   if (conteudo.length > MAX_ARQUIVO) return err('Arquivo maior que 3 MB', 413, 'TOO_LARGE');
 
   const admin = createClient(supabaseUrl, serviceKey, {
@@ -177,7 +88,7 @@ serve(async (req: Request): Promise<Response> => {
     });
   }
 
-  const { rows, cnpj, dtIni, dtFim } = parseAFDT(conteudo);
+  const { rows, cnpj, dtIni, dtFim } = lerArquivoDoRelogio(conteudo);
   const totalLinhas = conteudo.split(/\r?\n/).filter((l) => l.trim()).length;
   const totalErros = rows.filter((r) => r.erro).length;
 

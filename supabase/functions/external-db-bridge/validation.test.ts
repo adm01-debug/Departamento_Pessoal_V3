@@ -389,6 +389,7 @@ Deno.test("listas: sanidade e disjunção", () => {
   // (20261227135000), so administrador. 149 -> 151: colaborador_conferencia_resolver (20261227090000), so RH,
   // e comissao_pode_ver (20261227140000), que so responde sim ou nao. 151 -> 152:
   // corrigir_batida_ponto (20261227160000), RH e gestor, sempre com motivo. As quatro conferem por dentro.
+<<<<<<< HEAD
   // 153 -> 154: definir_divisor_hora (20261228092000), administrador ou RH de
   // todas as empresas, conferido por dentro, com motivo e trilha. 152 -> 153
   // foi cancelar_despesa_propria (20261227182000), só a própria despesa e só
@@ -401,6 +402,18 @@ Deno.test("listas: sanidade e disjunção", () => {
   // restaurar_registro_excluido, SECURITY DEFINER conferindo admin ou RH da
   // empresa por dentro.
   ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 159, "rpc allowlist com tamanho esperado");
+||||||| 451674af61
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 152, "rpc allowlist com tamanho esperado");
+=======
+  // 152 -> 153: cancelar_despesa_propria (20261227182000), so a propria despesa e so enquanto pendente.
+  // 153 -> 154: definir_divisor_hora (20261228092000), administrador ou RH de
+  // todas as empresas, conferido por dentro, com motivo e trilha.
+  // 154 -> 156: definir_substitutos_do_cargo (20261228100000), RH e administrador, com as politicas da tabela, e
+  // definir_numero_relogio (20261228110000), RH e administrador, que confere por dentro.
+  // 156 -> 159: definir_jornada_padrao (20261228140000), a mesma regra do divisor, e as duas do líquido negativo
+  // (20261228160000), pode_gerir_rh da empresa da folha.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 159, "rpc allowlist com tamanho esperado");
+>>>>>>> origin/claude/feat-lote3-261229-1055
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

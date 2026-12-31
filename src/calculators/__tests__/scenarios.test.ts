@@ -372,6 +372,8 @@ describe('Simulação — Seguro-desemprego, encargos, PLR', () => {
   });
   it('PLR: isento até o limite, tributado acima, líquido <= bruto', () => {
     expect(calcularPLR(5000, '2026-06').irrf).toBe(0);
+    expect(calcularPLR(8214.4, '2026-06').irrf).toBe(0);
+    expect(calcularPLR(8300, '2026-06').irrf).toBe(6.42); // 8.300 × 7,5% − 616,08
     const alto = calcularPLR(20000, '2026-06');
     expect(alto.irrf).toBeGreaterThan(0);
     expect(alto.liquido).toBeLessThanOrEqual(alto.bruto);

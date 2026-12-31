@@ -18,6 +18,7 @@ export {
   conferirTabelas,
   divisorDaHora,
   divisoresDoMes,
+  dobraForaDoInss,
   divisorSemDia,
   lerDivisores,
   lerJornadas,

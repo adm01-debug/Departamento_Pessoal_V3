@@ -190,12 +190,19 @@ export const RPC_ALLOWLIST = new Set<string>([
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",
+<<<<<<< HEAD
   "registrar_pagamento_ferias", "solicitar_adiantamento_13_ferias", "definir_divisor_hora",
+||||||| 451674af61
+  "registrar_pagamento_ferias", "solicitar_adiantamento_13_ferias",
+=======
+  "registrar_pagamento_ferias", "solicitar_adiantamento_13_ferias", "definir_divisor_hora", "definir_jornada_padrao",
+  "folha_liquidos_negativos", "registrar_liquido_negativo",
+>>>>>>> origin/claude/feat-lote3-261229-1055
   "programacao_ferias_mover", "programacao_ferias_aprovar_gestor",
   "programacao_ferias_aprovar_rh", "programacao_ferias_rejeitar",
   "programacao_ferias_converter",
   // ponto / AFDT / AEJ
-  "registrar_batida_ponto", "corrigir_batida_ponto", "assinar_espelho_ponto", "verificar_espelho_ponto",
+  "registrar_batida_ponto", "corrigir_batida_ponto", "definir_numero_relogio", "definir_substitutos_do_cargo", "assinar_espelho_ponto", "verificar_espelho_ponto",
   // revogação da assinatura do espelho: a RPC valida has_role(uid,'admin') e
   // grava a evidência em ponto_espelhos_revogacoes por dentro. Sem ela na
   // allowlist a tela de espelhos assinados não desfaz uma assinatura errada.

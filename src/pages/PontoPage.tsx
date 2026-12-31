@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { ImportarAFDTDialog } from '@/components/ponto/ImportarAFDTDialog';
 import { GerarAEJDialog } from '@/components/ponto/GerarAEJDialog';
-import { GerarAFDDialog } from '@/components/ponto/GerarAFDDialog';
+import { ComoTirarAFDDialog } from '@/components/ponto/ComoTirarAFDDialog';
 import { AssinarEspelhoDialog } from '@/components/ponto/AssinarEspelhoDialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -523,7 +523,7 @@ export default function PontoPage() {
                 <DropdownMenuLabel className="text-overline text-muted-foreground font-body">
                   Operação
                 </DropdownMenuLabel>
-                {podeGerirPonto && <GerarAFDDialog />}
+                {podeGerirPonto && <ComoTirarAFDDialog />}
                 <DropdownMenuItem
                   onClick={processarPontoServidor}
                   disabled={processando}

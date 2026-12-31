@@ -32,6 +32,7 @@
  */
 
 import { calcularINSS, calcularIRRF } from '@/calculators/impostos';
+<<<<<<< HEAD
 import {
   OBSERVACAO_SEGURO,
   parcelaSeguroDesemprego,
@@ -44,6 +45,17 @@ import {
   type DecimoTerceiroPago,
 } from '../../supabase/functions/_shared/decimoTerceiroRescisao';
 import { conferirTabelas } from '@/calculators/tabelas';
+||||||| 451674af61
+import { salarioMinimo, FAIXAS_SEGURO_DESEMPREGO_2026 } from '@/calculators/tabelas';
+=======
+import {
+  OBSERVACAO_SEGURO,
+  parcelaSeguroDesemprego,
+  SEGURO_SEM_TABELA,
+} from '../../supabase/functions/_shared/seguroDesemprego';
+import { avosDesdeInicio, avosMesCivil } from '../../supabase/functions/_shared/avos';
+import { conferirTabelas } from '@/calculators/tabelas';
+>>>>>>> origin/claude/feat-lote3-261229-1055
 import { signCalculation } from '@/calculators/auditHelper';
 import { roundCents, somaCents, truncCents } from '@/lib/money';
 
@@ -54,8 +66,41 @@ const round2 = roundCents;
 const trunc2 = truncCents;
 const DIA_MS = 1000 * 60 * 60 * 24;
 
+<<<<<<< HEAD
 /** Avos de férias, contados da admissão. O 13º conta o mês do calendário (`decimoTerceiroRescisao.ts`). */
 export const calcularAvos = avosDesdeInicio;
+||||||| 451674af61
+/**
+ * Calcula a quantidade de meses (avos) proporcionais entre duas datas.
+ * Considera a regra da CLT: fração igual ou superior a 15 dias conta como mês integral.
+ */
+export function calcularAvos(inicio: Date, fim: Date): number {
+  if (fim < inicio) return 0;
+
+  let meses = (fim.getFullYear() - inicio.getFullYear()) * 12;
+  meses += fim.getMonth() - inicio.getMonth();
+
+  const diaInicio = inicio.getDate();
+  const diaFim = fim.getDate();
+
+  if (diaFim < diaInicio - 1) {
+    meses--;
+  }
+
+  const anoRef = inicio.getFullYear();
+  const mesRef = inicio.getMonth() + meses;
+  // Clamp diaInicio to the last valid day of mesRef (avoids Jan 31 + 1 month = Mar 3 overflow).
+  const ultimoDiaMesRef = new Date(anoRef, mesRef + 1, 0).getDate();
+  const dataReferencia = new Date(anoRef, mesRef, Math.min(inicio.getDate(), ultimoDiaMesRef));
+  const diffTime = fim.getTime() - dataReferencia.getTime();
+  const diasRestantes = Math.floor(diffTime / DIA_MS);
+
+  return diasRestantes >= 15 ? meses + 1 : meses;
+}
+=======
+/** Avos de férias, contados da admissão. O 13º usa `avosMesCivil` (mês do calendário). */
+export const calcularAvos = avosDesdeInicio;
+>>>>>>> origin/claude/feat-lote3-261229-1055
 
 /**
  * Anos completos de serviço pela regra do aniversário (Lei 12.506/2011:
@@ -192,11 +237,34 @@ export interface RescisaoParams {
    *  pelo empregado é o menor entre este valor e o teto legal (50% dos dias
    *  restantes, art. 479). Omitido: presume-se o teto (cenário conservador). */
   indenizacaoArt480Prejuizo?: number;
+<<<<<<< HEAD
   /** 13º do ano já pago. Quem chama precisa perguntar: omitido, a conta paga o ano inteiro. */
   decimoTerceiroPago?: DecimoTerceiroPago;
 }
 
 /**
+||||||| 451674af61
+}
+
+/**
+ * Estimativa da parcela de seguro-desemprego (Resolução CODEFAT — tabela
+ * FAIXAS_SEGURO_DESEMPREGO_2026, mínimo = salário mínimo do ano do desligamento).
+ */
+function estimarParcelaSeguro(salarioMedio: number, ano: number): number {
+  const sd = FAIXAS_SEGURO_DESEMPREGO_2026;
+  let valor: number;
+  if (salarioMedio <= sd.faixa1Limite) valor = salarioMedio * sd.faixa1Mult;
+  else if (salarioMedio <= sd.faixa2Limite) valor = sd.faixa2Base + (salarioMedio - sd.faixa1Limite) * sd.faixa2Mult;
+  else valor = sd.teto;
+  return Math.max(salarioMinimo(ano), round2(valor));
+}
+
+/**
+=======
+}
+
+/**
+>>>>>>> origin/claude/feat-lote3-261229-1055
  * Núcleo síncrono e puro do cálculo — compartilhado pelo shim legado
  * (src/calculators/rescisao.ts) e espelhado na edge function.
  */
@@ -288,6 +356,7 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
   const feriasVencidasVal = feriasVencidasFlag ? salario : 0;
   const tercoFerias = round2((feriasProporcionaisVal + feriasVencidasVal) / 3);
 
+<<<<<<< HEAD
   // 4. 13º: ano da saída, avo do ano seguinte e o que já foi pago — a mesma conta da Edge.
   const decimo = decimoTerceiroNaRescisao({
     salario,
@@ -298,6 +367,37 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
     pago: params.decimoTerceiroPago,
   });
   const decimoTerceiro = decimo.provento;
+||||||| 451674af61
+  // 4. 13º Salário (Lei 4.090/62) - Com projeção do aviso
+  // O ano-base do 13º é o ano do DESLIGAMENTO. Usar o ano da data projetada
+  // zerava os avos quando a projeção do aviso cruzava para janeiro do ano
+  // seguinte (ex.: desligamento em 15/nov projetava p/ jan → meses13 = 0).
+  const inicioAno = new Date(desligamento.getFullYear(), 0, 1);
+  const dataBase13 = admissao > inicioAno ? admissao : inicioAno;
+  const meses13 = Math.min(12, calcularAvos(dataBase13, dataFimProjetada));
+
+  let decimoTerceiro = 0;
+  if (tipo !== 'justa_causa' && tipo !== 'culpa_reciproca') {
+    decimoTerceiro = round2((salario / 12) * meses13);
+  } else if (tipo === 'culpa_reciproca') {
+    decimoTerceiro = round2(((salario / 12) * meses13) / 2);
+  }
+=======
+  // 4. 13º Salário (Lei 4.090/62) - Com projeção do aviso
+  // O ano-base do 13º é o ano do DESLIGAMENTO. Usar o ano da data projetada
+  // zerava os avos quando a projeção do aviso cruzava para janeiro do ano
+  // seguinte (ex.: desligamento em 15/nov projetava p/ jan → meses13 = 0).
+  const inicioAno = new Date(desligamento.getFullYear(), 0, 1);
+  const dataBase13 = admissao > inicioAno ? admissao : inicioAno;
+  const meses13 = Math.min(12, avosMesCivil(dataBase13, dataFimProjetada));
+
+  let decimoTerceiro = 0;
+  if (tipo !== 'justa_causa' && tipo !== 'culpa_reciproca') {
+    decimoTerceiro = round2((salario / 12) * meses13);
+  } else if (tipo === 'culpa_reciproca') {
+    decimoTerceiro = round2(((salario / 12) * meses13) / 2);
+  }
+>>>>>>> origin/claude/feat-lote3-261229-1055
 
   // 5. Indenização dos arts. 479/480 CLT — contrato a prazo/experiência
   // encerrado antes do fim previsto: 50% dos dias restantes do contrato.
@@ -369,17 +469,39 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
     ])
   );
 
+<<<<<<< HEAD
   // Tabela vigente na data do desligamento, nunca a de hoje.
   const tabelasProvisorias = conferirTabelas(dataDesligamento, ['INSS', 'IRRF']);
   const inssSaldo = calcularINSS(saldoSalario, dataDesligamento);
   const inss13 = encargoDo13((base) => calcularINSS(base, dataDesligamento), decimo);
+||||||| 451674af61
+  // Tabela do ano do desligamento — rescisão de ano anterior divergia da
+  // edge (que é year-aware) quando a tabela mudava.
+  const anoDesligamento = desligamento.getFullYear();
+  const inssSaldo = calcularINSS(saldoSalario, anoDesligamento);
+  const inss13 = calcularINSS(decimoTerceiro, anoDesligamento);
+=======
+  // Tabela vigente na data do desligamento, nunca a de hoje.
+  const tabelasProvisorias = conferirTabelas(dataDesligamento, ['INSS', 'IRRF']);
+  const inssSaldo = calcularINSS(saldoSalario, dataDesligamento);
+  const inss13 = calcularINSS(decimoTerceiro, dataDesligamento);
+>>>>>>> origin/claude/feat-lote3-261229-1055
   // Etapa 117: soma em centavos inteiros pelo helper (antes era um Math.round
   // solto em cada parcela deste ponto do arquivo).
   const inss = somaCents([inssSaldo, inss13]);
 
+<<<<<<< HEAD
   const irrfSaldo = calcularIRRF(saldoSalario, dependentes, 0, false, dataDesligamento);
   // Dependentes também abatem do 13º, que é tributado em separado (Lei 8.134/1990, art. 16, IV).
   const irrf13 = encargoDo13((base) => calcularIRRF(base, dependentes, 0, false, dataDesligamento), decimo);
+||||||| 451674af61
+  const irrfSaldo = calcularIRRF(saldoSalario, dependentes, 0, false, anoDesligamento);
+  const irrf13 = calcularIRRF(decimoTerceiro, 0, 0, false, anoDesligamento);
+=======
+  const irrfSaldo = calcularIRRF(saldoSalario, dependentes, 0, false, dataDesligamento);
+  // Dependentes também abatem do 13º, que é tributado em separado (Lei 8.134/1990, art. 16, IV).
+  const irrf13 = calcularIRRF(decimoTerceiro, dependentes, 0, false, dataDesligamento);
+>>>>>>> origin/claude/feat-lote3-261229-1055
   const irrf = somaCents([irrfSaldo, irrf13]);
 
   // Memória de cálculo: cada parcela com a base que ela realmente usou acima.

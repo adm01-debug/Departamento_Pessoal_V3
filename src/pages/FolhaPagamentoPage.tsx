@@ -36,8 +36,16 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { EdgeFunctionInvokeError } from '@/services/edgeFunctionsService';
 import { mensagemFechamento, codigoDoErro } from '@/utils/folha/mensagensFechamento';
 import { formatCurrency } from '@/utils/format';
+<<<<<<< HEAD
 import { ForaDaFolhaAviso } from '@/components/folha/ForaDaFolhaAviso';
 import { DivisorHoraCard } from '@/components/settings/DivisorHoraCard';
+||||||| 451674af61
+=======
+import { FeriasSemAprovacaoAviso } from '@/components/folha/FeriasSemAprovacaoAviso';
+import { LiquidoNegativoCard } from '@/components/folha/LiquidoNegativoCard';
+import { ForaDaFolhaAviso } from '@/components/folha/ForaDaFolhaAviso';
+import { DivisorHoraCard } from '@/components/settings/DivisorHoraCard';
+>>>>>>> origin/claude/feat-lote3-261229-1055
 import { Card, CardContent } from '@/components/ui/card';
 import {
   FolhaKPIs,
@@ -350,9 +358,18 @@ export default function FolhaPagamentoPage() {
           <div className="lg:col-span-2 space-y-6">
             {resumo && <FolhaPipeline status={resumo.status} competencia={competencia} />}
 
+<<<<<<< HEAD
             <RecalculoProvisorioCard empresaId={empresaAtual?.id} />
             <ForaDaFolhaAviso empresaId={empresaAtual?.id} />
 
+||||||| 451674af61
+=======
+            <RecalculoProvisorioCard empresaId={empresaAtual?.id} />
+            <LiquidoNegativoCard folhaId={resumo?.id} quantos={resumo?.liquidosNegativos ?? 0} />
+            <FeriasSemAprovacaoAviso empresaId={empresaAtual?.id} competencia={competenciaDB} />
+            <ForaDaFolhaAviso empresaId={empresaAtual?.id} />
+
+>>>>>>> origin/claude/feat-lote3-261229-1055
             {!isLoading && resumo && (
               <FolhaValidationAlerts
                 resumo={resumo}

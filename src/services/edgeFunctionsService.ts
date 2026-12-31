@@ -610,6 +610,8 @@ export const edgeFunctionsService = {
     ferias_id?: string;
     /** AAAA-MM do gozo: define a tabela de INSS e IRRF. */
     competencia?: string;
+    /** Horas dos meses do período sem ponto, informadas pelo RH. */
+    horas_sem_ponto?: { he50: number; he100: number; noturno: number };
   }) => {
     const idemKey = `calcular-ferias:${params.colaborador_id ?? 'anon'}:${Date.now()}`;
     return retryWithIdempotency({

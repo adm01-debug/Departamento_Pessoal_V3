@@ -117,11 +117,12 @@ Deno.serve(async (req) => {
     // tenants. Not-found responde o mesmo 403 genérico do requireRh.
     let empresaIdFinal = empresa_id;
     if (colaborador_id) {
-      const { data: colab } = await admin
+      const { data: colab, error: colabErr } = await admin
         .from('colaboradores')
         .select('empresa_id')
         .eq('id', colaborador_id)
         .maybeSingle();
+      if (colabErr) throw colabErr;
       if (colab) empresaIdFinal = colab.empresa_id;
       else if (!empresaIdFinal) return json({ error: 'Sem permissão para este recurso', code: 'FORBIDDEN' }, 403);
     }

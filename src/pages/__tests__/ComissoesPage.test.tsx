@@ -26,6 +26,7 @@ vi.mock('@/integrations/supabase/client', () => {
 });
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/hooks/useEmpresas', () => ({ useEmpresas: () => ({ empresaAtual: { id: 'empresa-1' } }) }));
+vi.mock('@/contexts', () => ({ useAuth: () => ({ isAdmin: false, hasRole: () => false }) }));
 vi.mock('@/components/MfaGate', () => ({
   MfaGate: ({ children }: { children: ReactNode }) => <>{children}</>,
   AcessoRestrito: () => <p>Acesso Restrito</p>,

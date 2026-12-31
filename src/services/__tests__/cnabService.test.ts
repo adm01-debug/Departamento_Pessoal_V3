@@ -579,6 +579,18 @@ describe('cnabService.generateCNAB240', () => {
     );
   });
 
+  it('sem conseguir ler se a remessa já existe, não gera outra', async () => {
+    const novaRemessa = makeChain({ data: REMESSA, error: null });
+    mockTables({
+      config: CONFIG,
+      itens: ITENS,
+      contas: CONTAS,
+      remessasSeq: [makeChain({ data: null, error: { message: 'fora do ar' } }), novaRemessa],
+    });
+    await expect(cnabService.generateCNAB240(EMP, FOLHA)).rejects.toMatchObject({ message: 'fora do ar' });
+    expect(novaRemessa.insert).not.toHaveBeenCalled();
+  });
+
   it('aborta sem marcar enviado quando o insert de cnab_itens falha', async () => {
     const updRemessa = makeChain({ data: null, error: null });
     mockTables({
@@ -877,6 +889,17 @@ describe('cnabService.generateCNAB400', () => {
     expect((err as Error & { cnabErrors: string[] }).cnabErrors[0]).toContain('CPF inválido');
   });
 
+  it('quem não tem valor a receber fica fora do arquivo, sem derrubar os outros', async () => {
+    const itens = [ITENS[0], { ...ITENS[1], total_liquido: -812 }];
+    mockTables({
+      itens,
+      contas: CONTAS,
+      remessasSeq: [makeChain({ data: null, error: null }), makeChain({ data: REMESSA, error: null })],
+    });
+    const arquivo = await cnabService.generateCNAB400(EMP, FOLHA, { banco_codigo: '001' });
+    expect(arquivo.split(/\r?\n/).filter((l) => l.startsWith('1'))).toHaveLength(1);
+  });
+
   it('rejeita item com valor zero', async () => {
     const itens = [{ ...ITENS[0], total_liquido: 0 }];
     mockTables({
@@ -884,7 +907,9 @@ describe('cnabService.generateCNAB400', () => {
       contas: [CONTAS[0]],
       remessasSeq: [makeChain({ data: null, error: null }), makeChain({ data: REMESSA, error: null })],
     });
-    await expect(cnabService.generateCNAB400(EMP, FOLHA, { banco_codigo: '001' })).rejects.toThrow('deve ser > 0');
+    await expect(cnabService.generateCNAB400(EMP, FOLHA, { banco_codigo: '001' })).rejects.toThrow(
+      'Nenhum colaborador desta folha tem valor a receber.'
+    );
   });
 
   it('lança erro quando nenhum item tem conta bancária', async () => {
