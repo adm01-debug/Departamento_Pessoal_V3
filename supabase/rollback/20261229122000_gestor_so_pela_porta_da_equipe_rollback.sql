@@ -1,4 +1,9 @@
 -- Desfaz a 20261229122000: retira as regras e a porta, e volta a lista de pessoas, a leitura de ausencias e as funcoes ao que eram.
+-- Transacao obrigatoria: a recusa (RAISE EXCEPTION) cancela tudo; sem isto o psql seguia
+-- e executava os comandos seguintes. Rodar com: psql -v ON_ERROR_STOP=1 --single-transaction
+\set ON_ERROR_STOP on
+BEGIN;
+
 DO $$
 DECLARE r record;
 BEGIN
@@ -604,3 +609,5 @@ COMMENT ON FUNCTION public.pode_decidir_ajuste_ponto(uuid, uuid) IS 'Decisao sob
 -- por ultimo: registrar_batida_ponto e verificar_pin_quiosque ja nao usam
 DROP FUNCTION IF EXISTS public.usar_pin_conferido(uuid);
 ALTER TABLE public.colaboradores_pin DROP COLUMN IF EXISTS conferido_por, DROP COLUMN IF EXISTS conferido_em;
+
+COMMIT;
