@@ -48,6 +48,13 @@ vi.mock('@/hooks/useDepartamentos', () => ({
   })),
 }));
 
+vi.mock('@/hooks/useCargos', () => ({
+  useCargos: vi.fn(() => ({
+    cargos: [],
+    isLoading: false,
+  })),
+}));
+
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('@/services/departamentoService', () => ({

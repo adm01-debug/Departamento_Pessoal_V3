@@ -5,7 +5,8 @@ export interface Cargo {
   cbo?: string;
   nivel_hierarquico?: number;
   salario_base?: number;
-  tipo_contrato_padrao?: "clt" | "pj" | "estagiario" | "temporario" | "intermitente" | "aprendiz" | "representante" | null;
+  tipo_contrato_padrao?:
+    'clt' | 'pj' | 'estagiario' | 'temporario' | 'intermitente' | 'aprendiz' | 'representante' | null;
   substituicao?: string | null;
   ativo?: boolean;
   empresa_id?: string;
