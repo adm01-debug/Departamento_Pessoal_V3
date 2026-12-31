@@ -19,6 +19,7 @@ import {
 import { FeriasColetivasTab } from '@/components/ferias/FeriasColetivasTab';
 import { FeriasParaDecidir } from '@/components/ferias/FeriasParaDecidir';
 import { AusenciasDaEquipe } from '@/components/ferias/AusenciasDaEquipe';
+import { PedidosDaEquipe } from '@/components/equipe/PedidosDaEquipe';
 import { FeriasRelatorioDialog } from '@/components/ferias/FeriasRelatorioDialog';
 import { useFerias } from '@/hooks/useFerias';
 import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
@@ -530,9 +531,12 @@ export default function FeriasPage() {
                 </div>
               </>
             )}
+            <PedidosDaEquipe
+              tipos={['programacao_ferias', 'ajuste_ponto', 'hora_extra']}
+              titulo="Pedidos da equipe"
+            />
           </TabsContent>
-          <TabsContent value="calendario">
-            <div className="grid gap-6">
+          <TabsContent value="calendario">            <div className="grid gap-6">
               <CalendarioFerias />
               <AusenciasDaEquipe />
             </div>
