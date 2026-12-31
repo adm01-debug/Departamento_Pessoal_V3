@@ -76,7 +76,7 @@ import {
   ComplianceTab,
 } from '@/components/colaborador-detalhes';
 import { RecontratarColaboradorDialog } from '@/components/colaboradores/RecontratarColaboradorDialog';
-import { PendenciasDialog, type PendenciaItem } from '@/components/colaborador-detalhes/PendenciasDialog';
+import { PendenciasDialog, type PendenciaDialogItem } from '@/components/colaborador-detalhes/PendenciasDialog';
 import { ProximosEventosDialog, type EventoDetalhado } from '@/components/colaborador-detalhes/ProximosEventosDialog';
 import { AfastamentosTab } from '@/components/colaborador-detalhes/AfastamentosTab';
 import { DadosPessoaisTab } from '@/components/colaborador-detalhes/DadosPessoaisTab';
@@ -157,7 +157,7 @@ export default function ColaboradorDetalhesPage() {
     aso: HeartPulse,
     documentos: FileWarning,
   } as const;
-  const pendenciasDetalhadas: PendenciaItem[] = pendencias.map((p) => ({
+  const pendenciasDetalhadas: PendenciaDialogItem[] = pendencias.map((p) => ({
     icon: ICONE_PENDENCIA[p.chave],
     texto: p.texto,
     contexto: p.contexto,

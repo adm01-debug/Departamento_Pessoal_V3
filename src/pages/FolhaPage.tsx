@@ -172,7 +172,7 @@ export default function FolhaPage() {
                         <FolhaStatus status={f.status} />
                       </TableCell>
                       <TableCell>
-                        <div className="flex items-center gap-1 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-opacity">
+                        <div className="flex items-center justify-end gap-1">
                           <Dialog>
                             <DialogTrigger asChild>
                               <Button
