@@ -7,19 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import {
-  Users,
-  Search,
-  Clock,
-  AlertTriangle,
-  Download,
-  FileText,
-  ShieldCheck,
-  Activity,
-  TrendingUp,
-  Filter,
-  History,
-} from 'lucide-react';
+import { Users, Search, Clock, AlertTriangle, ShieldCheck, Activity, TrendingUp, Filter, History } from 'lucide-react';
 import { PontoInconsistencyPanel } from './PontoInconsistencyPanel';
 import { PontoAuditTimeline } from './PontoAuditTimeline';
 import { supabase } from '@/integrations/supabase/client';
@@ -29,8 +17,6 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { motion, AnimatePresence } from 'framer-motion';
-import { exportPontoCSV, exportPontoPDF } from '@/services/exportService';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { batidasPontoService } from '@/services/batidasPontoService';
 import { GestaoPontoAnalytics } from './GestaoPontoAnalytics';
 import { PontoGeoAnalytics } from './PontoGeoAnalytics';
@@ -168,42 +154,6 @@ export function GestaoRegistrosPonto() {
   // Só aprova o que está selecionado E visível com os filtros atuais.
   const selecionadosVisiveis = selecionados.filter((id) => filtrados.some((f) => f.id === id));
 
-  const exportData = (format: 'csv' | 'pdf') => {
-    if (filtrados.length === 0) {
-      toast.error('Nenhum dado para exportar');
-      return;
-    }
-
-    const dataToExport = filtrados.map((r) => ({
-      colaborador: r.colaborador?.nome_completo,
-      data: r.data,
-      entrada_1: formatTime(r.entrada_1),
-      saida_intervalo: formatTime(r.saida_intervalo),
-      retorno_intervalo: formatTime(r.retorno_intervalo),
-      saida_1: formatTime(r.saida_1),
-      horas_trabalhadas: formatInterval(r.horas_trabalhadas),
-      horas_extras: formatInterval(r.horas_extras),
-    }));
-
-    void registrarAcessoPII('ponto_registros', 'export', {
-      empresaId: empresaAtual?.id,
-      registroCount: dataToExport.length,
-    });
-    if (format === 'csv') {
-      exportPontoCSV(dataToExport, `ponto-${filtroData}.csv`);
-    } else {
-      exportPontoPDF(dataToExport, `Relatório de Ponto - ${filtroData}`, [
-        'colaborador',
-        'entrada_1',
-        'saida_intervalo',
-        'retorno_intervalo',
-        'saida_1',
-        'horas_trabalhadas',
-      ]);
-    }
-    toast.success('Relatório gerado com sucesso!');
-  };
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 15 }}
@@ -292,22 +242,8 @@ export function GestaoRegistrosPonto() {
                   >
                     <ShieldCheck className="h-3 w-3" /> Fechar Período
                   </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-full px-2 text-caption gap-1 border-r rounded-none hover:bg-info/10"
-                    onClick={() => exportData('csv')}
-                  >
-                    <Download className="h-3 w-3" /> CSV
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-full px-2 text-caption gap-1 rounded-none hover:bg-destructive/10"
-                    onClick={() => exportData('pdf')}
-                  >
-                    <FileText className="h-3 w-3" /> PDF
-                  </Button>
+                  className="h-full px-2 text-caption gap-1 border-r rounded-none hover:bg-info/10" className="h-full
+                  px-2 text-caption gap-1 rounded-none hover:bg-destructive/10"
                 </div>
               </div>
             </div>

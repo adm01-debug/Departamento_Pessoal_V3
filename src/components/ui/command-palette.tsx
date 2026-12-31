@@ -38,7 +38,6 @@ import {
   Shield,
   UserCog,
   Plug,
-  Database,
   CalendarDays,
   UserMinus,
   Scale,
@@ -206,7 +205,7 @@ const staticCommands: CommandItem[] = [
   {
     id: 'relatorios',
     label: 'Relatórios',
-    description: 'Relatórios e exportações',
+    description: 'Relatórios',
     icon: BarChart3,
     category: 'navigation',
     path: '/relatorios',
@@ -265,15 +264,6 @@ const staticCommands: CommandItem[] = [
     category: 'navigation',
     path: '/integracoes',
     gradient: 'from-primary to-primary-glow',
-  },
-  {
-    id: 'backup',
-    label: 'Backup',
-    description: 'Cópia de segurança',
-    icon: Database,
-    category: 'navigation',
-    path: '/backup',
-    gradient: 'from-primary/60 to-primary/90',
   },
   {
     id: 'configuracoes',

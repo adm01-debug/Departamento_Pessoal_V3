@@ -30,9 +30,6 @@ import {
   ChevronRight,
   Clock,
   DollarSign,
-  Download,
-  FileText,
-  Filter,
   Layers,
   Plus,
   Search,
@@ -80,9 +77,7 @@ import {
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/utils/format';
 import { todayLocalISO } from '@/utils/dateLocal';
-import { exportPontoCSV, exportPontoPDF } from '@/services/exportService';
 import { safeErrorMessage } from '@/utils/safeError';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { toast } from 'sonner';
 
 /* ─── Parâmetros da tela ───────────────────────────────────────────────────── */
@@ -131,7 +126,6 @@ export default function PremiacoesPage() {
   const [abaNaUrl, setAba] = useAbaNaUrl('campanhas', ['campanhas', 'pagamentos', 'simulador', 'auditoria']);
   const activeTab = abaNaUrl;
   const [isWizardOpen, setIsWizardOpen] = React.useState(false);
-  const [periodoFiltro, setPeriodoFiltro] = React.useState<{ ym: string; empresaId: string | undefined } | null>(null);
 
   // Estado da aba Campanhas: filtros (busca/status/período/ordenação), página
   // local e a campanha aberta no diálogo de detalhes.
@@ -230,12 +224,6 @@ export default function PremiacoesPage() {
   // A escolha pertence à empresa em que foi feita: trocar de empresa zera o
   // filtro mesmo quando a nova tem o mesmo mês, e a opção precisa existir nos
   // dados atuais. Estado derivado em vez de effect.
-  const periodoEfetivo =
-    periodoFiltro !== null &&
-    periodoFiltro.empresaId === empresaAtual?.id &&
-    periodosDisponiveis.some(([ym]) => ym === periodoFiltro.ym)
-      ? periodoFiltro.ym
-      : '';
 
   const lancarRascunho = useMutation({
     mutationFn: (id: string) => premiacoesService.lancarRascunhoCampanha(id, empresaAtual!.id),
@@ -299,54 +287,6 @@ export default function PremiacoesPage() {
     () => [...new Set(pagamentos.map((p) => p.status).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR')),
     [pagamentos]
   );
-  /** `periodoExplicito` vem do Painel Gerencial (aba Auditoria): o mesmo
-   *  export, recortado pelo filtro que a pessoa está vendo na tela. */
-  const handleExport = async (format: 'csv' | 'pdf', periodoExplicito?: string) => {
-    const periodoExport = periodoExplicito || periodoEfetivo;
-    toast.promise(
-      (async () => {
-        const pagamentos = (await premiacoesService.exportarRelatorio({
-          empresaId: empresaAtual?.id,
-          periodo: periodoExport || undefined,
-        })) as {
-          valor_aprovado?: number | null;
-          valor_folha_real?: number | null;
-          status_conciliacao?: string | null;
-          created_at?: string | null;
-          colaborador?: { nome_completo?: string | null } | null;
-          campanha?: { nome?: string | null } | null;
-        }[];
-        const linhas = pagamentos.map((p) => ({
-          colaborador: p.colaborador?.nome_completo ?? null,
-          campanha: p.campanha?.nome ?? null,
-          valor_aprovado: p.valor_aprovado ?? null,
-          valor_folha: p.valor_folha_real ?? null,
-          status_conciliacao: p.status_conciliacao ?? null,
-          created_at: p.created_at ?? null,
-        }));
-        if (linhas.length === 0) throw new Error('Nenhum pagamento para exportar.');
-        // Trilha LGPD (art. 37) — export carrega nomes e valores por colaborador.
-        void registrarAcessoPII('premiacoes_pagamentos', 'export', {
-          empresaId: empresaAtual?.id,
-          registroCount: linhas.length,
-        });
-        if (format === 'csv') {
-          exportPontoCSV(linhas, `premiacoes-${todayLocalISO()}.csv`);
-        } else {
-          exportPontoPDF(linhas, 'Relatório de Premiações', Object.keys(linhas[0]), {
-            seloSistema: 'DEPARTAMENTO PESSOAL v2.0',
-            statusGeral: 'EXPORTADO',
-            notaRodape: 'Documento gerado automaticamente — consulte o status de conciliação por pagamento',
-          });
-        }
-      })(),
-      {
-        loading: `Gerando relatório ${format.toUpperCase()}${periodoExport ? ' do período selecionado' : ''}...`,
-        success: 'Relatório gerado e baixado com sucesso!',
-        error: 'Erro ao gerar relatório.',
-      }
-    );
-  };
 
   if (loadCampanhas)
     return (
@@ -442,45 +382,6 @@ export default function PremiacoesPage() {
               {/* Exportação do relatório de pagamentos: o período vem das datas
                   REAIS (`data_pagamento`), com entrada própria para quem não tem
                   data, e o download registra o acesso a PII. */}
-              <motion.div
-                {...entradaCard(indiceEntrada('navegacao', 1))}
-                className="flex min-w-0 shrink-0 flex-wrap items-center gap-2"
-              >
-                <div className="flex items-center gap-2 rounded-xl border border-border bg-background px-3">
-                  <Filter className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                  <select
-                    className="bg-transparent text-[11px] font-medium outline-hidden border-none"
-                    value={periodoEfetivo}
-                    onChange={(e) =>
-                      setPeriodoFiltro(
-                        e.target.value === '' ? null : { ym: e.target.value, empresaId: empresaAtual?.id }
-                      )
-                    }
-                    aria-label="Filtrar exportação por período"
-                  >
-                    <option value="">Todos os Períodos</option>
-                    {periodosDisponiveis.map(([ym, label]) => (
-                      <option key={ym} value={ym}>
-                        {label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <Button
-                  variant="outline"
-                  className="h-9  gap-2 rounded-xl text-[11px] font-semibold uppercase"
-                  onClick={() => handleExport('csv')}
-                >
-                  <Download className="h-3.5 w-3.5" /> CSV
-                </Button>
-                <Button
-                  variant="outline"
-                  className="h-9  gap-2 rounded-xl text-[11px] font-semibold uppercase"
-                  onClick={() => handleExport('pdf')}
-                >
-                  <FileText className="h-3.5 w-3.5" /> PDF
-                </Button>
-              </motion.div>
 
               {podeGerirCampanhas && (
                 <motion.div {...entradaCard(indiceEntrada('navegacao', 2))} className="w-full shrink-0 lg:w-[200px]">
@@ -767,7 +668,6 @@ export default function PremiacoesPage() {
                   ordenacaoAtual={filtros.ordenacao}
                   onAbrirDetalhes={setDetalhe}
                   onVerPagamentos={() => irParaAba('pagamentos')}
-                  onExportar={() => handleExport('csv')}
                   mensagemVazia={mensagemVazia}
                   podeGerir={podeGerirCampanhas}
                   onLancarRascunho={(id) => lancarRascunho.mutate(id)}
@@ -825,7 +725,6 @@ export default function PremiacoesPage() {
                 periodos={periodosDisponiveis.map(([ym, label]) => ({ valor: ym, label }))}
                 campanhas={campanhasPainel}
                 statusOpcoes={statusPainel}
-                onExportar={(formato) => void handleExport(formato, painelPeriodo)}
                 onVerHistorico={setPagamentoHistorico}
               />
               <AuditoriaTab
@@ -835,7 +734,6 @@ export default function PremiacoesPage() {
                 carregando={loadAuditoria}
                 erro={erroAuditoria}
                 onTentarNovamente={() => void recarregarAuditoria()}
-                onExportar={handleExport}
               />
             </TabsContent>
           </Tabs>

@@ -1,3 +1,6 @@
+// Código guardado, fora do ar: nada roda este teste e ele não é publicado.
+// O dono proibiu a saída de dados em 15/12/2026; `index.ts` responde 410 e o teste que
+// garante isso é `descontinuada_test.ts`. Religar o relatório exige ordem escrita do dono.
 // O relatório confere o papel de quem pede: o handler real roda contra um
 // Supabase de mentira, para provar também que quem é recusado não chega à leitura.
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";

@@ -10,7 +10,6 @@ import {
   AlertTriangle,
   TrendingUp,
   Info,
-  Download,
   RefreshCw,
   DollarSign,
   PieChart,
@@ -40,10 +39,7 @@ import {
 } from 'recharts';
 import { format, addMonths, differenceInDays, parseISO, differenceInMonths } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { toast } from 'sonner';
 import { ChartSkeleton, KPICardSkeleton } from '@/components/ui/module-skeleton';
-import { exportPontoPDF } from '@/services/exportService';
-import { registrarAcessoPII } from '@/services/piiAccessLogService';
 // `CLASSE_ENTRADA_TOOLTIP` é aplicada no conteúdo por padrão (`ConteudoTooltipGrafico`).
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import { EIXO_GRAFICO } from '@/components/ui/eixoGrafico';
@@ -257,52 +253,7 @@ export default function PassivoTrabalhistaPage() {
             <RefreshCw className={cn('h-4 w-4 mr-2', isLoading && 'animate-spin')} />
             Atualizar
           </Button>
-          <Button
-            size="sm"
-            className="rounded-xl"
-            disabled={!data?.riskEmployees?.length}
-            onClick={() => {
-              const linhas = (data?.riskEmployees ?? []).map((e: RiskEmp) => ({
-                colaborador: e.nome,
-                salario: formatCurrency(e.salario),
-                dias_atraso: e.diasAtraso,
-                ferias: formatCurrency(e.valorFerias + e.terco),
-                decimo_terceiro: formatCurrency(e.valor13),
-                fgts: formatCurrency(e.fgtsFerias + e.fgts13),
-                multa: formatCurrency(e.multa),
-                total: formatCurrency(e.totalProvisionado),
-                vencimento: e.dataVencimento,
-              }));
-              exportPontoPDF(
-                linhas,
-                `Passivo Trabalhista ${competenciaLabel}`,
-                [
-                  'colaborador',
-                  'salario',
-                  'dias_atraso',
-                  'ferias',
-                  'decimo_terceiro',
-                  'fgts',
-                  'multa',
-                  'total',
-                  'vencimento',
-                ],
-                {
-                  seloSistema: 'DEPARTAMENTO PESSOAL V3',
-                  statusGeral: `${linhas.length} EM RISCO`,
-                  notaRodape: 'Documento gerado eletronicamente para fins gerenciais',
-                }
-              );
-              void registrarAcessoPII('passivo_trabalhista', 'export', {
-                empresaId: empresaAtualId,
-                registroCount: linhas.length,
-              });
-              toast.success('Relatório gerado');
-            }}
-          >
-            <Download className="h-4 w-4 mr-2" />
-            Relatório PDF
-          </Button>
+          className="rounded-xl"
         </div>
       }
     >
