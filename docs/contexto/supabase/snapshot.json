@@ -116511,9 +116511,13 @@
             {
               "file": "supabase/migrations/20261223190000_cron_aso_backup_logs_sistema_colunas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261228170000_aviso_pagamento_ferias_sem_repetir.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
