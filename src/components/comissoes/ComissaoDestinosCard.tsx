@@ -29,10 +29,9 @@ export function ComissaoDestinosCard({ empresaId }: { empresaId: string }) {
   });
   const salvar = useMutation({
     mutationFn: async ({ vinculo, destino }: { vinculo: Vinculo; destino: Destino }) => {
-      // O tipo gerado do banco lista os vínculos próprios; `Vinculo` é a fonte única no front.
       const { error } = await supabase
         .from('comissao_destinos')
-        .upsert({ empresa_id: empresaId, tipo_contrato: vinculo as string, destino }, { onConflict: 'empresa_id,tipo_contrato' });
+        .upsert({ empresa_id: empresaId, tipo_contrato: vinculo, destino }, { onConflict: 'empresa_id,tipo_contrato' });
       if (error) throw error;
     },
     onSuccess: () => toast.success('Forma de pagamento da comissão salva.'),
