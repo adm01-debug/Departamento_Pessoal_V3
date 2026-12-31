@@ -343,7 +343,7 @@ async function fetchReportData(id: string, empresaId?: string) {
 }
 
 export default function RelatoriosPage() {
-  const [aba, setAba] = useAbaNaUrl('analytics', ['analytics', 'exportar', 'agendados']);
+  const [aba, setAba] = useAbaNaUrl('analytics', ['analytics', 'relatorios']);
   const { empresaAtual } = useEmpresas();
   const [generating, setGenerating] = useState<string | null>(null);
   const pii = usePiiMask();

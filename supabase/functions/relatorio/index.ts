@@ -1,11 +1,17 @@
-//   requireRh (RH ou administrador)
+// DESCONTINUADA — nenhuma informação sai do sistema (regra do dono): o relatório
+// gerado deixou de ser baixado daqui; a tela mostra o relatório na própria página
+// (src/components/relatorios/RelatorioNaTelaDialog.tsx). Responde 410 e não lê nem
+// grava nada; a pasta fica para que a publicação substitua a versão antiga que está no ar.
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { requireRh, type AdminClient } from '../_shared/authz.ts';
+import { corsHeaders, createErrorResponse } from '../_shared/contract.ts';
 
-export async function handler(req: Request): Promise<Response> {
+serve((req: Request): Response => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
-    // 5) Somente RH/admin da empresa.
-    const authz = await requireRh(admin as unknown as AdminClient, userId, filtros.empresaId, req);
-    if (authz.denied) return authz.denied;
-}
-if (import.meta.main) serve(handler);
+  return createErrorResponse(
+    'Funcao descontinuada: gerar relatorio nao e permitido',
+    410,
+    'GONE',
+    undefined,
+    req,
+  );
+});
