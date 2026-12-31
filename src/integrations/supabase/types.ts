@@ -20906,6 +20906,103 @@ export type Database = {
           },
         ]
       }
+      sst_regimento_papel: {
+        Row: {
+          anexo: string
+          assinado_em: string
+          colaborador_id: string
+          documento_id: string
+          empresa_id: string
+          id: string
+          registrado_em: string
+          registrado_por: string
+        }
+        Insert: {
+          anexo: string
+          assinado_em: string
+          colaborador_id: string
+          documento_id: string
+          empresa_id: string
+          id?: string
+          registrado_em?: string
+          registrado_por?: string
+        }
+        Update: {
+          anexo?: string
+          assinado_em?: string
+          colaborador_id?: string
+          documento_id?: string
+          empresa_id?: string
+          id?: string
+          registrado_em?: string
+          registrado_por?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sst_regimento_papel_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "ausencias_da_equipe"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "sst_regimento_papel_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sst_regimento_papel_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores_publicos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sst_regimento_papel_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "vw_cadastro_incompleto"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sst_regimento_papel_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "vw_colaboradores_completo"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sst_regimento_papel_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "vw_colaboradores_situacao_cadastro"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "sst_regimento_papel_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "vw_passivo_trabalhista_consolidado"
+            referencedColumns: ["colaborador_id"]
+          },
+          {
+            foreignKeyName: "sst_regimento_papel_documento_id_fkey"
+            columns: ["documento_id"]
+            isOneToOne: false
+            referencedRelation: "sst_regimento_documentos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sst_regimento_papel_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sst_programas: {
         Row: {
           arquivo_url: string | null
@@ -23773,6 +23870,24 @@ export type Database = {
       }
     }
     Views: {
+      ausencias_da_equipe: {
+        Row: {
+          colaborador_id: string | null
+          data_fim: string | null
+          data_inicio: string | null
+          empresa_id: string | null
+          nome_completo: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "colaboradores_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cargos_publicos: {
         Row: {
           ativo: boolean | null
@@ -25778,9 +25893,24 @@ export type Database = {
         }
       }
       cpf_digitos_conferem: { Args: { _cpf: string }; Returns: boolean }
+      decidir_ferias_da_equipe: {
+        Args: { p_aprovar: boolean; p_ferias_id: string; p_motivo?: string }
+        Returns: undefined
+      }
       encerrar_comissao_regra: {
         Args: { _regra_id: string; _fim: string }
         Returns: undefined
+      }
+      ferias_para_o_gestor_decidir: {
+        Args: never
+        Returns: {
+          data_fim: string
+          data_inicio: string
+          dias: number
+          ferias_id: string
+          nome_completo: string
+          saldo_basta: boolean
+        }[]
       }
       fn_arquivar_people_hub: {
         Args: {
@@ -25799,6 +25929,16 @@ export type Database = {
           p_pessoas: Json
         }
         Returns: Json
+      }
+      pedidos_da_equipe: {
+        Args: never
+        Returns: {
+          data: string
+          detalhe: string
+          nome_completo: string
+          pedido_id: string
+          tipo: string
+        }[]
       }
       salvar_comissao_regra: {
         Args: { _empresa_id: string; _escopo: string; _alvo_id: string; _percentual: number; _inicio: string; _motivo?: string | null }
@@ -28046,6 +28186,7 @@ export const Constants = {
         "temporario",
         "intermitente",
         "aprendiz",
+        "representante",
       ],
       tipo_desligamento: [
         "sem_justa_causa",
