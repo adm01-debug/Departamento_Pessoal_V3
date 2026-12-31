@@ -601,8 +601,11 @@ export const pontoOfflineService = {
     if (queue.length > FILA_MAX_REGISTROS) {
       const descartados = queue.length - FILA_MAX_REGISTROS;
       // Batida recusada por permissão é a última a sair: ela espera alguém tratar.
+      // A que acabou de ser feita nunca sai: a tela já vai dizer que foi salva.
       let aDescartar = descartados;
-      queue = queue.filter((r) => r.recusa || aDescartar-- <= 0);
+      queue = queue.filter((r) => r === entryWithId || r.recusa || aDescartar-- <= 0);
+      // Só sobraram recusadas além da nova: sai a mais antiga delas.
+      if (aDescartar > 0) queue = queue.slice(aDescartar);
       loggerService.error(
         '[OfflineSync] Fila local acima do teto; registros mais antigos descartados',
         { descartados, teto: FILA_MAX_REGISTROS },
