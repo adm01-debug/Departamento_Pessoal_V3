@@ -302,7 +302,9 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.eh_dia_valido_inicio_ferias(uuid, date) FROM PUBLIC;
+-- No ar hoje esta função tem anon=X e =X (aberta a visitante). O desfazer não repete isso:
+-- fecha para PUBLIC e anon, e mantém só quem precisa.
+REVOKE ALL ON FUNCTION public.eh_dia_valido_inicio_ferias(uuid, date) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.eh_dia_valido_inicio_ferias(uuid, date) TO authenticated, service_role;
 
 
@@ -340,6 +342,9 @@ BEFORE INSERT OR UPDATE OF data_inicio, ferias_coletiva_id, cancelado
 ON public.ferias
 FOR EACH ROW
 EXECUTE FUNCTION public.trg_ferias_validar_inicio();
+
+-- Função de gatilho não é chamável por visitante; no ar hoje ela tem anon=X.
+REVOKE ALL ON FUNCTION public.trg_ferias_validar_inicio() FROM PUBLIC, anon;
 
 -- avisar_rh_cadastro_pendente nasceu nesta migration: sai.
 DROP FUNCTION IF EXISTS public.avisar_rh_cadastro_pendente();
