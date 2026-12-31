@@ -305,6 +305,10 @@ export const RPC_ALLOWLIST = new Set<string>([
   // 20261203290000_whatsapp_config_api_key_cifrada.sql e
   // 20261203330000_colaboradores_projecao_pii_por_papel.sql.
   "admissao_anexar_documento_rh", "whatsapp_config_publica", "rpc_colaboradores_rh",
+  // Estrutura por cargo (20261228100000): definir_substitutos_do_cargo checa
+  // pode_gerir_rh(empresa da cargo) por dentro e recusa com 42501. Sem a
+  // entrada o componente SubstitutosDoCargo nao grava pela bridge.
+  "definir_substitutos_do_cargo",
 ]);
 
 // -------------------- Allowlist de operadores --------------------
