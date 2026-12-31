@@ -1021,6 +1021,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'unidade',
     'uniforme_calca',
     'uniforme_calcado',
+    'usa_sistema',
     'uniforme_camiseta',
     'updated_at',
     'user_id',

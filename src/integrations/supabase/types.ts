@@ -4154,6 +4154,7 @@ export type Database = {
           uniforme_camiseta: string | null
           updated_at: string
           user_id: string | null
+          usa_sistema: boolean | null
           version: number | null
           whatsapp: string | null
           empregador_id: string | null
@@ -4310,6 +4311,7 @@ export type Database = {
           uniforme_camiseta?: string | null
           updated_at?: string
           user_id?: string | null
+          usa_sistema?: boolean | null
           version?: number | null
           whatsapp?: string | null
           empregador_id?: string | null
@@ -4466,6 +4468,7 @@ export type Database = {
           uniforme_camiseta?: string | null
           updated_at?: string
           user_id?: string | null
+          usa_sistema?: boolean | null
           version?: number | null
           whatsapp?: string | null
           empregador_id?: string | null
