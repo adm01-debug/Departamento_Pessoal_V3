@@ -2980,6 +2980,8 @@ export type Database = {
           salario_base: number | null
           updated_at: string
           version: number | null
+          tipo_contrato_padrao: Database["public"]["Enums"]["tipo_contrato"] | null
+          substituicao: string | null
         }
         Insert: {
           ativo?: boolean | null
@@ -2995,6 +2997,8 @@ export type Database = {
           salario_base?: number | null
           updated_at?: string
           version?: number | null
+          tipo_contrato_padrao?: Database["public"]["Enums"]["tipo_contrato"] | null
+          substituicao?: string | null
         }
         Update: {
           ativo?: boolean | null
@@ -3010,6 +3014,8 @@ export type Database = {
           salario_base?: number | null
           updated_at?: string
           version?: number | null
+          tipo_contrato_padrao?: Database["public"]["Enums"]["tipo_contrato"] | null
+          substituicao?: string | null
         }
         Relationships: [
           {
@@ -4124,6 +4130,7 @@ export type Database = {
           usa_sistema: boolean | null
           version: number | null
           whatsapp: string | null
+          empregador_id: string | null
         }
         Insert: {
           agencia?: string | null
@@ -4280,6 +4287,7 @@ export type Database = {
           usa_sistema?: boolean | null
           version?: number | null
           whatsapp?: string | null
+          empregador_id?: string | null
         }
         Update: {
           agencia?: string | null
@@ -4436,6 +4444,7 @@ export type Database = {
           usa_sistema?: boolean | null
           version?: number | null
           whatsapp?: string | null
+          empregador_id?: string | null
         }
         Relationships: [
           {
@@ -6748,6 +6757,13 @@ export type Database = {
           nome: string
           responsavel_id: string | null
           updated_at: string
+          cargo_chefe_id: string | null
+          uf: string | null
+          cidade: string | null
+          expediente_dias: number[] | null
+          expediente_entrada: string | null
+          expediente_saida: string | null
+          expediente_intervalo_minutos: number | null
         }
         Insert: {
           ativo?: boolean | null
@@ -6760,6 +6776,13 @@ export type Database = {
           nome: string
           responsavel_id?: string | null
           updated_at?: string
+          cargo_chefe_id?: string | null
+          uf?: string | null
+          cidade?: string | null
+          expediente_dias?: number[] | null
+          expediente_entrada?: string | null
+          expediente_saida?: string | null
+          expediente_intervalo_minutos?: number | null
         }
         Update: {
           ativo?: boolean | null
@@ -6772,6 +6795,13 @@ export type Database = {
           nome?: string
           responsavel_id?: string | null
           updated_at?: string
+          cargo_chefe_id?: string | null
+          uf?: string | null
+          cidade?: string | null
+          expediente_dias?: number[] | null
+          expediente_entrada?: string | null
+          expediente_saida?: string | null
+          expediente_intervalo_minutos?: number | null
         }
         Relationships: [
           {
