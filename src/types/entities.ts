@@ -9,6 +9,10 @@ export interface Cargo {
   empresa_id?: string;
   version?: number;
   created_at?: string;
+  /** Vinculo esperado de quem ocupa o cargo; diferente no cadastro vira pendencia do RH. */
+  tipo_contrato_padrao?: string | null;
+  /** um: responde o primeiro substituto presente. juntos: so vale com todos. */
+  substituicao?: string | null;
 }
 
 export interface Departamento {
@@ -19,6 +23,16 @@ export interface Departamento {
   ativo?: boolean;
   empresa_id?: string;
   created_at?: string;
+  /** Dias trabalhados: 0 domingo a 6 sabado. Vazio = a confirmar. */
+  expediente_dias?: number[] | null;
+  expediente_entrada?: string | null;
+  expediente_saida?: string | null;
+  /** Almoco em minutos; vazio = a confirmar. */
+  expediente_intervalo_minutos?: number | null;
+  /** Cargo que chefia: com uma pessoa nele, ela e o responsavel. */
+  cargo_chefe_id?: string | null;
+  cidade?: string | null;
+  uf?: string | null;
 }
 
 export interface Empresa {

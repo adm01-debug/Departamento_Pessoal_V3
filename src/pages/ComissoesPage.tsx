@@ -11,6 +11,7 @@ import { AcessoRestrito, MfaGate } from '@/components/MfaGate';
 import { ComissaoConfigTab } from '@/components/settings/ComissaoConfigTab';
 import { ComissaoRegrasCard } from '@/components/comissoes/ComissaoRegrasCard';
 import { ComissaoPorColaboradorCard } from '@/components/comissoes/ComissaoPorColaboradorCard';
+import { ComissaoDestinosCard } from '@/components/comissoes/ComissaoDestinosCard';
 
 function ComissoesConteudo() {
   const { empresaAtual } = useEmpresas();
@@ -41,6 +42,7 @@ function ComissoesConteudo() {
     <div className="space-y-6">
       <ComissaoConfigTab />
       <ComissaoRegrasCard key={empresaId} empresaId={empresaId} podeAjustar={acesso.data.ajustar} />
+      <ComissaoDestinosCard empresaId={empresaId} />
       <ComissaoPorColaboradorCard empresaId={empresaId} />
     </div>
   );
