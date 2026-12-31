@@ -30,7 +30,7 @@ describe('invalidação das duas chaves de notificação (Etapa 103)', () => {
     // passa por invalidarNotificacoes.
     const invalidadas = src.match(/invalidateQueries\(\{ queryKey: \['notificacoes'\] \}\)/g) ?? [];
     expect(invalidadas.length).toBe(1);
-    expect((src.match(/invalidarNotificacoes\(queryClient\)/g) ?? []).length).toBe(5);
+    expect((src.match(/invalidarNotificacoes\(queryClient\)/g) ?? []).length).toBe(6);
   });
 
   it('invalidarQueries com o prefixo alcança a chave com parâmetro', async () => {
