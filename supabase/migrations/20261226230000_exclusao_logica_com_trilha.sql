@@ -157,7 +157,7 @@ DECLARE
   c_segredos CONSTANT text[] := ARRAY['user_mfa','webauthn_credentials','password_history',
     'password_reset_requests','verification_tokens','colaboradores_pin','user_sessions',
     'auth_gov_br_sessions','push_subscriptions','dp_mcp_config'];
-  c_listas CONSTANT text[] := ARRAY['jornadas_horarios','verbas_rescisorias','cnab_itens'];
+  c_listas CONSTANT text[] := ARRAY['jornadas_horarios','verbas_rescisorias','cnab_itens','cargos_substitutos'];
   t record; v_n integer := 0;
 BEGIN
   FOR t IN
