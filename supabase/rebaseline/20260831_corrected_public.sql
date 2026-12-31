@@ -2,7 +2,6 @@
 -- PostgreSQL database dump
 --
 
-\restrict RaVgvZTpIqdEOfaP2KqwTLC2A2QIKktzRKQBS29pHGbSmtPHmaeS6gdwhgOkINo
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.6
@@ -51927,5 +51926,4 @@ ALTER DEFAULT PRIVILEGES FOR ROLE "supabase_admin" IN SCHEMA "public" GRANT ALL 
 -- PostgreSQL database dump complete
 --
 
-\unrestrict RaVgvZTpIqdEOfaP2KqwTLC2A2QIKktzRKQBS29pHGbSmtPHmaeS6gdwhgOkINo
 

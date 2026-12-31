@@ -23828,6 +23828,24 @@ export type Database = {
       }
     }
     Views: {
+ausencias_da_equipe: {
+        Row: {
+          colaborador_id: string | null
+          data_fim: string | null
+          data_inicio: string | null
+          empresa_id: string | null
+          nome_completo: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "colaboradores_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cargos_publicos: {
         Row: {
           ativo: boolean | null
@@ -25590,6 +25608,31 @@ export type Database = {
       }
     }
     Functions: {
+pedidos_da_equipe: {
+        Args: never
+        Returns: {
+          data: string
+          detalhe: string
+          nome_completo: string
+          pedido_id: string
+          tipo: string
+        }[]
+      }
+ferias_para_o_gestor_decidir: {
+        Args: never
+        Returns: {
+          data_fim: string
+          data_inicio: string
+          dias: number
+          ferias_id: string
+          nome_completo: string
+          saldo_basta: boolean
+        }[]
+      }
+decidir_ferias_da_equipe: {
+        Args: { p_aprovar: boolean; p_ferias_id: string; p_motivo?: string }
+        Returns: undefined
+      }
       arquivar_comissao_regra: {
         Args: { _regra_id: string }
         Returns: undefined
@@ -27881,6 +27924,7 @@ export type Database = {
         | "outros"
       tipo_conta: "corrente" | "poupanca" | "salario"
       tipo_contrato:
+        | "representante"
         | "clt"
         | "pj"
         | "estagiario"
