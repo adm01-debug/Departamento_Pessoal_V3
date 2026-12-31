@@ -58,6 +58,7 @@ describe('pontoOfflineService.syncOfflineQueue — Web Locks entre abas', () => 
     const r = await pontoOfflineService.syncOfflineQueue();
 
     expect(request).toHaveBeenCalledWith('ponto-offline-sync', expect.any(Function));
+    expect(request).toHaveBeenCalledWith('ponto-offline-fila', expect.any(Function));
     expect(r.synced).toBe(1);
   });
 });
