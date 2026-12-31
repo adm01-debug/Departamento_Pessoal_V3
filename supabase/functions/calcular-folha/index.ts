@@ -18,6 +18,8 @@ import { integrityHash as computeIntegrityHash } from '../_shared/integrityHash.
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
 import { roundCents, somaCents, truncCents } from '../_shared/money.ts';
+import { descansoDoMes } from '../_shared/descansoRemunerado.ts';
+import { lugarPorDepartamento } from '../_shared/feriadoDoLocal.ts';
 import { calcularInsalubridade, calcularPericulosidade } from '../_shared/adicionaisRisco.ts';
 import { conferirTabelas, divisorDaHora, divisoresDoMes, lerDivisores, pesoDaHora } from '../_shared/tabelasLegais.ts';
 import { CONTRATOS_NA_FOLHA } from '../_shared/contratosNaFolha.ts';
@@ -278,27 +280,16 @@ export async function handler(req: Request): Promise<Response> {
     if (divisoresErr) throw divisoresErr;
     const divisores = lerDivisores(divisoresRows);
 
-    // DSR real da competência: domingos + feriados (empresa ou nacionais) —
-    // mesmo cômputo do cálculo em lote do front (calculoLoteService).
-    const { data: feriadosMes, error: feriadosErr } = await admin
-      .from('feriados')
-      .select('data, empresa_id')
-      .gte('data', dataInicio)
-      .lte('data', dataFim);
-    if (feriadosErr) throw feriadosErr;
-    // Set único de datas DSR — feriado em domingo conta uma vez só.
-    const dsrDatas = new Set<string>(
-      (feriadosMes ?? [])
-        .filter((f) => f.empresa_id === null || f.empresa_id === empresa_id)
-        .map((f) => f.data),
-    );
-    for (let d = 1; d <= diasNoMes; d++) {
-      if (new Date(Date.UTC(anoComp, mesComp - 1, d)).getUTCDay() === 0) {
-        dsrDatas.add(`${competencia}-${String(d).padStart(2, '0')}`);
-      }
-    }
-    const domingosFeriados = dsrDatas.size;
-    const diasUteis = Math.max(0, diasNoMes - domingosFeriados);
+    // Descanso remunerado: domingos + feriados de onde cada pessoa trabalha
+    // (departamento; sem ele, a empresa). Mesma conta do cálculo em lote da tela.
+    const [feriadosRes, lugaresRes, empresaRes] = await Promise.all([
+      admin.from('feriados').select('data, uf, cidade, empresa_id').gte('data', dataInicio).lte('data', dataFim),
+      admin.from('departamentos').select('nome, uf, cidade').eq('empresa_id', empresa_id).eq('ativo', true),
+      admin.from('empresas').select('uf, cidade').eq('id', empresa_id).maybeSingle(),
+    ]);
+    for (const r of [feriadosRes, lugaresRes, empresaRes]) if (r.error) throw r.error;
+    const feriadosMes = (feriadosRes.data ?? []).filter((f) => f.empresa_id === null || f.empresa_id === empresa_id);
+    const lugarDe = lugarPorDepartamento(lugaresRes.data ?? [], empresaRes.data);
 
     // Chunked fetch
     // Totais da folha — precisam existir antes do folhaPayload.
@@ -582,8 +573,9 @@ export async function handler(req: Request): Promise<Response> {
         const he50Valor = round2(valorHora * 1.5 * variaveis.he50);
         const he100Valor = round2(valorHora * 2 * variaveis.he100);
         const noturnoValor = round2(valorHora * variaveis.noturno * (60 / 52.5) * (percentualNoturno / 100));
-        const dsrValor = diasUteis > 0 && domingosFeriados > 0
-          ? round2(((he50Valor + he100Valor) / diasUteis) * domingosFeriados)
+        const descanso = descansoDoMes(competencia, feriadosMes, lugarDe(c.departamento as string | null));
+        const dsrValor = descanso.diasUteis > 0 && descanso.domingosFeriados > 0
+          ? round2(((he50Valor + he100Valor) / descanso.diasUteis) * descanso.domingosFeriados)
           : 0;
         const valorFaltas = round2(valorHora * variaveis.faltas);
 
