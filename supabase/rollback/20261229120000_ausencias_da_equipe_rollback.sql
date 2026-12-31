@@ -1,6 +1,11 @@
 -- Desfaz a 20261229120000: volta o texto anterior das leituras e retira a de ausencias.
 -- Rode antes a volta da 20261229121000. Ficam, sem efeito: o valor 'ausente' do tipo (o Postgres nao remove
 -- valor de enum) e a coluna ausentes de vw_dashboard_time, que passa a contar pela situacao real.
+-- Transacao obrigatoria: a recusa (RAISE EXCEPTION) cancela tudo; sem isto o psql seguia
+-- e executava os comandos seguintes. Rodar com: psql -v ON_ERROR_STOP=1 --single-transaction
+\set ON_ERROR_STOP on
+BEGIN;
+
 CREATE OR REPLACE VIEW public.colaboradores_publicos WITH (security_invoker = false, security_barrier = true) AS
  SELECT id,
     empresa_id,
@@ -226,3 +231,5 @@ COMMENT ON COLUMN public.registros_ponto.tipo_dia IS NULL;
 ALTER TABLE public.colaboradores DROP CONSTRAINT IF EXISTS colaboradores_ausente_nao_se_grava;
 COMMENT ON VIEW public.colaboradores_publicos IS
   'Diretorio de trabalho: id, nome, cargo, setor, situacao, foto e matricula. RH e gestor veem a empresa; os demais, a si mesmos. Nao acrescentar dado pessoal.';
+
+COMMIT;
