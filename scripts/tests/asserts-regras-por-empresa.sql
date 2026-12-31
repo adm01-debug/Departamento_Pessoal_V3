@@ -136,6 +136,8 @@ SELECT pg_temp.espera(pg_temp.linhas(format('UPDATE %I SET %I = %s', t, c, v)) =
 SELECT pg_temp.espera(pg_temp.linhas('DELETE FROM ' || t) >= 1, 'a tela que ja excluia continua: ' || t) FROM unnest(ARRAY['clinicas_partners_servicos', 'clinicas_partners_horarios', 'competencias_config', 'documentos']) t;
 UPDATE periodos_aquisitivos SET dias_direito = 24 WHERE id = pg_temp.u('d5');
 SELECT pg_temp.espera((SELECT dias_direito = 24 FROM periodos_aquisitivos), 'altera o periodo de ferias');
+INSERT INTO faltas(empresa_id, colaborador_id, data, justificada) VALUES (pg_temp.u('a1'), pg_temp.u('c4'), '2026-05-04', false);
+SELECT pg_temp.espera((SELECT faltas_periodo = 1 FROM periodos_aquisitivos WHERE id = pg_temp.u('d5')), 'falta lancada recalcula o periodo de ferias');
 SELECT pg_temp.espera((sst_regimento_publicar(pg_temp.u('e7')) ->> 'ok')::boolean AND next_cnab_sequencial(pg_temp.u('a1'), '001') = 1 AND sst_cat_dashboard(pg_temp.u('a1')) IS NOT NULL
   AND (SELECT count(*) = 1 FROM notificar_divergencias_afdt(pg_temp.u('f9')) n(avisados, criticas, avisos) WHERE avisados = 2) AND (SELECT count(*) = 1 FROM sugerir_proxima_medida(pg_temp.u('c9'), pg_temp.u('a1')))
   AND (SELECT count(*) >= 0 FROM admin_list_pii_access(pg_temp.u('a1'))) AND (SELECT count(*) >= 0 FROM admin_list_pii_alerts(pg_temp.u('a1'))), 'funcoes do RH respondem');

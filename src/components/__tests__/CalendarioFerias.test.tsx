@@ -124,7 +124,7 @@ describe('CalendarioFerias', () => {
   it('mostra erro quando a agenda n?o carrega', () => {
     vi.mocked(useFeriasCursor).mockReturnValue({ data: [], error: new Error('x'), hasMore: false } as never);
     render(<CalendarioFerias />);
-    expect(screen.getByRole('alert').textContent).toContain('N?o foi poss?vel carregar a agenda');
+    expect(screen.getByRole('alert').textContent).toContain('Não foi possível carregar a agenda');
   });
 
   it('displays current month label', () => {
