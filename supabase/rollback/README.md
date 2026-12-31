@@ -31,3 +31,25 @@ automaticamente**. O `canonical-migrations.yml` não enxerga esta pasta.
 | `20261028090000_ninebox_justificativa_historico_rollback.sql`         | `20261028090000_ninebox_justificativa_historico.sql`                      |
 
 As dez migrations acima estão aplicadas no projeto canônico `frjbfeamybqsejlvmqbl`.
+
+### Lote 3 — desfazer das migrations de 26 a 28/12/2026
+
+Escritos na mesma PR das migrations. **ORDEM IMPORTA** ao desfazer mais de uma: rode de cima para
+baixo, porque cada desfazer devolve funções que a migration seguinte usa.
+
+| rollback                                                    | migration que desfaz                              |
+| ----------------------------------------------------------- | ------------------------------------------------- |
+| `20261226230000_exclusao_logica_com_trilha_rollback.sql`     | `20261226230000_exclusao_logica_com_trilha.sql`    |
+| `20261228100000_estrutura_por_cargo_rollback.sql`            | `20261228100000_estrutura_por_cargo.sql`           |
+| `20261228110000_relogio_com_lancamento_no_dia_rollback.sql`  | `20261228110000_relogio_com_lancamento_no_dia.sql` |
+| `20261228172000_usa_sistema_e_email_corporativo_rollback.sql`| `20261228172000_usa_sistema_e_email_corporativo.sql`|
+| `20261228130000_calendario_por_unidade_rollback.sql`         | `20261228130000_calendario_por_unidade.sql`        |
+| `20261228175000_desligamento_repetido_avisa_rollback.sql`    | `20261228175000_desligamento_repetido_avisa.sql`   |
+| `20261228180000_colaborador_de_teste_rollback.sql`           | `20261228180000_colaborador_de_teste.sql`          |
+
+**A 20261228172000 vem antes da 20261228130000** mesmo tendo carimbo maior: a view que a 172000
+restaura usa `local_do_colaborador`, que so existe enquanto a 130000 estiver aplicada.
+
+Nenhum destes desfazer apaga tabela, coluna ou linha de negócio: `registros_excluidos`,
+`cargos_substitutos`, `comissao_destinos`, `departamentos_de_para` e todas as colunas criadas por
+estas migrations ficam, com o conteúdo que já foi gravado.
