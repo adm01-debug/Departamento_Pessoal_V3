@@ -396,8 +396,11 @@ Deno.test("listas: sanidade e disjunção", () => {
   // não alcançavam o banco — definir_jornada_padrao (admin ou RH de todas as
   // empresas), folha_liquidos_negativos e registrar_liquido_negativo
   // (pode_gerir_rh da empresa da folha). Todas SECURITY DEFINER com a
-  // checagem por dentro e 42501 para quem não pode.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 157, "rpc allowlist com tamanho esperado");
+  // checagem por dentro e 42501 para quem não pode. 157 -> 159: as duas da
+  // exclusão lógica com trilha (20261226230000), listar_registros_excluidos e
+  // restaurar_registro_excluido, SECURITY DEFINER conferindo admin ou RH da
+  // empresa por dentro.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 159, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });
