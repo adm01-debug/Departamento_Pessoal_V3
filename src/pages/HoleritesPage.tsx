@@ -20,6 +20,8 @@ import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 import { DistribuirHoleritesButton } from '@/components/folha/DistribuirHoleritesButton';
 import { DescontosDisciplinaresPendentesCard } from '@/components/folha/DescontosDisciplinaresPendentesCard';
+import { Badge } from '@/components/ui/badge';
+import { tabelasProvisoriasDe } from '@/utils/folha/folhaProvisoria';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
@@ -116,6 +118,7 @@ export default function HoleritesPage() {
         inss: Number(h.inss_mes),
         irrf: Number(h.irrf_mes),
         fgts: Number(h.fgts_mes),
+        tabelas_provisorias: tabelasProvisoriasDe(h.detalhes),
       });
       toast.success('Holerite gerado com sucesso!');
     } catch (error) {
@@ -256,7 +259,14 @@ export default function HoleritesPage() {
                             >
                               <TableCell>
                                 <div className="flex flex-col">
-                                  <span className="font-bold text-foreground">{colab?.nome_completo || 'N/A'}</span>
+                                  <span className="font-bold text-foreground">
+                                    {colab?.nome_completo || 'N/A'}
+                                    {tabelasProvisoriasDe(h.detalhes).length > 0 && (
+                                      <Badge variant="warning" className="ml-2">
+                                        Provisório
+                                      </Badge>
+                                    )}
+                                  </span>
                                   <span className="text-[10px] text-muted-foreground uppercase tracking-tighter">
                                     {colab?.cargo || 'CARGO N/D'} • CPF: {colab?.cpf ? pii.cpf(colab.cpf) : '---'}
                                   </span>

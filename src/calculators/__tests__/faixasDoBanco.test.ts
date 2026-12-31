@@ -1,88 +1,231 @@
-import { describe, it, expect, afterEach } from 'vitest';
+// Fonte única das tabelas legais: vigência, norma, as duas opções da chave e a
+// guarda contra cópia. O banco (`faixas_inss`/`faixas_irrf`) não alimenta mais o
+// cálculo; a conferência dele está em faixasTributariasService.test.ts.
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
-  calcularINSS,
-  calcularIRRF,
-  publicarFaixasDoBanco,
-  limparFaixasDoBanco,
-  inssDoBanco,
-  irrfDoBanco,
-} from '../impostos';
+  comPolitica,
+  conferirTabelas,
+  consultar,
+  definirPoliticaParaTeste,
+  divisorDaHora,
+  divisoresDoMes,
+  divisorSemDia,
+  INSS,
+  IRRF,
+  lerDivisores,
+  pesoDaHora,
+  PLR,
+  POLITICA_SEM_TABELA,
+  SALARIO_FAMILIA,
+  SALARIO_MINIMO,
+  salarioMinimo,
+  SEGURO_DESEMPREGO,
+  tabelaInss,
+  tabelaIrrf,
+  tabelaSalarioFamilia,
+  TabelaLegalAusenteError,
+  type Vigencia,
+} from '../../../supabase/functions/_shared/tabelasLegais';
+import { calcularINSS, calcularIRRF } from '../impostos';
 
-afterEach(() => limparFaixasDoBanco());
-
-/** Formato que a edge passou a devolver depois de expor `ano` e `limite`. */
-const inss2027 = [
-  { faixa: '1ª faixa', ano: 2027, limite: 1800, aliquota: 0.08, teto: 9000 },
-  { faixa: '2ª faixa', ano: 2027, limite: 3000, aliquota: 0.1, teto: 9000 },
-  { faixa: '3ª faixa', ano: 2027, limite: 9000, aliquota: 0.14, teto: 9000 },
+const TODAS: Array<[string, Vigencia<unknown>[]]> = [
+  ['salário mínimo', SALARIO_MINIMO],
+  ['INSS', INSS],
+  ['salário-família', SALARIO_FAMILIA],
+  ['IRRF', IRRF],
+  ['PLR', PLR],
+  ['seguro-desemprego', SEGURO_DESEMPREGO],
 ];
 
-const irrf2027 = [
-  { faixa: '1ª faixa', ano: 2027, limite: 2500, aliquota: 0, deducao: 0 },
-  { faixa: '2ª faixa', ano: 2027, limite: null, aliquota: 0.275, deducao: 900 },
-];
+const diaSeguinte = (d: string) => {
+  const [a, m, dia] = d.split('-').map(Number);
+  return new Date(Date.UTC(a, m - 1, dia + 1)).toISOString().slice(0, 10);
+};
 
-describe('faixas do banco alimentam o cálculo', () => {
-  it('sem override, o exercício não homologado em código continua recusado', () => {
-    expect(() => calcularINSS(5000, 2028)).toThrow(/não homologada/);
+describe('vigências', () => {
+  beforeEach(() => definirPoliticaParaTeste('recusar'));
+  afterEach(() => definirPoliticaParaTeste());
+
+  it.each(TODAS)('%s: sem buraco nem sobreposição, com norma e link em cada valor', (_nome, vigencias) => {
+    vigencias.forEach((v, i) => {
+      expect(v.de <= v.ate).toBe(true);
+      if (i > 0) expect(v.de).toBe(diaSeguinte(vigencias[i - 1].ate));
+      expect(v.norma.length).toBeGreaterThan(10);
+      expect(v.link).toMatch(/^https:\/\//);
+      if (v.valor === null) expect(v.previsao).toBeTruthy();
+    });
   });
 
-  it('com override, o exercício do banco passa a ser calculado', () => {
-    const tabela = inssDoBanco(inss2027);
-    expect(tabela).not.toBeNull();
-    publicarFaixasDoBanco({ 2027: tabela! }, undefined);
-
-    // 2027: 7,5% não existe mais — a 1ª faixa é 8% até 1800 e a 2ª 10%.
-    // 1800*0,08 = 144 ; (3000-1800)*0,10 = 120 ; (5000-3000)*0,14 = 280
-    expect(calcularINSS(5000, 2027)).toBeCloseTo(544, 2);
+  it('usa a tabela da competência, não a de hoje', () => {
+    expect(tabelaInss('2025-12').teto).toBe(8157.41);
+    expect(tabelaInss('2026-01').teto).toBe(8475.55);
+    expect(salarioMinimo('2026-12')).toBe(1621);
+    expect(salarioMinimo('2027-01')).toBe(1743);
+    expect(tabelaSalarioFamilia('2025-12')).toEqual({ cota: 65, limite: 1906.04 });
+    expect(tabelaSalarioFamilia('2026-01')).toEqual({ cota: 67.54, limite: 1980.38 });
   });
 
-  it('o override vence a constante no mesmo exercício (2026 do banco != constante)', () => {
-    const antes = calcularINSS(3000, 2026);
-    publicarFaixasDoBanco({ 2026: { faixas: [{ limite: 3000, aliquota: 0.05 }], teto: 3000 } }, undefined);
-    // Uma faixa só a 5% até o teto: 3000*0,05 = 150.
-    expect(calcularINSS(3000, 2026)).toBeCloseTo(150, 2);
-    expect(calcularINSS(3000, 2026)).not.toBeCloseTo(antes, 2);
+  it('IRRF de 2025 troca em maio (Lei 15.191/2025) e a redução só começa em 2026', () => {
+    expect(tabelaIrrf('2025-04')).toMatchObject({ simplificado: 564.8, reducao: null });
+    expect(tabelaIrrf('2025-05')).toMatchObject({ simplificado: 607.2, reducao: null });
+    expect(tabelaIrrf('2026-01').reducao?.a).toBe(978.62);
+    // R$ 5.000 em 04/2025 e 05/2025, pelo desconto simplificado (menor base).
+    // Abril: 5.000 − 564,80 = 4.435,20 × 22,5% − 662,77 = 335,15.
+    // Maio:  5.000 − 607,20 = 4.392,80 × 22,5% − 675,49 = 312,89.
+    expect(calcularIRRF(5000, 0, 0, false, '2025-04')).toBeCloseTo(335.15, 1);
+    expect(calcularIRRF(5000, 0, 0, false, '2025-05')).toBeCloseTo(312.89, 1);
   });
 
-  it('IRRF: limite nulo do banco vira "sem teto" e a faixa entra no cálculo', () => {
-    const tabela = irrfDoBanco(irrf2027, 600);
-    expect(tabela).not.toBeNull();
-    expect(tabela!.faixas[tabela!.faixas.length - 1].limite).toBe(Infinity);
-    // O IRRF parte da base descontado o INSS do mesmo exercício: sem o INSS de
-    // 2027 o cálculo recusa o ano, então os dois são publicados juntos.
-    publicarFaixasDoBanco({ 2027: inssDoBanco(inss2027)! }, { 2027: tabela! });
-    const irrf = calcularIRRF(10000, 0, 0, false, 2027);
-    // Base legal 10000 - 544 = 9456 contra simplificado 10000 - 600 = 9400:
-    // vence a legal (menor base). A faixa de 27,5% é a única que incide, com a
-    // dedução de 900: 9456 × 27,5% - 900 = 1758,90.
-    expect(irrf).toBeCloseTo(1758.9, 2);
+  it('seguro-desemprego vira no dia 11 de janeiro', () => {
+    expect(consultar(SEGURO_DESEMPREGO, 'seguro', '2026-01-10').valor.teto).toBe(2424.11);
+    expect(consultar(SEGURO_DESEMPREGO, 'seguro', '2026-01-11').valor.teto).toBe(2518.65);
+    expect(consultar(SEGURO_DESEMPREGO, 'seguro', '2027-01-10').valor.teto).toBe(2518.65);
+    expect(() => consultar(SEGURO_DESEMPREGO, 'seguro', '2027-01-11')).toThrow(TabelaLegalAusenteError);
   });
 
-  it('IRRF sem exatamente uma faixa sem teto é rejeitado (não publica tabela quebrada)', () => {
-    expect(irrfDoBanco([{ limite: 2500, aliquota: 0, deducao: 0 }], 600)).toBeNull();
-    expect(
-      irrfDoBanco(
-        [
-          { limite: 2500, aliquota: 0, deducao: 0 },
-          { limite: null, aliquota: 0.1, deducao: 0 },
-          { limite: null, aliquota: 0.2, deducao: 0 },
-        ],
-        600
-      )
-    ).toBeNull();
+  it('competência malformada é erro, nunca um ano padrão', () => {
+    for (const ruim of ['', '2026', '2026-13', '2026-00', 'dezembro']) {
+      expect(() => tabelaInss(ruim)).toThrow(/Competência inválida/);
+    }
+  });
+});
+
+describe('chave: competência sem tabela publicada', () => {
+  it('vale "provisoria" (decisão do dono, 27/12/2026)', () => {
+    expect(POLITICA_SEM_TABELA).toBe('provisoria');
+    expect(conferirTabelas('2027-01')).toEqual(['INSS', 'salário-família']);
   });
 
-  it('INSS sem limite numa faixa é rejeitado', () => {
-    expect(inssDoBanco([])).toBeNull();
-    expect(inssDoBanco([{ limite: null, aliquota: 0.08, teto: 9000 }])).toBeNull();
+  it('(a) recusar: avisa quais faltam, quando saem, e não calcula', () => {
+    comPolitica('recusar', () => {
+      expect(() => conferirTabelas('2027-01')).toThrow(
+        'Cálculo não feito: falta a tabela oficial de INSS e salário-família para 01/2027. ' +
+          'A portaria costuma sair entre 9 e 13 de janeiro.'
+      );
+      expect(() => calcularINSS(3000, '2027-01')).toThrow(TabelaLegalAusenteError);
+      expect(conferirTabelas('2026-12')).toEqual([]);
+    });
   });
 
-  it('teto do INSS vem da maior faixa, não da primeira', () => {
-    const tabela = inssDoBanco([
-      { limite: 1800, aliquota: 0.08, teto: null },
-      { limite: 3000, aliquota: 0.1, teto: 9000 },
-    ]);
-    expect(tabela!.teto).toBe(9000);
+  it('(b) provisória: calcula com a última publicada e diz quais são provisórias', () => {
+    comPolitica('provisoria', () => {
+      expect(conferirTabelas('2027-01')).toEqual(['INSS', 'salário-família']);
+      expect(calcularINSS(3000, '2027-01')).toBe(calcularINSS(3000, '2026-12'));
+      // O mínimo de 2027 já saiu: não é provisório.
+      expect(salarioMinimo('2027-01')).toBe(1743);
+      expect(conferirTabelas('2026-12')).toEqual([]);
+    });
+  });
+
+  it('(b) não estica para ano que ninguém conferiu', () => {
+    comPolitica('provisoria', () => {
+      expect(() => conferirTabelas('2028-01')).toThrow(TabelaLegalAusenteError);
+      expect(() => calcularINSS(3000, '2024-06')).toThrow(TabelaLegalAusenteError);
+    });
+  });
+});
+
+describe('divisor da hora, por data', () => {
+  // Como sai do banco (parametros_fiscais), em qualquer ordem.
+  const decreto = lerDivisores([
+    { vigencia_inicio: '2024-01-01', valor_fixo: 220 },
+    { vigencia_inicio: '2027-12-16', valor_fixo: '200.00' },
+    { vigencia_inicio: '2026-12-16', valor_fixo: 210 },
+  ]);
+
+  it('sem linha no banco vale o Decreto 13.173/2026: 220, 210 em 16/12/2026 e 200 em 16/12/2027', () => {
+    for (const vazio of [null, []]) {
+      const lei = lerDivisores(vazio);
+      expect(
+        ['2025-06', '2026-12-15', '2026-12-16', '2027-01', '2027-12-15', '2027-12-16'].map((d) =>
+          divisorDaHora(d, null, lei)
+        )
+      ).toEqual([220, 220, 210, 210, 210, 200]);
+    }
+    expect(divisorDaHora('2027-01', 180)).toBe(180);
+    for (const vazio of [null, undefined, 0, '', 'x']) expect(divisorDaHora('2027-01', vazio)).toBe(210);
+  });
+
+  it('diz os divisores do mês com o início de cada um', () => {
+    const lista = (c: string, jornada?: number) => divisoresDoMes(c, jornada, decreto).map((d) => `${d.de} ${d.horas}`);
+    expect(lista('2026-11')).toEqual(['2024-01-01 220']);
+    expect(lista('2026-12')).toEqual(['2024-01-01 220', '2026-12-16 210']);
+    expect(lista('2027-01')).toEqual(['2026-12-16 210']);
+    expect(lista('2026-12', 180)).toEqual([' 180']);
+    expect(lista('2026-12', 215)).toEqual([' 215', '2026-12-16 210']);
+  });
+
+  it('horas sem o dia: vale o divisor mais favorável do mês', () => {
+    expect(['2026-11', '2026-12', '2027-01'].map((c) => divisorSemDia(c, null, decreto))).toEqual([220, 210, 210]);
+    expect(divisorSemDia('2027-01', 180, decreto)).toBe(180);
+  });
+
+  it('cadastro vazio ou que começa depois do mês nunca deixa a folha sem divisor', () => {
+    const soFuturo = lerDivisores([{ vigencia_inicio: '2027-06-01', valor_fixo: 200 }]);
+    for (const p of [[], soFuturo]) {
+      expect(['2026-11', '2026-12', '2027-01'].map((c) => divisorSemDia(c, null, p))).toEqual([220, 210, 210]);
+      expect(divisorDaHora('2026-12-10', null, p)).toBe(220);
+    }
+    expect(divisorDaHora('2027-06-01', null, soFuturo)).toBe(200);
+    expect(divisorDaHora('2028-01', null, soFuturo)).toBe(200); // depois do cadastro, só o cadastro muda
+  });
+
+  it('com parâmetro, muda na data, em qualquer ordem de linhas', () => {
+    expect(divisorDaHora('2026-12-15', null, decreto)).toBe(220);
+    expect(divisorDaHora('2026-12-16', null, decreto)).toBe(210);
+    expect(divisorDaHora('2027-01', null, decreto)).toBe(210);
+    expect(divisorDaHora('2027-12-15', null, decreto)).toBe(210);
+    expect(divisorDaHora('2027-12-16', null, decreto)).toBe(200);
+    expect(divisorDaHora('2027-01', 220, decreto)).toBe(210); // vale o mais favorável ao empregado
+    expect(divisorDaHora('2027-01', 180, decreto)).toBe(180);
+  });
+
+  it('mudança no meio do mês: a hora de cada dia vale o divisor do dia', () => {
+    expect(pesoDaHora('2026-12-10', null, decreto)).toBe(1);
+    // R$ 3.000, 10 h a 50% no dia 20/12: 3.000 ÷ 210 × 1,5 × 10 = 214,29.
+    expect((3000 / 220) * 1.5 * 10 * pesoDaHora('2026-12-20', null, decreto)).toBeCloseTo(214.29, 2);
+    expect(pesoDaHora('2027-01-20', null, decreto)).toBe(1); // o mês inteiro já é 210
+    expect(pesoDaHora('2026-12-20', 180, decreto)).toBe(1); // jornada menor não muda
+  });
+
+  it('valor inválido no banco é erro, não 220 calado', () => {
+    for (const ruim of [null, 0, -1, 221, 'x']) {
+      expect(() => lerDivisores([{ vigencia_inicio: '2026-12-16', valor_fixo: ruim }])).toThrow(
+        /Divisor da hora inválido/
+      );
+    }
+  });
+});
+
+describe('ninguém copia a tabela', () => {
+  const RAIZ = process.cwd();
+  // Números que só existem nas tabelas legais.
+  const LITERAIS =
+    /\b(8157\.41|8475\.55|815_?741n?|847_?555n?|2793\.88|2902\.84|2259\.20?|2428\.80?|189\.59|607\.20?|564\.80?|978\.62|0\.133145|1980\.38|67\.54|1906\.04|7640\.80?|8214\.40?|2041\.39|2222\.17|2518\.65)\b/;
+  const FONTE = join('supabase', 'functions', '_shared', 'tabelasLegais.ts');
+
+  function arquivos(dir: string): string[] {
+    return readdirSync(dir).flatMap((nome) => {
+      const caminho = join(dir, nome);
+      if (statSync(caminho).isDirectory()) return ['__tests__', 'mocks'].includes(nome) ? [] : arquivos(caminho);
+      return /\.tsx?$/.test(nome) && !/[._]test\.tsx?$/.test(nome) ? [caminho] : [];
+    });
+  }
+
+  const ARQUIVOS = [...arquivos(join(RAIZ, 'src')), ...arquivos(join(RAIZ, 'supabase', 'functions'))].map((c) =>
+    relative(RAIZ, c)
+  );
+
+  it('tela e Edge Functions não repetem os números', () => {
+    const copias = ARQUIVOS.filter((c) => c !== FONTE && LITERAIS.test(readFileSync(join(RAIZ, c), 'utf8')));
+    expect(copias, `Tabela legal copiada; importe de ${FONTE}`).toEqual([]);
+  });
+
+  it('nenhum cálculo de hora traz o divisor escrito no código', () => {
+    const FIXO = /(salari\w*|jornada\w*|divisor\w*|horas\w*)\)?\s*(\/|=|\?\?|\|\||:)\s*(220|210|200)\b/i;
+    const achados = ARQUIVOS.filter((c) => c !== FONTE && FIXO.test(readFileSync(join(RAIZ, c), 'utf8')));
+    expect(achados, `Divisor da hora fixo; use divisorDaHora de ${FONTE}`).toEqual([]);
   });
 });
