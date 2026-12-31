@@ -106,7 +106,7 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
             return;
           }
         }
-        await atualizar({ id: departamento.id, data: { ...form, ...expedienteData() } });
+        await atualizar({ id: departamento.id, data: { nome: form.nome.trim(), ativo: form.ativo, ...expedienteData() } });
       } else {
         await criar({ ...form, ...expedienteData() });
       }
@@ -179,9 +179,8 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="dep-uf">Estado</Label>
               <FormSelect
-                label=""
+                label="Estado"
                 value={chefia.uf}
                 onChange={(v) => setChefia((p) => ({ ...p, uf: v }))}
                 options={[{ value: '', label: '—' }, ...UFS.map((u) => ({ value: u, label: u }))]}

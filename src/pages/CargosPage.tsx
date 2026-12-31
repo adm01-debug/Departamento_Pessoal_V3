@@ -140,7 +140,12 @@ export default function CargosPage() {
     try {
       // Substitutos primeiro: se o banco recusar, o cargo nem é gravado.
       if (editing && substitutosMudaram(editing.id)) {
-        await salvarSubstitutos(editing.id, substitutos);
+        try {
+          await salvarSubstitutos(editing.id, substitutos);
+        } catch (err) {
+          toast.error(err instanceof Error ? err.message : 'Não foi possível gravar os substitutos.');
+          return;
+        }
       }
       if (editing) {
         await atualizar({ id: editing.id, data: payload });
