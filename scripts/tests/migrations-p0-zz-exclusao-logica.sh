@@ -6,6 +6,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BASE="$REPO_ROOT/supabase/migrations/20261226230000_exclusao_logica_com_trilha"
+VOLTA="$REPO_ROOT/supabase/rollback/20261226230000_exclusao_logica_com_trilha_rollback"
 IMAGE="${MIGTEST_IMAGE:-postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24}"
 NAME="dp-exclusao-logica-$$"
 command -v docker >/dev/null || { echo "docker is required" >&2; exit 1; }
@@ -15,13 +16,21 @@ docker run -d --name "$NAME" -e POSTGRES_PASSWORD=test "$IMAGE" >/dev/null
 bash "$REPO_ROOT/scripts/tests/wait-for-postgres-container.sh" "$NAME"
 docker cp "$BASE.sql" "$NAME":/tmp/m.sql
 docker cp "$BASE.verify.sql" "$NAME":/tmp/v.sql
+docker cp "$VOLTA.sql" "$NAME":/tmp/r.sql
 
 SAIDA="$(docker exec -i "$NAME" psql -X -q -t -A -U postgres -v ON_ERROR_STOP=1 2>/dev/null <<'SQL'
 CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;
 CREATE SCHEMA auth; CREATE SCHEMA storage; GRANT USAGE ON SCHEMA auth,public TO anon,authenticated,service_role;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$SELECT nullif(current_setting('t.uid',true),'')::uuid$$;
 CREATE FUNCTION auth.role() RETURNS text LANGUAGE sql STABLE AS $$SELECT nullif(current_setting('t.role',true),'')$$;
-CREATE TABLE storage.objects(id int, bucket_id text); ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+-- Mesmas colunas que a policy do cofre usa (name/owner): sem elas o desfazer para no
+-- trecho de storage antes de terminar.
+CREATE TABLE storage.objects(id int, bucket_id text, name text, owner uuid);
+-- As tres funcoes que as policies do cofre chamam existem de verdade em producao; aqui
+-- basta a forma para a policy ser aceita.
+CREATE FUNCTION storage_path_empresa_id(p_name text) RETURNS uuid LANGUAGE sql IMMUTABLE AS $fn$SELECT NULL::uuid$fn$;
+CREATE FUNCTION user_can_manage_tenant_storage(p_uid uuid, p_empresa uuid) RETURNS boolean LANGUAGE sql STABLE AS $fn$SELECT true$fn$;
+CREATE FUNCTION user_belongs_to_empresa(p_uid uuid, p_empresa uuid) RETURNS boolean LANGUAGE sql STABLE AS $fn$SELECT true$fn$; ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
 CREATE POLICY documentos_delete_rh_admin ON storage.objects FOR DELETE TO authenticated USING (true);
 CREATE POLICY pol_avatars_delete_owner ON storage.objects FOR DELETE TO authenticated USING (true);
 CREATE TABLE empresas(id uuid primary key default gen_random_uuid(), nome text);
@@ -77,4 +86,24 @@ SQL
 printf '%s\n' "$SAIDA"
 if printf '%s\n' "$SAIDA" | grep -q 'FALHOU'; then exit 1; fi
 [ "$(printf '%s\n' "$SAIDA" | grep -c '^ok')" -eq 19 ] || { echo "asserções faltando" >&2; exit 1; }
+# Desfazer: precisa rodar inteiro depois da migration. Ele falhava em producao porque os
+# dois gatilhos da propria trilha (registros_excluidos_imutavel e _sem_truncate) seguiam
+# presos a public.registros_excluidos quando o DROP FUNCTION pedia para sair.
+VOLTA_SAIDA="$(docker exec -i "$NAME" psql -X -q -t -A -U postgres -v ON_ERROR_STOP=1 <<'SQL'
+\i /tmp/r.sql
+SELECT CASE WHEN to_regclass('public.registros_excluidos') IS NOT NULL THEN 'ok trilha preservada' ELSE 'FALHOU trilha sumiu' END;
+-- Nenhuma linha da trilha pode sumir no desfazer: as 9 gravadas pelo teste seguem la.
+SELECT CASE WHEN count(*)=9 THEN 'ok trilha intacta' ELSE 'FALHOU linhas '||count(*) END FROM registros_excluidos;
+SELECT CASE WHEN count(*)=0 THEN 'ok gatilhos da trilha fora' ELSE 'FALHOU gatilhos '||count(*) END FROM pg_trigger WHERE tgrelid='public.registros_excluidos'::regclass AND NOT tgisinternal;
+SELECT CASE WHEN count(*)=0 THEN 'ok sem funcao de trilha' ELSE 'FALHOU funcoes '||count(*) END FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname IN ('arquivar_registro_excluido','barrar_exclusao_em_massa','barrar_truncate','barrar_exclusao_cadastro_principal','restaurar_registro_excluido','listar_registros_excluidos','registros_excluidos_imutavel','aplicar_trilha_exclusao');
+SELECT CASE WHEN count(*)=0 THEN 'ok nenhum zz_ restante' ELSE 'FALHOU zz restantes '||count(*) END FROM pg_trigger WHERE tgname LIKE 'zz_exclusao_logica%' AND NOT tgisinternal;
+-- As 7 policies de DELETE do cofre voltam e a preservada (pol_avatars_delete_owner) continua.
+SELECT CASE WHEN count(*)=8 AND count(*) FILTER (WHERE policyname='pol_avatars_delete_owner')=1
+            THEN 'ok cofre restaurado' ELSE 'FALHOU cofre '||count(*) END FROM pg_policies WHERE schemaname='storage';
+SQL
+)"
+printf '%s\n' "$VOLTA_SAIDA"
+if printf '%s\n' "$VOLTA_SAIDA" | grep -q 'FALHOU'; then exit 1; fi
+if printf '%s\n' "$VOLTA_SAIDA" | grep -qi 'ERROR'; then echo "desfazer falhou" >&2; exit 1; fi
+
 echo "OK: exclusao logica com trilha"
