@@ -17,24 +17,13 @@ import { toast } from 'sonner';
 import type { Cargo } from '@/types/entities';
 import { parseMoedaBR } from '@/utils/format';
 import { SubstitutosDoCargo } from '@/components/cargos/SubstitutosDoCargo';
-import { useSubstitutosDoCargo } from '@/hooks/useSubstitutosDoCargo';
+import { useSubstitutosDoCargo, type Substitutos } from '@/hooks/useSubstitutosDoCargo';
+import { OPCOES_VINCULO } from '@/constants/vinculos';
+import { FormSelect } from '@/components/forms/FormSelect';
 
 /** So faz sentido com o cargo ja gravado: a lista e salva por inteiro de uma vez. */
-function SubstitutosSection({ cargo, cargos }: { cargo: Cargo; cargos: { id: string; nome: string }[] }) {
-  const { data, salvar, isLoading } = useSubstitutosDoCargo(cargo.id);
-  return (
-    <div className="space-y-2">
-      {isLoading ? (
-        <p className="text-xs text-muted-foreground">Carregando substitutos…</p>
-      ) : (
-        <SubstitutosDoCargo
-          value={data ?? { ids: [], juntos: false }}
-          cargos={cargos.filter((c) => c.id !== cargo.id)}
-          onChange={(v) => void salvar(cargo.id, v).catch(() => toast.error('Não foi possível salvar os substitutos.'))}
-        />
-      )}
-    </div>
-  );
+function useSubstitutosDoDialogo(cargo: Cargo | null) {
+  return useSubstitutosDoCargo(cargo?.id);
 }
 
 interface CargoForm {
@@ -44,6 +33,7 @@ interface CargoForm {
   nivel_hierarquico: string;
   salario_base: string;
   ativo: boolean;
+  tipo_contrato_padrao: string;
 }
 
 const EMPTY_FORM: CargoForm = {
@@ -53,6 +43,7 @@ const EMPTY_FORM: CargoForm = {
   nivel_hierarquico: '',
   salario_base: '',
   ativo: true,
+  tipo_contrato_padrao: '',
 };
 
 function toForm(cargo: Cargo): CargoForm {
@@ -63,6 +54,7 @@ function toForm(cargo: Cargo): CargoForm {
     nivel_hierarquico: cargo.nivel_hierarquico != null ? String(cargo.nivel_hierarquico) : '',
     salario_base: cargo.salario_base != null ? String(cargo.salario_base) : '',
     ativo: cargo.ativo !== false,
+    tipo_contrato_padrao: cargo.tipo_contrato_padrao ?? '',
   };
 }
 
@@ -89,6 +81,21 @@ export default function CargosPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Cargo | null>(null);
   const [form, setForm] = useState<CargoForm>(EMPTY_FORM);
+  const [substitutos, setSubstitutos] = useState<Substitutos>({ ids: [], juntos: false });
+  const { data: substitutosGravados, salvar: salvarSubstitutos } = useSubstitutosDoDialogo(editing);
+
+  // A lista gravada é a verdade ao abrir; a tela só a substitui quando o usuário mexe.
+  const [inicial, setInicial] = useState(substitutosGravados);
+  if (substitutosGravados !== inicial) {
+    setInicial(substitutosGravados);
+    if (substitutosGravados) setSubstitutos(substitutosGravados);
+  }
+
+  const substitutosMudaram = (id: string) =>
+    !!substitutosGravados &&
+    (substitutosGravados.juntos !== substitutos.juntos ||
+      substitutosGravados.ids.join() !== substitutos.ids.join()) &&
+    id === editing?.id;
 
   const openNovo = useCallback(() => {
     setEditing(null);
@@ -131,7 +138,17 @@ export default function CargosPage() {
     // cbo/salario_base: o cargoSchema não aceita null; vazio no cadastro é omitido.
     if (cbo || editing?.cbo) payload.cbo = cbo;
     if (salario !== undefined) payload.salario_base = salario;
+    if (form.tipo_contrato_padrao) payload.tipo_contrato_padrao = form.tipo_contrato_padrao;
     try {
+      // Substitutos primeiro: se o banco recusar, o cargo nem é gravado.
+      if (editing && substitutosMudaram(editing.id)) {
+        try {
+          await salvarSubstitutos(editing.id, substitutos);
+        } catch (err) {
+          toast.error(err instanceof Error ? err.message : 'Não foi possível gravar os substitutos.');
+          return;
+        }
+      }
       if (editing) {
         await atualizar({ id: editing.id, data: payload });
       } else {
@@ -139,7 +156,7 @@ export default function CargosPage() {
       }
       setDialogOpen(false);
     } catch {
-      // erro já notificado via toast pelo useGenericCrud; mantém o diálogo aberto
+      // erro já notificado via toast; mantém o diálogo aberto
     }
   };
 
@@ -340,7 +357,24 @@ export default function CargosPage() {
               <Label htmlFor="cargo-ativo">Ativo</Label>
             </div>
             {editing && (
-              <SubstitutosSection cargo={editing} cargos={cargos.map((c) => ({ id: c.id, nome: c.nome }))} />
+              <>
+                <div className="space-y-2">
+                  <FormSelect
+                    label="Vínculo esperado"
+                    value={form.tipo_contrato_padrao}
+                    onChange={(v) => setForm((f) => ({ ...f, tipo_contrato_padrao: v }))}
+                    options={[{ value: '', label: 'Não define' }, ...OPCOES_VINCULO]}
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    Diferente no cadastro de quem ocupa o cargo vira pendência do RH.
+                  </p>
+                </div>
+                <SubstitutosDoCargo
+                  value={substitutos}
+                  onChange={setSubstitutos}
+                  cargos={cargos.filter((c) => c.id !== editing.id).map((c) => ({ id: c.id, nome: c.nome }))}
+                />
+              </>
             )}
             <DialogFooter>
               <Button type="button" variant="outline" disabled={isSaving} onClick={() => setDialogOpen(false)}>
