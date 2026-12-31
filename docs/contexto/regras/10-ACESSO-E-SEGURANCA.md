@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7a6b9071ed` · branch `main` · 2026-12-31 20:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5c766f2952` · branch `main` · 2026-12-31 21:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -1103,7 +1103,6 @@ Middleware matcher (Next.js): nenhum
 |---|---|---|
 | `cbo` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/catalogoReferenciaService.ts` |
 | `cnae` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/catalogoReferenciaService.ts` |
-| `config_afastamentos` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/tabelas/rhService.ts` |
 | `ninebox_permissoes_homologacao` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `pcs_avaliacoes_cargo` | RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
 | `pcs_fatores` | RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |

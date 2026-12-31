@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1951,
- "arestas": 9160,
+ "nos": 1936,
+ "arestas": 9139,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 351
+   "importado_por": 352
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 350
+   "importado_por": 349
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/utils/safeError.ts",
-   "importado_por": 195
+   "importado_por": 193
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -61,11 +61,11 @@
    "importado_por": 149
   },
   {
-   "arquivo": "src/schemas/validate.ts",
-   "importado_por": 121
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 120
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
+   "arquivo": "src/schemas/validate.ts",
    "importado_por": 120
   },
   {
@@ -106,7 +106,7 @@
   },
   {
    "arquivo": "src/services/loggerService.ts",
-   "importado_por": 71
+   "importado_por": 69
   },
   {
    "arquivo": "src/hooks/index.ts",
@@ -199,7 +199,6 @@
   "lighthouserc.cjs",
   "public/sw-custom.js",
   "src/assets/index.ts",
-  "src/calculators/folhaCompleta.ts",
   "src/components/auth/index.ts",
   "src/components/colaboradores/CadastrosPendentesCard.tsx",
   "src/components/colaboradores/index.ts",
@@ -212,15 +211,15 @@
   "src/components/ponto/ComoTirarAFDDialog.tsx",
   "src/constants/ufs.ts",
   "src/constants/vinculos.ts",
-  "src/hooks/useActionStateHelper.ts",
+  "src/hooks/validators.ts",
   "src/integrations/supabase/index.ts",
   "src/lib/tracedService.ts",
   "src/services/automacaoService.ts",
   "src/services/cnabLayoutService.ts",
   "src/services/dominioAlterdataService.ts",
   "src/services/encryptionService.ts",
+  "src/services/pontosService.ts",
   "src/setupTests.ts",
-  "src/utils/cursorPagination.ts",
   "src/utils/jornadaPorExtenso.ts",
   "supabase/functions/admin-retencao-auditoria/contract_test.ts",
   "supabase/functions/admissao-publica/contract_test.ts",

@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2898)",
+   "TypeScript (2881)",
    "SQL (1826)",
    "Markdown (473)",
-   "JavaScript (324)",
+   "JavaScript (319)",
    "Shell (78)",
    "JSON (64)",
    "YAML (59)",
@@ -96,6 +96,7 @@
    "format:write": "prettier --write \"src/**/*.{ts,tsx,css,json,md}\"",
    "gen:table-columns": "node scripts/gen-table-columns.mjs",
    "graph:rebuild": "graphify update . --force",
+   "graph:setup": "bash scripts/graphify/setup.sh",
    "graph:update": "graphify update .",
    "inventario:rotas": "node scripts/inventario/gerar-rotas.mjs",
    "lint": "eslint src --ext ts,tsx",
@@ -1240,7 +1241,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Departamento_Pessoal_V3",
-   "linhas": 224
+   "linhas": 219
   },
   {
    "arquivo": "docs/BACKUP.md",

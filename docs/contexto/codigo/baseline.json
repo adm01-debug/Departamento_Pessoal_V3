@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7a6b9071ed37ba54bee99221c747ded741c189a8",
+  "commit": "5c766f2952c0830e2204e6ab2c6a78cb53248655",
   "branch": "main",
-  "data_commit": "2026-12-31T19:55:07Z",
+  "data_commit": "2026-12-31T21:16:25Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "5c766f2",
+    "data": "2026-12-31",
+    "assunto": "chore(limpeza): remover codigo sem uso e unificar mascaras (E120) (#2237)"
+   },
    {
     "sha": "7a6b907",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "72f7fbb",
     "data": "2026-12-30",
     "assunto": "ci: guarda de configuração exige a trava de banco pelo nome (#2118)"
-   },
-   {
-    "sha": "04d3897",
-    "data": "2026-12-29",
-    "assunto": "fix(design): fecha a cauda de bordas fracas que sobrou do painel executivo (#2182)"
    }
   ],
-  "arquivos_mudados_7d": 1511,
+  "arquivos_mudados_7d": 1544,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 493
+    "mudancas": 495
    },
    {
     "pasta": "src/components/ponto",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 192
+    "mudancas": 193
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 185
+    "mudancas": 189
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 167
+    "mudancas": 173
    },
    {
     "pasta": "src/components/avaliacao",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "package-lock.json",
@@ -218,11 +218,11 @@
     "mudancas": 18
    },
    {
-    "arquivo": "docs/auditoria-design/PLANO-150.md",
-    "mudancas": 16
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 17
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/auditoria-design/PLANO-150.md",
     "mudancas": 16
    },
    {
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5796,
-  "arquivos_codigo": 3230,
-  "linhas_codigo": 613046,
+  "arquivos_total": 5774,
+  "arquivos_codigo": 3208,
+  "linhas_codigo": 609142,
   "rotas": 128,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 113,
   "modulos": 103,
   "componentes": 788,
-  "hooks": 163,
+  "hooks": 158,
   "edge_functions": 80,
   "tabelas": 466,
   "migrations": 1706,
   "cron_jobs": 47,
-  "testes": 1281,
+  "testes": 1274,
   "workflows": 24,
-  "scripts": 310,
+  "scripts": 305,
   "docs_md": 473
  },
  "por_pasta": {
@@ -1174,22 +1174,6 @@
    "arquivos": 1,
    "linhas": 36
   },
-  "scripts/generate-component.js": {
-   "arquivos": 1,
-   "linhas": 43
-  },
-  "scripts/generate-hook.js": {
-   "arquivos": 1,
-   "linhas": 37
-  },
-  "scripts/generate-page.js": {
-   "arquivos": 1,
-   "linhas": 39
-  },
-  "scripts/generate-service.js": {
-   "arquivos": 1,
-   "linhas": 36
-  },
   "scripts/gerar-esquema-mock.mjs": {
    "arquivos": 1,
    "linhas": 122
@@ -1201,10 +1185,6 @@
   "scripts/graphify-local.unit.mjs": {
    "arquivos": 1,
    "linhas": 452
-  },
-  "scripts/index.js": {
-   "arquivos": 1,
-   "linhas": 2
   },
   "scripts/inventario": {
    "arquivos": 5,
@@ -1331,12 +1311,12 @@
    "linhas": 3
   },
   "src/calculators": {
-   "arquivos": 34,
-   "linhas": 3525
+   "arquivos": 32,
+   "linhas": 3244
   },
   "src/components": {
-   "arquivos": 1375,
-   "linhas": 262544
+   "arquivos": 1376,
+   "linhas": 262573
   },
   "src/constants": {
    "arquivos": 15,
@@ -1347,12 +1327,12 @@
    "linhas": 1194
   },
   "src/errors": {
-   "arquivos": 4,
-   "linhas": 176
+   "arquivos": 2,
+   "linhas": 78
   },
   "src/hooks": {
-   "arquivos": 275,
-   "linhas": 33995
+   "arquivos": 265,
+   "linhas": 32159
   },
   "src/integrations": {
    "arquivos": 12,
@@ -1360,7 +1340,7 @@
   },
   "src/lib": {
    "arquivos": 55,
-   "linhas": 5601
+   "linhas": 5508
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1368,11 +1348,11 @@
   },
   "src/mocks": {
    "arquivos": 22,
-   "linhas": 10301
+   "linhas": 9543
   },
   "src/pages": {
    "arquivos": 201,
-   "linhas": 68767
+   "linhas": 68752
   },
   "src/providers": {
    "arquivos": 6,
@@ -1380,11 +1360,11 @@
   },
   "src/schemas": {
    "arquivos": 45,
-   "linhas": 10822
+   "linhas": 10811
   },
   "src/services": {
    "arquivos": 261,
-   "linhas": 53642
+   "linhas": 53300
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1395,16 +1375,16 @@
    "linhas": 606
   },
   "src/tests": {
-   "arquivos": 5,
-   "linhas": 369
+   "arquivos": 4,
+   "linhas": 332
   },
   "src/types": {
-   "arquivos": 14,
-   "linhas": 1103
+   "arquivos": 13,
+   "linhas": 1050
   },
   "src/utils": {
-   "arquivos": 101,
-   "linhas": 12638
+   "arquivos": 99,
+   "linhas": 12386
   },
   "stylelint.config.js": {
    "arquivos": 1,
@@ -1461,10 +1441,6 @@
    "linhas": 2086
   },
   {
-   "arquivo": "src/mocks/colaboradoresMock.ts",
-   "linhas": 1988
-  },
-  {
    "arquivo": "src/services/cnabService.ts",
    "linhas": 1815
   },
@@ -1513,6 +1489,10 @@
    "linhas": 1325
   },
   {
+   "arquivo": "src/mocks/colaboradoresMock.ts",
+   "linhas": 1230
+  },
+  {
    "arquivo": "src/components/admissoes/AuditoriaAdmissoesContent.tsx",
    "linhas": 1225
   },
@@ -1546,8 +1526,8 @@
   }
  ],
  "qualidade": {
-  "any": 285,
-  "console_log": 729,
+  "any": 281,
+  "console_log": 720,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 33,

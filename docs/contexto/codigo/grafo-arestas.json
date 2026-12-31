@@ -4,8 +4,7 @@
  "arestas": {
   "scripts/ai-context/cenarios.mjs": [
    "src/components/ui/index.ts",
-   "src/hooks/index.ts",
-   "src/types/index.ts"
+   "src/hooks/index.ts"
   ],
   "scripts/audit-cron-jobs.mjs": [
    "scripts/inventario/gerar-banco.mjs"
@@ -235,11 +234,6 @@
    "src/calculators/trabalhista-base.ts",
    "src/lib/money.ts",
    "supabase/functions/_shared/decimoTerceiro.ts"
-  ],
-  "src/calculators/folhaCompleta.ts": [
-   "src/calculators/beneficios.ts",
-   "src/calculators/impostos.ts",
-   "src/calculators/tabelas.ts"
   ],
   "src/calculators/impostos.ts": [
    "src/calculators/tabelas.ts",
@@ -6246,6 +6240,7 @@
    "src/components/ui/input.tsx",
    "src/hooks/useToast.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/masks.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/checkbox.tsx": [
@@ -6256,6 +6251,7 @@
    "src/components/ui/input.tsx",
    "src/hooks/useToast.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/masks.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/command-palette.tsx": [
@@ -6392,6 +6388,7 @@
   ],
   "src/components/ui/phone-input.tsx": [
    "src/components/ui/input.tsx",
+   "src/lib/masks.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/popover.tsx": [
@@ -6555,16 +6552,11 @@
    "src/contexts/EmpresaContext.tsx",
    "src/contexts/NotificationContext.tsx"
   ],
-  "src/errors/AppError.ts": [
-   "src/errors/types.ts"
-  ],
   "src/errors/ErrorBoundary.tsx": [
    "src/services/loggerService.ts"
   ],
   "src/errors/index.ts": [
-   "src/errors/AppError.ts",
-   "src/errors/ErrorBoundary.tsx",
-   "src/errors/types.ts"
+   "src/errors/ErrorBoundary.tsx"
   ],
   "src/hooks/ferias/useAdiantamento13.ts": [
    "src/integrations/supabase/client.ts"
@@ -6605,7 +6597,6 @@
    "src/hooks/useAdmissaoWorkflow.ts",
    "src/hooks/useAdmissoes.ts",
    "src/hooks/useAfastamentos.ts",
-   "src/hooks/useAssinaturaDigital.ts",
    "src/hooks/useAuth.ts",
    "src/hooks/useBeneficios.ts",
    "src/hooks/useBeneficiosColaborador.ts",
@@ -6628,15 +6619,12 @@
    "src/hooks/useHistoricoContratos.ts",
    "src/hooks/useHorasExtras.ts",
    "src/hooks/useLocaisTrabalho.ts",
-   "src/hooks/useLocalStorage.ts",
    "src/hooks/useMediaQuery.ts",
-   "src/hooks/useNavigationGuard.tsx",
    "src/hooks/useNotificacoes.ts",
    "src/hooks/useNovasTabelas.ts",
    "src/hooks/useNow.ts",
    "src/hooks/usePDFExport.ts",
    "src/hooks/usePeriodosAquisitivos.ts",
-   "src/hooks/usePonto.ts",
    "src/hooks/usePontoOffline.ts",
    "src/hooks/usePontosAbertos.ts",
    "src/hooks/useSSTColaborador.ts",
@@ -6654,10 +6642,6 @@
    "src/schemas/manutencaoObservabilidade.ts",
    "src/services/edgeFunctionsService.ts",
    "src/utils/safeError.ts"
-  ],
-  "src/hooks/useActionStateHelper.ts": [
-   "src/hooks/validators.ts",
-   "src/utils/toError.ts"
   ],
   "src/hooks/useAdmissaoWorkflow.ts": [
    "src/hooks/useEmpresas.ts",
@@ -6688,11 +6672,6 @@
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
    "src/utils/avisoFeriasPDF.ts",
-   "src/utils/safeError.ts"
-  ],
-  "src/hooks/useAssinaturaDigital.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/schemas/validate.ts",
    "src/utils/safeError.ts"
   ],
   "src/hooks/useAssinaturas.ts": [
@@ -7034,10 +7013,6 @@
    "src/integrations/supabase/types.ts",
    "src/services/localTrabalhoService.ts"
   ],
-  "src/hooks/useLocalStorage.ts": [
-   "src/services/loggerService.ts",
-   "src/utils/secureJson.ts"
-  ],
   "src/hooks/useManutencaoRotinas.ts": [
    "src/hooks/useAuth.ts",
    "src/schemas/manutencaoObservabilidade.ts",
@@ -7065,9 +7040,6 @@
    "src/utils/dateLocal.ts",
    "src/utils/safeError.ts"
   ],
-  "src/hooks/useNavigationGuard.tsx": [
-   "src/components/ui/alert-dialog.tsx"
-  ],
   "src/hooks/useNineboxHomologacao.ts": [
    "src/hooks/useAuth.ts",
    "src/hooks/useNow.ts",
@@ -7086,13 +7058,11 @@
    "src/mocks/colaboradoresMock.ts",
    "src/services/bancoHorasConfigService.ts",
    "src/services/bancoHorasService.ts",
-   "src/services/batidasPontoService.ts",
    "src/services/episService.ts",
    "src/services/faltasService.ts",
    "src/services/jornadaHorariosService.ts",
    "src/services/medidasDisciplinaresService.ts",
    "src/services/pontoService.ts",
-   "src/types/medidasDisciplinares.ts",
    "src/utils/safeError.ts"
   ],
   "src/hooks/useObservabilidadeDp.ts": [
@@ -7143,12 +7113,6 @@
   "src/hooks/usePiiMask.ts": [
    "src/contexts/AuthContext.tsx",
    "src/utils/piiMask.ts"
-  ],
-  "src/hooks/usePonto.ts": [
-   "src/contexts/EmpresaContext.tsx",
-   "src/services/loggerService.ts",
-   "src/services/pontosService.ts",
-   "src/utils/safeError.ts"
   ],
   "src/hooks/usePontoDashboard.ts": [
    "src/contexts/index.ts",
@@ -10199,6 +10163,7 @@
   ],
   "src/services/backupService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/utils.ts",
    "src/utils/csv.ts",
    "src/utils/dateLocal.ts"
   ],

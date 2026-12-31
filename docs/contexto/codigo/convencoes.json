@@ -12,18 +12,18 @@
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (140)",
+   "src/hooks (135)",
    "src/components (12)",
    "src/contexts (4)"
   ],
   "servicos_logica": [
    "src/services (125)",
-   "src/utils (51)",
+   "src/utils (50)",
    "src/lib (32)"
   ],
   "testes": [
-   "co-localizado (__tests__) (1022)",
-   "co-localizado (*.test) (191)",
+   "co-localizado (__tests__) (1016)",
+   "co-localizado (*.test) (190)",
    "e2e/ (38)"
   ],
   "edge_functions": "supabase/functions",
@@ -46,7 +46,7 @@
   "edge_functions": "kebab-case (74%)",
   "tabelas": "snake_case (86%)"
  },
- "barrels_index": 26,
+ "barrels_index": 24,
  "extensao_componentes": [
   ".tsx (788)"
  ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(limpeza): remover codigo sem uso e unificar mascaras (E120) (#2237)",
    "fix(banco): tabelas novas da estrutura por cargo entram na guarda de excluídos (#2219)",
    "feat(ponto): a pessoa pede, acompanha e cancela o ajuste do proprio ponto (#2232)",
    "feat(ferias): media de horas extras so do ponto aprovado, recusa calculo sem ponto e registra quem informou (#2229)",
-   "docs: relatório completo da auditoria de branches, com prova linha a linha (#2215)",
-   "fix: botoes de editar e excluir reaparecem no teclado e a agenda de ferias mostra o erro legivel (#2220)"
+   "docs: relatório completo da auditoria de branches, com prova linha a linha (#2215)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

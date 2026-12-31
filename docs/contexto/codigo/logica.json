@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 252,
+ "total": 251,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -10,7 +10,7 @@
   "python": 5,
   "schemas": 30,
   "services": 125,
-  "utils": 51
+  "utils": 50
  },
  "arquivos": [
   {
@@ -354,7 +354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 313,
+   "usado_por": 312,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -955,14 +955,15 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/colaborador-detalhes",
     "components/medidas-disciplinares",
+    "components/ui",
     "pages",
     "utils"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -1446,16 +1447,11 @@
    "arquivo": "src/lib/utils.ts",
    "camada": "lib",
    "exports": [
-    "capitalize",
     "cn",
-    "debounce",
-    "formatBytes",
-    "generateId",
-    "sleep",
-    "truncate"
+    "formatBytes"
    ],
    "export_default": null,
-   "linhas": 72,
+   "linhas": 53,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1467,7 +1463,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 349,
+   "usado_por": 350,
    "usado_por_modulos": [
     "components/admissao",
     "components/admissoes",
@@ -1506,7 +1502,8 @@
     "components/turnos",
     "components/ui",
     "components/workflows",
-    "pages"
+    "pages",
+    "services"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -1741,7 +1738,6 @@
    "exports": [
     "auditoriaSchema",
     "calcularFolhaSchema",
-    "cepSchema",
     "cnpjSchema",
     "healthcheckSchema",
     "holeriteSchema",
@@ -1751,7 +1747,7 @@
     "webhookSchema"
    ],
    "export_default": null,
-   "linhas": 116,
+   "linhas": 112,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1759,7 +1755,7 @@
    "externos": [
     "zod"
    ],
-   "zod_schemas": 7,
+   "zod_schemas": 6,
    "flags": [],
    "papeis": [],
    "usado_por": 16,
@@ -2092,13 +2088,12 @@
    "arquivo": "src/schemas/ferias.ts",
    "camada": "schemas",
    "exports": [
-    "FERIAS_ERROR_CODES",
     "FeriasSchema",
     "feriasSchema",
     "feriasSchemaBase"
    ],
    "export_default": null,
-   "linhas": 58,
+   "linhas": 51,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2499,7 +2494,7 @@
    "zod_schemas": 1,
    "flags": [],
    "papeis": [],
-   "usado_por": 120,
+   "usado_por": 119,
    "usado_por_modulos": [
     "components/beneficios",
     "components/clinicas",
@@ -2824,7 +2819,7 @@
     "exportarBackupJSON"
    ],
    "export_default": null,
-   "linhas": 212,
+   "linhas": 207,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2947,10 +2942,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/ponto",
-    "hooks",
     "services"
    ],
    "coberto_por_testes": 1,
@@ -4878,7 +4872,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 65,
+   "usado_por": 63,
    "usado_por_modulos": [
     "components",
     "components/afastamentos",
@@ -5337,12 +5331,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "hooks"
-   ],
+   "usado_por": 0,
+   "usado_por_modulos": [],
    "coberto_por_testes": 1,
-   "orfao": false
+   "orfao": true
   },
   {
    "arquivo": "src/services/premiacoesService.ts",
@@ -6005,7 +5997,6 @@
     "beneficiariosPlanoService",
     "beneficiariosSeguroService",
     "colaboradorBeneficiosService",
-    "configAfastamentosService",
     "documentoTemplatesService",
     "documentosAdmissaoService",
     "documentosAfastamentoService",
@@ -6013,13 +6004,8 @@
     "documentosColaboradorService",
     "esocialLotesService",
     "eventosVariaveisService",
-    "feriasSolicitacoesService",
-    "historicoCargoService",
-    "historicoFeriasService",
     "lancamentosFolhaService",
-    "linhasTransporteService",
     "logEnvioRelatoriosService",
-    "notificacoesAdmissaoService",
     "onboardingService",
     "periodosPontoService",
     "relatoriosAgendadosService",
@@ -6030,7 +6016,7 @@
     "viewsService"
    ],
    "export_default": null,
-   "linhas": 33,
+   "linhas": 24,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6080,24 +6066,12 @@
    "camada": "services",
    "exports": [
     "TreinamentoParticipanteComTurma",
-    "configAfastamentosService",
-    "feriasSolicitacoesService",
-    "historicoCargoService",
-    "historicoFeriasService",
-    "linhasTransporteService",
-    "notificacoesAdmissaoService",
     "onboardingService",
     "treinamentoParticipantesService"
    ],
    "export_default": null,
-   "linhas": 256,
+   "linhas": 149,
    "tabelas": [
-    "config_afastamentos",
-    "ferias_solicitacoes",
-    "historico_cargo",
-    "historico_ferias",
-    "linhas_transporte",
-    "notificacoes_admissao",
     "onboarding_colaborador",
     "onboarding_tarefas",
     "onboarding_template_tarefas",
@@ -6126,7 +6100,7 @@
     "viewsService"
    ],
    "export_default": null,
-   "linhas": 164,
+   "linhas": 155,
    "tabelas": [
     "vw_alertas_compensacao",
     "vw_alertas_rh",
@@ -6135,7 +6109,6 @@
     "vw_batidas_resumo",
     "vw_cadastro_incompleto",
     "vw_colaboradores_completo",
-    "vw_dashboard_time",
     "vw_faltas_mensal",
     "vw_ferias_resumo",
     "vw_folha_ponto_mensal",
@@ -6998,30 +6971,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/utils/cursorPagination.ts",
-   "camada": "utils",
-   "exports": [
-    "CursorFilter",
-    "cursorToFilter",
-    "decodeCursor",
-    "encodeCursor"
-   ],
-   "export_default": null,
-   "linhas": 81,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 1,
-   "orfao": true
-  },
-  {
    "arquivo": "src/utils/dateLocal.ts",
    "camada": "utils",
    "exports": [
@@ -7448,12 +7397,11 @@
     "formatDateLong",
     "formatDateTime",
     "formatNumber",
-    "formatPercent",
     "parseDateSafe",
     "parseMoedaBR"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 177,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -8147,7 +8095,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 194,
+   "usado_por": 192,
    "usado_por_modulos": [
     "components/admissoes",
     "components/avaliacao",
@@ -8267,10 +8215,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/ui",
-    "hooks",
     "integrations/supabase"
    ],
    "coberto_por_testes": 1,
@@ -8293,9 +8240,8 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_modulos": [
-    "hooks",
     "services"
    ],
    "coberto_por_testes": 1,

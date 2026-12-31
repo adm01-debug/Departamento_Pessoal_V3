@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7a6b9071ed` · branch `main` · 2026-12-31 20:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5c766f2952` · branch `main` · 2026-12-31 21:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `medidas_disciplinares_workflow_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `metas_okrs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `metricas_processamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| … +568 linhas — lista completa em `context.json` | | | |
+| … +566 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -369,7 +369,6 @@
 | status | valor `em_investigacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/sst/SSTIncidentesTab.tsx` |
 | status | valor `expirado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useAssinaturas.ts` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useExecutiveDashboard.ts`<br>`compara:src/pages/AdminPontoDivergenciasPage.tsx`<br>`compara:supabase/functions/_shared/ssrf-guard.ts`<br>`compara:supabase/functions/healthcheck/index.ts` |
-| status | valor `efetivado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useProximosEventos.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealTimeSubscription.ts` |
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealTimeSubscription.ts` |
 | status | valor `all` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/ferias/useProgramacaoFerias.ts`<br>`compara:src/pages/ColaboradoresPage.tsx`<br>`compara:src/services/colaboradorService.ts`<br>`compara:src/services/feriasService.ts` |
@@ -409,7 +408,6 @@
 | status | valor `nada` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/desligamentos/decimoTerceiroPago.ts`<br>`escreve:src/components/desligamentos/decimoTerceiroPago.ts` |
 | status | valor `animando` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/desligamentos/TurnoverChart.tsx`<br>`escreve:src/components/avaliacao/PerformanceAuditTimeline.tsx` |
 | status | valor `recolhendo` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/PerformanceAuditTimeline.tsx` |
-| status | valor `blocked` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useNavigationGuard.tsx` |
 | status | valor `already_sent` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/services/esocialService.ts` |
 | status | valor `not_recorded` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/services/esocialService.ts` |
 | status | valor `idle` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260726120000_p4_068_connection_pooling.sql` |
@@ -429,7 +427,6 @@
 | coluna | coluna `metadata` usada no código não existe no schema de `colaboradores` |  |
 | rls | `cbo`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/catalogoReferenciaService.ts` |
 | rls | `cnae`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/catalogoReferenciaService.ts` |
-| rls | `config_afastamentos`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/tabelas/rhService.ts` |
 | rls | `ninebox_permissoes_homologacao`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `pcs_avaliacoes_cargo`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
 | rls | `pcs_fatores`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
@@ -647,7 +644,10 @@
 | segurança | função `update_extintor_status_vencimento` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `user_empresa_id` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `validar_contrato_clt` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +33 linhas — lista completa em `context.json` | | |
+| segurança | função `validate_ponto_compliance` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| segurança | função `verificar_espelho_ponto` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| segurança | função `create_entity_version` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20240101000000_crud_improvements.sql` |
+| … +30 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

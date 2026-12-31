@@ -46,7 +46,6 @@
    "src/components/ui/entrada-cards.tsx"
   ],
   "PendenciaItem": [
-   "src/components/colaborador-detalhes/PendenciasDialog.tsx",
    "src/components/dashboard/analytics/widgets.tsx",
    "src/components/dashboard/AnalyticsSection.tsx"
   ],
@@ -2628,7 +2627,7 @@
   {
    "arquivo": "src/components/colaborador-detalhes/PendenciasDialog.tsx",
    "exports": [
-    "PendenciaItem",
+    "PendenciaDialogItem",
     "PendenciasDialog"
    ],
    "export_default": null,
@@ -9399,7 +9398,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -9600,7 +9599,7 @@
     "CEPInput"
    ],
    "export_default": null,
-   "linhas": 124,
+   "linhas": 120,
    "dominio": "components/ui",
    "hooks_locais": [
     "useToast"
@@ -9632,7 +9631,7 @@
     "CNPJInput"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 149,
    "dominio": "components/ui",
    "hooks_locais": [
     "useToast"
@@ -10008,7 +10007,7 @@
     "PhoneInput"
    ],
    "export_default": null,
-   "linhas": 65,
+   "linhas": 58,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -10567,7 +10566,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -12470,7 +12469,7 @@
     "PremiacoesPage"
    ],
    "export_default": "PremiacoesPage",
-   "linhas": 893,
+   "linhas": 878,
    "dominio": "pages",
    "hooks_locais": [
     "useAbaNaUrl",

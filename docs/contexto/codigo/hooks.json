@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 163,
+ "total": 158,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -395,10 +395,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/contexts/index.ts",
-    "src/hooks/usePonto.ts",
     "src/pages/BackupPage.tsx",
     "src/pages/SegurancaPage.tsx",
     "src/pages/UsuariosPage.tsx"
@@ -690,20 +689,16 @@
     "useAfastamentos",
     "useAfastamentosRecentes",
     "useAnotacoes",
-    "useAssinaturaDigital",
     "useAtualizarCentroCusto",
     "useAtualizarContaBancaria",
     "useAtualizarContatoEmergencia",
     "useAtualizarDependente",
     "useAtualizarEpi",
-    "useAtualizarFalta",
     "useAtualizarFeriasAprovacao",
     "useAtualizarFormacao",
     "useAtualizarMedidaDisciplinar",
     "useAuth",
     "useBancoHorasConfig",
-    "useBatidasPonto",
-    "useBatidasPontoDia",
     "useBeneficios",
     "useBeneficiosColaborador",
     "useCamposCustomizados",
@@ -727,14 +722,10 @@
     "useCriarContatoEmergencia",
     "useCriarDependente",
     "useCriarDocumentoPessoal",
-    "useCriarEpi",
-    "useCriarEpiEntrega",
-    "useCriarFalta",
     "useCriarFeriasAprovacao",
     "useCriarFeriasArquivo",
     "useCriarFeriasColetivas",
     "useCriarFormacao",
-    "useCriarMedidaDisciplinar",
     "useCriarRegistroSalarial",
     "useCriarWebhook",
     "useDadosEstagiario",
@@ -747,13 +738,10 @@
     "useDescricoesLogradouro",
     "useDesligamentos",
     "useDesvincularDependenteBeneficio",
-    "useDevolverEpi",
     "useDocumentos",
     "useDocumentosPessoais",
     "useESocial",
     "useEmpresas",
-    "useEpis",
-    "useEpisEntregas",
     "useEpisEntregasColaborador",
     "useEtnias",
     "useExcelExport",
@@ -763,10 +751,7 @@
     "useExcluirContatoEmergencia",
     "useExcluirDependente",
     "useExcluirDocumentoPessoal",
-    "useExcluirEpi",
-    "useExcluirFalta",
     "useExcluirFormacao",
-    "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
     "useFerias",
@@ -786,14 +771,11 @@
     "useIsMobile",
     "useJornadaHorarios",
     "useLocaisTrabalho",
-    "useLocalStorage",
     "useMediaQuery",
-    "useMedidasDisciplinares",
     "useMedidasDisciplinaresColaborador",
     "useMetasColaborador",
     "useMotivosAfastamento",
     "useNacionalidades",
-    "useNavigationGuard",
     "useNotificacoes",
     "useNow",
     "useOnboardingColaborador",
@@ -802,17 +784,14 @@
     "usePaises",
     "usePeriodoExperiencia",
     "usePeriodosAquisitivos",
-    "usePonto",
     "usePontoOffline",
     "usePontosAbertos",
     "useRecontratarColaborador",
-    "useRegistrarBatida",
     "useRegistrosPontoSemana",
     "useRelacionamentosContatoEmergencia",
     "useRelacionamentosDependentes",
     "useRiscosColaborador",
     "useSaldoBancoHoras",
-    "useSalvarBancoHorasConfig",
     "useSalvarDadosEstagiario",
     "useSalvarDadosEstrangeiro",
     "useSalvarDeficiencia",
@@ -840,7 +819,7 @@
     "useWebhooks",
     "useWebhooksAvancados"
    ],
-   "linhas": 168,
+   "linhas": 148,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -997,27 +976,6 @@
    "coberto_por_testes": 1
   },
   {
-   "arquivo": "src/hooks/useActionStateHelper.ts",
-   "hooks_exportados": [
-    "useActionState",
-    "useFormActionState"
-   ],
-   "linhas": 115,
-   "dominio": "hooks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useFormActionStateFallback",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 1
-  },
-  {
    "arquivo": "src/hooks/useAdmissaoWorkflow.ts",
    "hooks_exportados": [
     "useAdmissaoWorkflow"
@@ -1147,29 +1105,6 @@
    "usado_por_arquivos": [
     "src/components/ferias/AssinarAvisoDialog.tsx",
     "src/components/ferias/FeriasActions.tsx"
-   ],
-   "coberto_por_testes": 1
-  },
-  {
-   "arquivo": "src/hooks/useAssinaturaDigital.ts",
-   "hooks_exportados": [
-    "useAssinaturaDigital"
-   ],
-   "linhas": 42,
-   "dominio": "hooks",
-   "tabelas": [
-    "admissao_tokens"
-   ],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useMutation",
-    "useQueryClient"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/hooks/index.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -2840,27 +2775,6 @@
    "coberto_por_testes": 2
   },
   {
-   "arquivo": "src/hooks/useLocalStorage.ts",
-   "hooks_exportados": [
-    "useLocalStorage"
-   ],
-   "linhas": 67,
-   "dominio": "hooks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useEffect"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/hooks/index.ts"
-   ],
-   "coberto_por_testes": 1
-  },
-  {
    "arquivo": "src/hooks/useManutencaoRotinas.ts",
    "hooks_exportados": [
     "useManutencaoRotinas"
@@ -3015,28 +2929,6 @@
    "coberto_por_testes": 1
   },
   {
-   "arquivo": "src/hooks/useNavigationGuard.tsx",
-   "hooks_exportados": [
-    "useNavigationGuard"
-   ],
-   "linhas": 80,
-   "dominio": "hooks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useBlocker",
-    "useCallback",
-    "useEffect"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/hooks/index.ts"
-   ],
-   "coberto_por_testes": 1
-  },
-  {
    "arquivo": "src/hooks/useNineboxHomologacao.ts",
    "hooks_exportados": [
     "useNineboxHomologacao"
@@ -3118,33 +3010,17 @@
    "arquivo": "src/hooks/useNovasTabelas.ts",
    "hooks_exportados": [
     "useAtualizarEpi",
-    "useAtualizarFalta",
     "useAtualizarMedidaDisciplinar",
     "useBancoHorasConfig",
-    "useBatidasPonto",
-    "useBatidasPontoDia",
-    "useCriarEpi",
-    "useCriarEpiEntrega",
-    "useCriarFalta",
-    "useCriarMedidaDisciplinar",
-    "useDevolverEpi",
-    "useEpis",
-    "useEpisEntregas",
     "useEpisEntregasColaborador",
-    "useExcluirEpi",
-    "useExcluirFalta",
-    "useFaltas",
     "useFaltasColaborador",
     "useJornadaHorarios",
-    "useMedidasDisciplinares",
     "useMedidasDisciplinaresColaborador",
-    "useRegistrarBatida",
     "useRegistrosPontoSemana",
     "useSaldoBancoHoras",
-    "useSalvarBancoHorasConfig",
     "useSalvarGradeHorarios"
    ],
-   "linhas": 326,
+   "linhas": 147,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3448,29 +3324,6 @@
     "src/pages/AuditoriaPage.tsx",
     "src/pages/ColaboradorDetalhesPage.tsx",
     "src/pages/ColaboradoresPage.tsx"
-   ],
-   "coberto_por_testes": 1
-  },
-  {
-   "arquivo": "src/hooks/usePonto.ts",
-   "hooks_exportados": [
-    "usePonto"
-   ],
-   "linhas": 87,
-   "dominio": "hooks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useEmpresa",
-    "useMutation",
-    "useQuery",
-    "useQueryClient"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/hooks/index.ts"
    ],
    "coberto_por_testes": 1
   },
