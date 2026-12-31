@@ -2965,6 +2965,33 @@ export type Database = {
           },
         ]
       }
+      cargos_substitutos: {
+        Row: {
+          cargo_id: string
+          created_at: string
+          empresa_id: string
+          id: string
+          ordem: number
+          substituto_id: string
+        }
+        Insert: {
+          cargo_id?: string
+          created_at?: string
+          empresa_id?: string
+          id?: string
+          ordem?: number
+          substituto_id?: string
+        }
+        Update: {
+          cargo_id?: string
+          created_at?: string
+          empresa_id?: string
+          id?: string
+          ordem?: number
+          substituto_id?: string
+        }
+        Relationships: []
+      }
       cargos: {
         Row: {
           ativo: boolean | null
@@ -2980,6 +3007,8 @@ export type Database = {
           salario_base: number | null
           updated_at: string
           version: number | null
+          tipo_contrato_padrao: Database["public"]["Enums"]["tipo_contrato"] | null
+          substituicao: string | null
         }
         Insert: {
           ativo?: boolean | null
@@ -2995,6 +3024,8 @@ export type Database = {
           salario_base?: number | null
           updated_at?: string
           version?: number | null
+          tipo_contrato_padrao?: Database["public"]["Enums"]["tipo_contrato"] | null
+          substituicao?: string | null
         }
         Update: {
           ativo?: boolean | null
@@ -3010,6 +3041,8 @@ export type Database = {
           salario_base?: number | null
           updated_at?: string
           version?: number | null
+          tipo_contrato_padrao?: Database["public"]["Enums"]["tipo_contrato"] | null
+          substituicao?: string | null
         }
         Relationships: [
           {
@@ -4123,6 +4156,7 @@ export type Database = {
           user_id: string | null
           version: number | null
           whatsapp: string | null
+          empregador_id: string | null
         }
         Insert: {
           agencia?: string | null
@@ -4278,6 +4312,7 @@ export type Database = {
           user_id?: string | null
           version?: number | null
           whatsapp?: string | null
+          empregador_id?: string | null
         }
         Update: {
           agencia?: string | null
@@ -4433,6 +4468,7 @@ export type Database = {
           user_id?: string | null
           version?: number | null
           whatsapp?: string | null
+          empregador_id?: string | null
         }
         Relationships: [
           {
@@ -4688,6 +4724,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      comissao_destinos: {
+        Row: {
+          definido_por: string | null
+          destino: string
+          empresa_id: string
+          id: string
+          tipo_contrato: Database["public"]["Enums"]["tipo_contrato"]
+          updated_at: string
+        }
+        Insert: {
+          definido_por?: string | null
+          destino?: string
+          empresa_id?: string
+          id?: string
+          tipo_contrato?: Database["public"]["Enums"]["tipo_contrato"]
+          updated_at?: string
+        }
+        Update: {
+          definido_por?: string | null
+          destino?: string
+          empresa_id?: string
+          id?: string
+          tipo_contrato?: Database["public"]["Enums"]["tipo_contrato"]
+          updated_at?: string
+        }
+        Relationships: []
       }
       comissao_regras: {
         Row: {
@@ -6733,6 +6796,33 @@ export type Database = {
           },
         ]
       }
+      departamentos_de_para: {
+        Row: {
+          created_at: string
+          departamento_id: string | null
+          empresa_id: string
+          id: string
+          nome_origem: string
+          origem: string
+        }
+        Insert: {
+          created_at?: string
+          departamento_id?: string | null
+          empresa_id?: string
+          id?: string
+          nome_origem?: string
+          origem?: string
+        }
+        Update: {
+          created_at?: string
+          departamento_id?: string | null
+          empresa_id?: string
+          id?: string
+          nome_origem?: string
+          origem?: string
+        }
+        Relationships: []
+      }
       departamentos: {
         Row: {
           ativo: boolean | null
@@ -6745,6 +6835,13 @@ export type Database = {
           nome: string
           responsavel_id: string | null
           updated_at: string
+          cargo_chefe_id: string | null
+          uf: string | null
+          cidade: string | null
+          expediente_dias: number[] | null
+          expediente_entrada: string | null
+          expediente_saida: string | null
+          expediente_intervalo_minutos: number | null
         }
         Insert: {
           ativo?: boolean | null
@@ -6757,6 +6854,13 @@ export type Database = {
           nome: string
           responsavel_id?: string | null
           updated_at?: string
+          cargo_chefe_id?: string | null
+          uf?: string | null
+          cidade?: string | null
+          expediente_dias?: number[] | null
+          expediente_entrada?: string | null
+          expediente_saida?: string | null
+          expediente_intervalo_minutos?: number | null
         }
         Update: {
           ativo?: boolean | null
@@ -6769,6 +6873,13 @@ export type Database = {
           nome?: string
           responsavel_id?: string | null
           updated_at?: string
+          cargo_chefe_id?: string | null
+          uf?: string | null
+          cidade?: string | null
+          expediente_dias?: number[] | null
+          expediente_entrada?: string | null
+          expediente_saida?: string | null
+          expediente_intervalo_minutos?: number | null
         }
         Relationships: [
           {
