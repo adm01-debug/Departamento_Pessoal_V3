@@ -2965,6 +2965,33 @@ export type Database = {
           },
         ]
       }
+      cargos_substitutos: {
+        Row: {
+          cargo_id: string
+          created_at: string
+          empresa_id: string
+          id: string
+          ordem: number
+          substituto_id: string
+        }
+        Insert: {
+          cargo_id?: string
+          created_at?: string
+          empresa_id?: string
+          id?: string
+          ordem?: number
+          substituto_id?: string
+        }
+        Update: {
+          cargo_id?: string
+          created_at?: string
+          empresa_id?: string
+          id?: string
+          ordem?: number
+          substituto_id?: string
+        }
+        Relationships: []
+      }
       cargos: {
         Row: {
           ativo: boolean | null
@@ -4700,6 +4727,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      comissao_destinos: {
+        Row: {
+          definido_por: string | null
+          destino: string
+          empresa_id: string
+          id: string
+          tipo_contrato: Database["public"]["Enums"]["tipo_contrato"]
+          updated_at: string
+        }
+        Insert: {
+          definido_por?: string | null
+          destino?: string
+          empresa_id?: string
+          id?: string
+          tipo_contrato?: Database["public"]["Enums"]["tipo_contrato"]
+          updated_at?: string
+        }
+        Update: {
+          definido_por?: string | null
+          destino?: string
+          empresa_id?: string
+          id?: string
+          tipo_contrato?: Database["public"]["Enums"]["tipo_contrato"]
+          updated_at?: string
+        }
+        Relationships: []
       }
       comissao_regras: {
         Row: {
@@ -6744,6 +6798,33 @@ export type Database = {
             referencedColumns: ["colaborador_id"]
           },
         ]
+      }
+      departamentos_de_para: {
+        Row: {
+          created_at: string
+          departamento_id: string | null
+          empresa_id: string
+          id: string
+          nome_origem: string
+          origem: string
+        }
+        Insert: {
+          created_at?: string
+          departamento_id?: string | null
+          empresa_id?: string
+          id?: string
+          nome_origem?: string
+          origem?: string
+        }
+        Update: {
+          created_at?: string
+          departamento_id?: string | null
+          empresa_id?: string
+          id?: string
+          nome_origem?: string
+          origem?: string
+        }
+        Relationships: []
       }
       departamentos: {
         Row: {
