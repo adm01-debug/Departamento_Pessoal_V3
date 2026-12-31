@@ -1,6 +1,8 @@
-import type { Tables, TablesInsert } from '@/integrations/supabase/types';
+import type { MedidaDisciplinarInsert } from '@/types/medidasDisciplinares';
+import type { Tables, TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEmpresas } from './useEmpresas';
+import { batidasPontoService, type LancamentoDeBatida } from '@/services/batidasPontoService';
 import { faltasService } from '@/services/faltasService';
 import { medidasDisciplinaresService } from '@/services/medidasDisciplinaresService';
 import { episService, episEntregasService } from '@/services/episService';
@@ -14,7 +16,47 @@ import { safeErrorMessage } from '@/utils/safeError';
 
 type DataRecord = Record<string, unknown>;
 
+// === BATIDAS DE PONTO ===
+export function useBatidasPonto(colaboradorId: string, dataInicio?: string, dataFim?: string) {
+  const { empresaAtual } = useEmpresas();
+  return useQuery({
+    queryKey: ['batidas-ponto', colaboradorId, dataInicio, dataFim, empresaAtual?.id],
+    queryFn: () => batidasPontoService.listar(colaboradorId, dataInicio, dataFim, empresaAtual!.id),
+    enabled: !!colaboradorId && !!empresaAtual?.id,
+  });
+}
+
+export function useBatidasPontoDia(data: string) {
+  const { empresaAtual } = useEmpresas();
+  return useQuery({
+    queryKey: ['batidas-ponto-dia', data, empresaAtual?.id],
+    queryFn: () => batidasPontoService.listarPorData(data, empresaAtual!.id),
+    enabled: !!data && !!empresaAtual?.id,
+  });
+}
+
+export function useRegistrarBatida() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (d: LancamentoDeBatida) => batidasPontoService.registrar(d),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['batidas-ponto'] });
+      toast.success('Batida registrada');
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar operação.')),
+  });
+}
+
 // === FALTAS ===
+export function useFaltas() {
+  const { empresaAtual } = useEmpresas();
+  return useQuery({
+    queryKey: ['faltas', empresaAtual?.id],
+    queryFn: () => faltasService.listar(empresaAtual!.id),
+    enabled: !!empresaAtual?.id,
+  });
+}
+
 export function useFaltasColaborador(colaboradorId: string) {
   const { empresaAtual } = useEmpresas();
   return useQuery({
@@ -27,7 +69,55 @@ export function useFaltasColaborador(colaboradorId: string) {
   });
 }
 
+export function useCriarFalta() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (d: DataRecord) => faltasService.criar(d as TablesInsert<'faltas'>),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['faltas'] });
+      toast.success('Falta registrada');
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar operação.')),
+  });
+}
+
+export function useAtualizarFalta() {
+  const qc = useQueryClient();
+  const { empresaAtual } = useEmpresas();
+  return useMutation({
+    mutationFn: ({ id, ...d }: { id: string } & DataRecord) =>
+      faltasService.atualizar(id, d as TablesUpdate<'faltas'>, empresaAtual!.id),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['faltas'] });
+      toast.success('Falta atualizada');
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar operação.')),
+  });
+}
+
+export function useExcluirFalta() {
+  const qc = useQueryClient();
+  const { empresaAtual } = useEmpresas();
+  return useMutation({
+    mutationFn: (id: string) => faltasService.excluir(id, empresaAtual!.id),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['faltas'] });
+      toast.success('Falta excluída');
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar operação.')),
+  });
+}
+
 // === MEDIDAS DISCIPLINARES ===
+export function useMedidasDisciplinares() {
+  const { empresaAtual } = useEmpresas();
+  return useQuery({
+    queryKey: ['medidas-disciplinares', empresaAtual?.id],
+    queryFn: () => medidasDisciplinaresService.listar(empresaAtual!.id),
+    enabled: !!empresaAtual?.id,
+  });
+}
+
 export function useMedidasDisciplinaresColaborador(colaboradorId: string) {
   const { empresaAtual } = useEmpresas();
   return useQuery({
@@ -39,6 +129,18 @@ export function useMedidasDisciplinaresColaborador(colaboradorId: string) {
     queryKey: ['medidas-disciplinares', 'colaborador', colaboradorId, empresaAtual?.id],
     queryFn: () => medidasDisciplinaresService.buscarPorColaborador(colaboradorId, empresaAtual!.id),
     enabled: !!colaboradorId && !!empresaAtual?.id,
+  });
+}
+
+export function useCriarMedidaDisciplinar() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (d: MedidaDisciplinarInsert) => medidasDisciplinaresService.criar(d),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['medidas-disciplinares'] });
+      toast.success('Medida disciplinar registrada');
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar operação.')),
   });
 }
 
@@ -57,8 +159,27 @@ export function useAtualizarMedidaDisciplinar() {
 }
 
 // === EPIs ===
+export function useEpis() {
+  const { empresaAtual } = useEmpresas();
+  return useQuery({
+    queryKey: ['epis', empresaAtual?.id],
+    queryFn: () => episService.listar(empresaAtual!.id),
+    enabled: !!empresaAtual?.id,
+  });
+}
 
-// === EPIs ===
+export function useCriarEpi() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (d: DataRecord) => episService.criar(d as TablesInsert<'epis'>),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['epis'] });
+      toast.success('EPI cadastrado');
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar operação.')),
+  });
+}
+
 export function useAtualizarEpi() {
   const qc = useQueryClient();
   const { empresaAtual } = useEmpresas();
@@ -73,7 +194,29 @@ export function useAtualizarEpi() {
   });
 }
 
+export function useExcluirEpi() {
+  const qc = useQueryClient();
+  const { empresaAtual } = useEmpresas();
+  return useMutation({
+    mutationFn: (id: string) => episService.excluir(id, empresaAtual!.id),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['epis'] });
+      toast.success('EPI excluído');
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar operação.')),
+  });
+}
+
 // === ENTREGAS DE EPI ===
+export function useEpisEntregas() {
+  const { empresaAtual } = useEmpresas();
+  return useQuery({
+    queryKey: ['epis-entregas', empresaAtual?.id],
+    queryFn: () => episEntregasService.listar(empresaAtual!.id),
+    enabled: !!empresaAtual?.id,
+  });
+}
+
 export function useEpisEntregasColaborador(colaboradorId: string) {
   const { empresaAtual } = useEmpresas();
   return useQuery({
@@ -81,6 +224,32 @@ export function useEpisEntregasColaborador(colaboradorId: string) {
     queryKey: ['epis-entregas', 'colaborador', colaboradorId, empresaAtual?.id],
     queryFn: () => episEntregasService.buscarPorColaborador(colaboradorId, empresaAtual!.id),
     enabled: !!colaboradorId && !!empresaAtual?.id,
+  });
+}
+
+export function useCriarEpiEntrega() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (d: DataRecord) => episEntregasService.criar(d as TablesInsert<'epis_entregas'>),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['epis-entregas'] });
+      toast.success('Entrega de EPI registrada');
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar operação.')),
+  });
+}
+
+export function useDevolverEpi() {
+  const qc = useQueryClient();
+  const { empresaAtual } = useEmpresas();
+  return useMutation({
+    mutationFn: ({ id, dataDevolucao }: { id: string; dataDevolucao: string }) =>
+      episEntregasService.registrarDevolucao(id, dataDevolucao, empresaAtual!.id),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['epis-entregas'] });
+      toast.success('Devolução registrada');
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar operação.')),
   });
 }
 
@@ -107,8 +276,6 @@ export function useSalvarGradeHorarios() {
 }
 
 // === BANCO DE HORAS CONFIG ===
-
-// === BANCO DE HORAS CONFIG ===
 export function useBancoHorasConfig() {
   const { empresaAtual } = useEmpresas();
   return useQuery({
@@ -118,9 +285,22 @@ export function useBancoHorasConfig() {
   });
 }
 
-// === REGISTROS DE PONTO DA SEMANA (Dossiê → Jornada & Ponto) ===
-// Família ['registros-ponto'], que os writers de ponto já invalidam — bater
-// ponto atualiza este resumo sem esperar os 5 min de staleTime.
+export function useSalvarBancoHorasConfig() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (d: DataRecord) => bancoHorasConfigService.salvar(d),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['banco-horas-config'] });
+      toast.success('Configuração salva');
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar operação.')),
+  });
+}
+
+// === SALDO DO BANCO DE HORAS (Dossiê → Jornada & Ponto) ===
+// Chave dentro da família `banco_horas` já usada pelas leituras da área
+// (useBancoHoras), e não uma chave própria: assim qualquer writer que
+// invalide ['banco_horas'] também derruba este saldo.
 export function useSaldoBancoHoras(colaboradorId: string) {
   const { empresaAtual } = useEmpresas();
   return useQuery({
@@ -134,7 +314,6 @@ export function useSaldoBancoHoras(colaboradorId: string) {
 // === REGISTROS DE PONTO DA SEMANA (Dossiê → Jornada & Ponto) ===
 // Família ['registros-ponto'], que os writers de ponto já invalidam — bater
 // ponto atualiza este resumo sem esperar os 5 min de staleTime.
-
 export function useRegistrosPontoSemana(colaboradorId: string) {
   return useQuery({
     queryKey: ['registros-ponto', 'semana', colaboradorId],

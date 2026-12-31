@@ -2,11 +2,19 @@ import { supabase } from '@/integrations/supabase/client';
 import type { Tables, TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import {
+  configAfastamentoSchema,
+  feriasSolicitacaoSchema,
+  linhaTransporteSchema,
   onboardingTemplateSchema,
   onboardingTemplateTarefaSchema,
   onboardingColaboradorSchema,
 } from '@/schemas/referencias';
 
+type ConfigAfastamentosRow = Tables<'config_afastamentos'>;
+type FeriasSolicitacaoRow = Tables<'ferias_solicitacoes'>;
+type HistoricoCargoRow = Tables<'historico_cargo'>;
+type HistoricoFeriasRow = Tables<'historico_ferias'>;
+type LinhaTransporteRow = Tables<'linhas_transporte'>;
 type OnboardingTemplateRow = Tables<'onboarding_templates'>;
 type OnboardingTemplateTarefaRow = Tables<'onboarding_template_tarefas'>;
 type OnboardingColaboradorRow = Tables<'onboarding_colaborador'>;
@@ -16,6 +24,105 @@ type TreinamentoParticipanteRow = Tables<'treinamento_participantes'>;
  * realmente devolve (o select já traz o join). */
 export type TreinamentoParticipanteComTurma = TreinamentoParticipanteRow & {
   treinamento: Pick<Tables<'treinamentos'>, 'nome' | 'descricao' | 'data' | 'carga_horaria'> | null;
+};
+
+export const configAfastamentosService = {
+  obter: async (): Promise<ConfigAfastamentosRow | null> => {
+    // config_afastamentos é global (sem coluna empresa_id no schema)
+    const { data, error } = await supabase.from('config_afastamentos').select('*').maybeSingle();
+    if (error) throw error;
+    return data;
+  },
+  salvar: async (d: TablesInsert<'config_afastamentos'>) => {
+    validateInput(configAfastamentoSchema, d, 'configAfastamentos.salvar');
+    const { error } = await supabase
+      .from('config_afastamentos')
+      .upsert(validateTablePayload('config_afastamentos', d, 'rhService:config_afastamentos'), { onConflict: 'tipo' });
+    if (error) throw error;
+  },
+};
+
+export const feriasSolicitacoesService = {
+  listar: async (empresaId: string): Promise<FeriasSolicitacaoRow[]> => {
+    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    const { data, error } = await supabase
+      .from('ferias_solicitacoes')
+      .select('*, colaborador:colaboradores_publicos(nome_completo)')
+      .eq('empresa_id', empresaId)
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+    return data || [];
+  },
+  criar: async (d: TablesInsert<'ferias_solicitacoes'>) => {
+    validateInput(feriasSolicitacaoSchema, d, 'feriasSolicitacoes.criar');
+    const { error } = await supabase
+      .from('ferias_solicitacoes')
+      .insert(validateTablePayload('ferias_solicitacoes', d, 'rhService:ferias_solicitacoes'));
+    if (error) throw error;
+  },
+  atualizar: async (id: string, d: TablesUpdate<'ferias_solicitacoes'>, empresaId: string) => {
+    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    validateInput(feriasSolicitacaoSchema, d, 'feriasSolicitacoes.atualizar');
+    const { error } = await supabase
+      .from('ferias_solicitacoes')
+      .update(validateTablePayload('ferias_solicitacoes', d, 'rhService:ferias_solicitacoes'))
+      .eq('id', id)
+      .eq('empresa_id', empresaId);
+    if (error) throw error;
+  },
+};
+
+export const historicoCargoService = {
+  listar: async (colaboradorId: string): Promise<HistoricoCargoRow[]> => {
+    const { data, error } = await supabase
+      .from('historico_cargo')
+      .select('*')
+      .eq('colaborador_id', colaboradorId)
+      .order('data_alteracao', { ascending: false });
+    if (error) throw error;
+    return data || [];
+  },
+};
+
+export const historicoFeriasService = {
+  listar: async (colaboradorId: string, empresaId: string): Promise<HistoricoFeriasRow[]> => {
+    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    const { data, error } = await supabase
+      .from('historico_ferias')
+      .select('*, ferias!inner(colaborador_id, empresa_id)')
+      .eq('ferias.colaborador_id', colaboradorId)
+      .eq('ferias.empresa_id', empresaId)
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+    return data || [];
+  },
+};
+
+export const linhasTransporteService = {
+  listar: async (): Promise<LinhaTransporteRow[]> => {
+    const { data, error } = await supabase.from('linhas_transporte').select('*').order('nome');
+    if (error) throw error;
+    return data || [];
+  },
+  criar: async (d: TablesInsert<'linhas_transporte'>) => {
+    validateInput(linhaTransporteSchema, d, 'linhasTransporte.criar');
+    const { error } = await supabase
+      .from('linhas_transporte')
+      .insert(validateTablePayload('linhas_transporte', d, 'rhService:linhas_transporte'));
+    if (error) throw error;
+  },
+};
+
+export const notificacoesAdmissaoService = {
+  listar: async (admissaoId: string): Promise<Tables<'notificacoes_admissao'>[]> => {
+    const { data, error } = await supabase
+      .from('notificacoes_admissao')
+      .select('*')
+      .eq('admissao_id', admissaoId)
+      .order('created_at', { ascending: false });
+    if (error) throw error;
+    return data || [];
+  },
 };
 
 export const onboardingService = {

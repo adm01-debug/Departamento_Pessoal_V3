@@ -106,6 +106,15 @@ export const viewsService = {
       return rethrowViewError('vw_colaboradores_completo', e);
     }
   },
+  dashboardTime: async () => {
+    try {
+      const { data, error } = await supabase.from('vw_dashboard_time').select('*');
+      if (error) throw error;
+      return data || [];
+    } catch (e) {
+      return rethrowViewError('vw_dashboard_time', e);
+    }
+  },
   batidasDia: async (data_ref: string) => {
     try {
       const { data, error } = await supabase.from('vw_batidas_dia').select('*').eq('data', data_ref);

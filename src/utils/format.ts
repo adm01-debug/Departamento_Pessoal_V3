@@ -159,6 +159,22 @@ export function formatNumber(input: NumberInput, options: { decimals?: number; f
   }).format(n);
 }
 
+/** Formata porcentagem: `12,34%` (recebe `0.1234` OU `12.34` — controlado por `alreadyPercent`). */
+export function formatPercent(
+  input: NumberInput,
+  options: { decimals?: number; alreadyPercent?: boolean; fallback?: string } = {}
+): string {
+  const { decimals = 2, alreadyPercent = false, fallback = DEFAULT_FALLBACK } = options;
+  const n = parseNumberSafe(input);
+  if (n === null) return fallback;
+  const value = alreadyPercent ? n / 100 : n;
+  return new Intl.NumberFormat(LOCALE_BR, {
+    style: 'percent',
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(value);
+}
+
 /** Formata CPF: `123.456.789-00`. Aceita string com ou sem máscara. */
 export function formatCPF(cpf: string | null | undefined, fallback = DEFAULT_FALLBACK): string {
   if (!cpf) return fallback;

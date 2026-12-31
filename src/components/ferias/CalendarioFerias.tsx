@@ -127,7 +127,7 @@ export function CalendarioFerias() {
         <div className="space-y-4">
           {erroAgenda ? (
             <div role="alert" className="text-center py-12 text-destructive font-body">
-              Não foi possível carregar a agenda de férias.
+              N?o foi poss?vel carregar a agenda de f?rias.
             </div>
           ) : !feriasNoMes.length ? (
             <div className="text-center py-12 text-muted-foreground font-body">

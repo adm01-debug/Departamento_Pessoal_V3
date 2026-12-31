@@ -2,7 +2,7 @@ import { AlertTriangle, type LucideIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { AnimatedCascadeDialog } from '@/components/ui/animated-cascade-dialog';
 
-export interface PendenciaDialogItem {
+export interface PendenciaItem {
   icon: LucideIcon;
   texto: string;
   contexto: string;
@@ -14,7 +14,7 @@ export interface PendenciaDialogItem {
 interface PendenciasDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  pendencias: PendenciaDialogItem[];
+  pendencias: PendenciaItem[];
 }
 
 export function PendenciasDialog({ open, onOpenChange, pendencias }: PendenciasDialogProps) {

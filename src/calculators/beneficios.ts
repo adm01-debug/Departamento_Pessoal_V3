@@ -4,9 +4,8 @@
 // salário-família -> `calculoLoteService.ts:437` (dependente com
 // `para_salario_familia`); banco de horas -> `bancoHorasService.ts`; consignado ->
 // `useMargemConsignavel` + `MARGEM_CONSIGNAVEL_TELA` (NewLoanDialog).
-// Ficam `calcularAdicionalNoturno` (barrel `calculators/index.ts`) e
-// `calcularDescontoVT` (`trabalhistas.ts`). A fórmula da hora noturna reduzida é
-// a mesma de `folhaCalc.ts:132-141`.
+// Ficam `calcularAdicionalNoturno` e `calcularDescontoVT`: `folhaCompleta.ts` os
+// importa. A fórmula da hora noturna reduzida é a mesma de `folhaCalc.ts:132-141`.
 import { salarioMinimo, VA_VR_MAX_DESCONTO_PAT, type Referencia } from './tabelas';
 import { calcular13 } from '../../supabase/functions/_shared/decimoTerceiro';
 import { calcularINSS, calcularIRRF } from './impostos';

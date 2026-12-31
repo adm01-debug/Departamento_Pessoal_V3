@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
-import { maskCNPJ } from '@/lib/masks';
 import { Input } from './input';
 import { Button } from './button';
 import { Loader2, Search, CheckCircle2 } from 'lucide-react';
@@ -34,6 +33,15 @@ interface CNPJInputProps {
   id?: string;
 }
 
+const formatCNPJ = (value: string): string => {
+  const cleaned = value.replace(/\D/g, '').slice(0, 14);
+  return cleaned
+    .replace(/(\d{2})(\d)/, '$1.$2')
+    .replace(/(\d{3})(\d)/, '$1.$2')
+    .replace(/(\d{3})(\d)/, '$1/$2')
+    .replace(/(\d{4})(\d{1,2})/, '$1-$2');
+};
+
 const validateCNPJ = (cnpj: string): boolean => {
   const cleaned = cnpj.replace(/\D/g, '');
   if (cleaned.length !== 14 || /^(\d)\1+$/.test(cleaned)) return false;
@@ -60,7 +68,7 @@ export function CNPJInput({
   disabled,
   id,
 }: CNPJInputProps) {
-  const [displayValue, setDisplayValue] = useState(controlledValue ? maskCNPJ(controlledValue) : '');
+  const [displayValue, setDisplayValue] = useState(controlledValue ? formatCNPJ(controlledValue) : '');
   const [lastControlled, setLastControlled] = useState(controlledValue);
   const [loading, setLoading] = useState(false);
   const [found, setFound] = useState(false);
@@ -69,7 +77,7 @@ export function CNPJInput({
   // Sincroniza com a prop controlada durante o render (sem useEffect/setState-in-effect).
   if (controlledValue !== lastControlled) {
     setLastControlled(controlledValue);
-    if (controlledValue) setDisplayValue(maskCNPJ(controlledValue));
+    if (controlledValue) setDisplayValue(formatCNPJ(controlledValue));
   }
 
   const searchCNPJ = async () => {
@@ -100,7 +108,7 @@ export function CNPJInput({
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const formatted = maskCNPJ(e.target.value);
+    const formatted = formatCNPJ(e.target.value);
     setDisplayValue(formatted);
     setFound(false);
     const raw = e.target.value.replace(/\D/g, '');

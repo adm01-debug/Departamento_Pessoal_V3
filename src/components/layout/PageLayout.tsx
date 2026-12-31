@@ -91,7 +91,7 @@ export function PageLayout({
               {icon && <div className={cn('p-2.5 rounded-xl bg-gradient-to-br shadow-lg', gradient)}>{icon}</div>}
               <div>
                 {title && <h1 className="text-h1">{title}</h1>}
-                {description && <p className="text-body text-muted-foreground mt-0.5">{description}</p>}
+                {description && <p className="text-muted-foreground font-body mt-0.5">{description}</p>}
               </div>
             </div>
             {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

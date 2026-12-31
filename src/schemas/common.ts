@@ -36,6 +36,10 @@ export const webhookSchema = z
 
 export const healthcheckSchema = z.object({}).strict();
 
+export const cepSchema = z.object({
+  cep: z.string().regex(/^\d{5}-?\d{3}$/, 'CEP deve ter 8 dígitos (pode conter hífen)'),
+});
+
 export const cnpjSchema = z.object({
   // Espelha supabase/functions/_shared/schemas/common.ts: o regex confere a
   // forma, o refine confere o dígito verificador.

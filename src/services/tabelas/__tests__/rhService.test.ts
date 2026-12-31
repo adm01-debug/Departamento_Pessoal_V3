@@ -40,7 +40,117 @@ function makeChain(data: unknown = [], error: { message: string; code?: string }
   return { select, eq, order, upsert, insert, update, maybeSingle };
 }
 
-import { onboardingService, treinamentoParticipantesService } from '../rhService';
+import {
+  configAfastamentosService,
+  feriasSolicitacoesService,
+  historicoCargoService,
+  linhasTransporteService,
+  notificacoesAdmissaoService,
+  onboardingService,
+  historicoFeriasService,
+  treinamentoParticipantesService,
+} from '../rhService';
+
+describe('configAfastamentosService', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('obter calls from config_afastamentos', async () => {
+    const chain = makeChain({ id: 'c1' });
+    mockFrom.mockReturnValue(chain);
+    await configAfastamentosService.obter();
+    expect(mockFrom).toHaveBeenCalledWith('config_afastamentos');
+  });
+
+  it('obter throws on error', async () => {
+    const chain = makeChain(null, new Error('db error'));
+    chain.select.mockReturnValue({
+      maybeSingle: vi.fn().mockResolvedValue({ data: null, error: new Error('db error') }),
+    });
+    mockFrom.mockReturnValue(chain);
+    await expect(configAfastamentosService.obter()).rejects.toThrow('db error');
+  });
+
+  it('salvar calls upsert', async () => {
+    const chain = makeChain();
+    mockFrom.mockReturnValue(chain);
+    await configAfastamentosService.salvar({ tipo: 'doenca', dias_empresa_maximo: 15 });
+    expect(mockFrom).toHaveBeenCalledWith('config_afastamentos');
+    expect(chain.upsert).toHaveBeenCalled();
+  });
+});
+
+describe('feriasSolicitacoesService', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('listar returns data array', async () => {
+    const data = [{ id: 'f1' }];
+    const chain = makeChain(data);
+    mockFrom.mockReturnValue(chain);
+    const result = await feriasSolicitacoesService.listar('emp-1');
+    expect(Array.isArray(result)).toBe(true);
+  });
+
+  it('listar returns empty array when data is null', async () => {
+    const chain = makeChain(null);
+    mockFrom.mockReturnValue(chain);
+    const result = await feriasSolicitacoesService.listar('emp-1');
+    expect(result).toEqual([]);
+  });
+
+  it('criar calls from ferias_solicitacoes', async () => {
+    const chain = makeChain();
+    mockFrom.mockReturnValue(chain);
+    await feriasSolicitacoesService.criar({
+      colaborador_id: '00000000-0000-4000-8000-000000000002',
+      data_inicio: '2026-01-10',
+      data_fim: '2026-01-20',
+    });
+    expect(mockFrom).toHaveBeenCalledWith('ferias_solicitacoes');
+  });
+});
+
+describe('historicoCargoService', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('listar queries historico_cargo', async () => {
+    const chain = makeChain([]);
+    mockFrom.mockReturnValue(chain);
+    await historicoCargoService.listar('col-1');
+    expect(mockFrom).toHaveBeenCalledWith('historico_cargo');
+  });
+});
+
+describe('linhasTransporteService', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('listar returns array', async () => {
+    const chain = makeChain([{ id: 'l1', nome: 'Linha A' }]);
+    mockFrom.mockReturnValue(chain);
+    const result = await linhasTransporteService.listar();
+    expect(Array.isArray(result)).toBe(true);
+  });
+});
+
+describe('notificacoesAdmissaoService', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('listar queries notificacoes_admissao', async () => {
+    const chain = makeChain([]);
+    mockFrom.mockReturnValue(chain);
+    await notificacoesAdmissaoService.listar('adm-1');
+    expect(mockFrom).toHaveBeenCalledWith('notificacoes_admissao');
+  });
+});
 
 describe('onboardingService', () => {
   beforeEach(() => {
@@ -63,6 +173,103 @@ describe('onboardingService', () => {
 });
 
 // ─── cobertura adicional (onda 11) ────────────────────────────────────────────
+
+describe('feriasSolicitacoesService — guards e writes', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('listar rejeita empresaId vazio (isolamento de tenant)', async () => {
+    await expect(feriasSolicitacoesService.listar('')).rejects.toThrow('empresa_id');
+    expect(mockFrom).not.toHaveBeenCalled();
+  });
+
+  it('listar propaga erro do banco', async () => {
+    const chain = makeChain(null, { message: 'db' });
+    mockFrom.mockReturnValue(chain);
+    await expect(feriasSolicitacoesService.listar('00000000-0000-4000-8000-0000000000e1')).rejects.toEqual({
+      message: 'db',
+    });
+  });
+
+  it('criar insere payload validado', async () => {
+    const chain = makeChain();
+    mockFrom.mockReturnValue(chain);
+    await feriasSolicitacoesService.criar({
+      colaborador_id: '00000000-0000-4000-8000-0000000000c1',
+      empresa_id: '00000000-0000-4000-8000-0000000000e1',
+      data_inicio: '2026-12-01',
+      data_fim: '2026-12-31',
+    });
+    expect(chain.insert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        colaborador_id: '00000000-0000-4000-8000-0000000000c1',
+        empresa_id: '00000000-0000-4000-8000-0000000000e1',
+      })
+    );
+  });
+
+  it('criar propaga erro do banco', async () => {
+    const chain = makeChain(null, { message: 'insert fail' });
+    mockFrom.mockReturnValue(chain);
+    await expect(
+      feriasSolicitacoesService.criar({
+        colaborador_id: '00000000-0000-4000-8000-0000000000c1',
+        empresa_id: '00000000-0000-4000-8000-0000000000e1',
+        data_inicio: '2026-12-01',
+        data_fim: '2026-12-31',
+      })
+    ).rejects.toEqual({ message: 'insert fail' });
+  });
+
+  it('atualizar filtra por id + empresa_id e valida tenant', async () => {
+    await expect(feriasSolicitacoesService.atualizar('f-1', { status: 'aprovada' }, '')).rejects.toThrow('empresa_id');
+    const chain = makeChain();
+    mockFrom.mockReturnValue(chain);
+    await feriasSolicitacoesService.atualizar('f-1', { status: 'aprovada' }, '00000000-0000-4000-8000-0000000000e1');
+    expect(chain.update).toHaveBeenCalledWith(expect.objectContaining({ status: 'aprovada' }));
+  });
+});
+
+describe('historicoFeriasService', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('rejeita empresaId vazio', async () => {
+    await expect(historicoFeriasService.listar('00000000-0000-4000-8000-0000000000c1', '')).rejects.toThrow(
+      'empresa_id'
+    );
+  });
+
+  it('lista histórico via join em férias', async () => {
+    const data = [{ id: 'h-1' }];
+    mockFrom.mockReturnValue(makeChain(data));
+    const r = await historicoFeriasService.listar(
+      '00000000-0000-4000-8000-0000000000c1',
+      '00000000-0000-4000-8000-0000000000e1'
+    );
+    expect(mockFrom).toHaveBeenCalledWith('historico_ferias');
+    expect(r).toEqual(data);
+  });
+});
+
+describe('linhasTransporteService.criar', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('insere linha validada e propaga erro', async () => {
+    const chain = makeChain();
+    mockFrom.mockReturnValue(chain);
+    await linhasTransporteService.criar({ nome: 'Linha A', tipo: 'onibus' });
+    expect(chain.insert).toHaveBeenCalled();
+    mockFrom.mockReturnValue(makeChain(null, { message: 'fail' }));
+    await expect(linhasTransporteService.criar({ nome: 'Linha A', tipo: 'onibus' })).rejects.toEqual({
+      message: 'fail',
+    });
+  });
+});
 
 describe('onboardingService — writes e listagens restantes', () => {
   beforeEach(() => {
@@ -159,7 +366,6 @@ describe('treinamentoParticipantesService', () => {
 
 // Casos resgatados da branch `muri` — cobrem as duas leituras novas que o
 // Dossiê (Timeline / Desenvolvimento) precisa.
-
 describe('onboardingService.buscarPorColaborador', () => {
   beforeEach(() => {
     vi.clearAllMocks();

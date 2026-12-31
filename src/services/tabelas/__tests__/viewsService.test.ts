@@ -98,6 +98,12 @@ describe('viewsService', () => {
     expect(chain.select().limit).toBeDefined();
   });
 
+  it('dashboardTime queries vw_dashboard_time', async () => {
+    mockFrom.mockReturnValue(makeSelectChain([]));
+    await viewsService.dashboardTime();
+    expect(mockFrom).toHaveBeenCalledWith('vw_dashboard_time');
+  });
+
   it('batidasDia queries vw_batidas_dia with data param', async () => {
     const chain = makeSelectChain([]);
     mockFrom.mockReturnValue(chain);

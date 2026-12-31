@@ -16,6 +16,9 @@ vi.mock('@/services', () => ({
 vi.mock('@/hooks/useEmpresas', () => ({
   useEmpresas: () => ({ empresaAtual: { id: 'emp-1' } }),
 }));
+vi.mock('@/hooks/usePonto', () => ({
+  usePonto: vi.fn(() => ({ hoje: null, isLoading: false })),
+}));
 vi.mock('@/hooks', () => ({
   useRegistrosPontoSemana: vi.fn(() => ({ data: [], isLoading: false })),
   useSaldoBancoHoras: vi.fn(() => ({ data: 3.5, isLoading: false })),

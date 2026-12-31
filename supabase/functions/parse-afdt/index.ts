@@ -1,7 +1,6 @@
 // Parser AFDT/ACJEF/AEJ - Portaria MTP 671/2021 (ex-1510/2009)
 // Recebe { conteudo: string, nome_arquivo: string, tipo?: 'AFDT'|'ACJEF'|'AEJ' }
 // Retorna { importacao_id, total_linhas, total_registros, total_erros }
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { verifyCsrf } from '../_shared/csrf.ts';
@@ -125,7 +124,7 @@ function parseAFDT(text: string): { rows: ParsedRow[]; cnpj: string | null; dtIn
   return { rows, cnpj, dtIni, dtFim };
 }
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   const csrf = await verifyCsrf(req);
@@ -222,4 +221,6 @@ serve(async (req: Request): Promise<Response> => {
     }),
     { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
   );
-});
+}
+
+if (import.meta.main) Deno.serve(handler);

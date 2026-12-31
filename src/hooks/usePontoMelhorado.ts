@@ -33,12 +33,7 @@ export interface SolicitacaoAjuste {
 export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
   const queryClient = useQueryClient();
 
-  const {
-    data: solicitacoes = [],
-    isLoading,
-    error,
-    refetch,
-  } = useQuery({
+  const { data: solicitacoes = [], isLoading } = useQuery({
     queryKey: ['solicitacoes-ajuste-ponto', empresaId, colaboradorId],
     // Sem empresa selecionada a query NAO sai. Com `enabled: true` e o
     // `empresaId!` abaixo, a requisicao ia com `empresa_id=eq.undefined` e o
@@ -111,32 +106,6 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao criar solicitação.')),
   });
 
-  /** A própria pessoa desiste do pedido. O banco só aceita enquanto ele está pendente. */
-  const cancelarSolicitacao = useMutation({
-    mutationFn: async (id: string) => {
-      const { data, error } = await supabase
-        .from('solicitacoes_ajuste_ponto')
-        .update(
-          validateTablePayload(
-            'solicitacoes_ajuste_ponto',
-            { status: 'cancelada', updated_at: new Date().toISOString() },
-            'usePontoMelhorado:cancelar'
-          )
-        )
-        .eq('id', id)
-        .eq('status', 'pendente')
-        .select('id');
-      if (error) throw error;
-      if (!data?.length) throw new Error('Este pedido já foi decidido.');
-    },
-    onSuccess: () => toast.success('Pedido cancelado.'),
-    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao cancelar o pedido.')),
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: ['solicitacoes-ajuste-ponto'] });
-      queryClient.invalidateQueries({ queryKey: ['ponto-ajustes-pendentes'] });
-    },
-  });
-
   const responderSolicitacao = useMutation({
     mutationFn: async ({
       id,
@@ -195,10 +164,7 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
   return {
     solicitacoes,
     isLoading,
-    error,
-    refetch,
     criarSolicitacao,
-    cancelarSolicitacao,
     responderSolicitacao,
   };
 }

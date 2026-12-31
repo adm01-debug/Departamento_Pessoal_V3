@@ -18,6 +18,15 @@ export {
   lancamentosFolhaService,
   rubricasFolhaService,
 } from './folhaService';
-export { onboardingService, treinamentoParticipantesService } from './rhService';
+export {
+  configAfastamentosService,
+  feriasSolicitacoesService,
+  historicoCargoService,
+  historicoFeriasService,
+  linhasTransporteService,
+  notificacoesAdmissaoService,
+  onboardingService,
+  treinamentoParticipantesService,
+} from './rhService';
 export { logEnvioRelatoriosService, relatoriosAgendadosService, savedFiltersService } from './adminService';
 export { viewsService } from './viewsService';

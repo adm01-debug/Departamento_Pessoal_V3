@@ -8,7 +8,6 @@
 // - Cache-Control: no-store em todas as respostas
 // - Erros sem vazamento de PII (apenas ids e hashes)
 
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
@@ -52,7 +51,7 @@ const BodySchema = z.object({
 let idemId: string | null = null;
 let clienteAdmin: SupabaseClient | null = null;
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   // reinício por requisição: o isolate é reaproveitado entre chamadas
   idemId = null;
   clienteAdmin = null;
@@ -308,4 +307,6 @@ serve(async (req: Request): Promise<Response> => {
     if (idemId && clienteAdmin) await failIdempotency(clienteAdmin, idemId);
     return createErrorResponse('Erro interno. Nenhuma nova tentativa de fechamento ficou bloqueada — verifique o estado da folha antes de repetir.', 500, 'INTERNAL_ERROR');
   }
-});
+}
+
+if (import.meta.main) Deno.serve(handler);

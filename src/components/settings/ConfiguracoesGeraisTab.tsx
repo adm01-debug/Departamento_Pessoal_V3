@@ -280,7 +280,9 @@ export function ConfiguracoesGeraisTab() {
                 <TableBody>
                   {configs.map((c) => (
                     <TableRow key={c.id} className="hover:bg-accent/10 transition-colors group">
-                      <TableCell className="font-mono text-[11px] font-semibold text-primary pl-6">{c.chave}</TableCell>
+                      <TableCell className="font-mono text-[11px] font-semibold text-primary pl-6 py-4">
+                        {c.chave}
+                      </TableCell>
                       <TableCell>
                         <Badge
                           variant="secondary"

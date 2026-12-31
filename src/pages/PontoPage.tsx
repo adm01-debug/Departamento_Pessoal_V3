@@ -53,7 +53,6 @@ import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { GestaoRegistrosPonto } from '@/components/ponto/GestaoRegistrosPonto';
 import { PontoStreakCard } from '@/components/ponto/PontoStreakCard';
-import { MeusAjustesCard } from '@/components/ponto/MeusAjustesCard';
 import { PontoCharts } from '@/components/ponto/PontoCharts';
 import { PontoClockRegister } from '@/components/ponto/PontoClockRegister';
 import { PontoTodayCard } from '@/components/ponto/PontoTodayCard';
@@ -680,7 +679,6 @@ export default function PontoPage() {
                   com testes, mas nenhuma tela o usava. Le `registrosSemana` da
                   propria pagina e "Ver relatorio" leva para a aba de gestao. */}
               <PontoHorasSemanaCard registrosSemana={registrosSemana} onVerRelatorio={irParaGestao} />
-              <MeusAjustesCard colaboradorId={colaboradorId} empresaId={empresaAtual?.id} usaRelogio={usaRelogio} />
               <PontoCharts colaboradorId={colaboradorId} />
             </TabsContent>
             <TabsContent value="gestao" className="space-y-6">

@@ -2,7 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { cn } from '@/lib/utils';
-import { Shield } from 'lucide-react';
+import { Shield, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 
@@ -231,6 +231,7 @@ export function WorkforceHealthScore({
                       : `${m.value.toFixed(1)}%`}
               </span>
               <span className="text-caption text-muted-foreground font-body flex-1 truncate">{m.label}</span>
+              <ChevronRight className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
             </motion.button>
           ))}
         </div>
