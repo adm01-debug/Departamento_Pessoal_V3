@@ -48,10 +48,3 @@ export const feriasSchema = feriasSchemaBase.superRefine((data, ctx) => {
 });
 
 export type FeriasSchema = z.infer<typeof feriasSchema>;
-
-/** Códigos de erro estáveis vindos das triggers do banco. */
-export const FERIAS_ERROR_CODES = {
-  SPLIT_INVALIDO: 'FERIAS_SPLIT_INVALIDO',
-  INICIO_INVALIDO: 'FERIAS_INICIO_INVALIDO',
-  AQUISITIVO_INVALIDO: 'FERIAS_AQUISITIVO_INVALIDO',
-} as const;
