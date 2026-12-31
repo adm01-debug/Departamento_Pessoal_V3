@@ -32,7 +32,18 @@
  */
 
 import { calcularINSS, calcularIRRF } from '@/calculators/impostos';
-import { salarioMinimo, FAIXAS_SEGURO_DESEMPREGO_2026 } from '@/calculators/tabelas';
+import {
+  OBSERVACAO_SEGURO,
+  parcelaSeguroDesemprego,
+  SEGURO_SEM_TABELA,
+} from '../../supabase/functions/_shared/seguroDesemprego';
+import { avosDesdeInicio } from '../../supabase/functions/_shared/avos';
+import {
+  decimoTerceiroNaRescisao,
+  encargoDo13,
+  type DecimoTerceiroPago,
+} from '../../supabase/functions/_shared/decimoTerceiroRescisao';
+import { conferirTabelas } from '@/calculators/tabelas';
 import { signCalculation } from '@/calculators/auditHelper';
 import { roundCents, somaCents, truncCents } from '@/lib/money';
 
@@ -43,33 +54,8 @@ const round2 = roundCents;
 const trunc2 = truncCents;
 const DIA_MS = 1000 * 60 * 60 * 24;
 
-/**
- * Calcula a quantidade de meses (avos) proporcionais entre duas datas.
- * Considera a regra da CLT: fração igual ou superior a 15 dias conta como mês integral.
- */
-export function calcularAvos(inicio: Date, fim: Date): number {
-  if (fim < inicio) return 0;
-
-  let meses = (fim.getFullYear() - inicio.getFullYear()) * 12;
-  meses += fim.getMonth() - inicio.getMonth();
-
-  const diaInicio = inicio.getDate();
-  const diaFim = fim.getDate();
-
-  if (diaFim < diaInicio - 1) {
-    meses--;
-  }
-
-  const anoRef = inicio.getFullYear();
-  const mesRef = inicio.getMonth() + meses;
-  // Clamp diaInicio to the last valid day of mesRef (avoids Jan 31 + 1 month = Mar 3 overflow).
-  const ultimoDiaMesRef = new Date(anoRef, mesRef + 1, 0).getDate();
-  const dataReferencia = new Date(anoRef, mesRef, Math.min(inicio.getDate(), ultimoDiaMesRef));
-  const diffTime = fim.getTime() - dataReferencia.getTime();
-  const diasRestantes = Math.floor(diffTime / DIA_MS);
-
-  return diasRestantes >= 15 ? meses + 1 : meses;
-}
+/** Avos de férias, contados da admissão. O 13º conta o mês do calendário (`decimoTerceiroRescisao.ts`). */
+export const calcularAvos = avosDesdeInicio;
 
 /**
  * Anos completos de serviço pela regra do aniversário (Lei 12.506/2011:
@@ -104,7 +90,8 @@ export function normalizarTipoRescisao(tipo: string): string {
 export interface SeguroDesempregoInfo {
   elegivel: boolean;
   parcelas: number;
-  valorParcela: number;
+  /** Nulo = a tabela oficial da data ainda não foi publicada. */
+  valorParcela: number | null;
   /** Estimativa baseada na 1ª solicitação (≥12 meses de vínculo em 36).
    *  Solicitações seguintes têm requisitos menores — resultado orientativo. */
   observacao: string;
@@ -117,7 +104,14 @@ export interface RescisaoResult {
   feriasVencidas: number;
   feriasProporcionais: number;
   tercoFerias: number;
+  /** 13º que entra nos proventos, já com o avo do ano seguinte. */
   decimoTerceiro: number;
+  /** Parte do 13º que é do ano seguinte, pela projeção do aviso indenizado. */
+  decimoTerceiroAnoSeguinte?: number;
+  /** 1ª parcela do 13º descontada na rescisão. */
+  adiantamentoDecimoTerceiro?: number;
+  /** 13º pago acima do devido e não descontado. A tela avisa e o RH decide. */
+  decimoTerceiroPagoAMais?: number;
   indenizacaoArt479: number;
   indenizacaoArt480: number;
   multa477: number;
@@ -136,22 +130,26 @@ export interface RescisaoResult {
   diasTrabalhados: number;
   mesesFerias: number;
   meses13: number;
+  meses13AnoSeguinte?: number;
+  /** O que foi informado como já pago. Nulo ou ausente: ninguém informou. */
+  decimoTerceiroPago?: DecimoTerceiroPago | null;
   diasAviso: number;
   diasAvisoNaoCumpridos: number;
   /**
    * Base × encargo de cada retenção, montado AQUI dentro, onde os números são
    * calculados. A tela não deriva base nenhuma: INSS e IRRF são progressivos e
-   * incidem em duas parcelas separadas (saldo e 13º, cada uma na sua tabela),
-   * o INSS tem teto e o IRRF conta dependentes só no saldo — somar as bases e
-   * dividir pela retenção total daria um percentual que o motor nunca usou. A
-   * multa do FGTS incide sobre `saldo informado + FGTS da rescisão`, não só
-   * sobre o saldo informado.
+   * incidem em duas parcelas separadas (saldo e 13º, cada uma na sua tabela) e
+   * o INSS tem teto — somar as bases e dividir pela retenção total daria um
+   * percentual que o motor nunca usou. A multa do FGTS incide sobre `saldo
+   * informado + FGTS da rescisão`, não só sobre o saldo informado.
    *
    * Opcional porque rescisão já gravada no banco não tem essa memória: a tela
    * omite a tabela nesse caso, em vez de recalcular base a partir do resultado
    * (seria adivinhar).
    */
   basesCalculo?: LinhaBaseCalculo[];
+  /** Tabelas ainda não publicadas na data do desligamento: o valor é provisório e precisa ser recalculado. */
+  tabelasProvisorias?: string[];
   assinaturaDigital?: string;
   timestamp: string;
 }
@@ -194,19 +192,8 @@ export interface RescisaoParams {
    *  pelo empregado é o menor entre este valor e o teto legal (50% dos dias
    *  restantes, art. 479). Omitido: presume-se o teto (cenário conservador). */
   indenizacaoArt480Prejuizo?: number;
-}
-
-/**
- * Estimativa da parcela de seguro-desemprego (Resolução CODEFAT — tabela
- * FAIXAS_SEGURO_DESEMPREGO_2026, mínimo = salário mínimo do ano do desligamento).
- */
-function estimarParcelaSeguro(salarioMedio: number, ano: number): number {
-  const sd = FAIXAS_SEGURO_DESEMPREGO_2026;
-  let valor: number;
-  if (salarioMedio <= sd.faixa1Limite) valor = salarioMedio * sd.faixa1Mult;
-  else if (salarioMedio <= sd.faixa2Limite) valor = sd.faixa2Base + (salarioMedio - sd.faixa1Limite) * sd.faixa2Mult;
-  else valor = sd.teto;
-  return Math.max(salarioMinimo(ano), round2(valor));
+  /** 13º do ano já pago. Quem chama precisa perguntar: omitido, a conta paga o ano inteiro. */
+  decimoTerceiroPago?: DecimoTerceiroPago;
 }
 
 /**
@@ -301,20 +288,16 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
   const feriasVencidasVal = feriasVencidasFlag ? salario : 0;
   const tercoFerias = round2((feriasProporcionaisVal + feriasVencidasVal) / 3);
 
-  // 4. 13º Salário (Lei 4.090/62) - Com projeção do aviso
-  // O ano-base do 13º é o ano do DESLIGAMENTO. Usar o ano da data projetada
-  // zerava os avos quando a projeção do aviso cruzava para janeiro do ano
-  // seguinte (ex.: desligamento em 15/nov projetava p/ jan → meses13 = 0).
-  const inicioAno = new Date(desligamento.getFullYear(), 0, 1);
-  const dataBase13 = admissao > inicioAno ? admissao : inicioAno;
-  const meses13 = Math.min(12, calcularAvos(dataBase13, dataFimProjetada));
-
-  let decimoTerceiro = 0;
-  if (tipo !== 'justa_causa' && tipo !== 'culpa_reciproca') {
-    decimoTerceiro = round2((salario / 12) * meses13);
-  } else if (tipo === 'culpa_reciproca') {
-    decimoTerceiro = round2(((salario / 12) * meses13) / 2);
-  }
+  // 4. 13º: ano da saída, avo do ano seguinte e o que já foi pago — a mesma conta da Edge.
+  const decimo = decimoTerceiroNaRescisao({
+    salario,
+    admissao,
+    desligamento,
+    fimProjetado: dataFimProjetada,
+    parte: tipo === 'justa_causa' ? 0 : tipo === 'culpa_reciproca' ? 0.5 : 1,
+    pago: params.decimoTerceiroPago,
+  });
+  const decimoTerceiro = decimo.provento;
 
   // 5. Indenização dos arts. 479/480 CLT — contrato a prazo/experiência
   // encerrado antes do fim previsto: 50% dos dias restantes do contrato.
@@ -347,7 +330,8 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
 
   // 6. FGTS e Multa (Art. 18 Lei 8.036/90). A multa é depósito na conta
   // vinculada (GRRF) — NÃO é verba do TRCT e fica fora do total líquido.
-  const fgtsRescisao = trunc2((saldoSalario + avisoIndenizado + decimoTerceiro) * 0.08);
+  const baseFgtsRescisao = Math.max(0, saldoSalario + avisoIndenizado + decimo.baseFgts);
+  const fgtsRescisao = trunc2(baseFgtsRescisao * 0.08);
   let multaFGTS = 0;
   // A multa de 40% só existe quando há dispensa sem justa causa: o término
   // no prazo natural do contrato (ou pedido do empregado) não é dispensa —
@@ -385,17 +369,17 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
     ])
   );
 
-  // Tabela do ano do desligamento — rescisão de ano anterior divergia da
-  // edge (que é year-aware) quando a tabela mudava.
-  const anoDesligamento = desligamento.getFullYear();
-  const inssSaldo = calcularINSS(saldoSalario, anoDesligamento);
-  const inss13 = calcularINSS(decimoTerceiro, anoDesligamento);
+  // Tabela vigente na data do desligamento, nunca a de hoje.
+  const tabelasProvisorias = conferirTabelas(dataDesligamento, ['INSS', 'IRRF']);
+  const inssSaldo = calcularINSS(saldoSalario, dataDesligamento);
+  const inss13 = encargoDo13((base) => calcularINSS(base, dataDesligamento), decimo);
   // Etapa 117: soma em centavos inteiros pelo helper (antes era um Math.round
   // solto em cada parcela deste ponto do arquivo).
   const inss = somaCents([inssSaldo, inss13]);
 
-  const irrfSaldo = calcularIRRF(saldoSalario, dependentes, 0, false, anoDesligamento);
-  const irrf13 = calcularIRRF(decimoTerceiro, 0, 0, false, anoDesligamento);
+  const irrfSaldo = calcularIRRF(saldoSalario, dependentes, 0, false, dataDesligamento);
+  // Dependentes também abatem do 13º, que é tributado em separado (Lei 8.134/1990, art. 16, IV).
+  const irrf13 = encargoDo13((base) => calcularIRRF(base, dependentes, 0, false, dataDesligamento), decimo);
   const irrf = somaCents([irrfSaldo, irrf13]);
 
   // Memória de cálculo: cada parcela com a base que ela realmente usou acima.
@@ -406,7 +390,7 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
     { descricao: 'IRRF sobre o 13º', base: decimoTerceiro, encargo: irrf13 },
     {
       descricao: 'FGTS da rescisão (8%)',
-      base: trunc2(saldoSalario + avisoIndenizado + decimoTerceiro),
+      base: round2(baseFgtsRescisao),
       encargo: fgtsRescisao,
     },
     { descricao: 'Multa do FGTS', base: trunc2(saldoFGTS + fgtsRescisao), encargo: multaFGTS },
@@ -414,7 +398,7 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
 
   // Descontos incluem o aviso não cumprido (487 §2º) e a indenização do
   // art. 480 devida pelo empregado ao empregador.
-  const totalDescontos = round2(somaCents([inss, irrf, descontoAvisoPrevio, indenizacaoArt480]));
+  const totalDescontos = round2(somaCents([inss, irrf, descontoAvisoPrevio, indenizacaoArt480, decimo.adiantamento]));
   // Descontos > proventos → o excedente é dívida do empregado (art. 480),
   // não um líquido negativo (o chk_desligamentos_valores_nao_negativos
   // rejeitaria a gravação). Líquido fica em 0 e o saldo fica separado.
@@ -439,13 +423,12 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
     tipo === 'culpa_reciproca' ||
     (tipo === 'termino_contrato' && terminoIniciativa !== 'empregado');
   const seguroElegivel = dispensaInvoluntaria && avosServico >= 12;
+  const parcelaSeguro = seguroElegivel ? parcelaSeguroDesemprego(salario, dataDesligamento) : 0;
   const seguroDesemprego: SeguroDesempregoInfo = {
     elegivel: seguroElegivel,
     parcelas: seguroElegivel ? (avosServico >= 24 ? 5 : 4) : 0,
-    valorParcela: seguroElegivel ? estimarParcelaSeguro(salario, anoDesligamento) : 0,
-    observacao:
-      'Estimativa para 1ª solicitação (≥12 meses de vínculo nos últimos 36). ' +
-      'Solicitações seguintes têm requisitos de vínculo menores — confirme no gov.br.',
+    valorParcela: parcelaSeguro,
+    observacao: (parcelaSeguro === null ? SEGURO_SEM_TABELA : '') + OBSERVACAO_SEGURO,
   };
 
   return {
@@ -456,6 +439,9 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
     feriasProporcionais: feriasProporcionaisVal,
     tercoFerias,
     decimoTerceiro,
+    decimoTerceiroAnoSeguinte: decimo.valorAnoSeguinte,
+    adiantamentoDecimoTerceiro: decimo.adiantamento,
+    decimoTerceiroPagoAMais: decimo.pagoAMais,
     indenizacaoArt479,
     indenizacaoArt480,
     multa477,
@@ -471,10 +457,13 @@ export function calcularRescisaoCore(params: RescisaoParams): RescisaoResult {
     saldoDevedor,
     diasTrabalhados,
     mesesFerias: mesesFeriasPagos,
-    meses13,
+    meses13: decimo.avosAno,
+    meses13AnoSeguinte: decimo.avosAnoSeguinte,
+    decimoTerceiroPago: params.decimoTerceiroPago ?? null,
     diasAviso,
     diasAvisoNaoCumpridos,
     basesCalculo,
+    ...(tabelasProvisorias.length > 0 ? { tabelasProvisorias } : {}),
     timestamp: new Date().toISOString(),
   };
 }

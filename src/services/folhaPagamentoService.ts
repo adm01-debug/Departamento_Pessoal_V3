@@ -4,6 +4,8 @@ import autoTable from 'jspdf-autotable';
 import type { CalculoResultado } from '@/utils/folhaCalc';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
+import { avisoProvisorio } from '@/calculators/tabelas';
+import { tabelasProvisoriasDe } from '@/utils/folha/folhaProvisoria';
 
 export interface FolhaItemDetalhes {
   horasExtras?: number;
@@ -361,6 +363,10 @@ export const folhaPagamentoService = {
       doc.text(`Competência: ${folha?.competencia ?? ''}`, 14, 26);
       doc.text(`Colaborador: ${colab?.nome_completo ?? ''}`, 14, 33);
       doc.text(`CPF: ${colab?.cpf ?? 'N/A'}  |  Cargo: ${colab?.cargo ?? 'Não informado'}`, 14, 38);
+      const provisorias = tabelasProvisoriasDe(item.detalhes);
+      if (provisorias.length > 0) {
+        doc.text(doc.splitTextToSize(avisoProvisorio(provisorias), 180), 14, 44);
+      }
 
       const linhas = (detalhes?.detalheEventos ?? []).map((e) => [
         e.codigo,
@@ -369,7 +375,7 @@ export const folhaPagamentoService = {
         e.tipo === 'desconto' ? fmt(e.valor) : '',
       ]);
       autoTable(doc, {
-        startY: 43,
+        startY: provisorias.length > 0 ? 52 : 43,
         head: [['Código', 'Evento', 'Provento', 'Desconto']],
         body: linhas.length ? linhas : [['—', 'Demonstrativo', fmt(item.total_proventos), fmt(item.total_descontos)]],
         styles: { fontSize: 8 },
