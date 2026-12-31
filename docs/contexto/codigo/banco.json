@@ -18875,6 +18875,7 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [
+    "calcular-ferias",
     "calcular-folha"
    ],
    "triggers": [
@@ -23340,6 +23341,7 @@
    },
    "usada_no_front": 3,
    "usada_em_edges": [
+    "calcular-ferias",
     "calcular-folha"
    ],
    "triggers": [

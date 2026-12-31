@@ -11034,6 +11034,11 @@
    "supabase/functions/_shared/inss.ts",
    "supabase/functions/_shared/tabelasLegais.ts"
   ],
+  "supabase/functions/_shared/mediaHorasFerias.ts": [
+   "supabase/functions/_shared/avos.ts",
+   "supabase/functions/_shared/horasDoPonto.ts",
+   "supabase/functions/_shared/money.ts"
+  ],
   "supabase/functions/_shared/monitor.ts": [
    "supabase/functions/_shared/contract.ts"
   ],
@@ -11299,9 +11304,12 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/db-write.ts",
+   "supabase/functions/_shared/horasDoPonto.ts",
    "supabase/functions/_shared/inss.ts",
    "supabase/functions/_shared/irrf.ts",
+   "supabase/functions/_shared/mediaHorasFerias.ts",
    "supabase/functions/_shared/money.ts",
+   "supabase/functions/_shared/percentualNoturno.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/respostaTabelaAusente.ts",
    "supabase/functions/_shared/sentry.ts",

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1279,
+ "total": 1280,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1229
+  "unit": 1230
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 190
+   "arquivos": 191
   },
   {
    "padrao": "e2e/",
@@ -11144,6 +11144,17 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/calcular-ferias/media.test.ts",
+   "tipo": "unit",
+   "linhas": 153,
+   "testa": [
+    "supabase/functions/_shared/mediaHorasFerias.ts",
+    "supabase/functions/_shared/supabaseFalso.ts",
+    "supabase/functions/calcular-ferias/index.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "supabase/functions/calcular-folha/e2e_concorrencia.test.ts",
    "tipo": "unit",
    "linhas": 97,
@@ -12970,6 +12981,7 @@
   "supabase/functions/_shared/integrityHash.ts": 3,
   "supabase/functions/_shared/irrf.ts": 4,
   "supabase/functions/_shared/janelaPontoOffline.ts": 1,
+  "supabase/functions/_shared/mediaHorasFerias.ts": 1,
   "supabase/functions/_shared/money.ts": 1,
   "supabase/functions/_shared/ocr.ts": 1,
   "supabase/functions/_shared/outboundDelivery.ts": 1,
@@ -12992,7 +13004,7 @@
   "supabase/functions/_shared/seguroDesemprego.ts": 1,
   "supabase/functions/_shared/sentry.ts": 1,
   "supabase/functions/_shared/ssrf-guard.ts": 1,
-  "supabase/functions/_shared/supabaseFalso.ts": 13,
+  "supabase/functions/_shared/supabaseFalso.ts": 14,
   "supabase/functions/_shared/tabelasLegais.ts": 9,
   "supabase/functions/_shared/timestamp.ts": 1,
   "supabase/functions/_shared/trainingImages/allowlist.ts": 1,
@@ -13018,6 +13030,7 @@
   "supabase/functions/backup-automatico/backupSnapshot.ts": 1,
   "supabase/functions/cache/index.ts": 1,
   "supabase/functions/calcular-13-salario/avos.ts": 1,
+  "supabase/functions/calcular-ferias/index.ts": 1,
   "supabase/functions/calcular-folha/index.ts": 3,
   "supabase/functions/calcular-provisoes/fecharLog.ts": 1,
   "supabase/functions/calcular-rescisao/motor.ts": 3,

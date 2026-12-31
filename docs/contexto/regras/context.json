@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "49b8c7c627f28fe328955d9fdc81f6f7594ff65b",
+  "sha": "032f134303511c000a07e45fa3bdf1cadc2ca56e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-31 15:23 UTC",
-  "files_total": 5806,
-  "code_files": 5046,
-  "code_lines": 742097
+  "generated_at": "2026-12-31 17:51 UTC",
+  "files_total": 5810,
+  "code_files": 5050,
+  "code_lines": 742480
  },
  "version": "1.3.2",
- "facts_hash": "968cd836dfa2a6e7",
+ "facts_hash": "805abde0782de11f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,7 +422,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1826,
-   ".ts": 1523,
+   ".ts": 1527,
    ".tsx": 1367,
    ".mjs": 297,
    ".js": 15,
@@ -120987,6 +120987,8 @@
     "tables": [
      "audit_log",
      "colaboradores",
+     "configuracoes",
+     "dependentes",
      "ferias",
      "parametros_fiscais",
      "periodos_aquisitivos",
@@ -127971,8 +127973,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 403,
-   "lines": 50686,
+   "files": 407,
+   "lines": 51069,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -128118,21 +128120,21 @@
     "escape.ts: escapeHtml, escapeCsvField",
     "feriasNaFolha.ts: FERIAS_FOLHA_SELECT, FeriasRegistro, EventoFerias, FeriasNoMes, FeriasSemReciboError, diasTrabalhados",
     "folhaIntegrity.ts: FINANCIAL_TOLERANCE, IntegrityFolha, IntegrityCheck, verifyFolhaIntegrity",
+    "horasDoPonto.ts: intervaloParaHoras, DiaDoPonto, COLUNAS_HORAS, horasDoDia",
     "idempotency.ts: BeginIdempotencyParams, IdempotencyReason, BeginIdempotencyResult, extractIdempotencyKey, beginIdempotency, completeIdempotency",
     "inss.ts: calcularINSSCents, calcularINSS",
     "integrityHash.ts: canonicalize, sha256Hex, integrityHash",
     "irrf.ts: impostoSobreBase, impostoPlr, calcIRRF",
     "janelaPontoOffline.ts: TOLERANCIA_FUTURO_MIN, JANELA_RETROATIVA_HORAS, LIMITE_ABSOLUTO_DIAS, ClassificacaoTimestamp, classificarTimestampOffline, arredondarAtrasoHoras",
     "logger.ts: LogLevel, log",
+    "mediaHorasFerias.ts: HorasSemPonto, mesesSemPonto, mediaHorasFerias",
     "money.ts: Centavos, centavos, reais, truncCents, roundCents, somaCents",
     "monitor.ts: withMonitoring",
     "ocr.ts: OCR_DOC_TYPES, OcrDocType, OCR_FALLBACK_ERROR, OCR_CIRCUIT_ERROR, resetarBreakerOcr, estadoBreakerOcr",
     "outboundDelivery.ts: normalizarTelefone, emailEntregavel, emailsEntregaveis, ResendResult, remetenteEmail, sendEmailResend",
     "paginar.ts: PAGINA_LEITURA, paginar",
-    "pgInterval.ts: parsePgIntervalToHours",
-    "rateLimit.ts: RateLimitOptions, RateLimitResult, RateLimitRpcClient, checkRateLimit, exigirBancoDePie, rateLimitResponse",
-    "registroIa.ts: EnvioIa, provedorIa, registrarEnvioIa",
-    "resendDelivery.ts: resendDeliveryId"
+    "percentualNoturno.ts: CHAVE_NOTURNO, percentualNoturno",
+    "pgInterval.ts: parsePgIntervalToHours"
    ],
    "docs": [
     "index.ts: Remediação de auditoria (achado E3 / CRÍTICO): • JWT obrigatório (antes: sem autenticação alguma, service_role exposto) • Bucket restrito a uma allowlist de documentos (antes: qualquer bucket) • `fileUrl` NÃO foi removido: continua aceito, mas restrito por allowlist ao host do projeto Supabase + `/s …",
@@ -128199,6 +128201,7 @@
     "supabase/functions/_shared/eventosInbox.contrato.test.ts",
     "supabase/functions/_shared/feriasNaFolha.ts",
     "supabase/functions/_shared/folhaIntegrity.ts",
+    "supabase/functions/_shared/horasDoPonto.ts",
     "supabase/functions/_shared/idempotency.test.ts",
     "supabase/functions/_shared/idempotency.ts",
     "supabase/functions/_shared/inss.test.ts",
@@ -128210,6 +128213,7 @@
     "supabase/functions/_shared/janelaPontoOffline.test.ts",
     "supabase/functions/_shared/janelaPontoOffline.ts",
     "supabase/functions/_shared/logger.ts",
+    "supabase/functions/_shared/mediaHorasFerias.ts",
     "supabase/functions/_shared/money.ts",
     "supabase/functions/_shared/monitor.ts",
     "supabase/functions/_shared/ocr.test.ts",
@@ -128219,6 +128223,7 @@
     "supabase/functions/_shared/outboundDelivery.ts",
     "supabase/functions/_shared/paginar.test.ts",
     "supabase/functions/_shared/paginar.ts",
+    "supabase/functions/_shared/percentualNoturno.ts",
     "supabase/functions/_shared/pgInterval.ts",
     "supabase/functions/_shared/rateLimit.test.ts",
     "supabase/functions/_shared/rateLimit.ts",
@@ -128230,10 +128235,7 @@
     "supabase/functions/_shared/rpc-error-logging.ts",
     "supabase/functions/_shared/safe-fetch.ts",
     "supabase/functions/_shared/salarioFamilia.ts",
-    "supabase/functions/_shared/sanitize.test.ts",
-    "supabase/functions/_shared/sanitize.ts",
-    "supabase/functions/_shared/seguroDesemprego.ts",
-    "supabase/functions/_shared/sentry-mascara.test.ts"
+    "supabase/functions/_shared/sanitize.test.ts"
    ]
   },
   {
@@ -129281,6 +129283,7 @@
     "select": [
      "src/components/settings/ConfiguracoesGeraisTab.tsx",
      "src/services/folha/parametrosFolhaService.ts",
+     "supabase/functions/calcular-ferias/index.ts",
      "supabase/functions/calcular-folha/index.ts"
     ],
     "insert": [
@@ -129543,6 +129546,7 @@
      "src/services/calculoBeneficiosService.ts",
      "src/services/colaboradorDetalhesService.ts",
      "src/services/rescisaoService.ts",
+     "supabase/functions/calcular-ferias/index.ts",
      "supabase/functions/calcular-folha/index.ts"
     ],
     "insert": [
@@ -138082,7 +138086,7 @@
     "file": "supabase/functions/calcular-ferias/index.ts",
     "name": "BodySchema",
     "kind": "object",
-    "body": "{ salario_base: z.number().positive().max(1_000_000), dias_ferias: z.number().int().min(1).max(30).default(30), dias_abono: z.number().int().min(0).max(10).default(0), // Art. 143 CLT dependentes_irrf: z.number().int().min(0).max(30).optional().default(0), // Competência 'YYYY-MM' das férias — seleciona a tabela INSS do ano. // Opcional: simulações sem competência usam o mês corrente. competencia: z.string().regex(/^\\d{4}-(0[1-9]|1[0-2])$/).optional(), colaborador_id: z.string().uuid().optional(), empresa_id: z.string().uuid().optional(), // Quando informado, o resultado é persistido na solicitação de férias // (antes o cálculo ia só para audit_log e a tela guardava nada — §6.2). ferias_id: z.string().uuid().optional(), // Etapa 128: quando a tela informa o periodo, ele manda (ela prioriza …",
+    "body": "{ salario_base: z.number().positive().max(1_000_000), dias_ferias: z.number().int().min(1).max(30).default(30), dias_abono: z.number().int().min(0).max(10).default(0), // Art. 143 CLT // Ausente com colaborador_id: conta os dependentes de IRRF do cadastro. dependentes_irrf: z.number().int().min(0).max(30).optional(), // Competência 'YYYY-MM' das férias — seleciona a tabela INSS do ano. // Opcional: simulações sem competência usam o mês corrente. competencia: z.string().regex(/^\\d{4}-(0[1-9]|1[0-2])$/).optional(), colaborador_id: z.string().uuid().optional(), empresa_id: z.string().uuid().optional(), // Quando informado, o resultado é persistido na solicitação de férias // (antes o cálculo ia só para audit_log e a tela guardava nada — §6.2). ferias_id: z.string().uuid().optional(), // Etapa …",
     "refines": [
      "Soma de férias + abono não pode exceder 30 dias"
     ],
@@ -183029,6 +183033,11 @@
     "value": "30"
    },
    {
+    "file": "supabase/functions/_shared/mediaHorasFerias.ts",
+    "name": "FATOR_HORA_NOTURNA",
+    "value": "60"
+   },
+   {
     "file": "supabase/functions/_shared/ocr.ts",
     "name": "OCR_FALLBACK_ERROR",
     "value": "'Nao foi possivel processar o documento automaticamente.'"
@@ -183042,6 +183051,11 @@
     "file": "supabase/functions/_shared/paginar.ts",
     "name": "PAGINA_LEITURA",
     "value": "1000"
+   },
+   {
+    "file": "supabase/functions/_shared/percentualNoturno.ts",
+    "name": "CHAVE_NOTURNO",
+    "value": "'folha.percentual_adicional_noturno'"
    },
    {
     "file": "supabase/functions/_shared/pgInterval.ts",
@@ -205759,8 +205773,16 @@
     "line": "// comparar cookie×header ali reprova 100% das chamadas com \"token mismatch\""
    },
    {
+    "file": "supabase/functions/_shared/horasDoPonto.ts",
+    "line": "* 50%. '00:00' gravado é zero de verdade: hora já enviada ao banco não se paga de novo."
+   },
+   {
     "file": "supabase/functions/_shared/money.ts",
     "line": "* que a IN RFB 2110 não manda truncar: 4,59% dos valores já exatos em centavos"
+   },
+   {
+    "file": "supabase/functions/_shared/percentualNoturno.ts",
+    "line": "/** Adicional noturno: piso de 20% (CLT, art. 73); a convenção pode elevar. Chave em `configuracoes`. */"
    },
    {
     "file": "supabase/functions/_shared/rateLimit.ts",
@@ -205797,10 +205819,6 @@
    {
     "file": "supabase/functions/auth-login/index.ts",
     "line": "// para SUPABASE_URL/auth/v1 estava travando até o timeout, derrubando 100%"
-   },
-   {
-    "file": "supabase/functions/calcular-ferias/index.ts",
-    "line": "(Number(r.horas_noturnas) || 0) * 0.2,"
    },
    {
     "file": "supabase/functions/calcular-folha/index.ts",
@@ -258943,6 +258961,58 @@
    {
     "file": "supabase/functions/calcular-ferias/auditoria.test.ts",
     "name": "${fn}: insert de ${acao} é aguardado e reportado na resposta"
+   },
+   {
+    "file": "supabase/functions/calcular-ferias/media.test.ts",
+    "name": "média: horas do período, com o valor da hora de hoje, por 12 meses"
+   },
+   {
+    "file": "supabase/functions/calcular-ferias/media.test.ts",
+    "name": "média: período ainda aberto divide pelos meses decorridos; banco de horas não entra"
+   },
+   {
+    "file": "supabase/functions/calcular-ferias/media.test.ts",
+    "name": "calcular-ferias: grava o recibo com a média e com os dependentes do cadastro"
+   },
+   {
+    "file": "supabase/functions/calcular-ferias/media.test.ts",
+    "name": "calcular-ferias: falha ao ler ${falhaEm} não grava recibo"
+   },
+   {
+    "file": "supabase/functions/calcular-ferias/media.test.ts",
+    "name": "calcular-ferias: em dobra, com tudo lido, grava 8.571,44"
+   },
+   {
+    "file": "supabase/functions/calcular-ferias/media.test.ts",
+    "name": "calcular-ferias: sem período aquisitivo não grava recibo"
+   },
+   {
+    "file": "supabase/functions/calcular-ferias/media.test.ts",
+    "name": "calcular-ferias: faltando meses de ponto, pede as horas e não grava"
+   },
+   {
+    "file": "supabase/functions/calcular-ferias/media.test.ts",
+    "name": "calcular-ferias: ponto só em julho pede também os meses depois dele"
+   },
+   {
+    "file": "supabase/functions/calcular-ferias/media.test.ts",
+    "name": "calcular-ferias: horas informadas entram na média e ficam registradas em nome de quem informou"
+   },
+   {
+    "file": "supabase/functions/calcular-ferias/media.test.ts",
+    "name": "calcular-ferias: zero informado vale como resposta"
+   },
+   {
+    "file": "supabase/functions/calcular-ferias/media.test.ts",
+    "name": "calcular-ferias: sem conseguir registrar quem informou, não grava"
+   },
+   {
+    "file": "supabase/functions/calcular-ferias/media.test.ts",
+    "name": "calcular-ferias: ponto em todos os meses não pede nada e conta os dias por aprovar"
+   },
+   {
+    "file": "supabase/functions/calcular-ferias/media.test.ts",
+    "name": "mesesSemPonto: ${nome}"
    },
    {
     "file": "supabase/functions/calcular-folha/ferias.test.ts",
@@ -414504,6 +414574,20 @@
    ],
    "doc": "Verificação de integridade financeira da folha. Confere que os totais persistidos em `folhas_pagamento` batem com a soma atual em `holerites` E em `folha_itens` (cruzamento duplo). Isso captura: - Recálculos parciais que não atualizaram o cabeçalho - Divergências entre a fonte de verdade (holerites) …"
   },
+  "supabase/functions/_shared/horasDoPonto.ts": {
+   "path": "supabase/functions/_shared/horasDoPonto.ts",
+   "lines": 45,
+   "exports": [
+    "function intervaloParaHoras",
+    "interface DiaDoPonto",
+    "const COLUNAS_HORAS",
+    "function horasDoDia"
+   ],
+   "doc": "Horas de um dia do ponto, como a folha e a média das férias as contam.",
+   "percents": [
+    "* 50%. '00:00' gravado é zero de verdade: hora já enviada ao banco não se paga de novo."
+   ]
+  },
   "supabase/functions/_shared/idempotency.test.ts": {
    "path": "supabase/functions/_shared/idempotency.test.ts",
    "lines": 337,
@@ -414869,6 +414953,22 @@
     }
    ]
   },
+  "supabase/functions/_shared/mediaHorasFerias.ts": {
+   "path": "supabase/functions/_shared/mediaHorasFerias.ts",
+   "lines": 80,
+   "exports": [
+    "interface HorasSemPonto",
+    "function mesesSemPonto",
+    "function mediaHorasFerias"
+   ],
+   "params": [
+    {
+     "name": "FATOR_HORA_NOTURNA",
+     "value": "60"
+    }
+   ],
+   "doc": "Média mensal de horas extras e adicional noturno que entra nas férias. Conta as horas do período aquisitivo e aplica o valor da hora de hoje, não o da época (CLT, art. 142, §§5º e 6º; Súmula 347 do TST). Divide pelos meses do período: 12, ou os decorridos quando ele ainda não fechou. NÃO inclui o de …"
+  },
   "supabase/functions/_shared/money.ts": {
    "path": "supabase/functions/_shared/money.ts",
    "lines": 52,
@@ -415155,6 +415255,24 @@
    ],
    "rule_comments": [
     "* A consulta DEVE ser ordenada por coluna estável (`id`) junto com o `.range()`,"
+   ]
+  },
+  "supabase/functions/_shared/percentualNoturno.ts": {
+   "path": "supabase/functions/_shared/percentualNoturno.ts",
+   "lines": 7,
+   "exports": [
+    "const CHAVE_NOTURNO",
+    "function percentualNoturno"
+   ],
+   "params": [
+    {
+     "name": "CHAVE_NOTURNO",
+     "value": "'folha.percentual_adicional_noturno'"
+    }
+   ],
+   "doc": "Adicional noturno: piso de 20% (CLT, art. 73); a convenção pode elevar. Chave em `configuracoes`.",
+   "percents": [
+    "/** Adicional noturno: piso de 20% (CLT, art. 73); a convenção pode elevar. Chave em `configuracoes`. */"
    ]
   },
   "supabase/functions/_shared/pgInterval.ts": {
@@ -415514,7 +415632,7 @@
   },
   "supabase/functions/_shared/supabaseFalso.ts": {
    "path": "supabase/functions/_shared/supabaseFalso.ts",
-   "lines": 110,
+   "lines": 113,
    "exports": [
     "const EMPRESA",
     "const OUTRA_EMPRESA",
@@ -415557,7 +415675,7 @@
   },
   "supabase/functions/_shared/tabelasLegais.ts": {
    "path": "supabase/functions/_shared/tabelasLegais.ts",
-   "lines": 555,
+   "lines": 569,
    "exports": [
     "type Referencia",
     "type PoliticaSemTabela",
@@ -415600,7 +415718,10 @@
     "interface JornadaPorData",
     "const JORNADA_PADRAO",
     "function lerJornadas",
-    "function jornadaPadrao"
+    "function jornadaPadrao",
+    "const DOBRA_FORA_DO_INSS",
+    "const dobraForaDoInss",
+    "function definirDobraParaTeste"
    ],
    "errors": [
     "Competência inválida: ${texto}",
@@ -419010,7 +419131,10 @@
   },
   "supabase/functions/calcular-ferias/index.ts": {
    "path": "supabase/functions/calcular-ferias/index.ts",
-   "lines": 285,
+   "lines": 366,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "colaboradores",
@@ -419025,7 +419149,19 @@
      "op": "select"
     },
     {
+     "table": "audit_log",
+     "op": "insert"
+    },
+    {
      "table": "parametros_fiscais",
+     "op": "select"
+    },
+    {
+     "table": "configuracoes",
+     "op": "select"
+    },
+    {
+     "table": "dependentes",
      "op": "select"
     },
     {
@@ -419052,17 +419188,24 @@
      "faltas_periodo"
     ],
     "registros_ponto": [
+     "aprovado",
      "colaborador_id",
-     "data",
-     "horas_extras_100",
-     "horas_extras_50",
-     "horas_noturnas"
+     "data"
     ],
     "parametros_fiscais": [
      "ativo",
      "tipo",
      "valor_fixo",
      "vigencia_inicio"
+    ],
+    "configuracoes": [
+     "chave",
+     "valor"
+    ],
+    "dependentes": [
+     "colaborador_id",
+     "id",
+     "para_irrf"
     ],
     "ferias": [
      "colaborador_id",
@@ -419079,7 +419222,7 @@
     {
      "name": "BodySchema",
      "kind": "object",
-     "body": "{ salario_base: z.number().positive().max(1_000_000), dias_ferias: z.number().int().min(1).max(30).default(30), dias_abono: z.number().int().min(0).max(10).default(0), // Art. 143 CLT dependentes_irrf: z.number().int().min(0).max(30).optional().default(0), // Competência 'YYYY-MM' das férias — seleciona a tabela INSS do ano. // Opcional: simulações sem competência usam o mês corrente. competencia: z.string().regex(/^\\d{4}-(0[1-9]|1[0-2])$/).optional(), colaborador_id: z.string().uuid().optional(), empresa_id: z.string().uuid().optional(), // Quando informado, o resultado é persistido na solicitação de férias // (antes o cálculo ia só para audit_log e a tela guardava nada — §6.2). ferias_id: z.string().uuid().optional(), // Etapa 128: quando a tela informa o periodo, ele manda (ela prioriza …",
+     "body": "{ salario_base: z.number().positive().max(1_000_000), dias_ferias: z.number().int().min(1).max(30).default(30), dias_abono: z.number().int().min(0).max(10).default(0), // Art. 143 CLT // Ausente com colaborador_id: conta os dependentes de IRRF do cadastro. dependentes_irrf: z.number().int().min(0).max(30).optional(), // Competência 'YYYY-MM' das férias — seleciona a tabela INSS do ano. // Opcional: simulações sem competência usam o mês corrente. competencia: z.string().regex(/^\\d{4}-(0[1-9]|1[0-2])$/).optional(), colaborador_id: z.string().uuid().optional(), empresa_id: z.string().uuid().optional(), // Quando informado, o resultado é persistido na solicitação de férias // (antes o cálculo ia só para audit_log e a tela guardava nada — §6.2). ferias_id: z.string().uuid().optional(), // Etapa …",
      "refines": [
       "Soma de férias + abono não pode exceder 30 dias"
      ],
@@ -419112,13 +419255,38 @@
      "body": "Math.round((n + Number.EPSILON) * 100) / 100;"
     }
    ],
-   "percents": [
-    "(Number(r.horas_noturnas) || 0) * 0.2,"
-   ],
    "pagination": [
     "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/calcular-ferias/media.test.ts": {
+   "path": "supabase/functions/calcular-ferias/media.test.ts",
+   "lines": 153,
+   "is_test": true,
+   "doc": "Média de horas extras nas férias, com a conta à mão e a função de verdade contra um Supabase de mentira. Pessoa e salário fictícios.",
+   "calc_fns": [
+    {
+     "name": "calcular",
+     "params": "p: Caso = {}",
+     "body": ""
+    }
+   ],
+   "tests": [
+    "média: horas do período, com o valor da hora de hoje, por 12 meses",
+    "média: período ainda aberto divide pelos meses decorridos; banco de horas não entra",
+    "calcular-ferias: grava o recibo com a média e com os dependentes do cadastro",
+    "calcular-ferias: falha ao ler ${falhaEm} não grava recibo",
+    "calcular-ferias: em dobra, com tudo lido, grava 8.571,44",
+    "calcular-ferias: sem período aquisitivo não grava recibo",
+    "calcular-ferias: faltando meses de ponto, pede as horas e não grava",
+    "calcular-ferias: ponto só em julho pede também os meses depois dele",
+    "calcular-ferias: horas informadas entram na média e ficam registradas em nome de quem informou",
+    "calcular-ferias: zero informado vale como resposta",
+    "calcular-ferias: sem conseguir registrar quem informou, não grava",
+    "calcular-ferias: ponto em todos os meses não pede nada e conta os dias por aprovar",
+    "mesesSemPonto: ${nome}"
+   ]
   },
   "supabase/functions/calcular-folha/config.ts": {
    "path": "supabase/functions/calcular-folha/config.ts",
@@ -436485,10 +436653,25 @@
   }
  },
  "git": {
-  "sha": "49b8c7c627f28fe328955d9fdc81f6f7594ff65b",
+  "sha": "032f134303511c000a07e45fa3bdf1cadc2ca56e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "032f134",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(ferias): media de horas extras so do ponto aprovado, recusa calculo sem ponto e registra quem informou (#2229)",
+    "files": [
+     "supabase/functions/_shared/horasDoPonto.ts",
+     "supabase/functions/_shared/mediaHorasFerias.ts",
+     "supabase/functions/_shared/percentualNoturno.ts",
+     "supabase/functions/_shared/supabaseFalso.ts",
+     "supabase/functions/_shared/tabelasLegais.ts",
+     "supabase/functions/calcular-ferias/index.ts",
+     "supabase/functions/calcular-ferias/media.test.ts"
+    ]
+   },
    {
     "sha": "49b8c7c",
     "date": "2026-12-31",
@@ -437065,57 +437248,6 @@
      "src/pages/PassivoTrabalhistaPage.tsx",
      "src/pages/ProvisoesPage.tsx"
     ]
-   },
-   {
-    "sha": "4717d78",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(design): altura dos botões em 32, 36 ou 40 px (E075 do PLANO-150) (#2166)",
-    "files": [
-     "src/components/admissoes/AdmissoesDashboard.tsx",
-     "src/components/admissoes/ArquivosAdmissaoLista.tsx",
-     "src/components/admissoes/AuditoriaAdmissoesContent.tsx",
-     "src/components/admissoes/OnboardingCard.tsx",
-     "src/components/admissoes/OnboardingDetalheDialog.tsx",
-     "src/components/banco-horas/BancoHorasKpis.tsx",
-     "src/components/colaborador-detalhes/TrabalhoHierarquiaTab.tsx",
-     "src/components/colaborador-detalhes/desenvolvimento/FormacaoQualificacoesCard.tsx",
-     "src/components/colaborador-detalhes/desenvolvimento/TreinamentosCard.tsx",
-     "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
-     "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
-     "src/components/dashboard/AnalyticsSection.tsx",
-     "src/components/desligamentos/DesligamentoDetailSheet.tsx",
-     "src/components/epis/EpiCatalogoTable.tsx",
-     "src/components/exames/ExameTable.tsx",
-     "src/components/folha/CNABDialog.tsx",
-     "src/components/horas-extras/AprovacoesPendentes.tsx",
-     "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
-     "src/components/medidas-disciplinares/MedidasTable.tsx",
-     "src/components/metabase/MetabaseEmbed.tsx",
-     "src/components/notifications/NotificationBell.tsx",
-     "src/components/ponto/CentralAjustesBuscaFiltros.tsx",
-     "src/components/ponto/CentralAjustesPaginacao.tsx",
-     "src/components/ponto/CentralAjustesPainel.tsx",
-     "src/components/ponto/CentralAuditoriaDetalhes.tsx",
-     "src/components/ponto/CentralAuditoriaTimeline.tsx",
-     "src/components/ponto/GestaoRegistrosPonto.tsx",
-     "src/components/ponto/PontoInconsistencyPanel.tsx",
-     "src/components/portal/PortalDocumentosTab.tsx",
-     "src/components/portal/PortalOverviewTab.tsx",
-     "src/components/premiacoes/RewardsSimulator.tsx",
-     "src/components/settings/ComissaoConfigTab.tsx",
-     "src/components/settings/InlineTabs.tsx",
-     "src/components/treinamentos/TrilhaSequencia.tsx",
-     "src/components/turnos/CabecalhoTurnos.tsx",
-     "src/components/turnos/DialogoConflitos.tsx",
-     "src/components/turnos/DialogoNovaEscala.tsx",
-     "src/components/turnos/DialogoTurno.tsx",
-     "src/components/ui/notification-center.tsx",
-     "src/components/ui/search-input.tsx",
-     "src/components/workflows/WorkflowDesigner.tsx",
-     "src/pages/ColaboradorFormPage.tsx",
-     "src/pages/ColaboradoresPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -437132,12 +437264,12 @@
     4
    ],
    [
-    "src/components/metabase/MetabaseEmbed.tsx",
+    "src/pages/PassivoTrabalhistaPage.tsx",
     4
    ],
    [
-    "src/pages/PassivoTrabalhistaPage.tsx",
-    4
+    "supabase/functions/_shared/tabelasLegais.ts",
+    3
    ],
    [
     "src/schemas/tableColumns.ts",
@@ -437153,6 +437285,10 @@
    ],
    [
     "src/components/ferias/FeriasDashboard.tsx",
+    3
+   ],
+   [
+    "src/components/metabase/MetabaseEmbed.tsx",
     3
    ],
    [
@@ -437172,6 +437308,10 @@
     3
    ],
    [
+    "supabase/functions/calcular-ferias/index.ts",
+    2
+   ],
+   [
     "docs/auditoria-branches-261231.md",
     2
    ],
@@ -437189,14 +437329,6 @@
    ],
    [
     "supabase/functions/calcular-folha/ferias.test.ts",
-    2
-   ],
-   [
-    "graphify-out/GRAPH_REPORT.md",
-    2
-   ],
-   [
-    "graphify-out/manifest.json",
     2
    ]
   ]

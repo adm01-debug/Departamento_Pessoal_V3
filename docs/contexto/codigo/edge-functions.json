@@ -63,6 +63,7 @@
   "supabase/functions/_shared/eventosInbox.contrato.test.ts",
   "supabase/functions/_shared/feriasNaFolha.ts",
   "supabase/functions/_shared/folhaIntegrity.ts",
+  "supabase/functions/_shared/horasDoPonto.ts",
   "supabase/functions/_shared/idempotency.test.ts",
   "supabase/functions/_shared/idempotency.ts",
   "supabase/functions/_shared/inss.test.ts",
@@ -74,6 +75,7 @@
   "supabase/functions/_shared/janelaPontoOffline.test.ts",
   "supabase/functions/_shared/janelaPontoOffline.ts",
   "supabase/functions/_shared/logger.ts",
+  "supabase/functions/_shared/mediaHorasFerias.ts",
   "supabase/functions/_shared/money.ts",
   "supabase/functions/_shared/monitor.ts",
   "supabase/functions/_shared/ocr.test.ts",
@@ -83,6 +85,7 @@
   "supabase/functions/_shared/outboundDelivery.ts",
   "supabase/functions/_shared/paginar.test.ts",
   "supabase/functions/_shared/paginar.ts",
+  "supabase/functions/_shared/percentualNoturno.ts",
   "supabase/functions/_shared/pgInterval.ts",
   "supabase/functions/_shared/promo-tarefas/api.ts",
   "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
@@ -795,7 +798,7 @@
    "nome": "calcular-ferias",
    "entrada": "supabase/functions/calcular-ferias/index.ts",
    "arquivos": 2,
-   "linhas": 302,
+   "linhas": 383,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -803,6 +806,8 @@
    "tabelas": [
     "audit_log",
     "colaboradores",
+    "configuracoes",
+    "dependentes",
     "ferias",
     "parametros_fiscais",
     "periodos_aquisitivos",
@@ -822,9 +827,12 @@
     "contract.ts",
     "csrf.ts",
     "db-write.ts",
+    "horasDoPonto.ts",
     "inss.ts",
     "irrf.ts",
+    "mediaHorasFerias.ts",
     "money.ts",
+    "percentualNoturno.ts",
     "rateLimit.ts",
     "respostaTabelaAusente.ts",
     "sentry.ts",
@@ -836,7 +844,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "calcular-folha",
