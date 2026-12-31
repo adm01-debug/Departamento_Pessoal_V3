@@ -17,6 +17,8 @@ import {
   FeriasForm,
 } from '@/components/ferias';
 import { FeriasColetivasTab } from '@/components/ferias/FeriasColetivasTab';
+import { FeriasParaDecidir } from '@/components/ferias/FeriasParaDecidir';
+import { AusenciasDaEquipe } from '@/components/ferias/AusenciasDaEquipe';
 import { FeriasRelatorioDialog } from '@/components/ferias/FeriasRelatorioDialog';
 import { useFerias } from '@/hooks/useFerias';
 import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
@@ -384,6 +386,7 @@ export default function FeriasPage() {
             <FeriasDashboard data={ferias} />
           </TabsContent>
           <TabsContent value="solicitacoes" className="space-y-6">
+            <FeriasParaDecidir />
             <DataTableToolbar
               search={search}
               onSearchChange={(value) => {
@@ -529,7 +532,10 @@ export default function FeriasPage() {
             )}
           </TabsContent>
           <TabsContent value="calendario">
-            <CalendarioFerias />
+            <div className="grid gap-6">
+              <CalendarioFerias />
+              <AusenciasDaEquipe />
+            </div>
           </TabsContent>
           <TabsContent value="periodos">
             <div className="grid gap-6">
