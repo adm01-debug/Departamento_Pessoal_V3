@@ -30,8 +30,13 @@ BEGIN
   END LOOP;
 END $r$;
 
+-- Os dois gatilhos da propria trilha saem ANTES da funcao: o DROP FUNCTION falha com
+-- "cannot drop function ... because other objects depend on it" enquanto eles existirem.
+DROP TRIGGER IF EXISTS registros_excluidos_sem_truncate ON public.registros_excluidos;
+DROP TRIGGER IF EXISTS registros_excluidos_imutavel ON public.registros_excluidos;
+
 DROP FUNCTION IF EXISTS public.restaurar_registro_excluido(bigint);
-DROP FUNCTION IF EXISTS public.listar_registros_excluidos(text, text, integer);
+DROP FUNCTION IF EXISTS public.listar_registros_excluidos(uuid, text, bigint, integer);
 DROP FUNCTION IF EXISTS public.aplicar_trilha_exclusao();
 DROP FUNCTION IF EXISTS public.barrar_exclusao_cadastro_principal();
 DROP FUNCTION IF EXISTS public.barrar_truncate();

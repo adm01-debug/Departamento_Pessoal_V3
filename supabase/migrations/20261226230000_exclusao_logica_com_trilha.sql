@@ -56,6 +56,8 @@ BEGIN
   END IF;
   RAISE EXCEPTION 'A trilha de exclusões não pode ser alterada nem apagada' USING ERRCODE = '42501';
 END $f$;
+-- Gatilho não é chamado por quem está logado: só pelo próprio banco.
+REVOKE ALL ON FUNCTION public.registros_excluidos_imutavel() FROM PUBLIC, anon, authenticated;
 DROP TRIGGER IF EXISTS registros_excluidos_imutavel ON public.registros_excluidos;
 CREATE TRIGGER registros_excluidos_imutavel BEFORE UPDATE OR DELETE ON public.registros_excluidos
   FOR EACH ROW EXECUTE FUNCTION public.registros_excluidos_imutavel();
@@ -118,12 +120,16 @@ BEGIN
   PERFORM set_config('app.exclusao_linhas', '1', true);
   RETURN OLD;
 END $f$;
+-- Gatilho não é chamado por quem está logado: só pelo próprio banco.
+REVOKE ALL ON FUNCTION public.barrar_exclusao_em_massa() FROM PUBLIC, anon, authenticated;
 
 CREATE OR REPLACE FUNCTION public.barrar_truncate()
 RETURNS trigger LANGUAGE plpgsql SET search_path TO 'pg_catalog', 'public' AS $f$
 BEGIN
   RAISE EXCEPTION 'TRUNCATE não é permitido em %: nada é apagado sem trilha', TG_TABLE_NAME USING ERRCODE = '42501';
 END $f$;
+-- Gatilho não é chamado por quem está logado: só pelo próprio banco.
+REVOKE ALL ON FUNCTION public.barrar_truncate() FROM PUBLIC, anon, authenticated;
 
 -- Colaborador e empresa saem por desligamento/encerramento, nunca por exclusão.
 CREATE OR REPLACE FUNCTION public.barrar_exclusao_cadastro_principal()
@@ -134,6 +140,8 @@ BEGIN
   END IF;
   RETURN OLD;
 END $f$;
+-- Gatilho não é chamado por quem está logado: só pelo próprio banco.
+REVOKE ALL ON FUNCTION public.barrar_exclusao_cadastro_principal() FROM PUBLIC, anon, authenticated;
 
 -- Liga os gatilhos em toda tabela que ainda não tem. Idempotente: migration que
 -- cria tabela nova termina com SELECT public.aplicar_trilha_exclusao();

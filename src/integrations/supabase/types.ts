@@ -27190,6 +27190,7 @@ export type Database = {
           tabela: string
         }[]
       }
+      restaurar_registro_excluido: { Args: { p_id: number }; Returns: number }
       registrar_auditoria: {
         Args: {
           p_acao: string
