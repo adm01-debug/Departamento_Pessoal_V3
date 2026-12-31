@@ -21,7 +21,10 @@ vi.mock('@/utils/rescisaoPDF', () => ({ gerarPDFRescisao: vi.fn() }));
 
 vi.mock('@tanstack/react-query', () => ({
   useQueryClient: vi.fn(() => ({ invalidateQueries: vi.fn() })),
-  useQuery: vi.fn(() => ({ data: [], isLoading: false })),
+  useQuery: ({ queryKey }: { queryKey: unknown[] }) => ({
+    data: queryKey[0] === 'decimo-terceiro-pago' ? null : [],
+    isLoading: false,
+  }),
 }));
 
 vi.mock('react-router-dom', () => ({

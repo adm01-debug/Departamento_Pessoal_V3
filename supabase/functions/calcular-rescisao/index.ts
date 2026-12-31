@@ -39,6 +39,11 @@ const BodySchema = z.object({
   data_pagamento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   // Art. 480 CLT: perdas reais apuradas do empregador (teto = art. 479).
   indenizacao_art_480_prejuizo: z.number().nonnegative().max(10_000_000).optional(),
+  // Obrigatório: sem saber o que já foi pago, a rescisão pagaria o 13º de novo.
+  decimo_terceiro_pago: z.object({
+    primeira: z.number().nonnegative().max(1_000_000),
+    segunda: z.number().nonnegative().max(1_000_000),
+  }),
   colaborador_id: z.string().uuid().optional(),
   empresa_id: z.string().uuid().optional(),
 }).refine(
@@ -84,7 +89,7 @@ Deno.serve(async (req) => {
       salario_base, data_admissao, data_desligamento, tipo_rescisao, aviso_previo,
       saldo_fgts, ferias_vencidas, dependentes_irrf, dias_aviso_nao_cumpridos,
       data_fim_contrato, termino_iniciativa, data_pagamento, indenizacao_art_480_prejuizo,
-      colaborador_id, empresa_id,
+      decimo_terceiro_pago, colaborador_id, empresa_id,
     } = parsed.data;
 
     // Sanity de datas — força interpretação local (sem timezone) para evitar
@@ -151,6 +156,7 @@ Deno.serve(async (req) => {
       terminoIniciativa: termino_iniciativa,
       dataPagamento: data_pagamento,
       indenizacaoArt480Prejuizo: indenizacao_art_480_prejuizo,
+      decimoTerceiroPago: decimo_terceiro_pago,
     });
 
     const {
