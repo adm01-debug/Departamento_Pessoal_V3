@@ -30,7 +30,15 @@ BEGIN
   RETURN NEW;
 END
 $fn$;
-DROP TRIGGER IF EXISTS trg_representante_fora_da_clt ON public.colaboradores;
+-- O gatilho e instalado nas 7 tabelas que guardam salario; todas precisam sair antes da funcao.
+DO $fora_clt$
+DECLARE t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['colaboradores', 'batidas_ponto', 'solicitacoes_ajuste_ponto', 'ferias',
+                           'ferias_programacao', 'ferias_solicitacoes', 'eventos_variaveis', 'banco_horas'] LOOP
+    EXECUTE format('DROP TRIGGER IF EXISTS trg_representante_fora_da_clt ON public.%I', t);
+  END LOOP;
+END $fora_clt$;
 DROP TRIGGER IF EXISTS trg_chefia_acompanha_cargo ON public.departamentos;
 DROP TRIGGER IF EXISTS trg_chefia_acompanha_cargo ON public.colaboradores;
 DROP TRIGGER IF EXISTS trg_comissao_destinos_autor ON public.comissao_destinos;
