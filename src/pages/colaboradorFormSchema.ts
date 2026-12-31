@@ -51,7 +51,7 @@ export const colaboradorFormSchema = z.object({
   // Quem usa o sistema entra por conta própria: precisa de e-mail corporativo
   // válido. Sem uso do sistema, o e-mail é opcional.
   usa_sistema: z.boolean().nullable().optional(),
-  email_corporativo: z.string().optional(),
+  email_corporativo: z.string().nullish(),
   // Enum fechado, igual ao `status_colaborador` do banco. Era `z.string()`, e
   // por isso a tela conseguia submeter um status que o Postgres recusa — o
   // usuário levava erro cru em vez de validação.
@@ -82,7 +82,7 @@ export const colaboradorFormSchema = z.object({
     path: ['salario_base'],
     message: 'Salário deve ser positivo — só representante comercial fica sem salário fixo',
   })
-  .refine((d) => d.email_corporativo === undefined || d.email_corporativo === '' || /.+@.+\..+/.test(d.email_corporativo), {
+  .refine((d) => !d.email_corporativo || /.+@.+\..+/.test(d.email_corporativo), {
     path: ['email_corporativo'],
     message: 'E-mail corporativo inválido',
   })
