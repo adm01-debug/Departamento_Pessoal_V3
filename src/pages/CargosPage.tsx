@@ -16,6 +16,26 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import type { Cargo } from '@/types/entities';
 import { parseMoedaBR } from '@/utils/format';
+import { SubstitutosDoCargo } from '@/components/cargos/SubstitutosDoCargo';
+import { useSubstitutosDoCargo } from '@/hooks/useSubstitutosDoCargo';
+
+/** So faz sentido com o cargo ja gravado: a lista e salva por inteiro de uma vez. */
+function SubstitutosSection({ cargo, cargos }: { cargo: Cargo; cargos: { id: string; nome: string }[] }) {
+  const { data, salvar, isLoading } = useSubstitutosDoCargo(cargo.id);
+  return (
+    <div className="space-y-2">
+      {isLoading ? (
+        <p className="text-xs text-muted-foreground">Carregando substitutos…</p>
+      ) : (
+        <SubstitutosDoCargo
+          value={data ?? { ids: [], juntos: false }}
+          cargos={cargos.filter((c) => c.id !== cargo.id)}
+          onChange={(v) => void salvar(cargo.id, v).catch(() => toast.error('Não foi possível salvar os substitutos.'))}
+        />
+      )}
+    </div>
+  );
+}
 
 interface CargoForm {
   nome: string;
@@ -319,6 +339,9 @@ export default function CargosPage() {
               />
               <Label htmlFor="cargo-ativo">Ativo</Label>
             </div>
+            {editing && (
+              <SubstitutosSection cargo={editing} cargos={cargos.map((c) => ({ id: c.id, nome: c.nome }))} />
+            )}
             <DialogFooter>
               <Button type="button" variant="outline" disabled={isSaving} onClick={() => setDialogOpen(false)}>
                 Cancelar

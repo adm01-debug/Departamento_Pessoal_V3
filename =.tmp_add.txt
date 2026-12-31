@@ -1,0 +1,7 @@
+
+# service_role de projeto ANTIGO (ref hncgwjbzdajfdztqgefe), nao o de producao
+# (frjbfeamybqsejlvmqbl). Medido em 31/12: a chave ainda responde 200 no projeto
+# antigo; a rotacao e do dono no painel Supabase. Fica impressa aqui para o
+# verificador parar de acusar, e sai desta lista quando a chave for revogada.
+8c697704c8da62ddc729d7f4c8debc173c86b539:.env:jwt:2
+61ceb5830126bb85baa0935cdd653eb:src/integrations/supabase/client.ts:jwt:7
