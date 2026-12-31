@@ -17,7 +17,7 @@ const folha = (falhaEm?: string) =>
   chamar(calcularFolha, {
     papel: 'rh',
     corpo: { empresa_id: EMPRESA, competencia: '2027-01' },
-    falhaEm,
+    ...(falhaEm ? { falhaEm } : {}),
     linhas: (a: Acesso) => {
       if (a.tabela === 'colaboradores') return [pessoa];
       if (a.tabela.endsWith('qa198_folha_cabecalho')) return { id: 'folha-1' };
@@ -41,7 +41,7 @@ Deno.test('gerar-guias: sem saber se a guia já existe, não emite outra', async
   const { status, acessos } = await chamar(gerarGuias, {
     papel: 'rh',
     corpo: { empresa_id: EMPRESA, competencia: '2026-12', tipo: 'TODAS' },
-    falhaEm: 'guias_inss',
+    ...(true ? { falhaEm: 'guias_inss' } : {}),
     linhas: (a: Acesso) => {
       if (a.tabela === 'folhas_pagamento') return [{ id: 'f1', status: 'fechada' }];
       if (a.tabela === 'folha_itens') {
