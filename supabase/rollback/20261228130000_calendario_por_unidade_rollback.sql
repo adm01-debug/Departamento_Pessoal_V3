@@ -13,6 +13,10 @@
 --
 -- As 5 funcoes do calendario voltam ao corpo da main, byte a byte (20261207120000), e
 -- eh_dia_valido_inicio_ferias volta ao corpo de 20260722195951.
+-- Transacao obrigatoria: a recusa (RAISE EXCEPTION) cancela tudo; sem isto o psql seguia
+-- e executava os comandos seguintes. Rodar com: psql -v ON_ERROR_STOP=1 --single-transaction
+\set ON_ERROR_STOP on
+BEGIN;
 
 CREATE OR REPLACE VIEW public.vw_colaboradores_situacao_cadastro
 WITH (security_invoker = true) AS
@@ -358,3 +362,5 @@ DROP FUNCTION IF EXISTS public.calendario_horas_uteis_entre(uuid, timestamptz, t
 DROP FUNCTION IF EXISTS public.calendario_somar_horas_uteis(uuid, timestamptz, numeric, time, time, text, text, text);
 DROP FUNCTION IF EXISTS public.eh_dia_valido_inicio_ferias(uuid, date, text, text);
 DROP FUNCTION IF EXISTS public.feriado_vale_em(text, text, text, text);
+
+COMMIT;
