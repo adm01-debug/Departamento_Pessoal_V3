@@ -19,13 +19,13 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { useSyncedState } from '@/hooks/useSyncedState';
 import { toast } from 'sonner';
 import { Building2, Save } from 'lucide-react';
+import { ExpedienteDoDepartamento } from './ExpedienteDoDepartamento';
 
 interface Props {
   open: boolean;
   onOpenChange: (o: boolean) => void;
   departamento?: Departamento | null;
 }
-
 export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Props) {
   const { criar, atualizar, empresaId } = useDepartamentos();
   const [saving, setSaving] = useState(false);
@@ -38,6 +38,26 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
     }),
     open
   );
+
+  // Horario do departamento: so vale para o ponto quando esta inteiro.
+  const [expediente, setExpediente] = useSyncedState(
+    departamento,
+    (d) => ({
+      dias: (d?.expediente_dias ?? []) as number[],
+      entrada: (d?.expediente_entrada ?? '').slice(0, 5),
+      saida: (d?.expediente_saida ?? '').slice(0, 5),
+      intervalo: d?.expediente_intervalo_minutos == null ? '' : String(d.expediente_intervalo_minutos),
+    }),
+    open
+  );
+
+  // Vazio vai como null: a constraint do banco exige a semana fechada ou nada.
+  const expedienteData = () => ({
+    expediente_dias: expediente.dias.length > 0 ? expediente.dias : null,
+    expediente_entrada: expediente.entrada || null,
+    expediente_saida: expediente.saida || null,
+    expediente_intervalo_minutos: expediente.intervalo === '' ? null : Number(expediente.intervalo),
+  });
 
   const handleSave = async () => {
     if (!form.nome.trim()) {
@@ -63,9 +83,9 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
             return;
           }
         }
-        await atualizar({ id: departamento.id, data: form });
+        await atualizar({ id: departamento.id, data: { ...form, ...expedienteData() } });
       } else {
-        await criar(form);
+        await criar({ ...form, ...expedienteData() });
       }
       onOpenChange(false);
     } catch (e) {
@@ -111,6 +131,8 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
               onCheckedChange={(v) => setForm((p) => ({ ...p, ativo: v }))}
             />
           </div>
+
+          <ExpedienteDoDepartamento value={expediente} onChange={setExpediente} />
         </div>
 
         <DialogFooter>

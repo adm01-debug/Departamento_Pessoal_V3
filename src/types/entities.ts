@@ -19,6 +19,12 @@ export interface Departamento {
   ativo?: boolean;
   empresa_id?: string;
   created_at?: string;
+  /** Dias trabalhados: 0 domingo a 6 sabado. Vazio = a confirmar. */
+  expediente_dias?: number[] | null;
+  expediente_entrada?: string | null;
+  expediente_saida?: string | null;
+  /** Almoco em minutos; vazio = a confirmar. */
+  expediente_intervalo_minutos?: number | null;
 }
 
 export interface Empresa {
