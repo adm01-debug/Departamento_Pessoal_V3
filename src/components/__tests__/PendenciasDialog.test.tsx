@@ -2,9 +2,9 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { HeartPulse } from 'lucide-react';
 import { describe, expect, it, vi } from 'vitest';
-import { PendenciasDialog, type PendenciaItem } from '@/components/colaborador-detalhes/PendenciasDialog';
+import { PendenciasDialog, type PendenciaDialogItem } from '@/components/colaborador-detalhes/PendenciasDialog';
 
-const ITEM: PendenciaItem = {
+const ITEM: PendenciaDialogItem = {
   icon: HeartPulse,
   texto: '1 ASO vencido',
   contexto: 'Pela NR-7 (PCMSO), o colaborador não deve permanecer em atividade sem um ASO válido.',
