@@ -34,7 +34,7 @@ const calcular = (p: Caso = {}) =>
   chamar(handler, {
     papel: 'rh',
     corpo: { salario_base: 3000, dias_ferias: 30, colaborador_id: PESSOA, ferias_id: PESSOA, competencia: '2026-12', ...(p.horas ? { horas_sem_ponto: p.horas } : {}) },
-    falhaEm: p.falhaEm,
+    ...(p.falhaEm ? { falhaEm: p.falhaEm } : {}),
     linhas: (a: Acesso) => {
       if (a.tabela === 'colaboradores') return [{ empresa_id: EMPRESA, status: 'ativo', jornada_horas_mensais: null }];
       if (a.tabela === 'periodos_aquisitivos') return p.periodo === null ? [] : [{ ...PERIODO, ...(p.periodo as object) }];
