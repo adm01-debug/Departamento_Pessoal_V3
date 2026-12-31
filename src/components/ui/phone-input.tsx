@@ -1,6 +1,7 @@
 // V15-189: src/components/ui/phone-input.tsx
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import { maskPhone } from '@/lib/masks';
 import { Input } from './input';
 
 interface PhoneInputProps {
@@ -18,14 +19,6 @@ interface PhoneInputProps {
   'aria-label'?: string;
 }
 
-const formatPhone = (value: string): string => {
-  const cleaned = value.replace(/\D/g, '').slice(0, 11);
-  if (cleaned.length <= 2) return cleaned;
-  if (cleaned.length <= 6) return `(${cleaned.slice(0, 2)}) ${cleaned.slice(2)}`;
-  if (cleaned.length <= 10) return `(${cleaned.slice(0, 2)}) ${cleaned.slice(2, 6)}-${cleaned.slice(6)}`;
-  return `(${cleaned.slice(0, 2)}) ${cleaned.slice(2, 7)}-${cleaned.slice(7)}`;
-};
-
 export function PhoneInput({
   value: controlledValue,
   onChange,
@@ -35,17 +28,17 @@ export function PhoneInput({
   id,
   'aria-label': ariaLabel,
 }: PhoneInputProps) {
-  const [displayValue, setDisplayValue] = useState(controlledValue ? formatPhone(controlledValue) : '');
+  const [displayValue, setDisplayValue] = useState(controlledValue ? maskPhone(controlledValue) : '');
   const [lastControlled, setLastControlled] = useState(controlledValue);
 
   // Sincroniza com a prop controlada durante o render (sem useEffect/setState-in-effect).
   if (controlledValue !== lastControlled) {
     setLastControlled(controlledValue);
-    if (controlledValue) setDisplayValue(formatPhone(controlledValue));
+    if (controlledValue) setDisplayValue(maskPhone(controlledValue));
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const formatted = formatPhone(e.target.value);
+    const formatted = maskPhone(e.target.value);
     setDisplayValue(formatted);
     onChange?.(e.target.value.replace(/\D/g, ''));
   };

@@ -67,7 +67,7 @@ export function useProximosEventos(colaboradorId: string, empresaId?: string): P
   const pe = periodoExperiencia as
     { segunda_etapa_fim?: string; primeira_etapa_fim?: string; status?: string } | null | undefined;
   const fimExperiencia = pe?.segunda_etapa_fim ?? pe?.primeira_etapa_fim;
-  if (fimExperiencia && fimExperiencia >= hoje && pe?.status !== 'concluido' && pe?.status !== 'efetivado') {
+  if (fimExperiencia && fimExperiencia >= hoje && pe?.status !== 'concluido') {
     eventos.push({
       data: fimExperiencia,
       tipo: 'experiencia',
