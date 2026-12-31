@@ -137,7 +137,7 @@ export default function DepartamentosPage() {
                   onClick={() => abrirEditar(dept)}
                   variant="ghost"
                   size="sm"
-                  className="text-[10px] font-bold gap-1 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-opacity"
+                  className="text-[10px] font-bold gap-1 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 transition-opacity"
                 >
                   DETALHES <ArrowRight className="h-3 w-3" />
                 </Button>
