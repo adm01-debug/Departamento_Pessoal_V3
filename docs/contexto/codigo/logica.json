@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 251,
+ "total": 252,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -9,7 +9,7 @@
   "providers": 1,
   "python": 5,
   "schemas": 30,
-  "services": 124,
+  "services": 125,
   "utils": 51
  },
  "arquivos": [
@@ -354,7 +354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 312,
+   "usado_por": 313,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -515,7 +515,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 27877,
+   "linhas": 28062,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2462,7 +2462,7 @@
     "TABLE_COLUMNS"
    ],
    "export_default": null,
-   "linhas": 4581,
+   "linhas": 4611,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5499,6 +5499,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/registrosExcluidosService.ts",
+   "camada": "services",
+   "exports": [
+    "RegistroExcluido",
+    "TAMANHO_PAGINA_EXCLUIDOS",
+    "registrosExcluidosService"
+   ],
+   "export_default": null,
+   "linhas": 35,
+   "tabelas": [],
+   "rpcs": [
+    "listar_registros_excluidos",
+    "restaurar_registro_excluido"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/relogio/arquivosFiscaisService.ts",
    "camada": "services",
    "exports": [
@@ -8119,7 +8147,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 193,
+   "usado_por": 194,
    "usado_por_modulos": [
     "components/admissoes",
     "components/avaliacao",

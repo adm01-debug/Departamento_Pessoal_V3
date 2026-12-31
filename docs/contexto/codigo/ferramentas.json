@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2887)",
-   "SQL (1805)",
+   "TypeScript (2890)",
+   "SQL (1826)",
    "Markdown (472)",
    "JavaScript (324)",
-   "Shell (77)",
+   "Shell (78)",
    "JSON (64)",
    "YAML (59)",
    "Python (9)"
@@ -2821,7 +2821,7 @@
    "src/components/ProtectedRoute.tsx",
    "src/components/RouteErrorBoundary.tsx"
   ],
-  "rotas_protegidas": 118,
+  "rotas_protegidas": 119,
   "rotas_publicas": [
    "/assinar-contrato/:token",
    "/ciencia-medida/:token",

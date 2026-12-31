@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c45255e93802cda809624d13db6461c750387674",
+  "commit": "070306650f641f6759ef64abbbcd5a885f19f4ad",
   "branch": "main",
-  "data_commit": "2026-12-30T21:00:04-03:00",
+  "data_commit": "2026-12-31T00:31:12-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "0703066",
+    "data": "2026-12-31",
+    "assunto": "feat(banco): resgata as 6 migrations do lote 3 de 28/12 que ficaram fora da main (#2193)"
+   },
    {
     "sha": "c45255e",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "2ac1af5",
     "data": "2026-12-29",
     "assunto": "fix(design): concluir E005 e E048 e marcar as etapas ja implementadas (#2173)"
-   },
-   {
-    "sha": "796d70b",
-    "data": "2026-12-29",
-    "assunto": "fix(banco,login): lote de migrations volta a rodar, e Sair não mostra sessão expirada (#2167)"
    }
   ],
-  "arquivos_mudados_7d": 1476,
+  "arquivos_mudados_7d": 1501,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 493
+    "mudancas": 492
    },
    {
     "pasta": "src/components/ponto",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 170
+    "mudancas": 169
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 113
+    "mudancas": 114
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
@@ -223,26 +223,26 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 15
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "mudancas": 16
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 14
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 13
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5761,
-  "arquivos_codigo": 3219,
-  "linhas_codigo": 611668,
-  "rotas": 127,
+  "arquivos_total": 5786,
+  "arquivos_codigo": 3222,
+  "linhas_codigo": 612165,
+  "rotas": 128,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
-  "itens_menu": 112,
+  "itens_menu": 113,
   "modulos": 103,
-  "componentes": 785,
+  "componentes": 786,
   "hooks": 163,
   "edge_functions": 80,
-  "tabelas": 462,
-  "migrations": 1692,
-  "cron_jobs": 46,
-  "testes": 1278,
+  "tabelas": 466,
+  "migrations": 1706,
+  "cron_jobs": 47,
+  "testes": 1279,
   "workflows": 24,
   "scripts": 310,
   "docs_md": 472
@@ -1324,7 +1324,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 948
+   "linhas": 958
   },
   "src/assets": {
    "arquivos": 1,
@@ -1336,7 +1336,7 @@
   },
   "src/components": {
    "arquivos": 1371,
-   "linhas": 262110
+   "linhas": 262118
   },
   "src/constants": {
    "arquivos": 15,
@@ -1356,7 +1356,7 @@
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 29395
+   "linhas": 29580
   },
   "src/lib": {
    "arquivos": 55,
@@ -1371,8 +1371,8 @@
    "linhas": 10301
   },
   "src/pages": {
-   "arquivos": 199,
-   "linhas": 68539
+   "arquivos": 201,
+   "linhas": 68765
   },
   "src/providers": {
    "arquivos": 6,
@@ -1380,11 +1380,11 @@
   },
   "src/schemas": {
    "arquivos": 45,
-   "linhas": 10792
+   "linhas": 10822
   },
   "src/services": {
-   "arquivos": 260,
-   "linhas": 53607
+   "arquivos": 261,
+   "linhas": 53642
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1412,7 +1412,7 @@
   },
   "supabase/functions": {
    "arquivos": 403,
-   "linhas": 50647
+   "linhas": 50650
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1446,11 +1446,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 27877
+   "linhas": 28062
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4581
+   "linhas": 4611
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1793,6 +1793,7 @@
    "admissao_tokens",
    "admissoes",
    "afastamentos",
+   "afdt_divergencias",
    "asos",
    "audit_log",
    "audit_logs",
@@ -1856,6 +1857,7 @@
    "periodos_aquisitivos",
    "pix_itens",
    "pix_lotes",
+   "ponto_rep_dispositivos",
    "profiles",
    "prorrogacoes_afastamento",
    "provisao_auditoria",

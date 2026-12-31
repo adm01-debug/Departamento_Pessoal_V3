@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c45255e938` · branch `main` · 2026-12-31 00:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `070306650f` · branch `main` · 2026-12-31 03:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `provisoes_mensais` | Usuários podem ver provisões da sua empresa | SELECT | authenticated | permissive | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |  |
 | `provisoes_mensais` | Usuários podem inserir provisões na sua empresa | INSERT | authenticated | permissive |  | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |
 | `provisoes_mensais` | Usuários podem atualizar provisões da sua empresa | UPDATE | authenticated | permissive | `empresa_id IN (SELECT get_user_empresas(auth.uid()))` |  |
-| … +1016 linhas — lista completa em `context.json` | | | | | | |
+| … +1023 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `desligamentos` | `salario_base` | default 0 |
 | `desligamentos` | `saldo_salario` | default 0 |
 | `desligamentos` | `aviso_previo` | default 0 |
-| … +4834 linhas — lista completa em `context.json` | | |
+| … +4870 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -757,9 +757,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | audit_blocked_ips | AFTER INSERT OR UPDATE OR DELETE | `blocked_ips` | `log_audit_change` |  |
 | trg_colaborador_liga_cargo | BEFORE INSERT OR UPDATE | `colaboradores` | `fn_colaborador_liga_cargo` |  |
 | trg_impedir_insert_batida_periodo_fechado | BEFORE INSERT | `batidas_ponto` | `impedir_alteracao_batida_em_periodo_fechado` |  |
-| trg_relogio_confirma_lancamento | BEFORE INSERT | `batidas_ponto` | `fn_relogio_confirma_lancamento` | `NEW.origem = 'relogio'` |
 | trg_ajuste_ponto_decisao | BEFORE UPDATE | `solicitacoes_ajuste_ponto` | `fn_ajuste_ponto_decisao` |  |
 | trg_ajuste_aprovado_vira_batida | AFTER UPDATE OF STATUS | `solicitacoes_ajuste_ponto` | `fn_ajuste_aprovado_vira_batida` | `NEW.status IN ('aprovada', 'estornada') AND NEW.status IS DISTINCT FROM OLD.status` |
+| audit_cargos_substitutos | AFTER INSERT OR UPDATE OR DELETE | `cargos_substitutos` | `log_audit_change` |  |
+| audit_comissao_destinos | AFTER INSERT OR UPDATE OR DELETE | `comissao_destinos` | `log_audit_change` |  |
 | trg_evento_inbox_processar | AFTER INSERT | `evento_inbox` | `evento_inbox_ao_receber` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
@@ -922,8 +923,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_candidatura_set_empresa | BEFORE INSERT OR UPDATE OF "VAGA_ID", "EMPRESA_ID" | `candidaturas` | `fn_candidatura_set_empresa` |  |
 | trg_catalogo_infracoes_updated_at | BEFORE UPDATE | `catalogo_infracoes` | `tg_catalogo_infracoes_updated_at` |  |
 | trg_clinicas_horarios_upd | BEFORE UPDATE | `clinicas_partners_horarios` | `update_updated_at_column` |  |
-| trg_clinicas_partners_upd | BEFORE UPDATE | `clinicas_partners` | `update_updated_at_column` |  |
-| … +225 linhas — lista completa em `context.json` | | | | |
+| … +226 linhas — lista completa em `context.json` | | | | |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1107,11 +1107,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `admin_list_pii_access` | TENANT_FORBIDDEN | `supabase/migrations/20261206050000_admin_list_pii_access.sql` |
 | `admin_list_pii_access` | INVALID_ACTION | `supabase/migrations/20261206050000_admin_list_pii_access.sql` |
 | `admin_list_pii_access` | INVALID_TABLE | `supabase/migrations/20261206050000_admin_list_pii_access.sql` |
-| `calendario_somar_horas_uteis` | calendario_somar_horas_uteis: horas fora da faixa 0..20000 (%) | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
-| `calendario_somar_horas_uteis` | calendario_somar_horas_uteis: expediente inválido (% a %) | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
-| `calendario_somar_horas_uteis` | calendario_somar_horas_uteis: prazo passa de 10 anos | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
-| `calendario_horas_uteis_entre` | calendario_horas_uteis_entre: expediente inválido (% a %) | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
-| `calendario_horas_uteis_entre` | calendario_horas_uteis_entre: intervalo passa de 10 anos | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
 | `fn_folha_itens_bloquear_pos_pagamento` | Item de folha ja pago nao pode ser excluido (folha_id=%, item_id=%) | `supabase/migrations/20261209080000_folha_itens_bloquear_escrita_paga.sql` |
 | `fn_folha_itens_bloquear_pos_pagamento` | Item de folha ja pago e imutavel; reabra o pagamento antes de alterar valores (item_id=%) | `supabase/migrations/20261209080000_folha_itens_bloquear_escrita_paga.sql` |
 | `fn_folha_itens_bloquear_pos_pagamento` | Folha % e imutavel: nao se altera item de folha fechada ou paga. Reabra a folha antes (folha_id=%). | `supabase/migrations/20261209080000_folha_itens_bloquear_escrita_paga.sql` |
@@ -1162,6 +1157,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `comissao_percentual_efetivo` | sem permissao para ler esta comissao | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
 | `comissao_por_colaborador` | sem permissao para ler a comissao | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
 | `comissao_regras_listar` | sem permissao para ler a comissao | `supabase/migrations/20261225110000_comissao_regras_cargo_pessoa.sql` |
+| `registros_excluidos_imutavel` | A trilha de exclusões não pode ser alterada nem apagada | `supabase/migrations/20261226230000_exclusao_logica_com_trilha.sql` |
+| `barrar_exclusao_em_massa` | Exclusão em massa não é permitida: exclua um registro por vez | `supabase/migrations/20261226230000_exclusao_logica_com_trilha.sql` |
+| `barrar_truncate` | TRUNCATE não é permitido em %: nada é apagado sem trilha | `supabase/migrations/20261226230000_exclusao_logica_com_trilha.sql` |
+| `barrar_exclusao_cadastro_principal` | Este cadastro não pode ser excluído: use o desligamento ou o encerramento | `supabase/migrations/20261226230000_exclusao_logica_com_trilha.sql` |
+| `listar_registros_excluidos` | Sem permissão para ver registros excluídos desta empresa | `supabase/migrations/20261226230000_exclusao_logica_com_trilha.sql` |
+| `restaurar_registro_excluido` | Registro não encontrado ou sem permissão para restaurar | `supabase/migrations/20261226230000_exclusao_logica_com_trilha.sql` |
+| `restaurar_registro_excluido` | Credencial excluída não volta: cadastre uma nova | `supabase/migrations/20261226230000_exclusao_logica_com_trilha.sql` |
+| `restaurar_registro_excluido` | Este registro já foi restaurado | `supabase/migrations/20261226230000_exclusao_logica_com_trilha.sql` |
+| `restaurar_registro_excluido` | % | `supabase/migrations/20261226230000_exclusao_logica_com_trilha.sql` |
 | `fn_legado_people_hub_protege` | o arquivo do banco antigo nao se apaga | `supabase/migrations/20261227090000_base_carga_unica_pessoas.sql` |
 | `fn_legado_people_hub_protege` | a linha original do banco antigo nao muda | `supabase/migrations/20261227090000_base_carga_unica_pessoas.sql` |
 | `fn_colaboradores_conferencia_protege` | conferencia registrada nao muda nem se apaga: abra outra | `supabase/migrations/20261227090000_base_carga_unica_pessoas.sql` |
@@ -1221,15 +1225,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `bloquear_aprovacao_ponto_sem_rh` | registro aprovado: só RH/gestor altera | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `bloquear_aprovacao_ponto_sem_rh` | Somente RH/admin pode aprovar registro de ponto | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `fn_batida_desconsiderar` | Esta batida já foi corrigida. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
-| `fn_batida_de_correcao` | Já existe % às % neste dia. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `corrigir_batida_ponto` | Sem permissão para corrigir esta batida. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `corrigir_batida_ponto` | Informe o motivo da correção. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `corrigir_batida_ponto` | Tipo de batida inválido. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `corrigir_batida_ponto` | Esta batida já foi corrigida. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
-| `corrigir_batida_ponto` | A correção é igual à batida atual. | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
-| `fn_ajuste_ponto_decisao` | O pedido de ajuste nao muda de pessoa nem de empresa | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
-| `fn_ajuste_ponto_decisao` | So a pessoa muda o proprio pedido, e enquanto ele esta pendente | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
-| … +409 linhas — lista completa em `context.json` | | |
+| … +443 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -5570,7 +5570,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `JANELA_COMPARACAO_DIAS` | `45` | `src/components/recrutamento/analyticsComum.ts` |
 | `DIAS_ALERTA_ETAPA` | `21` | `src/components/recrutamento/analyticsComum.ts` |
 | `DIAS_ALERTA_VAGA` | `15` | `src/components/recrutamento/analyticsComum.ts` |
-| … +506 linhas — lista completa em `context.json` | | |
+| … +507 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5853,11 +5853,16 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_fim := (v_inicio + interval '1 month' - interval '1 day')::date;` | `supabase/migrations/20261227160000_gravacoes_que_falhavam.sql` |
 | `WHERE LEAST((m + interval '1 month')::date, v_ferias.data_inicio)` | `supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql` |
 | `interval '1 month') AS m` | `supabase/migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql` |
+| `AND n.entidade_id = r.empresa_id AND n.created_at > now() - interval '6 days');` | `supabase/migrations/20261228100000_estrutura_por_cargo.sql` |
+| `IF v_data IS NULL OR v_hora IS NULL OR (v_data + v_hora) > (now() AT TIME ZONE 'America/Sao_Paulo') + interval '5 minutes' THEN` | `supabase/migrations/20261228110000_relogio_com_lancamento_no_dia.sql` |
 | `(data_adm + ((anos_completos + 1) * interval '1 year') - interval '1 day')::DATE;` | `supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql` |
 | `(data_adm + (anos_completos * interval '1 year'))::DATE,` | `supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql` |
 | `AND n.created_at > now() - interval '7 days'` | `supabase/migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql` |
 | `WHERE l.ip_address = v_ip AND l.rpc_name = 'contrato_cpf_errado' AND l.created_at > now() - interval '1 hour') >= 20 THEN` | `supabase/migrations/20261228125000_contrato_limite_de_tentativas.sql` |
+| `AND n.entidade_id = r.empresa_id AND n.created_at > now() - interval '6 days');` | `supabase/migrations/20261228130000_calendario_por_unidade.sql` |
+| `FROM generate_series(p_de, p_ate, interval '1 day') AS g` | `supabase/migrations/20261228130000_calendario_por_unidade.sql` |
 | `v_fim date := (date_trunc('month', v_hoje) + interval '2 months' - interval '1 day')::date;` | `supabase/migrations/20261228150000_aviso_ferias_sem_aprovacao.sql` |
+| `AND n.entidade_id = r.empresa_id AND n.created_at > now() - interval '6 days');` | `supabase/migrations/20261228172000_usa_sistema_e_email_corporativo.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -5870,10 +5875,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `v_espera interval[] := array[interval '30 seconds', interval '1 minute', interval '2 minutes', interval '4 minutes'];` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `v_resta := p_horas * interval '1 hour';` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `v_fim := (v_inicio + interval '1 month' - interval '1 day')::date;` | `supabase/rebaseline/20260902_secdef_authz_remediation.sql` |
-| `'expira_em', (now() + interval '10 minutes')` | `supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql` |
-| `(data_adm + ((anos_completos + 1) * interval '1 year') - interval '1 day')::DATE;` | `supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql` |
-| `(data_adm + (anos_completos * interval '1 year'))::DATE,` | `supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql` |
-| `AND n.created_at > now() - interval '7 days'` | `supabase/rollback/20261228120000_funcoes_que_falhavam_ao_ler_rollback.sql` |
+| `IF v_data IS NULL OR v_hora IS NULL OR (v_data + v_hora) > (now() AT TIME ZONE 'America/Sao_Paulo') + interval '5 minutes' THEN` | `supabase/rollback/20261228110000_relogio_com_lancamento_no_dia_rollback.sql` |
+| … +6 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6391,7 +6394,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `admin` | `supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql` |
 
-## K. Testes como especificação (13645 testes em 1227 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13649 testes em 1228 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6695,7 +6698,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx` | 13 | resumirSelos · soma selados e divergentes de todas as tabelas · devolve zeros para lista vazia · ordenarSelos … |
 | `src/components/treinamentos/__tests__/AgendaSemanal.test.tsx` | 13 | AgendaSemanal — minicards · renderiza o evento da semana como minicard com horário e local · mostra os dias sem turma com texto discreto e não cria navegação fictícia · abre o calendário no mês correspondente ao evento da semana exibida … |
 | `src/hooks/__tests__/useProximosEventos.test.ts` | 13 | useProximosEventos · returns an empty list when nothing is upcoming · includes a future ASO expiration and a future document expiration, sorted by date · ignores expired/past dates … |
-| … +927 linhas — lista completa em `context.json` | | |
+| … +928 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7070,4 +7073,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * As faixas intermediárias apenas repetem o mesmo acabamento (par | `src/components/avaliacao/desempenhoComum.ts` |
 | * Regra do módulo: TODOS os controles executam a ação que prometem, nos DOIS | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | arquivos de mock — as fixtures continuam intocadas e são apenas a BASE. | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1595 linhas — lista completa em `context.json` | |
+| … +1597 linhas — lista completa em `context.json` | |

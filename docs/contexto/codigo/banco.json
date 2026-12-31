@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1692,
+ "migrations": 1706,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
  "avisos": [
-  "274 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "278 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -137,7 +137,8 @@
    "estagiario",
    "temporario",
    "intermitente",
-   "aprendiz"
+   "aprendiz",
+   "representante"
   ],
   "tipo_desligamento": [
    "sem_justa_causa",
@@ -266,8 +267,10 @@
   "alertar_coletores_ponto_parados",
   "anonimizar_dados_pessoais",
   "aplicar_medida_folha_ponto",
+  "aplicar_trilha_exclusao",
   "aprovar_despesa",
   "arquivar_comissao_regra",
+  "arquivar_registro_excluido",
   "asos_auto_marcar_agendamento_realizado",
   "asos_validar_restricoes",
   "asos_validar_transicao_status",
@@ -280,7 +283,11 @@
   "audit_log_unified_default_source",
   "auto_vincular_admins_empresa",
   "autorizar_comissao_percentual",
+  "avisar_rh_cadastro_pendente",
   "backfill_training_image_requests",
+  "barrar_exclusao_cadastro_principal",
+  "barrar_exclusao_em_massa",
+  "barrar_truncate",
   "bloquear_aprovacao_ponto_sem_rh",
   "bloquear_autoatendimento_quem_usa_relogio",
   "bloquear_exclusao_ciclo_com_dependencias",
@@ -294,6 +301,7 @@
   "calendario_eh_dia_util",
   "calendario_feriados",
   "calendario_horas_uteis_entre",
+  "calendario_lugar",
   "calendario_somar_horas_uteis",
   "calendario_versao_lista",
   "cancelar_despesa_propria",
@@ -318,8 +326,12 @@
   "colaborador_campo_preenchivel",
   "colaborador_conferencia_resolver",
   "colaborador_contrato",
+  "colaborador_email_corporativo",
   "colaborador_id_do_usuario",
   "colaborador_lotacoes_valida_tenant",
+  "colaborador_teste_criar",
+  "colaborador_teste_situacao",
+  "colaborador_trabalha",
   "colaborador_usa_relogio",
   "colaborador_usa_relogio_por_id",
   "colaboradores_leitura",
@@ -365,6 +377,8 @@
   "decrypt_pii",
   "definir_divisor_hora",
   "definir_jornada_padrao",
+  "definir_numero_relogio",
+  "definir_substitutos_do_cargo",
   "definir_tipo_dia_justificativa_relogio",
   "departamentos_leitura",
   "desvincular_funcionario_relogio",
@@ -432,6 +446,7 @@
   "enqueue_training_image_request",
   "ensure_single_default_filter",
   "enviar_avaliacao_ao_gestor",
+  "estrutura_carregar",
   "evento_inbox_ao_receber",
   "evento_inbox_processar",
   "eventos_cron_valido",
@@ -448,6 +463,7 @@
   "eventos_rota_testar",
   "eventos_segredo_destino",
   "eventos_status",
+  "feriado_vale_em",
   "feriados_publicar_evento",
   "ferias_bloquear_aprovacao_rh_sem_rh",
   "ferias_exigir_vinculo_ativo",
@@ -471,6 +487,8 @@
   "fn_batida_desconsiderar",
   "fn_calculate_periodo_aquisitivo",
   "fn_candidatura_set_empresa",
+  "fn_cargos_substitutos_mesma_empresa",
+  "fn_chefia_acompanha_cargo",
   "fn_cleanup_old_logs",
   "fn_colab_cpf_hash",
   "fn_colaborador_cargo_historico",
@@ -478,10 +496,12 @@
   "fn_colaborador_conclui_cadastro",
   "fn_colaborador_liga_cargo",
   "fn_colaborador_sync_cargo_texto",
+  "fn_colaborador_teste_protege",
   "fn_colaborador_vinculo_protegido",
   "fn_colaboradores_conferencia_protege",
   "fn_comissao_cargo_publicar",
   "fn_comissao_colaborador_publicar",
+  "fn_comissao_destinos_autor",
   "fn_comissao_historico_publicar",
   "fn_comissao_padrao_publicar",
   "fn_comissao_regra_publicar",
@@ -511,6 +531,8 @@
   "fn_promocao_corrige_historico",
   "fn_recalcular_dobra_e_alertas",
   "fn_relogio_confirma_lancamento",
+  "fn_representante_fora_da_clt",
+  "fn_responsavel_pelo_cargo",
   "fn_revogar_espelho_ao_alterar_batida",
   "fn_start_workflow_on_colaborador_create",
   "fn_sync_holerite_from_folha_item",
@@ -588,6 +610,8 @@
   "limpar_govbr_states_expirados",
   "listar_auditoria",
   "listar_historico_feedback",
+  "listar_registros_excluidos",
+  "local_do_colaborador",
   "log_audit_change",
   "log_despesa_status_change",
   "log_esocial_transmission",
@@ -703,6 +727,7 @@
   "qa198_folha_esta_completa",
   "qa198_folha_itens",
   "quem_pediu",
+  "quem_substitui",
   "recibos_ferias_validar",
   "reconcile_training_image",
   "reconciliar_afdt",
@@ -723,6 +748,7 @@
   "registrar_comunicado_ferias_coletivas",
   "registrar_liquido_negativo",
   "registrar_pagamento_ferias",
+  "registros_excluidos_imutavel",
   "rejeitar_despesa",
   "replace_monthly_provisions",
   "report_destination_is_allowed",
@@ -730,6 +756,7 @@
   "reset_login_attempts",
   "resolve_security_alert",
   "resolver_divergencia_afdt",
+  "restaurar_registro_excluido",
   "revogar_coletor_ponto",
   "revogar_espelho_ponto",
   "rls_auto_enable",
@@ -1286,13 +1313,6 @@
    "funcao": "impedir_alteracao_batida_em_periodo_fechado"
   },
   {
-   "nome": "trg_relogio_confirma_lancamento",
-   "quando": "before",
-   "evento": "insert",
-   "tabela": "batidas_ponto",
-   "funcao": "fn_relogio_confirma_lancamento"
-  },
-  {
    "nome": "trg_revogar_espelho_ao_alterar_batida",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -1417,6 +1437,20 @@
    "evento": "update",
    "tabela": "cargos",
    "funcao": "increment_version"
+  },
+  {
+   "nome": "audit_cargos_substitutos",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "cargos_substitutos",
+   "funcao": "log_audit_change"
+  },
+  {
+   "nome": "trg_cargos_substitutos_mesma_empresa",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "cargos_substitutos",
+   "funcao": "fn_cargos_substitutos_mesma_empresa"
   },
   {
    "nome": "enqueue_training_image_course",
@@ -1594,6 +1628,13 @@
    "funcao": "fn_colaborador_sync_cargo_texto"
   },
   {
+   "nome": "trg_colaborador_teste_protege",
+   "quando": "before",
+   "evento": "insert or update or delete",
+   "tabela": "colaboradores",
+   "funcao": "fn_colaborador_teste_protege"
+  },
+  {
    "nome": "trg_colaboradores_publicar_evento",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -1627,6 +1668,20 @@
    "evento": "update",
    "tabela": "colaboradores_historico",
    "funcao": "update_colaboradores_historico_updated_at"
+  },
+  {
+   "nome": "audit_comissao_destinos",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "comissao_destinos",
+   "funcao": "log_audit_change"
+  },
+  {
+   "nome": "trg_comissao_destinos_autor",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "comissao_destinos",
+   "funcao": "fn_comissao_destinos_autor"
   },
   {
    "nome": "tr_comissao_percentual_hist_append_only",
@@ -3064,6 +3119,20 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "registros_excluidos_imutavel",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "registros_excluidos",
+   "funcao": "registros_excluidos_imutavel"
+  },
+  {
+   "nome": "registros_excluidos_sem_truncate",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "registros_excluidos",
+   "funcao": "registros_excluidos_imutavel"
+  },
+  {
    "nome": "audit_registros_ponto",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -3487,6 +3556,11 @@
    "nome": "audit_log_monthly_purge",
    "agenda": "0 3 1 * *",
    "migration": "20260713124728_fc2bfdf0-5cb2-4318-b4d4-e4b1130bb95b.sql"
+  },
+  {
+   "nome": "avisar-rh-cadastro-pendente",
+   "agenda": "0 11 * * 1",
+   "migration": "20261228100000_estrutura_por_cargo.sql"
   },
   {
    "nome": "check_idempotency_anomalies_hourly",
@@ -5448,6 +5522,13 @@
      "default": null,
      "ref": null
     },
+    "cpf": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -5578,7 +5659,9 @@
     "tipo": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "cpf"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -9618,7 +9701,6 @@
     "trg_impedir_alteracao_batida_periodo_fechado_upd",
     "trg_impedir_delete_batida_periodo_fechado",
     "trg_impedir_insert_batida_periodo_fechado",
-    "trg_relogio_confirma_lancamento",
     "trg_revogar_espelho_ao_alterar_batida",
     "trigger_detectar_fraude_ponto",
     "trigger_imutabilidade_ponto"
@@ -12283,6 +12365,20 @@
      "default": null,
      "ref": null
     },
+    "substituicao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'um'",
+     "ref": null
+    },
+    "tipo_contrato_padrao": {
+     "tipo": "public",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "updated_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -12348,6 +12444,8 @@
     "nome": "string",
     "requisitos": "string | null",
     "salario_base": "number | null",
+    "substituicao": "string | null",
+    "tipo_contrato_padrao": "Database[\"public\"][\"Enums\"][\"tipo_contrato\"] | null",
     "updated_at": "string",
     "version": "number | null"
    },
@@ -12367,6 +12465,117 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "cargos_substitutos": {
+   "colunas": {
+    "cargo_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "cargos"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "ordem": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
+    "substituto_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "cargos"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "cargos_substitutos_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "cargos_substitutos_rh_altera",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "cargos_substitutos_rh_inclui",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "cargos_substitutos_rh_retira",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_cargos_substitutos_empresa",
+     "colunas": "empresa_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_cargos_substitutos_substituto",
+     "colunas": "substituto_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "cargo_id->cargos",
+    "empresa_id->empresas",
+    "substituto_id->cargos"
+   ],
+   "criada_em": "20261228100000_estrutura_por_cargo.sql",
+   "colunas_types": {
+    "cargo_id": "string",
+    "created_at": "string",
+    "empresa_id": "string",
+    "id": "string",
+    "ordem": "number",
+    "substituto_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "audit_cargos_substitutos",
+    "trg_cargos_substitutos_mesma_empresa"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "cas": {
    "colunas": {
@@ -15411,6 +15620,13 @@
      "default": null,
      "ref": null
     },
+    "empregador_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
     "empresa_id": {
      "tipo": "uuid",
      "nn": true,
@@ -16209,6 +16425,13 @@
      "default": null,
      "ref": null
     },
+    "usa_sistema": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "user_id": {
      "tipo": "uuid",
      "nn": false,
@@ -16368,6 +16591,11 @@
      "unico": false
     },
     {
+     "nome": "idx_colaboradores_empregador_id",
+     "colunas": "empregador_id",
+     "unico": false
+    },
+    {
      "nome": "idx_colaboradores_empresa",
      "colunas": "empresa_id",
      "unico": false
@@ -16449,6 +16677,7 @@
     "centro_custo_id->centros_custo",
     "created_by->auth",
     "departamento_id->departamentos",
+    "empregador_id->empresas",
     "empresa_id->empresas",
     "genero_documento_id->generos_documento",
     "gestor_ferias_id->colaboradores",
@@ -16519,6 +16748,7 @@
     "email": "string | null",
     "email_corporativo": "string | null",
     "email_pessoal": "string | null",
+    "empregador_id": "string | null",
     "empresa_id": "string | null",
     "escolaridade": "Database[\"public\"][\"Enums\"][\"escolaridade\"] | null",
     "estado_civil": "Database[\"public\"][\"Enums\"][\"estado_civil\"]",
@@ -16614,6 +16844,7 @@
     "uniforme_calcado": "string | null",
     "uniforme_camiseta": "string | null",
     "updated_at": "string",
+    "usa_sistema": "boolean | null",
     "user_id": "string | null",
     "version": "number | null",
     "whatsapp": "string | null"
@@ -16696,6 +16927,7 @@
     "trg_colaborador_conclui_cadastro",
     "trg_colaborador_liga_cargo",
     "trg_colaborador_sync_cargo_texto",
+    "trg_colaborador_teste_protege",
     "trg_colaboradores_publicar_evento",
     "update_colaboradores_updated_at"
    ],
@@ -17046,6 +17278,86 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "comissao_destinos": {
+   "colunas": {
+    "definido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": "auth.uid()",
+     "ref": null
+    },
+    "destino": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "tipo_contrato": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "comissao_destinos_rh",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "empresa_id->empresas"
+   ],
+   "criada_em": "20261228100000_estrutura_por_cargo.sql",
+   "colunas_types": {
+    "definido_por": "string | null",
+    "destino": "string",
+    "empresa_id": "string",
+    "id": "string",
+    "tipo_contrato": "Database[\"public\"][\"Enums\"][\"tipo_contrato\"]",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "audit_comissao_destinos",
+    "trg_comissao_destinos_autor"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -22287,8 +22599,22 @@
      "default": "true",
      "ref": null
     },
+    "cargo_chefe_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "cargos"
+    },
     "centro_custo": {
      "tipo": "varchar(20)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cidade": {
+     "tipo": "text",
      "nn": false,
      "pk": false,
      "default": null,
@@ -22336,6 +22662,34 @@
      "default": null,
      "ref": "empresas"
     },
+    "expediente_dias": {
+     "tipo": "smallint[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "expediente_entrada": {
+     "tipo": "time",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "expediente_intervalo_minutos": {
+     "tipo": "smallint",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "expediente_saida": {
+     "tipo": "time",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "gestor_id": {
      "tipo": "uuid",
      "nn": false,
@@ -22363,6 +22717,13 @@
      "pk": false,
      "default": null,
      "ref": "colaboradores"
+    },
+    "uf": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     },
     "updated_at": {
      "tipo": "timestamptz",
@@ -22430,12 +22791,18 @@
      "unico": true
     },
     {
+     "nome": "idx_departamentos_cargo_chefe_id",
+     "colunas": "cargo_chefe_id",
+     "unico": false
+    },
+    {
      "nome": "idx_departamentos_empresa",
      "colunas": "empresa_id",
      "unico": false
     }
    ],
    "fks": [
+    "cargo_chefe_id->cargos",
     "departamento_pai_id->departamentos",
     "empresa_id->empresas",
     "responsavel_id->colaboradores"
@@ -22443,14 +22810,21 @@
    "criada_em": "001_core_tables.sql",
    "colunas_types": {
     "ativo": "boolean | null",
+    "cargo_chefe_id": "string | null",
+    "cidade": "string | null",
     "codigo_centro_custo": "string | null",
     "created_at": "string",
     "departamento_pai_id": "string | null",
     "empresa_id": "string | null",
+    "expediente_dias": "number[] | null",
+    "expediente_entrada": "string | null",
+    "expediente_intervalo_minutos": "number | null",
+    "expediente_saida": "string | null",
     "gestor_id": "string | null",
     "id": "string",
     "nome": "string",
     "responsavel_id": "string | null",
+    "uf": "string | null",
     "updated_at": "string"
    },
    "drift": {
@@ -22466,6 +22840,95 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "departamentos_de_para": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "departamento_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "departamentos"
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "empresas"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "nome_origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "departamentos_de_para_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_departamentos_de_para_departamento",
+     "colunas": "departamento_id",
+     "unico": false
+    },
+    {
+     "nome": "uq_departamentos_de_para",
+     "colunas": "empresa_id, lower(origem",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "departamento_id->departamentos",
+    "empresa_id->empresas"
+   ],
+   "criada_em": "20261228100000_estrutura_por_cargo.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "departamento_id": "string | null",
+    "empresa_id": "string",
+    "id": "string",
+    "nome_origem": "string",
+    "origem": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "dependentes": {
    "colunas": {
@@ -26542,6 +27005,20 @@
      "default": null,
      "ref": null
     },
+    "prazo_cidade": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prazo_uf": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "rat": {
      "tipo": "numeric",
      "nn": true,
@@ -26706,6 +27183,8 @@
     "nome_fantasia": "string | null",
     "numero": "string | null",
     "ordem_exibicao": "number | null",
+    "prazo_cidade": "string | null",
+    "prazo_uf": "string | null",
     "rat": "number | null",
     "razao_social": "string",
     "regime_tributario": "Database[\"public\"][\"Enums\"][\"regime_tributario\"]",
@@ -50613,11 +51092,25 @@
      "default": null,
      "ref": null
     },
+    "numero_rep": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "revogado_em": {
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
      "default": null,
+     "ref": null
+    },
+    "tipo_rep": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": "1",
      "ref": null
     },
     "token_hash": {
@@ -50701,7 +51194,10 @@
     "versao_coletor": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "numero_rep",
+     "tipo_rep"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -55726,6 +56222,143 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "registros_excluidos": {
+   "colunas": {
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "excluido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "excluido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "lote": {
+     "tipo": "bigint",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "registro_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "restaurado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "restaurado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sem_conteudo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "tabela": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "registros_excluidos_sem_acesso_direto",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_registros_excluidos_empresa",
+     "colunas": "empresa_id, id DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_registros_excluidos_lote",
+     "colunas": "lote",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261226230000_exclusao_logica_com_trilha.sql",
+   "colunas_types": {
+    "dados": "Json",
+    "empresa_id": "string | null",
+    "excluido_em": "string",
+    "excluido_por": "string | null",
+    "id": "number",
+    "lote": "number",
+    "origem": "Json",
+    "registro_id": "string | null",
+    "restaurado_em": "string | null",
+    "restaurado_por": "string | null",
+    "sem_conteudo": "boolean",
+    "tabela": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "registros_excluidos_imutavel",
+    "registros_excluidos_sem_truncate"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "registros_ponto": {
    "colunas": {
@@ -69402,6 +70035,11 @@
    "usada_em": 1
   },
   {
+   "nome": "listar_registros_excluidos",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "log_frontend_error",
    "definida": true,
    "usada_em": 1
@@ -69653,6 +70291,11 @@
   },
   {
    "nome": "resolver_divergencia_afdt",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "restaurar_registro_excluido",
    "definida": true,
    "usada_em": 1
   },

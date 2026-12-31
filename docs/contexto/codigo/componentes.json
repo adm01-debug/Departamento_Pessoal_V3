@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 785,
+ "total": 786,
  "orfaos": 6,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -94,7 +94,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 948,
+   "linhas": 958,
    "dominio": null,
    "hooks_locais": [
     "useEmpresaTabSync",
@@ -5270,7 +5270,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 1008,
+   "linhas": 1016,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -6039,7 +6039,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 91,
+   "usado_por": 92,
    "orfao": false
   },
   {
@@ -9464,7 +9464,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 267,
+   "usado_por": 268,
    "orfao": false
   },
   {
@@ -9479,7 +9479,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 465,
+   "usado_por": 466,
    "orfao": false
   },
   {
@@ -9514,7 +9514,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 344,
+   "usado_por": 345,
    "orfao": false
   },
   {
@@ -9672,7 +9672,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 81,
+   "usado_por": 82,
    "orfao": false
   },
   {
@@ -9809,7 +9809,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 51,
+   "usado_por": 52,
    "orfao": false
   },
   {
@@ -9840,7 +9840,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 102,
+   "usado_por": 103,
    "orfao": false
   },
   {
@@ -9902,7 +9902,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 221,
+   "usado_por": 222,
    "orfao": false
   },
   {
@@ -9916,7 +9916,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 204,
+   "usado_por": 205,
    "orfao": false
   },
   {
@@ -10223,7 +10223,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 152,
+   "usado_por": 153,
    "orfao": false
   },
   {
@@ -10303,7 +10303,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 148,
+   "usado_por": 149,
    "orfao": false
   },
   {
@@ -12516,6 +12516,22 @@
    "linhas": 139,
    "dominio": "pages",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/RegistrosExcluidosPage.tsx",
+   "exports": [
+    "RegistrosExcluidosPage"
+   ],
+   "export_default": "RegistrosExcluidosPage",
+   "linhas": 156,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useEmpresas"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

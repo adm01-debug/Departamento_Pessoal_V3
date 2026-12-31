@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1943,
- "arestas": 9116,
+ "nos": 1945,
+ "arestas": 9133,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 466
+   "importado_por": 467
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,30 +14,30 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 349
+   "importado_por": 350
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 344
+   "importado_por": 345
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 267
+   "importado_por": 268
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 221
+   "importado_por": 222
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 204
-  },
-  {
-   "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 194
+   "importado_por": 205
   },
   {
    "arquivo": "src/utils/safeError.ts",
+   "importado_por": 195
+  },
+  {
+   "arquivo": "src/components/ui/dialog.tsx",
    "importado_por": 194
   },
   {
@@ -46,19 +46,19 @@
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
-   "importado_por": 159
+   "importado_por": 160
+  },
+  {
+   "arquivo": "src/components/ui/spinner.tsx",
+   "importado_por": 153
   },
   {
    "arquivo": "src/utils/dateLocal.ts",
    "importado_por": 153
   },
   {
-   "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 152
-  },
-  {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 148
+   "importado_por": 149
   },
   {
    "arquivo": "src/schemas/validate.ts",
@@ -70,15 +70,15 @@
   },
   {
    "arquivo": "src/components/layout/index.ts",
-   "importado_por": 105
+   "importado_por": 106
+  },
+  {
+   "arquivo": "src/components/ui/estado-erro-consulta.tsx",
+   "importado_por": 104
   },
   {
    "arquivo": "src/utils/format.ts",
    "importado_por": 104
-  },
-  {
-   "arquivo": "src/components/ui/estado-erro-consulta.tsx",
-   "importado_por": 103
   },
   {
    "arquivo": "src/integrations/supabase/database.types.ts",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "src/components/PageTitle.tsx",
-   "importado_por": 92
+   "importado_por": 93
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/components/ui/confirm-dialog.tsx",
-   "importado_por": 82
+   "importado_por": 83
   },
   {
    "arquivo": "supabase/functions/_shared/rateLimit.ts",
@@ -125,12 +125,12 @@
    "importado_por": 58
   },
   {
-   "arquivo": "supabase/functions/_shared/authz.ts",
+   "arquivo": "src/components/ui/empty-state.tsx",
    "importado_por": 52
   },
   {
-   "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 51
+   "arquivo": "supabase/functions/_shared/authz.ts",
+   "importado_por": 52
   },
   {
    "arquivo": "src/components/ui/status-badge.tsx",

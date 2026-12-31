@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c45255e938` · branch `main` · 2026-12-31 00:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `070306650f` · branch `main` · 2026-12-31 03:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -86,7 +86,8 @@
 | `candidatos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `candidaturas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `cargo_faixas_salariais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `cargos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `cargos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `cargos_substitutos` | Quem responde pelo cargo na ausencia de quem o ocupa, por cargo. | 6 colunas | migration |
 | `cas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `catalogo_cursos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `catalogo_infracoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -110,11 +111,12 @@
 | `colaborador_beneficios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `colaborador_cargos_historico` | Cargo de cada pessoa e desde quando vale. So entra linha. Numa data, vale a ultima registrada entre as que ja tinham comecado: ela substitui o que foi registrado antes para dali em diante. | 9 colunas | migration |
 | `colaborador_lotacoes` | Relacionamento colaborador <-> lotacao (M:N). Uma lotacao pode servir varios colaboradores; um colaborador pode ter mais de uma lotacao, com no maximo uma marcada principal = true (ver indice unico parcial abaixo). UI atual (aba Profissional) so gerencia a lotacao principal. | 7 colunas | migration |
-| `colaboradores` | [P0-001] RLS tenant-scoped via get_auth_empresa_id(). | 153 colunas | migration |
+| `colaboradores` | [P0-001] RLS tenant-scoped via get_auth_empresa_id(). | 155 colunas | migration |
 | `colaboradores_conferencia` | Diferenca de cadastro entre origens: valor de cada uma, o escolhido, quem escolheu e quando. So RH. | 13 colunas | migration |
 | `colaboradores_historico` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `colaboradores_pin` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `colaboradores_pin_origem` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `comissao_destinos` | Como a comissao de cada vinculo e paga: folha ou conta a pagar. Sem linha, nao foi decidido. | 6 colunas | migration |
 | `comissao_percentual_autorizados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `comissao_percentual_historico` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `comissao_regras` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
@@ -153,7 +155,8 @@
 | `darfs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `dctfweb_declaracoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `deficiencias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `departamentos` | [P0-001] RLS tenant-scoped. Departamento só visível dentro da empresa. | 10 colunas | migration |
+| `departamentos` | [P0-001] RLS tenant-scoped. Departamento só visível dentro da empresa. | 17 colunas | migration |
+| `departamentos_de_para` | Como outra origem chama cada departamento oficial. | 6 colunas | migration |
 | `dependentes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `dependentes_beneficios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `descricoes_logradouro` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
@@ -185,7 +188,7 @@
 | `dp_mcp_config` | Configuracao e versoes do MCP e schema. Usar como fonte de verdade para CI/CD. Item 13: antes de cada deploy, verificar: SELECT config_val FROM dp_mcp_config WHERE config_key='schema_version' | 5 colunas | migration |
 | `dp_retention_policy` | Politicas retencao LGPD. dry_run+disabled por padrao — ativar somente apos validar. | 12 colunas | migration |
 | `dp_user_roles` | Atribuicao de roles a usuarios. Gerenciado pelo role rh ou admin. Integracao: JWT claims devem incluir role via custom claim (Supabase Auth hook). Exemplo de hook SQL: SELECT role FROM dp_user_roles WHERE user_id = uid AND active = true LIMIT 1. | 8 colunas | migration |
-| `empresas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 30 colunas | migration |
+| `empresas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 32 colunas | migration |
 | `emprestimos_consignados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `entity_versions` | Histórico de versões de registros para auditoria e recuperação | 8 colunas | migration |
 | `epis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -304,10 +307,7 @@
 | `medidas_disciplinares_workflow_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `metas_okrs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `metricas_processamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `migration_naming_audit` | [P1-023] Auditoria do padrão de naming YYYYMMDDHHMMSS_description. | 4 colunas | migration |
-| `motivos_afastamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
-| `mv_refresh_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| … +564 linhas — lista completa em `context.json` | | | |
+| … +568 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -444,6 +444,10 @@
 | rls | `ponto_rep_lotes`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/relogio/coletoresService.ts` |
 | rls | `provisoes_competencia_tributaria`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `report_dispatch_attempts`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rpc | RPC `calendario_eh_dia_util` chamada mas não definida nas migrations/types | `supabase/functions/calendario-api/index.ts` |
+| rpc | RPC `calendario_feriados` chamada mas não definida nas migrations/types | `supabase/functions/calendario-api/index.ts` |
+| rpc | RPC `calendario_horas_uteis_entre` chamada mas não definida nas migrations/types | `supabase/functions/calendario-api/index.ts` |
+| rpc | RPC `calendario_somar_horas_uteis` chamada mas não definida nas migrations/types | `supabase/functions/calendario-api/index.ts` |
 | rpc | RPC `definir_jornada_padrao` chamada mas não definida nas migrations/types | `src/services/folha/parametrosFolhaService.ts` |
 | rpc | RPC `editar_feedback_seguro` chamada mas não definida nas migrations/types | `src/services/avaliacaoService.ts` |
 | rpc | RPC `enviar_avaliacao_ao_gestor` chamada mas não definida nas migrations/types | `src/services/avaliacaoService.ts` |
@@ -508,7 +512,6 @@
 | segurança | função `contrato_verificar_autenticidade_v2` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `contratos_alertar_vencimentos` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `contratos_enviar_lembretes_assinatura` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `criar_batida_da_divergencia_afdt` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `dp_audit_log_immutable` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `dp_audit_log_prevent_future` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `dp_catalog_pii` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
@@ -610,7 +613,6 @@
 | segurança | função `purge_expired_security_data` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `purge_old_lock_conflicts` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `purge_pii_access_logs` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `reconciliar_afdt` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `reconciliar_ferias_folha_batch` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `record_pii_access` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `refresh_dashboard_mvs` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
@@ -645,9 +647,7 @@
 | segurança | função `update_extintor_status_vencimento` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `user_empresa_id` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `validar_contrato_clt` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `validate_ponto_compliance` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `verificar_espelho_ponto` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +31 linhas — lista completa em `context.json` | | |
+| … +33 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
@@ -764,7 +764,7 @@
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefas.status_mudou_em` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 433/523 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
+- 433/527 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
 
 ## Regras manuais presentes
 

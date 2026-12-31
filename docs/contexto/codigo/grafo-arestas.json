@@ -205,6 +205,7 @@
    "src/pages/ProvisoesPage.tsx",
    "src/pages/RecrutamentoPage.tsx",
    "src/pages/RedefinirSenhaPage.tsx",
+   "src/pages/RegistrosExcluidosPage.tsx",
    "src/pages/RelatoriosPage.tsx",
    "src/pages/RubricasPage.tsx",
    "src/pages/SSTPage.tsx",
@@ -9592,6 +9593,23 @@
    "src/services/authService.ts",
    "src/utils/safeError.ts"
   ],
+  "src/pages/RegistrosExcluidosPage.tsx": [
+   "src/components/PageTitle.tsx",
+   "src/components/layout/index.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useEmpresas.ts",
+   "src/services/registrosExcluidosService.ts",
+   "src/utils/safeError.ts"
+  ],
   "src/pages/RelatoriosPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
@@ -10638,6 +10656,9 @@
    "src/schemas/recrutamento.ts",
    "src/schemas/validate.ts",
    "src/types/recrutamento.ts"
+  ],
+  "src/services/registrosExcluidosService.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/relogio/arquivosFiscaisService.ts": [
    "src/integrations/supabase/client.ts",
