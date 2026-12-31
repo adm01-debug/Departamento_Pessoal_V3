@@ -1,5 +1,4 @@
 export { useDebounce } from './useDebounce';
-export { useLocalStorage } from './useLocalStorage';
 export { useMediaQuery } from './useMediaQuery';
 export { useToast } from './useToast';
 export { useAuth } from './useAuth';
@@ -19,7 +18,6 @@ export {
 } from './useDesenvolvimentoColaborador';
 export { useAdmissaoWorkflow } from './useAdmissaoWorkflow';
 export { useContratacaoDigital } from './useContratacaoDigital';
-export { useAssinaturaDigital } from './useAssinaturaDigital';
 export { useAfastamentos, useAfastamentosRecentes } from './useAfastamentos';
 export { useCargos } from './useCargos';
 export { useDepartamentos } from './useDepartamentos';
@@ -30,7 +28,6 @@ export { useBeneficiosColaborador } from './useBeneficiosColaborador';
 export { useValeTransporte } from './useValeTransporte';
 export { useContratos } from './useContratos';
 export { useDesligamentos } from './useDesligamentos';
-export { usePonto } from './usePonto';
 export { useDocumentos } from './useDocumentos';
 export { usePDFExport } from './usePDFExport';
 export { useExcelExport } from './useExcelExport';
@@ -41,39 +38,22 @@ export { useHorasExtras } from './useHorasExtras';
 export { useConfiguracoesIntervalo } from './useConfiguracoesIntervalo';
 export { useWebhooksAvancados, useWebhookLogs } from './useWebhooksAvancados';
 export { usePontosAbertos } from './usePontosAbertos';
-export { useNavigationGuard } from './useNavigationGuard';
 export { useNow } from './useNow';
 export { usePeriodosAquisitivos } from './usePeriodosAquisitivos';
 export { usePontoOffline } from './usePontoOffline';
 
 // Novas tabelas (doc externo)
 export {
-  useBatidasPonto,
-  useBatidasPontoDia,
-  useRegistrarBatida,
-  useFaltas,
   useFaltasColaborador,
-  useCriarFalta,
-  useAtualizarFalta,
-  useExcluirFalta,
-  useMedidasDisciplinares,
   useMedidasDisciplinaresColaborador,
-  useCriarMedidaDisciplinar,
   useAtualizarMedidaDisciplinar,
-  useEpis,
-  useCriarEpi,
   useAtualizarEpi,
-  useExcluirEpi,
-  useEpisEntregas,
   useEpisEntregasColaborador,
-  useCriarEpiEntrega,
-  useDevolverEpi,
   useJornadaHorarios,
   useSalvarGradeHorarios,
+  useBancoHorasConfig,
   useSaldoBancoHoras,
   useRegistrosPontoSemana,
-  useBancoHorasConfig,
-  useSalvarBancoHorasConfig,
 } from './useNovasTabelas';
 
 // Colaborador Detalhes

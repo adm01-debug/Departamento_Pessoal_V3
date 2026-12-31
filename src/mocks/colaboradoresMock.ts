@@ -15,7 +15,7 @@ import { formatDateLocalISO, addDaysLocal } from '@/utils/dateLocal';
 // useNovasTabelas.ts, useTabelasReferencia.ts, useBeneficiosColaborador.ts,
 // useDocumentos.ts, useHistoricoContratos.ts, useSSTColaborador.ts,
 // useDesenvolvimentoColaborador.ts, useComplianceColaborador.ts,
-// useHistoricoColaborador.ts, usePonto.ts, useOrganograma.ts, useBeneficios.ts
+// useHistoricoColaborador.ts, useOrganograma.ts, useBeneficios.ts
 // e colaboradorService.ts.
 //
 // ⚠️ Os botões "Adicionar/Salvar" dessas sub-abas continuam chamando as
@@ -68,20 +68,6 @@ export const MOCK_EMPRESA: MockRecord = {
   updated_at: '2020-01-01T00:00:00Z',
 };
 
-export function getMockUserEmpresas(): MockRecord[] {
-  return [
-    {
-      id: 'mock-user-empresa-1',
-      user_id: 'mock-user',
-      empresa_id: MOCK_EMPRESA.id,
-      is_default: true,
-      created_at: '2020-01-01T00:00:00Z',
-      empresa: MOCK_EMPRESA,
-    },
-  ];
-}
-
-/** Retorna `mockValue` quando o mock está ligado, senão `undefined` (para o chamador cair no dado real via `??`). */
 export function mockOr<T>(mockValue: T): T | undefined {
   return isColaboradoresMockEnabled() ? mockValue : undefined;
 }
@@ -92,9 +78,6 @@ export function mockOr<T>(mockValue: T): T | undefined {
 // telemetria/health-check) não sabem disso e mandam esse id fictício direto
 // pra chamadas reais — como não é um UUID válido, o backend rejeita com
 // 400/422. Esses hooks devem checar isMockEmpresaId() antes de consultar.
-export function isMockEmpresaId(id?: string | null): boolean {
-  return id === MOCK_EMPRESA.id;
-}
 
 // Tipado solto (não como Colaborador[]) porque o status "ferias" é usado pela
 // UI (ColaboradorStatus/StatusBadge) mas não existe no union type de status.
@@ -585,15 +568,6 @@ export const MOCK_COLABORADORES = [
   },
 ];
 
-export const MOCK_SUMMARY = {
-  total: MOCK_COLABORADORES.length,
-  ativo: MOCK_COLABORADORES.filter((c) => c.status === 'ativo').length,
-  desligado: MOCK_COLABORADORES.filter((c) => c.status === 'desligado').length,
-  inativo: MOCK_COLABORADORES.filter((c) => c.status === 'desligado').length,
-  ferias: MOCK_COLABORADORES.filter((c) => c.status === 'ferias').length,
-  afastado: MOCK_COLABORADORES.filter((c) => c.status === 'afastado').length,
-};
-
 export function findMockColaborador(id?: string): Colaborador | undefined {
   return MOCK_COLABORADORES.find((c) => c.id === id) as unknown as Colaborador | undefined;
 }
@@ -606,82 +580,9 @@ export function findMockColaborador(id?: string): Colaborador | undefined {
 // ============================================================================
 type MockRecord = Record<string, any>;
 
-function firstName(nome: string) {
-  return nome.split(' ')[0];
-}
-
-function lastName(nome: string) {
-  const partes = nome.split(' ');
-  return partes[partes.length - 1];
-}
-
 // Múltiplos registros fictícios (em vez de só 1) para exercitar o scroll
 // vertical interno dos cards "Dependentes"/"Contatos de Emergência" no
 // dashboard de Dados Pessoais (ver DependentesTab.tsx/EmergenciaTab.tsx).
-export function getMockDependentes(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  const sobrenome = lastName(c.nome_completo);
-  const primeiroNome = firstName(c.nome_completo);
-  const cpfBase = c.cpf.slice(0, -2);
-  return [
-    {
-      id: `${c.id}-dep-1`,
-      nome: `${sobrenome} Filho(a)`,
-      parentesco: 'Filho(a)',
-      cpf: `${cpfBase}05`,
-      data_nascimento: '2016-05-10',
-      ir: true,
-      salario_familia: false,
-      incapacidade_fisica_mental: false,
-    },
-    {
-      id: `${c.id}-dep-2`,
-      nome: `${sobrenome} Filho(a) Jr.`,
-      parentesco: 'Filho(a)',
-      cpf: `${cpfBase}06`,
-      data_nascimento: '2019-09-22',
-      ir: true,
-      salario_familia: true,
-      incapacidade_fisica_mental: false,
-    },
-    {
-      id: `${c.id}-dep-3`,
-      nome: `Cônjuge de ${primeiroNome}`,
-      parentesco: 'Cônjuge',
-      cpf: `${cpfBase}07`,
-      data_nascimento: '1990-03-15',
-      ir: false,
-      salario_familia: false,
-      incapacidade_fisica_mental: false,
-    },
-  ];
-}
-
-export function getMockContatosEmergencia(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  const nome = firstName(c.nome_completo);
-  const nomeSlug = nome.toLowerCase();
-  return [
-    {
-      id: `${c.id}-emerg-1`,
-      nome: `Familiar de ${nome}`,
-      parentesco: 'Pai/Mãe',
-      telefone: '(11) 3333-4444',
-      celular: '(11) 99999-8888',
-      email: `familiar.${nomeSlug}@example.com`,
-    },
-    {
-      id: `${c.id}-emerg-2`,
-      nome: `Cônjuge de ${nome}`,
-      parentesco: 'Cônjuge',
-      telefone: '(11) 3222-1111',
-      celular: '(11) 98888-2222',
-      email: `conjuge.${nomeSlug}@example.com`,
-    },
-  ];
-}
 
 export function getMockHistoricoSalarial(colaboradorId?: string): MockRecord[] | undefined {
   const c = findMockColaborador(colaboradorId);
@@ -708,216 +609,9 @@ export function getMockHistoricoSalarial(colaboradorId?: string): MockRecord[] |
   ];
 }
 
-export function getMockASOs(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return [
-    {
-      id: `${c.id}-aso-1`,
-      tipo: 'Admissional',
-      data_exame: c.data_admissao,
-      data_validade: null,
-      resultado: 'apto',
-      medico_nome: 'Dra. Patrícia Nogueira',
-      medico_crm: 'CRM 45210',
-      clinica: 'Clínica SaúdeOcupacional',
-    },
-    {
-      id: `${c.id}-aso-2`,
-      tipo: 'Periódico',
-      data_exame: '2025-02-10',
-      data_validade: '2026-02-10',
-      resultado: 'apto',
-      medico_nome: 'Dr. Rogério Matos',
-      medico_crm: 'CRM 33110',
-      clinica: 'Clínica SaúdeOcupacional',
-    },
-  ];
-}
-
-export function getMockFormacoes(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return [
-    {
-      id: `${c.id}-form-1`,
-      tipo_escolaridade: 'Superior completo',
-      curso: `${c.cargo}`,
-      instituicao: 'Universidade Federal',
-      ano_conclusao: 2016,
-    },
-    {
-      id: `${c.id}-form-2`,
-      tipo_escolaridade: 'Pós-graduação',
-      curso: `Gestão de ${c.departamento}`,
-      instituicao: 'FGV',
-      ano_conclusao: 2021,
-    },
-  ];
-}
-
-export function getMockAnotacoes(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return [
-    {
-      id: `${c.id}-nota-1`,
-      titulo: 'Integração concluída',
-      conteudo: `${firstName(c.nome_completo)} concluiu o processo de integração com feedback positivo do gestor.`,
-      tipo: 'elogio',
-      data: c.data_admissao,
-    },
-    // Itens extras só pra exercitar o scroll interno do card "Anotações
-    // Internas" no modo demo (ver PrazosAlertasCard/AnotacoesInternasCard).
-    {
-      id: `${c.id}-nota-2`,
-      titulo: 'Feedback de desempenho',
-      conteudo: `Avaliação trimestral de ${firstName(c.nome_completo)} — pontos fortes em colaboração e proatividade, oportunidade de desenvolvimento em gestão de tempo.`,
-      tipo: 'feedback',
-      data: '2025-06-20',
-    },
-    {
-      id: `${c.id}-nota-3`,
-      titulo: 'Ajuste de horário aprovado',
-      conteudo: 'Solicitação de horário flexível aprovada pelo gestor direto, válida a partir do próximo ciclo.',
-      tipo: 'geral',
-      data: '2025-09-02',
-    },
-    {
-      id: `${c.id}-nota-4`,
-      titulo: 'Atraso registrado',
-      conteudo: 'Colaborador notificado sobre atraso recorrente na entrada; orientação verbal registrada.',
-      tipo: 'advertencia',
-      data: '2025-11-14',
-    },
-  ];
-}
-
 // Campos alinhados com o schema real da tabela `periodos_aquisitivos` (ver
 // migração 20251216170845): `data_inicio`/`data_fim`/`dias_direito`/
 // `dias_descontados`/`data_limite_concessao`, consumidos por FeriasResumoTab.
-export function getMockPeriodosAquisitivos(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return [
-    {
-      id: `${c.id}-aquis-1`,
-      data_inicio: '2025-12-01',
-      data_fim: '2026-11-30',
-      dias_direito: 30,
-      dias_descontados: 3,
-      status: 'em_aquisicao',
-      data_limite_concessao: '2027-11-30',
-    },
-  ];
-}
-
-export function getMockContasBancarias(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return [
-    {
-      id: `${c.id}-conta-1`,
-      banco_codigo: '341',
-      banco_nome: 'Itaú Unibanco',
-      agencia: '1234',
-      conta: '56789-0',
-      tipo_conta: 'Corrente',
-      pix_tipo: 'Email',
-      pix_chave: c.email,
-      principal: true,
-    },
-    {
-      id: `${c.id}-conta-2`,
-      banco_codigo: '001',
-      banco_nome: 'Banco do Brasil',
-      agencia: '4321',
-      conta: '98765-4',
-      tipo_conta: 'Poupança',
-      pix_tipo: 'CPF',
-      pix_chave: c.cpf,
-      principal: false,
-    },
-    {
-      id: `${c.id}-conta-3`,
-      banco_codigo: '260',
-      banco_nome: 'Nubank',
-      agencia: '0001',
-      conta: '12345-6',
-      tipo_conta: 'Corrente',
-      pix_tipo: 'Telefone',
-      pix_chave: (c as any).telefone,
-      principal: false,
-    },
-  ];
-}
-
-export function getMockDocumentosPessoais(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return [
-    {
-      id: `${c.id}-doc-rg`,
-      tipo_documento: 'RG',
-      numero: '00.000.000-0',
-      orgao_emissor: 'SSP/SP',
-      data_emissao: '2010-03-10',
-      data_validade: null,
-    },
-    {
-      id: `${c.id}-doc-cpf`,
-      tipo_documento: 'CPF',
-      numero: c.cpf,
-      orgao_emissor: 'Receita Federal',
-      data_emissao: '2008-01-15',
-      data_validade: null,
-    },
-    // Vencido de propósito — só pra exercitar o card "Pendências" (scroll com
-    // várias pendências) no modo demo.
-    {
-      id: `${c.id}-doc-cnh`,
-      tipo_documento: 'CNH',
-      numero: '00000000000',
-      orgao_emissor: 'DETRAN/SP',
-      data_emissao: '2020-05-10',
-      data_validade: '2026-08-01',
-    },
-    // Itens extras só pra exercitar o scroll interno do card "Documentos
-    // Pessoais" no modo demo (ver DocumentosPessoaisCard).
-    {
-      id: `${c.id}-doc-ctps`,
-      tipo_documento: 'CTPS',
-      numero: '1234567-8901',
-      orgao_emissor: 'MTE',
-      data_emissao: '2015-02-20',
-      data_validade: null,
-    },
-    {
-      id: `${c.id}-doc-titulo`,
-      tipo_documento: 'Título Eleitor',
-      numero: '1234 5678 9012',
-      orgao_emissor: 'TSE',
-      data_emissao: '2013-05-12',
-      data_validade: null,
-    },
-    {
-      id: `${c.id}-doc-pis`,
-      tipo_documento: 'PIS/PASEP',
-      numero: '123.45678.90-1',
-      orgao_emissor: 'Caixa Econômica',
-      data_emissao: '2010-03-10',
-      data_validade: null,
-    },
-    {
-      id: `${c.id}-doc-reservista`,
-      tipo_documento: 'Certificado Reservista',
-      numero: '9876543210',
-      orgao_emissor: 'Exército Brasileiro',
-      data_emissao: '2011-01-15',
-      data_validade: null,
-    },
-  ];
-}
 
 export function getMockHistoricoContratos(colaboradorId?: string): MockRecord[] | undefined {
   const c = findMockColaborador(colaboradorId);
@@ -932,108 +626,6 @@ export function getMockHistoricoContratos(colaboradorId?: string): MockRecord[] 
       salario: (c as any).salario_base,
       carga_horaria_semanal: 44,
       motivo_alteracao: 'Admissão',
-    },
-  ];
-}
-
-export function getMockBeneficiosColaborador(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return [
-    {
-      id: `${c.id}-benef-1`,
-      valor: 600,
-      desconto: 0,
-      data_inicio: c.data_admissao,
-      status_vinculo: 'ativo',
-      beneficio: { nome: 'Vale Refeição', tipo: 'alimentacao' },
-    },
-    {
-      id: `${c.id}-benef-2`,
-      valor: 350,
-      desconto: 35,
-      data_inicio: c.data_admissao,
-      status_vinculo: 'ativo',
-      beneficio: { nome: 'Plano de Saúde', tipo: 'saude' },
-    },
-    {
-      id: `${c.id}-benef-3`,
-      valor: 220,
-      desconto: 0,
-      data_inicio: c.data_admissao,
-      status_vinculo: 'ativo',
-      beneficio: { nome: 'Vale Transporte', tipo: 'transporte' },
-    },
-    {
-      id: `${c.id}-benef-4`,
-      valor: 80,
-      desconto: 15,
-      data_inicio: c.data_admissao,
-      status_vinculo: 'ativo',
-      beneficio: { nome: 'Seguro de Vida', tipo: 'seguro' },
-    },
-  ];
-}
-
-export function getMockDocumentosDigitais(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return [
-    {
-      id: `${c.id}-arq-1`,
-      nome: 'Contrato de Trabalho',
-      tipo: 'Contrato de Trabalho',
-      url: '',
-      mime_type: 'application/pdf',
-      data_validade: null,
-      created_at: c.data_admissao,
-    },
-    {
-      id: `${c.id}-arq-2`,
-      nome: 'RG e CPF digitalizados',
-      tipo: 'Outros',
-      url: '',
-      mime_type: 'image/jpeg',
-      data_validade: null,
-      created_at: c.data_admissao,
-    },
-    // Itens extras só pra exercitar o scroll interno do card "Gestão de
-    // Documentos Digitais" no modo demo (ver DocumentosDigitaisCard).
-    {
-      id: `${c.id}-arq-3`,
-      nome: 'Aditivo Contratual 2024',
-      tipo: 'Aditivo Contratual',
-      url: '',
-      mime_type: 'application/pdf',
-      data_validade: null,
-      created_at: '2024-03-01',
-    },
-    {
-      id: `${c.id}-arq-4`,
-      nome: 'Acordo de Confidencialidade',
-      tipo: 'Acordo de Confidencialidade',
-      url: '',
-      mime_type: 'application/pdf',
-      data_validade: null,
-      created_at: c.data_admissao,
-    },
-    {
-      id: `${c.id}-arq-5`,
-      nome: 'ASO Admissional',
-      tipo: 'Exame Médico (ASO)',
-      url: '',
-      mime_type: 'application/pdf',
-      data_validade: '2025-12-01',
-      created_at: c.data_admissao,
-    },
-    {
-      id: `${c.id}-arq-6`,
-      nome: 'Comprovante Vale Refeição',
-      tipo: 'Vale Refeição',
-      url: '',
-      mime_type: 'image/png',
-      data_validade: null,
-      created_at: '2024-06-10',
     },
   ];
 }
@@ -1065,98 +657,6 @@ export function getMockAuditLog(colaboradorId?: string): MockRecord[] | undefine
 
 // Dados "singleton" — preenchidos para TODOS os 12 colaboradores fictícios
 // (visão de pré-visualização de layout: nenhuma aba fica em estado vazio).
-export function getMockPeriodoExperiencia(colaboradorId?: string): MockRecord | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  const recente = colaboradorId === 'mock-4' || colaboradorId === 'mock-10';
-  return {
-    data_inicio: c.data_admissao,
-    primeira_etapa_fim: recente ? '2023-03-06' : c.data_admissao,
-    segunda_etapa_fim: recente ? '2023-04-20' : c.data_admissao,
-    tipo: '45+45',
-    status: recente ? 'em_andamento' : 'efetivado',
-  };
-}
-
-const MOCK_DADOS_ESTRANGEIRO_POR_ID: Record<string, MockRecord> = {
-  'mock-2': {
-    pais_origem: 'Portugal',
-    tipo_visto: 'Permanente (casamento)',
-    data_chegada: '2021-11-01',
-    reside_brasil: true,
-  },
-  'mock-5': {
-    pais_origem: 'Argentina',
-    tipo_visto: 'Temporário (trabalho)',
-    data_chegada: '2020-05-14',
-    reside_brasil: true,
-  },
-  'mock-9': {
-    pais_origem: 'Bolívia',
-    tipo_visto: 'Permanente (Mercosul)',
-    data_chegada: '2018-09-01',
-    reside_brasil: true,
-  },
-};
-
-export function getMockDadosEstrangeiro(colaboradorId?: string): MockRecord | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return (
-    MOCK_DADOS_ESTRANGEIRO_POR_ID[colaboradorId!] ?? {
-      pais_origem: 'Brasil',
-      tipo_visto: 'Não aplicável (nacional)',
-      data_chegada: c.data_admissao,
-      reside_brasil: true,
-    }
-  );
-}
-
-const MOCK_DEFICIENCIA_POR_ID: Record<string, MockRecord> = {
-  'mock-9': {
-    tipo: 'Auditiva',
-    cid: 'H90',
-    descricao: 'Uso de aparelho auditivo bilateral.',
-    observacoes: 'Sem restrições para as funções do cargo.',
-  },
-  'mock-4': {
-    tipo: 'Física',
-    cid: 'M16',
-    descricao: 'Mobilidade reduzida no membro inferior direito.',
-    observacoes: 'Vaga de estacionamento reservada.',
-  },
-};
-
-export function getMockDeficiencia(colaboradorId?: string): MockRecord | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return (
-    MOCK_DEFICIENCIA_POR_ID[colaboradorId!] ?? {
-      tipo: 'Não se aplica',
-      cid: 'Z00',
-      descricao: 'Nenhuma deficiência declarada em avaliação admissional.',
-      observacoes: 'Apto sem restrições.',
-    }
-  );
-}
-
-export function getMockDadosEstagiario(colaboradorId?: string): MockRecord | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return {
-    instituicao_nome: 'Centro Universitário Demo',
-    instituicao_cnpj: '12.345.678/0001-00',
-    curso: c.cargo,
-    nivel: 'Superior',
-    supervisor_nome: 'RH — Promo Brindes (Demo)',
-    supervisor_cargo: 'Coordenador(a) de RH',
-    data_inicio: c.data_admissao,
-    data_fim: null,
-    carga_horaria_semanal: 30,
-    valor_bolsa: Math.round((c.salario_base || 3000) * 0.6),
-    numero_apolice: `AP-${c.id.toUpperCase()}`,
-  };
-}
 
 // Planos de benefício disponíveis na empresa (não é por colaborador — usado
 // pelo dropdown "Vincular Benefício" em BeneficiosTab). Só é usado como
@@ -1166,83 +666,6 @@ export function getMockDadosEstagiario(colaboradorId?: string): MockRecord | und
 // colaboradores fictícios "ativo" de MOCK_COLABORADORES, agrupados por
 // `departamento`, com um nível de aninhamento (Produto sob Tecnologia) para
 // exercitar a renderização recursiva de OrganogramaNode.
-function colaboradoresAtivosDe(departamento: string): MockRecord[] {
-  return MOCK_COLABORADORES.filter((c) => c.status === 'ativo' && c.departamento === departamento).map((c) => ({
-    id: c.id,
-    nome_completo: c.nome_completo,
-    cargo: c.cargo,
-    email: c.email,
-    foto_url: undefined,
-  }));
-}
-
-export function getMockOrganograma(): MockRecord[] {
-  return [
-    {
-      id: 'mock-depto-diretoria',
-      nome: 'Diretoria Executiva',
-      colaboradores: [],
-      sub_departamentos: [
-        {
-          id: 'mock-depto-rh',
-          nome: 'Recursos Humanos',
-          colaboradores: colaboradoresAtivosDe('Recursos Humanos'),
-          sub_departamentos: [],
-        },
-        {
-          id: 'mock-depto-financeiro',
-          nome: 'Financeiro',
-          colaboradores: colaboradoresAtivosDe('Financeiro'),
-          sub_departamentos: [],
-        },
-        {
-          id: 'mock-depto-comercial',
-          nome: 'Comercial',
-          colaboradores: colaboradoresAtivosDe('Comercial'),
-          sub_departamentos: [],
-        },
-        {
-          id: 'mock-depto-tecnologia',
-          nome: 'Tecnologia',
-          colaboradores: colaboradoresAtivosDe('Tecnologia'),
-          sub_departamentos: [
-            {
-              id: 'mock-depto-produto',
-              nome: 'Produto',
-              colaboradores: colaboradoresAtivosDe('Produto'),
-              sub_departamentos: [],
-            },
-          ],
-        },
-        {
-          id: 'mock-depto-administrativo',
-          nome: 'Administrativo',
-          colaboradores: colaboradoresAtivosDe('Administrativo'),
-          sub_departamentos: [],
-        },
-      ],
-    },
-    {
-      id: 'mock-depto-marketing',
-      nome: 'Marketing',
-      colaboradores: colaboradoresAtivosDe('Marketing'),
-      sub_departamentos: [],
-    },
-    {
-      id: 'mock-depto-logistica',
-      nome: 'Logística',
-      colaboradores: colaboradoresAtivosDe('Logística'),
-      sub_departamentos: [],
-    },
-  ];
-}
-
-export const MOCK_PLANOS_BENEFICIO: MockRecord[] = [
-  { id: 'mock-plano-1', nome: 'Vale Refeição', tipo: 'alimentacao', valor: 600 },
-  { id: 'mock-plano-2', nome: 'Vale Transporte', tipo: 'transporte', valor: 220 },
-  { id: 'mock-plano-3', nome: 'Plano de Saúde', tipo: 'saude', valor: 350 },
-  { id: 'mock-plano-4', nome: 'Seguro de Vida', tipo: 'vida', valor: 45 },
-];
 
 // Cargos/Departamentos da MOCK_EMPRESA — `cargoService`/`departamentoService`
 // não estão no escopo documentado no topo (consultam a tabela real via
@@ -1253,42 +676,6 @@ export const MOCK_PLANOS_BENEFICIO: MockRecord[] = [
 // selecionado ao editar um colaborador fictício. Consumido por
 // useCargos.ts/useDepartamentos.ts via isMockEmpresaId(), nunca esconde
 // cargos/departamentos reais de uma empresa de verdade.
-export const MOCK_CARGOS: MockRecord[] = [
-  { id: 'mock-cargo-analista-rh', nome: 'Analista de RH', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-cargo-gerente-rh', nome: 'Gerente de RH', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-cargo-dev-frontend', nome: 'Desenvolvedor Frontend', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-cargo-dev-backend', nome: 'Desenvolvedor Backend', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-cargo-coord-financeira', nome: 'Coordenadora Financeira', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-cargo-analista-fiscal', nome: 'Analista Fiscal', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-cargo-vendedor-externo', nome: 'Vendedor Externo', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-cargo-supervisor-comercial', nome: 'Supervisor Comercial', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-cargo-assistente-adm', nome: 'Assistente Administrativo', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-cargo-recepcionista', nome: 'Recepcionista', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-cargo-designer-grafico', nome: 'Designer Gráfico', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-cargo-gerente-produto', nome: 'Gerente de Produto', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-cargo-estoquista', nome: 'Estoquista', empresa_id: MOCK_EMPRESA.id },
-];
-
-export const MOCK_DEPARTAMENTOS: MockRecord[] = [
-  { id: 'mock-depto-rh', nome: 'Recursos Humanos', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-depto-tecnologia', nome: 'Tecnologia', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-depto-produto', nome: 'Produto', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-depto-financeiro', nome: 'Financeiro', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-depto-comercial', nome: 'Comercial', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-depto-administrativo', nome: 'Administrativo', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-depto-marketing', nome: 'Marketing', empresa_id: MOCK_EMPRESA.id },
-  { id: 'mock-depto-logistica', nome: 'Logística', empresa_id: MOCK_EMPRESA.id },
-];
-
-export function getMockCargos(empresaId?: string): MockRecord[] | undefined {
-  if (!isMockEmpresaId(empresaId)) return undefined;
-  return mockOr(MOCK_CARGOS);
-}
-
-export function getMockDepartamentos(empresaId?: string): MockRecord[] | undefined {
-  if (!isMockEmpresaId(empresaId)) return undefined;
-  return mockOr(MOCK_DEPARTAMENTOS);
-}
 
 // Centros de Custo da empresa (catálogo, /centros-custo) — alimenta o Select
 // "Centro de custo" da aba Profissional. Ao contrário de getMockCargos/
@@ -1297,16 +684,6 @@ export function getMockDepartamentos(empresaId?: string): MockRecord[] | undefin
 // MOCK_COLABORADORES), não `MOCK_EMPRESA.id` ('mock-empresa-1') — o gate
 // estrito nunca bateria. Só `mockOr` (liga/desliga com a env var) protege
 // contra vazar pra uma empresa real, mesmo padrão de getMockTimes abaixo.
-export const MOCK_CENTROS_CUSTO: MockRecord[] = [
-  { id: 'mock-cc-rh', nome: 'Recursos Humanos', codigo: 'CC-050', ativo: true },
-  { id: 'mock-cc-administrativo', nome: 'Administrativo', codigo: 'CC-070', ativo: true },
-  { id: 'mock-cc-comercial', nome: 'Comercial', codigo: 'CC-030', ativo: true },
-  { id: 'mock-cc-operacoes', nome: 'Operações, Financeiro & Marketing', codigo: 'CC-090', ativo: true },
-];
-
-export function getMockCentrosCusto(empresaId?: string): MockRecord[] | undefined {
-  return mockOr(MOCK_CENTROS_CUSTO);
-}
 
 // ============================================================================
 // Geradores adicionais — cobrem as sub-abas do dossiê que ainda não tinham
@@ -1331,30 +708,6 @@ export function getMockFerias(colaboradorId?: string): MockRecord[] | undefined 
 }
 
 // Holerites
-export function getMockHolerites(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  const salario = (c as any).salario_base || 3000;
-  const liquido = Math.round(salario * 0.82);
-  const base = {
-    colaborador_nome: c.nome_completo,
-    colaborador_cpf: (c as any).cpf ?? '—',
-    colaborador_cargo: (c as any).cargo ?? '—',
-    salario_base: salario,
-    total_proventos: salario,
-    total_descontos: salario - liquido,
-    total_liquido: liquido,
-    valor_inss: Math.round(salario * 0.09),
-    valor_irrf: Math.round(salario * 0.05),
-    valor_fgts: Math.round(salario * 0.08),
-  };
-  return [
-    { id: `${c.id}-hol-2`, competencia: '2026-08', assinado: false, created_at: '2026-09-01', ...base },
-    { id: `${c.id}-hol-1`, competencia: '2026-07', assinado: true, created_at: '2026-08-01', ...base },
-    { id: `${c.id}-hol-3`, competencia: '2026-06', assinado: true, created_at: '2026-07-01', ...base },
-    { id: `${c.id}-hol-4`, competencia: '2026-05', assinado: true, created_at: '2026-06-01', ...base },
-  ];
-}
 
 // Afastamentos — todo colaborador tem 1 afastamento em andamento (para a seção
 // "Situação Atual") + 1 concluído no histórico dos últimos 12 meses.
@@ -1549,26 +902,6 @@ export function getMockOnboardingTarefas(onboardingId?: string): MockRecord[] | 
 }
 
 // Jornada / Ponto
-export function getMockPontoHoje(colaboradorId?: string): MockRecord | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return {
-    id: `${c.id}-ponto-hoje`,
-    entrada_esperada: '08:00',
-    saida_esperada: '17:00',
-    entrada_1: '08:02',
-    saida_1: '12:00',
-    entrada_2: '13:00',
-    saida_2: null,
-    horas_trabalhadas: '04:58',
-    horas_extras: '00:00',
-    horas_falta: '00:00',
-    atraso_minutos: 2,
-    saida_antecipada_minutos: 0,
-    saida_intervalo: null,
-    retorno_intervalo: null,
-  };
-}
 
 export function getMockRegistrosPontoSemana(colaboradorId?: string): MockRecord[] | undefined {
   const c = findMockColaborador(colaboradorId);
@@ -1590,24 +923,7 @@ export function getMockSaldoBancoHoras(colaboradorId?: string): number | undefin
   return 4.5;
 }
 
-export function getMockEscalaAtual(colaboradorId?: string): MockRecord | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return { turno: { nome: 'Turno Comercial (08h–17h)' } };
-}
-
-export function getMockFaltas(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return [{ id: `${c.id}-falta-1`, data: '2026-08-11', justificada: true }];
-}
-
 // SST — EPIs para todos; incidente/CAT/riscos só para um caso ilustrativo (mock-8)
-export function getMockEpisEntregas(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return [{ id: `${c.id}-epi-1`, data_devolucao: null, epi: { nome: 'Kit de Proteção Individual (Padrão)' } }];
-}
 
 export function getMockSstIncidentes(colaboradorId?: string): MockRecord[] | undefined {
   const c = findMockColaborador(colaboradorId);
@@ -1677,102 +993,28 @@ export function getMockSstRiscos(colaboradorId?: string): MockRecord[] | undefin
 // Hierarquia — Lotações (heurística antiga "primeira ativa", por colaborador
 // — mantida só porque `useLotacoes`/useColaboradorDetalhes.ts ainda existe,
 // sem consumidor real desde que o card passou a usar colaborador_lotacoes).
-export function getMockLotacoes(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return [{ id: `${c.id}-lotacao-1`, nome: `Unidade ${c.cidade}/${c.uf}`, ativa: true }];
-}
 
 // Unidade / Lotação principal — fonte real (colaborador_lotacoes.principal =
 // true, ver colaboradorLotacaoService.ts), usada tanto pelo card "Vínculo &
 // Alocação" quanto para pré-preencher o Select na aba Profissional. Deriva
 // da cidade/uf do próprio colaborador fictício, preservando o mesmo texto
 // ("Unidade São Paulo/SP") que a heurística antiga acima já mostrava.
-export function getMockLotacaoPrincipal(colaboradorId?: string): MockRecord | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return { id: `mock-lotacao-principal-${c.id}`, nome: `Unidade ${c.cidade}/${c.uf}`, codigo: null, ativa: true };
-}
 
 // Lotações da empresa (catálogo, /lotacoes) — alimenta o Select "Unidade /
 // Lotação principal" da aba Profissional. Distinto de getMockLotacoes acima
 // (que é por colaborador): este é o catálogo compartilhado, ungateado por
 // isMockEmpresaId() pelo mesmo motivo do getMockCentrosCusto acima.
-export const MOCK_LOTACOES_CATALOGO: MockRecord[] = [
-  { id: 'mock-lotacao-sp', nome: 'Unidade São Paulo/SP', codigo: null, ativa: true },
-  { id: 'mock-lotacao-campinas', nome: 'Unidade Campinas/SP', codigo: null, ativa: true },
-  { id: 'mock-lotacao-rj', nome: 'Unidade Rio de Janeiro/RJ', codigo: null, ativa: true },
-];
-
-export function getMockLotacoesCatalogo(empresaId?: string): MockRecord[] | undefined {
-  return mockOr(MOCK_LOTACOES_CATALOGO);
-}
 
 // Hierarquia — Local de Trabalho (chave = `colaborador.local_trabalho_id`, ver MOCK_COLABORADORES)
-export function getMockLocalTrabalho(localTrabalhoId?: string): MockRecord | undefined {
-  if (!localTrabalhoId?.startsWith('mock-local-')) return undefined;
-  const c = findMockColaborador(localTrabalhoId.replace('mock-local-', ''));
-  if (!c) return undefined;
-  return { id: localTrabalhoId, nome: `Sede ${c.cidade}`, cidade: c.cidade, uf: c.uf };
-}
 
 // Locais de Trabalho da empresa (catálogo, /locais-trabalho) — alimenta o
 // Select "Local de trabalho" da aba Profissional. Distinto de
 // getMockLocalTrabalho acima (singular, por ID, usado pelo card): este é o
 // catálogo compartilhado de opções.
-export const MOCK_LOCAIS_TRABALHO: MockRecord[] = [
-  { id: 'mock-local-sede-sp', nome: 'Sede São Paulo', ativo: true },
-  { id: 'mock-local-filial-campinas', nome: 'Filial Campinas', ativo: true },
-  { id: 'mock-local-filial-rj', nome: 'Filial Rio de Janeiro', ativo: true },
-];
-
-export function getMockLocaisTrabalho(empresaId?: string): MockRecord[] | undefined {
-  return mockOr(MOCK_LOCAIS_TRABALHO);
-}
 
 // Hierarquia — Times da empresa (chave = `colaborador.time_id`, ver MOCK_COLABORADORES)
-const MOCK_TIMES: MockRecord[] = [
-  { id: 'mock-time-rh', nome: 'Time de Recursos Humanos' },
-  { id: 'mock-time-tech', nome: 'Time de Tecnologia & Produto' },
-  { id: 'mock-time-comercial', nome: 'Time Comercial' },
-  { id: 'mock-time-ops', nome: 'Time de Operações, Financeiro & Marketing' },
-];
-
-export function getMockTimes(empresaId?: string): MockRecord[] {
-  return MOCK_TIMES;
-}
 
 // Campos Customizados — definições da empresa (compartilhadas) + valores por colaborador
-const MOCK_CAMPOS_CUSTOMIZADOS: MockRecord[] = [
-  {
-    id: 'mock-campo-camiseta',
-    nome: 'Tamanho de Camiseta',
-    tipo: 'selecao',
-    secao: 'Geral',
-    obrigatorio: false,
-    opcoes: ['P', 'M', 'G', 'GG'],
-    ordem: 1,
-  },
-  {
-    id: 'mock-campo-obs-extra',
-    nome: 'Observação Extra do RH',
-    tipo: 'textarea',
-    secao: 'Geral',
-    obrigatorio: false,
-    opcoes: null,
-    ordem: 2,
-  },
-];
-
-export function getMockCamposCustomizados(empresaId?: string): MockRecord[] {
-  return MOCK_CAMPOS_CUSTOMIZADOS;
-}
-
-export function getMockValoresCamposCustomizados(colaboradorId?: string): MockRecord[] | undefined {
-  const c = findMockColaborador(colaboradorId);
-  if (!c) return undefined;
-  return [{ campo_customizado_id: 'mock-campo-camiseta', valor: 'M' }];
-}
 
 // Vínculos — histórico de passagens/recontratação (tabela `vinculos`).
 // Todos os 12 colaboradores fictícios têm 1 vínculo (a própria data_admissao);
