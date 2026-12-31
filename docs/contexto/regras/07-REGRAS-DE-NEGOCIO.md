@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `032f134303` · branch `main` · 2026-12-31 17:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `30c670b6a4` · branch `main` · 2026-12-31 19:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2865,6 +2865,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `afd-inicio` | type=date | `src/components/ponto/GerarAFDDialog.tsx` |
 | `afd-fim` | type=date | `src/components/ponto/GerarAFDDialog.tsx` |
 | `idArquivo` | accept=.txt,text/plain | `src/components/ponto/ImportarAFDTDialog.tsx` |
+| `ajuste-dia` | type=date, max=hoje | `src/components/ponto/PedirAjusteDialog.tsx` |
+| `ajuste-motivo` | max | `src/components/ponto/PedirAjusteDialog.tsx` |
 | `coletor-unidade` | max | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `coletor-nome` | max | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `premios-inicio` | type=date | `src/components/premiacoes/CampaignWizard.tsx` |
@@ -5504,6 +5506,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `LINHA_HOVER` | `'transition-colors duration-200 hover:bg-muted/70'` | `src/components/ponto/CentralAjustesTabela.tsx` |
 | `ROTULO_CAMPO` | `'block text-overline font-medium text-muted-foreground'` | `src/components/ponto/CentralAuditoriaCabecalho.tsx` |
 | `TITULO_SECAO` | `'flex items-center gap-1 text-overline text-muted-foreground'` | `src/components/ponto/CentralAuditoriaDetalhes.tsx` |
+| `RECENTES` | `10` | `src/components/ponto/MeusAjustesCard.tsx` |
 | `SLOT_ENTRADA_CARD` | `6` | `src/components/ponto/PontoEquipeStatusCard.tsx` |
 | `ENTRADA_INDICADOR_ESCALA` | `0.9` | `src/components/ponto/PontoEquipeStatusCard.tsx` |
 | `ENTRADA_INDICADOR_INTERVALO_S` | `0.1` | `src/components/ponto/PontoEquipeStatusCard.tsx` |
@@ -5524,6 +5527,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `SISTEMA` | `'Sistema (automático)'` | `src/components/ponto/centralAuditoria.ts` |
 | `TAMANHO_PAGINA_AUDITORIA` | `5` | `src/components/ponto/centralAuditoria.ts` |
 | `DIAS_NA_SEMANA` | `7` | `src/components/ponto/indicadoresPonto.ts` |
+| `MOTIVO_MINIMO` | `10` | `src/components/ponto/pedidoAjuste.ts` |
 | `VERMELHO_TEXTO` | `'text-[#FF4545]'` | `src/components/ponto/vermelhoVibrante.ts` |
 | `VERMELHO_TRACO` | `'stroke-[#EF4444]'` | `src/components/ponto/vermelhoVibrante.ts` |
 | `VERMELHO_SOLIDO` | `'bg-[#EF4444]'` | `src/components/ponto/vermelhoVibrante.ts` |
@@ -5568,9 +5572,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `BLOCOS_CASCATA` | `4` | `src/components/recrutamento/NovaVagaDialog.tsx` |
 | `DEPARTAMENTO_OUTRO` | `'__outro__'` | `src/components/recrutamento/NovaVagaDialog.tsx` |
 | `JANELA_COMPARACAO_DIAS` | `45` | `src/components/recrutamento/analyticsComum.ts` |
-| `DIAS_ALERTA_ETAPA` | `21` | `src/components/recrutamento/analyticsComum.ts` |
-| `DIAS_ALERTA_VAGA` | `15` | `src/components/recrutamento/analyticsComum.ts` |
-| … +509 linhas — lista completa em `context.json` | | |
+| … +511 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6301,7 +6303,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Não foi possível gerar o link. | `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx` |
 | ; import { Badge } from  | `src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx` |
 | ; import { Badge } from  | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
-| … +960 linhas — lista completa em `context.json` | |
+| … +962 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6394,7 +6396,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `admin` | `supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql` |
 
-## K. Testes como especificação (13663 testes em 1229 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13670 testes em 1230 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6698,7 +6700,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/seguranca/__tests__/SelosIntegridadePanel.test.tsx` | 13 | resumirSelos · soma selados e divergentes de todas as tabelas · devolve zeros para lista vazia · ordenarSelos … |
 | `src/components/treinamentos/__tests__/AgendaSemanal.test.tsx` | 13 | AgendaSemanal — minicards · renderiza o evento da semana como minicard com horário e local · mostra os dias sem turma com texto discreto e não cria navegação fictícia · abre o calendário no mês correspondente ao evento da semana exibida … |
 | `src/hooks/__tests__/useProximosEventos.test.ts` | 13 | useProximosEventos · returns an empty list when nothing is upcoming · includes a future ASO expiration and a future document expiration, sorted by date · ignores expired/past dates … |
-| … +929 linhas — lista completa em `context.json` | | |
+| … +930 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

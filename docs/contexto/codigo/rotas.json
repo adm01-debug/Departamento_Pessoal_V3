@@ -29689,6 +29689,7 @@
     "usePodeGerirPonto",
     "usePonto",
     "usePontoGeofencing",
+    "usePontoMelhorado",
     "usePontoOffline",
     "usePontosAbertos",
     "usePrefersDarkMode",
@@ -29866,6 +29867,7 @@
     "usePodeGerirPonto",
     "usePonto",
     "usePontoGeofencing",
+    "usePontoMelhorado",
     "usePontoOffline",
     "usePontosAbertos",
     "usePrefersDarkMode",
@@ -30179,7 +30181,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 373
+   "arquivos_puxados": 379
   },
   {
    "protegida": true,

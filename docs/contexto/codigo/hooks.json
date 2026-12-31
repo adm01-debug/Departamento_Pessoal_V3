@@ -3534,7 +3534,7 @@
    "hooks_exportados": [
     "usePontoMelhorado"
    ],
-   "linhas": 171,
+   "linhas": 205,
    "dominio": "hooks",
    "tabelas": [
     "solicitacoes_ajuste_ponto"
@@ -3547,10 +3547,11 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/colaborador-detalhes/JornadaPontoTab.tsx",
     "src/components/dashboard/AnalyticsSection.tsx",
+    "src/components/ponto/MeusAjustesCard.tsx",
     "src/hooks/usePendenciasColaborador.ts"
    ],
    "coberto_por_testes": 2

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1948,
- "arestas": 9139,
+ "nos": 1951,
+ "arestas": 9160,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 467
+   "importado_por": 469
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -18,31 +18,31 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 345
+   "importado_por": 346
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 268
+   "importado_por": 269
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 222
+   "importado_por": 223
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 205
+   "importado_por": 206
+  },
+  {
+   "arquivo": "src/components/ui/dialog.tsx",
+   "importado_por": 195
   },
   {
    "arquivo": "src/utils/safeError.ts",
    "importado_por": 195
   },
   {
-   "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 194
-  },
-  {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 170
+   "importado_por": 171
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
@@ -50,11 +50,11 @@
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 153
+   "importado_por": 154
   },
   {
    "arquivo": "src/utils/dateLocal.ts",
-   "importado_por": 153
+   "importado_por": 154
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -94,19 +94,19 @@
   },
   {
    "arquivo": "src/components/ui/confirm-dialog.tsx",
-   "importado_por": 83
+   "importado_por": 84
   },
   {
    "arquivo": "supabase/functions/_shared/rateLimit.ts",
    "importado_por": 72
   },
   {
-   "arquivo": "src/services/loggerService.ts",
+   "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 71
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 70
+   "arquivo": "src/services/loggerService.ts",
+   "importado_por": 71
   },
   {
    "arquivo": "src/hooks/index.ts",
@@ -126,7 +126,7 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 52
+   "importado_por": 53
   },
   {
    "arquivo": "supabase/functions/_shared/authz.ts",
@@ -145,12 +145,12 @@
    "importado_por": 49
   },
   {
-   "arquivo": "src/services/index.ts",
+   "arquivo": "src/components/ui/cascade-motion.ts",
    "importado_por": 48
   },
   {
-   "arquivo": "src/components/ui/cascade-motion.ts",
-   "importado_por": 47
+   "arquivo": "src/services/index.ts",
+   "importado_por": 48
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",

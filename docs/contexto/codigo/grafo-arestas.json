@@ -4402,6 +4402,30 @@
    "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
+  "src/components/ponto/MeusAjustesCard.tsx": [
+   "src/components/ponto/PedirAjusteDialog.tsx",
+   "src/components/ponto/centralAjustes.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/sync-error-state.tsx",
+   "src/hooks/usePontoMelhorado.ts"
+  ],
+  "src/components/ponto/PedirAjusteDialog.tsx": [
+   "src/components/ponto/pedidoAjuste.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/cascade-dialog.tsx",
+   "src/components/ui/cascade-motion.ts",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/utils/dateLocal.ts"
+  ],
   "src/components/ponto/PontoAdjustmentRequests.tsx": [
    "src/components/ponto/CentralAjustesBuscaFiltros.tsx",
    "src/components/ponto/CentralAjustesCabecalho.tsx",
@@ -9406,6 +9430,7 @@
    "src/components/ponto/GestaoPontoAnalytics.tsx",
    "src/components/ponto/GestaoRegistrosPonto.tsx",
    "src/components/ponto/ImportarAFDTDialog.tsx",
+   "src/components/ponto/MeusAjustesCard.tsx",
    "src/components/ponto/PontoAdjustmentRequests.tsx",
    "src/components/ponto/PontoBancoHorasCard.tsx",
    "src/components/ponto/PontoCharts.tsx",

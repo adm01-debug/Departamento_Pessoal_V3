@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 786,
+ "total": 788,
  "orfaos": 6,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -6659,12 +6659,42 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/ponto/MeusAjustesCard.tsx",
+   "exports": [
+    "MeusAjustesCard"
+   ],
+   "export_default": null,
+   "linhas": 119,
+   "dominio": "components/ponto",
+   "hooks_locais": [
+    "usePontoMelhorado"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ponto/PedirAjusteDialog.tsx",
+   "exports": [
+    "PedirAjusteDialog"
+   ],
+   "export_default": null,
+   "linhas": 137,
+   "dominio": "components/ponto",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/ponto/PontoAdjustmentRequests.tsx",
    "exports": [
     "PontoAdjustmentRequests"
    ],
    "export_default": null,
-   "linhas": 544,
+   "linhas": 546,
    "dominio": "components/ponto",
    "hooks_locais": [
     "useEmpresas",
@@ -9464,7 +9494,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 268,
+   "usado_por": 269,
    "orfao": false
   },
   {
@@ -9479,7 +9509,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 466,
+   "usado_por": 468,
    "orfao": false
   },
   {
@@ -9514,7 +9544,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 345,
+   "usado_por": 346,
    "orfao": false
   },
   {
@@ -9531,7 +9561,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "orfao": false
   },
   {
@@ -9672,7 +9702,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 82,
+   "usado_por": 83,
    "orfao": false
   },
   {
@@ -9766,7 +9796,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 193,
+   "usado_por": 194,
    "orfao": false
   },
   {
@@ -9809,7 +9839,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 52,
+   "usado_por": 53,
    "orfao": false
   },
   {
@@ -9902,7 +9932,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 222,
+   "usado_por": 223,
    "orfao": false
   },
   {
@@ -9916,7 +9946,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 205,
+   "usado_por": 206,
    "orfao": false
   },
   {
@@ -10096,7 +10126,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 169,
+   "usado_por": 170,
    "orfao": false
   },
   {
@@ -10223,7 +10253,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 153,
+   "usado_por": 154,
    "orfao": false
   },
   {
@@ -10282,7 +10312,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "orfao": false
   },
   {
@@ -10335,7 +10365,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 70,
+   "usado_por": 71,
    "orfao": false
   },
   {
@@ -12384,7 +12414,7 @@
     "PontoPage"
    ],
    "export_default": "PontoPage",
-   "linhas": 823,
+   "linhas": 825,
    "dominio": "pages",
    "hooks_locais": [
     "useAbaNaUrl",

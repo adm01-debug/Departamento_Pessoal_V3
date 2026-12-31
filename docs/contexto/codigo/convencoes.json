@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (657)",
+   "src/components (659)",
    "src/pages (121)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/lib (32)"
   ],
   "testes": [
-   "co-localizado (__tests__) (1021)",
+   "co-localizado (__tests__) (1022)",
    "co-localizado (*.test) (191)",
    "e2e/ (38)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 26,
  "extensao_componentes": [
-  ".tsx (786)"
+  ".tsx (788)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(ponto): a pessoa pede, acompanha e cancela o ajuste do proprio ponto (#2232)",
    "feat(ferias): media de horas extras so do ponto aprovado, recusa calculo sem ponto e registra quem informou (#2229)",
    "docs: relatório completo da auditoria de branches, com prova linha a linha (#2215)",
    "fix: botoes de editar e excluir reaparecem no teclado e a agenda de ferias mostra o erro legivel (#2220)",
-   "fix: corrige telas de holerite, folha, afastamento e configurações (#2213)",
-   "chore: relatório da auditoria de branches de 31/12/2026 (#2212)"
+   "fix: corrige telas de holerite, folha, afastamento e configurações (#2213)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
