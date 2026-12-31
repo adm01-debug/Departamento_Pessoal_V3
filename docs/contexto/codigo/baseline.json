@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "05b2c97e0e606b5d84da6b2b86f948e154469657",
+  "commit": "44df54ba063da4ab2889429ad6e80d6cf7dc8099",
   "branch": "main",
-  "data_commit": "2026-12-31T09:55:59-03:00",
+  "data_commit": "2026-12-31T10:49:43-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "44df54b",
+    "data": "2026-12-31",
+    "assunto": "fix: botoes de editar e excluir reaparecem no teclado e a agenda de ferias mostra o erro legivel (#2220)"
+   },
    {
     "sha": "05b2c97",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "c7e2ae0",
     "data": "2026-12-29",
     "assunto": "feat(colaboradores): tela de conferencia das diferencas e do cadastro incompleto (E231) (#2176)"
-   },
-   {
-    "sha": "6ec85c9",
-    "data": "2026-12-29",
-    "assunto": "fix(contrato): leitura e assinatura por link usam a mesma conferência (DDL, não mergear sem o dono) (#2170)"
    }
   ],
-  "arquivos_mudados_7d": 1500,
+  "arquivos_mudados_7d": 1501,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 492
+    "mudancas": 493
    },
    {
     "pasta": "src/components/ponto",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/ferias",
-    "mudancas": 88
+    "mudancas": 89
    },
    {
     "pasta": "src/components/turnos",

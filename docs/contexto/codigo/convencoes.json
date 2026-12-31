@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: botoes de editar e excluir reaparecem no teclado e a agenda de ferias mostra o erro legivel (#2220)",
    "fix: corrige telas de holerite, folha, afastamento e configurações (#2213)",
    "chore: relatório da auditoria de branches de 31/12/2026 (#2212)",
    "chore(seguranca): imprime as 4 ocorrencias do verificador de segredos (#2208)",
-   "chore: atualiza o grafo do Graphify [auto] (#2210)",
-   "feat(banco): resgata as 6 migrations do lote 3 de 28/12 que ficaram fora da main (#2193)"
+   "chore: atualiza o grafo do Graphify [auto] (#2210)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
