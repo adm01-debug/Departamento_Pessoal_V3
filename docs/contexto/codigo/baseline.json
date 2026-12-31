@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "070306650f641f6759ef64abbbcd5a885f19f4ad",
+  "commit": "4b7861b8da2b9b8790f7a432be4cea7c12676b57",
   "branch": "main",
-  "data_commit": "2026-12-31T00:31:12-03:00",
+  "data_commit": "2026-12-31T06:47:58Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4b7861b",
+    "data": "2026-12-31",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#2210)"
+   },
    {
     "sha": "0703066",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "4717d78",
     "data": "2026-12-29",
     "assunto": "fix(design): altura dos botões em 32, 36 ou 40 px (E075 do PLANO-150) (#2166)"
-   },
-   {
-    "sha": "2ac1af5",
-    "data": "2026-12-29",
-    "assunto": "fix(design): concluir E005 e E048 e marcar as etapas ja implementadas (#2173)"
    }
   ],
-  "arquivos_mudados_7d": 1501,
+  "arquivos_mudados_7d": 1499,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 153
+    "mudancas": 152
    },
    {
     "pasta": "src/components/treinamentos",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 280
+    "commits": 279
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 9
+    "commits": 10
    }
   ]
  },
