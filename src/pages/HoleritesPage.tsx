@@ -263,7 +263,7 @@ export default function HoleritesPage() {
                                     {colab?.nome_completo || 'N/A'}
                                     {tabelasProvisoriasDe(h.detalhes).length > 0 && (
                                       <Badge variant="warning" className="ml-2">
-                                        Provis?rio
+                                        Provisório
                                       </Badge>
                                     )}
                                   </span>
