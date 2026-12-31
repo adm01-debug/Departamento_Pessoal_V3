@@ -19,16 +19,20 @@ import { conferirTabelas, divisorSemDia, dobraForaDoInss, lerDivisores } from '.
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import { somaCents } from '../_shared/money.ts';
 import { COLUNAS_HORAS, type DiaDoPonto } from '../_shared/horasDoPonto.ts';
-import { mediaHorasFerias, mesesSemPonto, type HorasSemPonto } from '../_shared/mediaHorasFerias.ts';
+import { mediaHorasFerias, mesesSemPonto } from '../_shared/mediaHorasFerias.ts';
 import { CHAVE_NOTURNO, percentualNoturno } from '../_shared/percentualNoturno.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const round2 = (n: number): number => Math.round((n + Number.EPSILON) * 100) / 100;
 
+const horas = z.number().min(0).max(1000);
+const dataBr = (iso: string): string => iso.slice(0, 10).split('-').reverse().join('/');
+
 const BodySchema = z.object({
   salario_base: z.number().positive().max(1_000_000),
   dias_ferias: z.number().int().min(1).max(30).default(30),
   dias_abono: z.number().int().min(0).max(10).default(0), // Art. 143 CLT
+  // Ausente com colaborador_id: conta os dependentes de IRRF do cadastro.
   dependentes_irrf: z.number().int().min(0).max(30).optional(),
   // Competência 'YYYY-MM' das férias — seleciona a tabela INSS do ano.
   // Opcional: simulações sem competência usam o mês corrente.
@@ -41,11 +45,14 @@ const BodySchema = z.object({
   // Etapa 128: quando a tela informa o periodo, ele manda (ela prioriza o mais
   // antigo com saldo, que justamente e o vencido).
   periodo_aquisitivo_id: z.string().uuid().optional(),
+  // Soma das horas dos meses do período anteriores ao ponto, informada pelo RH. Zero é resposta.
+  horas_sem_ponto: z.object({ he50: horas, he100: horas, noturno: horas }).strict().optional(),
 }).refine((d) => d.dias_ferias + d.dias_abono <= 30, {
   message: 'Soma de férias + abono não pode exceder 30 dias',
   path: ['dias_abono'],
 });
 
+// Handler exportado para teste de contrato (etapa 275); servidor só no entrypoint.
 export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
@@ -94,11 +101,12 @@ export async function handler(req: Request): Promise<Response> {
     let empresaIdFinal = empresa_id;
     let jornadaDoCadastro: number | string | null = null;
     if (colaborador_id) {
-      const { data: colab } = await admin
+      const { data: colab, error: colabErr } = await admin
         .from('colaboradores')
         .select('empresa_id, status, jornada_horas_mensais')
         .eq('id', colaborador_id)
         .maybeSingle();
+      if (colabErr) throw colabErr;
       if (!colab) return createErrorResponse('Colaborador não encontrado', 404, 'NOT_FOUND');
       // Etapa 138: colaborador desligado não tem férias calculáveis — o
       // vínculo já acabou.
@@ -136,8 +144,8 @@ export async function handler(req: Request): Promise<Response> {
     let diasDireito: number | null = null;
     let faltasPeriodo = 0;
     let mediaVariaveis = 0;
-    /** Só quando o ponto não cobre o período inteiro; `data` nula = pessoa sem ponto nenhum. */
-    let pontoDesde: { data: string | null } | null = null;
+    let mesesForaDoPonto = 0;
+    let diasSemAprovar = 0;
     // Etapa 128 do QA (RN-22): a dobra do art. 137 é decidida pelo banco em
     // `periodos_aquisitivos.em_dobra` — aqui só se lê a flag, nunca se recalcula a data.
     let emDobra = false;
@@ -180,13 +188,11 @@ export async function handler(req: Request): Promise<Response> {
         const fim = (pa as Record<string, unknown>).data_fim as string;
         const { data: regs, error: regsErr } = await admin
           .from('registros_ponto')
-          .select(COLUNAS_HORAS)
+          .select(`aprovado, ${COLUNAS_HORAS}`)
           .eq('colaborador_id', colaborador_id)
-          .eq('aprovado', true)
           .gte('data', inicio)
           .lte('data', fim);
         if (regsErr) throw regsErr;
-        // Ponto que começa depois do período: a hora extra anterior não está no sistema.
         const { data: primeiro, error: primeiroErr } = await admin
           .from('registros_ponto')
           .select('data')
@@ -196,9 +202,44 @@ export async function handler(req: Request): Promise<Response> {
           .maybeSingle();
         if (primeiroErr) throw primeiroErr;
         const desde = (primeiro as { data?: string } | null)?.data ?? null;
-        pontoDesde = desde === null || desde > inicio ? { data: desde } : null;
-        const dias = (regs ?? []) as DiaDoPonto[];
-        if (dias.length > 0) {
+        const hoje = new Date().toISOString().slice(0, 10);
+        const todos = (regs ?? []) as unknown as Array<DiaDoPonto & { aprovado: boolean | null }>;
+        const dias = todos.filter((d) => d.aprovado === true);
+        diasSemAprovar = todos.length - dias.length;
+        mesesForaDoPonto = mesesSemPonto({ inicio, fim, hoje, desde });
+        const semPonto = mesesForaDoPonto > 0 ? parsed.data.horas_sem_ponto : undefined;
+        if (mesesForaDoPonto > 0 && ferias_id && !semPonto) {
+          // Dividir por 12 sem esses meses pagaria a menos, calado.
+          const origem = desde && desde <= fim
+            ? `O ponto desta pessoa começa em ${dataBr(desde)}`
+            : 'Esta pessoa não tem ponto no sistema neste período';
+          const pendentes = diasSemAprovar > 0 ? ` Há também ${diasSemAprovar} dia(s) de ponto sem aprovação, fora da média.` : '';
+          return createErrorResponse(
+            `${origem}: faltam as horas de ${mesesForaDoPonto} mês(es) do período de ${dataBr(inicio)} a ${dataBr(fim)}.${pendentes}`,
+            422,
+            'PONTO_INCOMPLETO',
+            undefined,
+            req,
+          );
+        }
+        if (semPonto && ferias_id) {
+          // Hora digitada muda o valor pago: sem o registro de quem informou, não calcula.
+          const { error: registroErr } = await admin.from('audit_log').insert({
+            tabela: 'ferias',
+            registro_id: ferias_id,
+            acao: 'FERIAS_CALC',
+            user_id: userId,
+            dados_novos: {
+              evento: 'horas_sem_ponto',
+              empresa_id: empresaIdFinal ?? null,
+              meses: mesesForaDoPonto,
+              ponto_desde: desde,
+              ...semPonto,
+            },
+          });
+          if (registroErr) throw registroErr;
+        }
+        if (dias.length > 0 || semPonto) {
           const { data: divisores, error: divisoresErr } = await admin
             .from('parametros_fiscais')
             .select('vigencia_inicio, valor_fixo')
@@ -217,7 +258,8 @@ export async function handler(req: Request): Promise<Response> {
             percentualNoturno: percentualNoturno(cfgNoturno?.valor),
             inicio,
             fim,
-            hoje: new Date().toISOString().slice(0, 10),
+            hoje,
+            semPonto,
           });
         }
       }
@@ -309,7 +351,8 @@ export async function handler(req: Request): Promise<Response> {
         base_tributavel: baseTributavel,
         inss, irrf, liquido,
         media_variaveis: mediaVariaveis,
-        ...(pontoDesde ? { ponto_incompleto_desde: (pontoDesde as { data: string | null }).data } : {}),
+        meses_sem_ponto: mesesForaDoPonto,
+        dias_sem_aprovar: diasSemAprovar,
         dias_direito: diasDireito,
         faltas_periodo: faltasPeriodo,
         em_dobra: emDobra,

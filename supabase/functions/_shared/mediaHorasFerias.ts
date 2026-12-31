@@ -22,41 +22,13 @@ export interface HorasSemPonto {
   noturno: number;
 }
 
-const iso = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
-/**
- * Meses do período (contados da data de início) sem nenhum dia de ponto, no começo, no
- * meio ou no fim, e os trechos que eles formam. Sobra menor que 15 dias não conta (CLT, art. 146).
- */
-export function mesesSemPonto(p: { inicio: string; fim: string; hoje: string; datas: string[] }): {
-  meses: number;
-  trechos: Array<{ de: string; ate: string }>;
-} {
-  const inicio = data(p.inicio);
-  const limite = p.hoje < p.fim ? p.hoje : p.fim;
-  const total = Math.min(12, avosDesdeInicio(inicio, data(limite)));
-  const marco = (n: number) => {
-    const ultimo = new Date(inicio.getFullYear(), inicio.getMonth() + n + 1, 0).getDate();
-    return new Date(inicio.getFullYear(), inicio.getMonth() + n, Math.min(inicio.getDate(), ultimo));
-  };
-  const trechos: Array<{ de: string; ate: string }> = [];
-  let meses = 0;
-  let anteriorVazio = false;
-  for (let n = 0; n < total; n++) {
-    const de = iso(marco(n));
-    const vespera = marco(n + 1);
-    vespera.setDate(vespera.getDate() - 1);
-    const ate = iso(vespera) < limite ? iso(vespera) : limite;
-    const vazio = !p.datas.some((d) => d >= de && d <= ate);
-    if (vazio) {
-      meses++;
-      if (anteriorVazio) trechos[trechos.length - 1].ate = ate;
-      else trechos.push({ de, ate });
-    }
-    anteriorVazio = vazio;
-  }
-  return { meses, trechos };
+/** Meses do período sem ponto no sistema. Sobra menor que 15 dias não conta (CLT, art. 146). */
+export function mesesSemPonto(p: { inicio: string; fim: string; hoje: string; desde: string | null }): number {
+  const ate = p.hoje < p.fim ? p.hoje : p.fim;
+  if (p.desde === null || p.desde > ate) return avosDesdeInicio(data(p.inicio), data(ate));
+  const vespera = data(p.desde);
+  vespera.setDate(vespera.getDate() - 1);
+  return avosDesdeInicio(data(p.inicio), vespera);
 }
 
 export function mediaHorasFerias(p: {
