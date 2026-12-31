@@ -39,6 +39,7 @@ const calcular = (p: Caso = {}) =>
       if (a.tabela === 'colaboradores') return [{ empresa_id: EMPRESA, status: 'ativo', jornada_horas_mensais: null }];
       if (a.tabela === 'periodos_aquisitivos') return p.periodo === null ? [] : [{ ...PERIODO, ...(p.periodo as object) }];
       if (a.tabela === 'registros_ponto') {
+        if (!a.filtros.get('data')) return [{ data: '2025-01-13' }]; // o primeiro dia do ponto: a leitura do "desde"
         const dia = { horas_extras_50: '02:00:00', horas_extras_100: '00:00:00', he_banco_horas: '00:00:00' };
         return [
           ...(p.ponto ?? diasEm(TODOS, 5)).map((data) => ({ ...dia, data, aprovado: true })),

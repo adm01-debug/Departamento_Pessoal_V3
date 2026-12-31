@@ -15,9 +15,12 @@ import { captureException } from '../_shared/sentry.ts';
 import { tryWrite } from '../_shared/db-write.ts';
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
-import { conferirTabelas, divisorSemDia, lerDivisores } from '../_shared/tabelasLegais.ts';
+import { conferirTabelas, divisorSemDia, dobraForaDoInss, lerDivisores } from '../_shared/tabelasLegais.ts';
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import { somaCents } from '../_shared/money.ts';
+import { COLUNAS_HORAS, type DiaDoPonto } from '../_shared/horasDoPonto.ts';
+import { mediaHorasFerias, mesesSemPonto, type HorasSemPonto } from '../_shared/mediaHorasFerias.ts';
+import { CHAVE_NOTURNO, percentualNoturno } from '../_shared/percentualNoturno.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const round2 = (n: number): number => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -26,7 +29,7 @@ const BodySchema = z.object({
   salario_base: z.number().positive().max(1_000_000),
   dias_ferias: z.number().int().min(1).max(30).default(30),
   dias_abono: z.number().int().min(0).max(10).default(0), // Art. 143 CLT
-  dependentes_irrf: z.number().int().min(0).max(30).optional().default(0),
+  dependentes_irrf: z.number().int().min(0).max(30).optional(),
   // Competência 'YYYY-MM' das férias — seleciona a tabela INSS do ano.
   // Opcional: simulações sem competência usam o mês corrente.
   competencia: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
@@ -75,8 +78,9 @@ export async function handler(req: Request): Promise<Response> {
 
     const parsed = BodySchema.safeParse(raw);
     if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
-    const { salario_base, dias_abono, dependentes_irrf, colaborador_id, empresa_id, competencia, ferias_id, periodo_aquisitivo_id } = parsed.data;
+    const { salario_base, dias_abono, colaborador_id, empresa_id, competencia, ferias_id, periodo_aquisitivo_id } = parsed.data;
     let { dias_ferias } = parsed.data;
+    let dependentes_irrf = parsed.data.dependentes_irrf ?? 0;
 
     const admin = createClient(supabaseUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false },
@@ -132,6 +136,8 @@ export async function handler(req: Request): Promise<Response> {
     let diasDireito: number | null = null;
     let faltasPeriodo = 0;
     let mediaVariaveis = 0;
+    /** Só quando o ponto não cobre o período inteiro; `data` nula = pessoa sem ponto nenhum. */
+    let pontoDesde: { data: string | null } | null = null;
     // Etapa 128 do QA (RN-22): a dobra do art. 137 é decidida pelo banco em
     // `periodos_aquisitivos.em_dobra` — aqui só se lê a flag, nunca se recalcula a data.
     let emDobra = false;
@@ -143,7 +149,7 @@ export async function handler(req: Request): Promise<Response> {
       const periodoQuery = admin
         .from('periodos_aquisitivos')
         .select('dias_direito, faltas_periodo, data_inicio, data_fim, em_dobra');
-      const { data: pa } = periodo_aquisitivo_id
+      const { data: pa, error: paErr } = periodo_aquisitivo_id
         ? await periodoQuery
             .eq('id', periodo_aquisitivo_id)
             .eq('colaborador_id', colaborador_id)
@@ -153,38 +159,76 @@ export async function handler(req: Request): Promise<Response> {
             .order('data_inicio', { ascending: false })
             .limit(1)
             .maybeSingle();
+      // Calado, o recibo sairia sem a dobra e sem a média, e a aprovação seguiria.
+      if (paErr) throw paErr;
+      if (!pa && ferias_id) {
+        return createErrorResponse(
+          'Recibo não calculado: período aquisitivo não encontrado para este colaborador.',
+          422,
+          'PERIODO_NAO_ENCONTRADO',
+          undefined,
+          req,
+        );
+      }
       if (pa) {
         diasDireito = Number((pa as Record<string, unknown>).dias_direito) || null;
         faltasPeriodo = Number((pa as Record<string, unknown>).faltas_periodo) || 0;
         emDobra = (pa as Record<string, unknown>).em_dobra === true;
         if (diasDireito !== null && diasDireito < dias_ferias) dias_ferias = Math.max(0, diasDireito);
-        // Média de variáveis (HE 50/100 + noturno) do período aquisitivo.
-        const { data: regs } = await admin
+        // Média de horas extras e noturno do período aquisitivo, só do ponto aprovado, como na folha.
+        const inicio = (pa as Record<string, unknown>).data_inicio as string;
+        const fim = (pa as Record<string, unknown>).data_fim as string;
+        const { data: regs, error: regsErr } = await admin
           .from('registros_ponto')
-          .select('horas_extras_50, horas_extras_100, horas_noturnas')
+          .select(COLUNAS_HORAS)
           .eq('colaborador_id', colaborador_id)
-          .gte('data', (pa as Record<string, unknown>).data_inicio as string)
-          .lte('data', (pa as Record<string, unknown>).data_fim as string);
-        const rows = (regs ?? []) as { horas_extras_50: number | null; horas_extras_100: number | null; horas_noturnas: number | null }[];
-        if (rows.length > 0) {
+          .eq('aprovado', true)
+          .gte('data', inicio)
+          .lte('data', fim);
+        if (regsErr) throw regsErr;
+        // Ponto que começa depois do período: a hora extra anterior não está no sistema.
+        const { data: primeiro, error: primeiroErr } = await admin
+          .from('registros_ponto')
+          .select('data')
+          .eq('colaborador_id', colaborador_id)
+          .order('data', { ascending: true })
+          .limit(1)
+          .maybeSingle();
+        if (primeiroErr) throw primeiroErr;
+        const desde = (primeiro as { data?: string } | null)?.data ?? null;
+        pontoDesde = desde === null || desde > inicio ? { data: desde } : null;
+        const dias = (regs ?? []) as DiaDoPonto[];
+        if (dias.length > 0) {
           const { data: divisores, error: divisoresErr } = await admin
             .from('parametros_fiscais')
             .select('vigencia_inicio, valor_fixo')
             .eq('tipo', 'divisor_hora')
             .eq('ativo', true);
           if (divisoresErr) throw divisoresErr;
-          const valorHora = salario_base / divisorSemDia(inssRef, jornadaDoCadastro, lerDivisores(divisores));
-          const meses = Math.max(1, Math.ceil(rows.length / 30));
-          const soma = rows.reduce(
-            (acc, r) =>
-              acc +
-              (Number(r.horas_extras_50) || 0) * 1.5 +
-              (Number(r.horas_extras_100) || 0) * 2 +
-              (Number(r.horas_noturnas) || 0) * 0.2,
-            0,
-          );
-          mediaVariaveis = round2((soma * valorHora) / meses);
+          const { data: cfgNoturno, error: noturnoErr } = await admin
+            .from('configuracoes')
+            .select('valor')
+            .eq('chave', CHAVE_NOTURNO)
+            .maybeSingle();
+          if (noturnoErr) throw noturnoErr;
+          mediaVariaveis = mediaHorasFerias({
+            dias,
+            valorHora: salario_base / divisorSemDia(inssRef, jornadaDoCadastro, lerDivisores(divisores)),
+            percentualNoturno: percentualNoturno(cfgNoturno?.valor),
+            inicio,
+            fim,
+            hoje: new Date().toISOString().slice(0, 10),
+          });
         }
+      }
+      if (parsed.data.dependentes_irrf === undefined) {
+        const { count, error: depsErr } = await admin
+          .from('dependentes')
+          .select('id', { count: 'exact', head: true })
+          .eq('colaborador_id', colaborador_id)
+          .eq('para_irrf', true);
+        if (depsErr) throw depsErr;
+        dependentes_irrf = count ?? 0;
       }
     }
 
@@ -206,8 +250,9 @@ export async function handler(req: Request): Promise<Response> {
     // INSS/IRRF incidem sobre férias + 1/3, NÃO sobre abono pecuniário (art. 7º § único Lei 8.212)
     // Com a dobra, a base tributável é o valor dobrado.
     const baseTributavel = round2(vf + tc + dobraFerias + dobraTerco);
-    const inss = calcularINSS(baseTributavel, inssRef);
-    const irrf = calcIRRF(baseTributavel, dependentes_irrf, inssRef);
+    const semDobra = dobraForaDoInss() && emDobra;
+    const inss = calcularINSS(semDobra ? round2(vf + tc) : baseTributavel, inssRef);
+    const irrf = calcIRRF(baseTributavel, dependentes_irrf, inssRef, 0, semDobra ? inss : undefined);
     const liquido = round2(bruto - inss - irrf);
 
     // Persistência: quando ferias_id vem, o cálculo fica gravado na
@@ -264,6 +309,7 @@ export async function handler(req: Request): Promise<Response> {
         base_tributavel: baseTributavel,
         inss, irrf, liquido,
         media_variaveis: mediaVariaveis,
+        ...(pontoDesde ? { ponto_incompleto_desde: (pontoDesde as { data: string | null }).data } : {}),
         dias_direito: diasDireito,
         faltas_periodo: faltasPeriodo,
         em_dobra: emDobra,
