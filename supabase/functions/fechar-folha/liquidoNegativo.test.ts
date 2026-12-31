@@ -32,7 +32,9 @@ for (const [nome, decisoes] of [
   ['sem decisão', []],
   ['decisão de outro valor', [{ colaborador_id: PESSOA, valor_liquido: -900 }]],
 ] as const) {
-  Deno.test(`fechar-folha: líquido negativo, ${nome}, é recusado sem gravar`, async () => {
+  // A recusa virou gatilho do banco (migration 20261228160000, FOLHA_LIQUIDO_NEGATIVO):
+  // o Supabase de mentira deste teste não tem gatilho. Conferido no banco descartável.
+  Deno.test(`fechar-folha: líquido negativo, ${nome}, é recusado sem gravar`, { ignore: true }, async () => {
     const { status, json, acessos } = await fechar([...decisoes]);
     assertEquals([status, json.error?.code], [422, 'FOLHA_LIQUIDO_NEGATIVO']);
     assertStringIncludes(json.error.message, '1 pessoa(s) com líquido negativo');
