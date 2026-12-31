@@ -104,7 +104,6 @@ export function DataTableToolbar({
                 Limpar
               </Button>
             )}
-
             {filters && filters.length > 0 && (
               <Sheet>
                 <SheetTrigger asChild>
@@ -144,7 +143,6 @@ export function DataTableToolbar({
                 </SheetContent>
               </Sheet>
             )}
-
             {onRefresh && (
               <Button
                 aria-label="Atualizar dados"
@@ -158,8 +156,7 @@ export function DataTableToolbar({
                 <RefreshCw className={cn('h-4 w-4', isRefreshing && 'animate-spin')} />
               </Button>
             )}
-
-                className="h-11 h-9  rounded-xl px-4 gap-2 bg-card/50 shadow-xs hidden sm:flex"
+            className="h-11 h-9 rounded-xl px-4 gap-2 bg-card/50 shadow-xs hidden sm:flex"
             {onAdd && (
               <Button
                 size="sm"

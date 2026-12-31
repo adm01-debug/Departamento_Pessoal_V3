@@ -242,8 +242,8 @@ export function GestaoRegistrosPonto() {
                   >
                     <ShieldCheck className="h-3 w-3" /> Fechar Período
                   </Button>
-                    className="h-full px-2 text-caption gap-1 border-r rounded-none hover:bg-info/10"
-                    className="h-full px-2 text-caption gap-1 rounded-none hover:bg-destructive/10"
+                  className="h-full px-2 text-caption gap-1 border-r rounded-none hover:bg-info/10" className="h-full
+                  px-2 text-caption gap-1 rounded-none hover:bg-destructive/10"
                 </div>
               </div>
             </div>

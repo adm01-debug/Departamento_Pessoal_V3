@@ -253,7 +253,7 @@ export default function PassivoTrabalhistaPage() {
             <RefreshCw className={cn('h-4 w-4 mr-2', isLoading && 'animate-spin')} />
             Atualizar
           </Button>
-            className="rounded-xl"
+          className="rounded-xl"
         </div>
       }
     >

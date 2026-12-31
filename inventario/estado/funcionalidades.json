@@ -1,7 +1,7 @@
 {
-  "gerado_em": "2026-12-28T10:25:11.739Z",
-  "total": 20,
-  "verificados": 20,
+  "gerado_em": "2026-12-31T12:35:43.368Z",
+  "total": 19,
+  "verificados": 19,
   "regressoes": 0,
   "resultado": "OK",
   "funcionalidades": [
@@ -152,14 +152,6 @@
     {
       "id": "F-19",
       "nome": "Nine-Box / Desempenho",
-      "status": "VERIFICADO",
-      "faltas_tabela": [],
-      "tabelas_sem_rls": [],
-      "faltas_edge": []
-    },
-    {
-      "id": "F-20",
-      "nome": "Exportacao de Dados",
       "status": "VERIFICADO",
       "faltas_tabela": [],
       "tabelas_sem_rls": [],

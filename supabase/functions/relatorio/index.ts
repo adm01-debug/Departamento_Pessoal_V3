@@ -5,7 +5,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { corsHeaders, createErrorResponse } from '../_shared/contract.ts';
 
-serve((req: Request): Response => {
+export function handler(req: Request): Response {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
   return createErrorResponse(
     'Funcao descontinuada: gerar relatorio nao e permitido',
@@ -14,4 +14,6 @@ serve((req: Request): Response => {
     undefined,
     req,
   );
-});
+}
+
+if (import.meta.main) serve(handler);
