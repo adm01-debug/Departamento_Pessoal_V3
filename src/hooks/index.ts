@@ -165,3 +165,6 @@ export { useVinculosResumo, useVinculosColaborador, useRecontratarColaborador } 
 
 // SST por colaborador (incidentes, CAT, riscos)
 export { useIncidentesColaborador, useCatColaborador, useRiscosColaborador } from './useSSTColaborador';
+
+// Capas do hub de treinamentos (leitura das imagens ja geradas no servidor)
+export { useTrainingImages } from './useTrainingImages';

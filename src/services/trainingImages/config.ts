@@ -6,10 +6,10 @@
  *
  *   VITE_TRAINING_IMAGES=true
  *
- * Ligar o interruptor NÃO gera nada sozinho: a geração depende de um provedor
- * configurado no BACKEND (`definirTrainingImageProvider`) e de uma Edge
- * Function autenticada. O interruptor serve apenas para o frontend LER as capas
- * já concluídas em `public.training_images`.
+ * Ligar o interruptor NÃO gera nada sozinho: a geração vive no servidor
+ * (`supabase/functions/training-image-*` + `_shared/trainingImages/`), que usa
+ * um provedor configurado no BACKEND. O interruptor serve apenas para o
+ * frontend LER as capas já concluídas em `public.training_images`.
  *
  * ⚠ ESTA FLAG NÃO É SEGURANÇA. Ela controla apenas a leitura no cliente; quem
  *    autoriza escrita/geração é o banco (RLS + função `claim_training_image`),

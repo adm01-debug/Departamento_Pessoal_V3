@@ -47,17 +47,15 @@ describe('nenhuma conexão com a OpenAI nesta fase', () => {
     expect(CODIGO).not.toMatch(/OPENAI_API_KEY/);
   });
 
-  it('não há chamada de rede no módulo de provedor nem no serviço de solicitação', () => {
-    const provider = readFileSync(path.join(RAIZ, 'src/services/trainingImages/provider.ts'), 'utf8')
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/\/\/[^\n]*/g, '');
-    expect(provider).not.toMatch(/\bfetch\s*\(/);
-    expect(provider).not.toMatch(/supabase/);
-
+  it('o navegador não tem provedor nem pedido de geração: o adaptador vive no servidor', () => {
+    // A geração (provedor, pedido, briefing, hash) foi removida do navegador na E119.
+    // O adaptador OpenAI fica em supabase/functions/_shared/trainingImages/openaiProvider.ts,
+    // que só o servidor importa — o frontend não pode citá-lo.
+    expect(CODIGO).not.toMatch(/openaiProvider/);
     const servico = readFileSync(path.join(RAIZ, 'src/services/trainingImages/service.ts'), 'utf8');
-    const trechoSolicitacao = servico.slice(servico.indexOf('export async function solicitarGeracaoImagem'));
-    expect(trechoSolicitacao).not.toMatch(/\bfetch\s*\(/);
-    expect(trechoSolicitacao).not.toMatch(/api\.openai/i);
+    expect(servico).not.toMatch(/\bfetch\s*\(/);
+    expect(servico).not.toMatch(/api\.openai/i);
+    expect(servico).not.toMatch(/solicitarGeracaoImagem/);
   });
 
   it('.env.example expõe apenas a flag de LEITURA, nunca uma chave de cliente', () => {

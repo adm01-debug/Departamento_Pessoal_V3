@@ -1,9 +1,10 @@
-> **Nota de resgate (2026-11-16).** Este roteiro depende de
+> **Nota (2026-12-31).** Os arquivos de que este roteiro depende —
 > `scripts/training-images-homolog/homolog.mjs`, `scheduler-enable.sql`,
-> `scheduler-disable.sql` e `scheduler-status.sql`, que **não estão nesta
-> alteração**: vêm na recuperação da camada de aplicação das capas. Até esses
-> arquivos chegarem à `main`, o procedimento abaixo é histórico, não
-> reproduzível.
+> `scheduler-disable.sql` e `scheduler-status.sql` — **já estão na `main`**.
+> Na E119 a camada morta de geração de capas no navegador (`provider`, `request`,
+> `briefing`, `hash`, upload e `solicitarGeracaoImagem`) foi removida do frontend:
+> a geração vive só no servidor (`supabase/functions/training-image-*` +
+> `_shared/trainingImages/`). A homologação continua não executada.
 
 # Homologação isolada — Hub de imagens (alternativa ao Docker)
 

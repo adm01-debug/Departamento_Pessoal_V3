@@ -1,17 +1,21 @@
 /**
  * ============================================================================
- * CAMADA DE IMAGENS DO HUB DE TREINAMENTOS — API pública.
+ * CAMADA DE IMAGENS DO HUB DE TREINAMENTOS — API pública de LEITURA.
  *
- * Ponto único de importação para as quatro áreas:
+ * Ponto único de importação:
  *
  *   import { TrainingCover } from '@/components/treinamentos/TrainingCover';
  *   import { carregarImagensDaEmpresa, resolverImagemDoMapa } from '@/services/trainingImages';
  *
- * O QUE ESTA CAMADA NÃO FAZ (nesta fase):
+ * O QUE ESTA CAMADA FAZ:
+ *   • lê as capas já geradas no bucket privado `training-images` (por empresa);
+ *   • resolve herança: turma/certificado usam a capa do CURSO de origem.
+ *
+ * O QUE ESTA CAMADA NÃO FAZ:
+ *   • não gera imagem: a geração (fila, quota, provedor, OpenAI) vive no
+ *     servidor, em supabase/functions/training-image-*;
  *   • não chama OpenAI nem qualquer API paga;
- *   • não gera imagens ao abrir/renderizar a página;
- *   • não persiste solicitações pendentes;
- *   • não expõe configuração de prompt/modelo/resolução ao usuário.
+ *   • não envia arquivo ao Storage pelo navegador.
  * ============================================================================
  */
 export {
@@ -25,8 +29,6 @@ export {
   validarCaminhoDaEmpresa,
 } from './paths';
 
-export { sha256Hex } from './hash';
-
 export {
   TRAINING_IMAGES_GC_MS,
   TRAINING_IMAGES_LIMITE_BYTES,
@@ -36,51 +38,15 @@ export {
   imagensDeTreinamentoHabilitadas,
 } from './config';
 
-export {
-  TrainingImageIntegrationDisabledError,
-  TrainingImageProviderError,
-  definirTrainingImageProvider,
-  integracaoDeImagensAtiva,
-  obterTrainingImageProvider,
-  trainingImageProviderDesativado,
-} from './provider';
+export { assinarCaminhosDaEmpresa, urlAssinadaDoCaminho } from './storage';
 
-export {
-  DESCRICAO_MAX,
-  NOME_MAX,
-  PROMPT_VERSION,
-  montarBriefingVisual,
-  paletaPorCategoria,
-  sanearTexto,
-} from './briefing';
-export type { BriefingVisual, EntradaBriefing } from './briefing';
-
-export { hashConteudo, montarOperationId, montarSolicitacaoImagem } from './request';
-export type { EntradaSolicitacaoImagem } from './request';
-
-export { assinarCaminhosDaEmpresa, enviarImagemGerada, urlAssinadaDoCaminho, validarArquivoDeCapa } from './storage';
-export type { UploadImagemTreinamento } from './storage';
-
-export {
-  MAPA_IMAGENS_VAZIO,
-  TENTATIVAS_MAX,
-  carregarImagensDaEmpresa,
-  limparControleDeGeracao,
-  mensagemSeguraDoErro,
-  resolverImagemDoMapa,
-  solicitarGeracaoImagem,
-} from './service';
+export { MAPA_IMAGENS_VAZIO, carregarImagensDaEmpresa, resolverImagemDoMapa } from './service';
 
 export type {
-  GeneratedTrainingImage,
   TrainingContentType,
   TrainingCoverFormat,
-  TrainingImageArtDirection,
   TrainingImageMap,
-  TrainingImageProvider,
   TrainingImageRecord,
-  TrainingImageRequest,
-  TrainingImageRequestResult,
   TrainingImageStatus,
 } from './types';
 export { TRAINING_CONTENT_TYPES } from './types';
