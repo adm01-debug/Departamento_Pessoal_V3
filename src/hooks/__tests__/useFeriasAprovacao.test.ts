@@ -132,7 +132,39 @@ describe('useFeriasAprovacao', () => {
       await result.current.aprovarRH('f1');
     });
 
-    expect(mockAprovarRH).toHaveBeenCalledWith('f1', 'emp-1', 'user-1');
+    expect(mockAprovarRH).toHaveBeenCalledWith('f1', 'emp-1', 'user-1', undefined);
+  });
+
+  it('aprovarRH avisa dos dias de ponto sem aprovação', async () => {
+    mockAprovarRH.mockResolvedValue({ diasSemAprovar: 2 });
+    const { result } = renderHook(() => useFeriasAprovacao(), { wrapper });
+    await act(async () => {
+      await result.current.aprovarRH('f1');
+    });
+    await waitFor(() =>
+      expect(mockToastWarning).toHaveBeenCalledWith(expect.stringContaining('2 dia(s) de ponto'), { duration: 15000 })
+    );
+  });
+
+  it('faltando meses de ponto, abre o pedido das horas e aprova com o que o RH informou', async () => {
+    mockToastError.mockClear();
+    const falta = Object.assign(new Error('faltam as horas de 6 mês(es)'), { code: 'PONTO_INCOMPLETO' });
+    mockAprovarRH.mockRejectedValueOnce(falta).mockResolvedValueOnce({ diasSemAprovar: 0 });
+    const { result } = renderHook(() => useFeriasAprovacao(), { wrapper });
+    await act(async () => {
+      await result.current.aprovarRH('f1');
+    });
+    await waitFor(() =>
+      expect(result.current.pontoIncompleto).toEqual({ id: 'f1', mensagem: 'faltam as horas de 6 mês(es)' })
+    );
+    expect(mockToastError).not.toHaveBeenCalled();
+
+    const horas = { he50: 10, he100: 0, noturno: 0 };
+    await act(async () => {
+      await result.current.aprovarRH('f1', horas);
+    });
+    expect(mockAprovarRH).toHaveBeenLastCalledWith('f1', 'emp-1', 'user-1', horas);
+    await waitFor(() => expect(result.current.pontoIncompleto).toBeNull());
   });
 
   it('aprovarRH creates notification', async () => {

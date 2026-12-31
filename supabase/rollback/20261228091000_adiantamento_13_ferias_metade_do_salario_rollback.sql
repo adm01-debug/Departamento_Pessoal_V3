@@ -2,6 +2,10 @@
 -- função como estava no banco em 27/12/2026 e tira a rubrica 1056 da base do FGTS.
 -- Não mexe em férias pedidas nem em folha calculada nesse meio-tempo. Atenção: a
 -- versão antiga recusa todo pedido (grava em coluna que não existe na trilha).
+-- Transacao obrigatoria: a recusa (RAISE EXCEPTION) cancela tudo; sem isto o psql seguia
+-- e executava os comandos seguintes. Rodar com: psql -v ON_ERROR_STOP=1 --single-transaction
+\set ON_ERROR_STOP on
+BEGIN;
 
 CREATE OR REPLACE FUNCTION public.solicitar_adiantamento_13_ferias(p_ferias_id uuid)
  RETURNS jsonb
@@ -104,3 +108,5 @@ UPDATE public.rubricas_folha
 UPDATE public.rubricas_folha
    SET ativo = false, updated_at = now()
  WHERE codigo IN ('5018', '5019') AND empresa_id IS NULL AND ativo;
+
+COMMIT;

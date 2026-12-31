@@ -3,6 +3,9 @@ import { test, expect } from '@playwright/test';
 test.describe('Fuzz Testing: Formulário de Admissão', () => {
   test('deve lidar com entradas extremas sem crashar', async ({ page }) => {
     await page.goto('/colaboradores/novo');
+    // Sem sessão o app cai em /login e nenhum campo abaixo existe: o teste
+    // mediria a tela de login e "passaria" (alarme 9339).
+    await expect(page).not.toHaveURL(/\/login/, { timeout: 15_000 });
 
     // Tenta submeter campos com strings gigantes e caracteres especiais
     const longString = 'A'.repeat(5000);

@@ -14,6 +14,11 @@
 -- AS 7 FUNCOES VOLTAM AO CORPO DA MAIN, byte a byte (20261227160000, 20260717175440,
 -- 20261227090000, 20261227093000). definir_numero_relogio e NOVA: e removida.
 -- O gatilho trg_relogio_confirma_lancamento sai junto com a funcao que ele chama.
+-- Transacao obrigatoria: a recusa (RAISE EXCEPTION) cancela tudo; sem isto o psql seguia
+-- e executava os comandos seguintes. Rodar com: psql -v ON_ERROR_STOP=1 --single-transaction
+\set ON_ERROR_STOP on
+BEGIN;
+
 CREATE OR REPLACE FUNCTION public.fn_relogio_confirma_lancamento()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public, pg_temp AS $fn$
 BEGIN
@@ -396,3 +401,5 @@ END;
 $$;
 DROP TRIGGER IF EXISTS trg_relogio_confirma_lancamento ON public.batidas_ponto;
 DROP FUNCTION IF EXISTS public.definir_numero_relogio(uuid, text);
+
+COMMIT;

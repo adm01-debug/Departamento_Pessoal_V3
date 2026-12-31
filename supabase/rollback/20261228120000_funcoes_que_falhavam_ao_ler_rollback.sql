@@ -1,6 +1,10 @@
 -- Desfaz a 20261228120000: devolve cada funcao ao corpo que estava em producao em 29/12/2026, conferido por md5.
 -- Volte antes a 20261228125000. Depois desta volta, essas funcoes falham ao ler como falhavam antes: so para emergencia.
 -- Nenhuma linha muda.
+-- Transacao obrigatoria: a recusa (RAISE EXCEPTION) cancela tudo; sem isto o psql seguia
+-- e executava os comandos seguintes. Rodar com: psql -v ON_ERROR_STOP=1 --single-transaction
+\set ON_ERROR_STOP on
+BEGIN;
 
 CREATE OR REPLACE FUNCTION public.audit_delete_operation()
  RETURNS trigger
@@ -616,3 +620,5 @@ $function$
 
 REVOKE ALL ON FUNCTION public.contrato_preview_url_por_token(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.contrato_preview_url_por_token(text) TO anon, authenticated, service_role;
+
+COMMIT;
