@@ -5,6 +5,12 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # Agendado: a suíte autenticada fala com o projeto canônico (produção) e é a
+  # origem de quase toda a cota de chamadas de função. Ordem do dono (recado
+  # 10938): o conjunto autenticado roda uma vez por noite na main, não a cada
+  # push; o público continua em toda entrega. 03:17 UTC = 00:17 em Brasília.
+  schedule:
+    - cron: '17 3 * * *'
   # W61: E2E manual no projeto canônico com seleção de suite e ref.
   workflow_dispatch:
     inputs:
@@ -29,6 +35,40 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Decide se o push em main merece a suíte autenticada (recado 10938).
+  # Precisa do repositório inteiro para o paths-filter calcular o diff.
+  mudancas:
+    name: Mudanças de caminho (E2E)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      tela_ou_funcao: ${{ steps.filtro.outputs.tela_ou_funcao }}
+      testes_e2e: ${{ steps.filtro.outputs.testes_e2e }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filtro
+        with:
+          filters: |
+            tela_ou_funcao:
+              - 'src/**'
+              - 'index.html'
+              - 'public/**'
+              - 'vite.config.*'
+              - 'playwright.config.*'
+              - 'e2e/**'
+              - 'supabase/functions/**'
+            testes_e2e:
+              - 'e2e/**'
+              - 'playwright.config.*'
+
   playwright-public:
     name: Playwright público (PR)
     # Codex review (P2, PR #238): workflow_dispatch com project=public/all
@@ -110,15 +150,25 @@ jobs:
 
   playwright:
     name: Playwright E2E
+    # Recado 10938: `mudancas` só existe no push em main; nos demais eventos o
+    # needs é ignorado e o if abaixo decide sozinho.
+    needs: mudancas
     # As quatro identidades são sintéticas, mas ainda concedem escrita no
     # projeto canônico. Não expor suas credenciais a código de pull request.
     # O gate autenticado roda no SHA já integrado em main.
     # W65: workflow_dispatch também roda este job (credentials disponíveis).
     # Codex review (P2, PR #238): dispatch com project=public não precisa
     # deste job (sem secrets) — ver playwright-public acima.
+    # Recado 10938: o autenticado deixa de rodar a cada push em main (é a
+    # origem de ~5.700 chamadas de função a cada 3 h contra o canônico).
+    # Fica na agenda noturna, no disparo manual e no push em main que encoste
+    # em tela ou função — exatamente quando a entrega pode ter mexido no que
+    # este teste cobre. Mudança só de migration/doc/teste não acorda a suíte.
     if: >-
-      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'workflow_dispatch' && inputs.project != 'public')
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && inputs.project != 'public') ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+       (needs.mudancas.outputs.tela_ou_funcao == 'true' || needs.mudancas.outputs.testes_e2e == 'true'))
     runs-on: ubuntu-24.04 # ver playwright-public acima: ubuntu-latest=26.04 falta pacotes de fonte
     # W65: timeout reduzido de 30 para 20 min (suite atual termina em ~12 min).
     # Sharding (matrix: shard [1,2]) foi avaliado mas descartado: auth state
