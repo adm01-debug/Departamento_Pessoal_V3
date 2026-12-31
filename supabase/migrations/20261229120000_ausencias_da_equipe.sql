@@ -345,3 +345,7 @@ BEGIN
   RETURN v_result;
 END;
 $function$;
+
+-- Corpo novo nao herda privilegio antigo: quem e visitante nao executa indicador de pessoa.
+REVOKE ALL ON FUNCTION public.get_indicadores_pessoal(uuid, integer, integer) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_indicadores_pessoal(uuid, integer, integer) TO authenticated, service_role;
