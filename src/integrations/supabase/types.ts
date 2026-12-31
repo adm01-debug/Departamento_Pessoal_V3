@@ -18833,6 +18833,51 @@ export type Database = {
           },
         ]
       }
+      registros_excluidos: {
+        Row: {
+          dados: Json
+          empresa_id: string | null
+          excluido_em: string
+          excluido_por: string | null
+          id: number
+          lote: number
+          origem: Json
+          registro_id: string | null
+          restaurado_em: string | null
+          restaurado_por: string | null
+          sem_conteudo: boolean
+          tabela: string
+        }
+        Insert: {
+          dados: Json
+          empresa_id?: string | null
+          excluido_em?: string
+          excluido_por?: string | null
+          id?: never
+          lote: number
+          origem?: Json
+          registro_id?: string | null
+          restaurado_em?: string | null
+          restaurado_por?: string | null
+          sem_conteudo?: boolean
+          tabela: string
+        }
+        Update: {
+          dados?: Json
+          empresa_id?: string | null
+          excluido_em?: string
+          excluido_por?: string | null
+          id?: never
+          lote?: number
+          origem?: Json
+          registro_id?: string | null
+          restaurado_em?: string | null
+          restaurado_por?: string | null
+          sem_conteudo?: boolean
+          tabela?: string
+        }
+        Relationships: []
+      }
       registros_ponto: {
         Row: {
           aprovado: boolean | null
@@ -27126,6 +27171,26 @@ export type Database = {
         Returns: undefined
       }
       refresh_dashboard_mvs: { Args: never; Returns: Json }
+      listar_registros_excluidos: {
+        Args: {
+          p_antes_de?: number
+          p_empresa_id: string
+          p_limite?: number
+          p_tabela?: string
+        }
+        Returns: {
+          em_cascata: boolean
+          excluido_em: string
+          excluido_por_nome: string
+          id: number
+          registro_id: string
+          restaurado_em: string
+          restauravel: boolean
+          rotulo: string
+          tabela: string
+        }[]
+      }
+      restaurar_registro_excluido: { Args: { p_id: number }; Returns: number }
       registrar_auditoria: {
         Args: {
           p_acao: string
