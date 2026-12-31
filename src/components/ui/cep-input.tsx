@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import { maskCEP } from '@/lib/masks';
 import { Input } from './input';
 import { Button } from './button';
 import { Loader2, Search, CheckCircle2 } from 'lucide-react';
@@ -26,13 +27,8 @@ export interface Address {
   ibge?: string;
 }
 
-const formatCEP = (value: string): string => {
-  const cleaned = value.replace(/\D/g, '').slice(0, 8);
-  return cleaned.replace(/(\d{5})(\d)/, '$1-$2');
-};
-
 export function CEPInput({ value: controlledValue, onChange, onAddressFound, className, disabled, id }: CEPInputProps) {
-  const [displayValue, setDisplayValue] = useState(controlledValue ? formatCEP(controlledValue) : '');
+  const [displayValue, setDisplayValue] = useState(controlledValue ? maskCEP(controlledValue) : '');
   const [lastControlled, setLastControlled] = useState(controlledValue);
   const [loading, setLoading] = useState(false);
   const [found, setFound] = useState(false);
@@ -41,7 +37,7 @@ export function CEPInput({ value: controlledValue, onChange, onAddressFound, cla
   // Sincroniza com a prop controlada durante o render (sem useEffect/setState-in-effect).
   if (controlledValue !== lastControlled) {
     setLastControlled(controlledValue);
-    if (controlledValue) setDisplayValue(formatCEP(controlledValue));
+    if (controlledValue) setDisplayValue(maskCEP(controlledValue));
   }
 
   const searchCEP = async () => {
@@ -77,7 +73,7 @@ export function CEPInput({ value: controlledValue, onChange, onAddressFound, cla
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const formatted = formatCEP(e.target.value);
+    const formatted = maskCEP(e.target.value);
     setDisplayValue(formatted);
     setFound(false);
     onChange?.(e.target.value.replace(/\D/g, ''));

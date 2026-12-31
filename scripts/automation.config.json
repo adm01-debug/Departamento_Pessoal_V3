@@ -1089,66 +1089,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
-      "id": "legacy-be08d2fe7872e0fb",
-      "kind": "legacy",
-      "files": [
-        "scripts/generate-component.js"
-      ],
-      "manual": [
-        "node",
-        "scripts/generate-component.js"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referências literais: scripts/index.js. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-9d7ecd13adb5e973",
-      "kind": "legacy",
-      "files": [
-        "scripts/generate-hook.js"
-      ],
-      "manual": [
-        "node",
-        "scripts/generate-hook.js"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referências literais: scripts/index.js. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-9e069f247cb14075",
-      "kind": "legacy",
-      "files": [
-        "scripts/generate-page.js"
-      ],
-      "manual": [
-        "node",
-        "scripts/generate-page.js"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referências literais: scripts/index.js. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-4204fe56a11a2d16",
-      "kind": "legacy",
-      "files": [
-        "scripts/generate-service.js"
-      ],
-      "manual": [
-        "node",
-        "scripts/generate-service.js"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado mantido no fluxo existente; referências literais: scripts/index.js. O dispatcher não executa esta operação."
-    },
-    {
       "id": "legacy-166d2b1258cd82b5",
       "kind": "legacy",
       "files": [
@@ -1177,21 +1117,6 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/canonical-edge-functions.yml, .github/workflows/healthcheck.yml, .github/workflows/post-deploy-smoke.yml. O dispatcher não executa esta operação."
-    },
-    {
-      "id": "legacy-7a094af86da03441",
-      "kind": "legacy",
-      "files": [
-        "scripts/index.js"
-      ],
-      "manual": [
-        "node",
-        "scripts/index.js"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-68cae5fc95bfe528",

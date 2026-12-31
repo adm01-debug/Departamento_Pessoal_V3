@@ -477,20 +477,6 @@ export function divisorSemDia(
   return Math.min(...divisoresDoMes(competencia, jornadaDoCadastro, parametros).map((d) => d.horas));
 }
 
-/**
- * CHAVE: tirar a dobra das férias vencidas (CLT, art. 137) da base de INSS e FGTS.
- * DESLIGADA: hoje a dobra entra, como sempre entrou. A Lei 8.212/1991, art. 28, §9º,
- * "d", e a Lei 8.036/1990, art. 15, §6º, a excluem; espera o contador confirmar
- * (27/12/2026). Ligar = trocar para `true`; recibo e folha mudam juntos.
- */
-export const DOBRA_FORA_DO_INSS: boolean = false;
-let dobraFora = DOBRA_FORA_DO_INSS;
-export const dobraForaDoInss = (): boolean => dobraFora;
-/** Só para teste; sem argumento, volta à do código. */
-export function definirDobraParaTeste(fora: boolean = DOBRA_FORA_DO_INSS): void {
-  dobraFora = fora;
-}
-
 const POR_NOME = {
   'salário mínimo': SALARIO_MINIMO as Vigencia<unknown>[],
   INSS: INSS as Vigencia<unknown>[],
@@ -565,4 +551,18 @@ export function lerJornadas(
 export function jornadaPadrao(referencia: Referencia, regras: JornadaPorData[] = [JORNADA_PADRAO]): JornadaPorData {
   const data = dataDaReferencia(referencia);
   return regras.filter((r) => r.de <= data).at(-1) ?? JORNADA_PADRAO;
+}
+
+/**
+ * CHAVE: tirar a dobra das férias vencidas (CLT, art. 137) da base de INSS e FGTS.
+ * DESLIGADA: hoje a dobra entra, como sempre entrou. A Lei 8.212/1991, art. 28, §9º,
+ * "d", e a Lei 8.036/1990, art. 15, §6º, a excluem; espera o contador confirmar.
+ * Ligar = trocar para `true`; recibo e folha mudam juntos.
+ */
+export const DOBRA_FORA_DO_INSS: boolean = false;
+let dobraFora = DOBRA_FORA_DO_INSS;
+export const dobraForaDoInss = (): boolean => dobraFora;
+/** Só para teste; sem argumento, volta à do código. */
+export function definirDobraParaTeste(fora: boolean = DOBRA_FORA_DO_INSS): void {
+  dobraFora = fora;
 }
