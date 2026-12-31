@@ -499,7 +499,8 @@ export function ESocialEventDetailsDialog({
                 <pre className="text-caption p-4 bg-muted rounded-xl border font-mono max-h-[300px] overflow-auto">
                   {JSON.stringify(selectedEvento?.dados || {}, null, 2)}
                 </pre>
-                  className="absolute top-2 right-2  w-7 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity"
+                className="absolute top-2 right-2 w-7 opacity-100 pointer-fine:opacity-0
+                pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100 transition-opacity"
               </div>
             </div>
 

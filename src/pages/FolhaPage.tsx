@@ -48,7 +48,7 @@ export default function FolhaPage() {
         gradient="from-primary-glow to-primary"
         actions={
           <div className="flex flex-wrap items-center gap-2">
-                  className="rounded-xl font-body flex gap-1.5"
+            className="rounded-xl font-body flex gap-1.5"
             <CalculoFolhaWizard competencia={currentCompetenciaLocal()} />
           </div>
         }
