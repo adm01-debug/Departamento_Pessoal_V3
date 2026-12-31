@@ -18,7 +18,8 @@ interface FolhaComposicaoProps {
   horasExtras?: number;
   dsr?: number;
   decimoTerceiro?: number;
-  horasFalta?: number;
+  /** Valor descontado de faltas, como a folha calculou (evento 5005). */
+  valorFaltas?: number;
   faixaInss: string;
   faixaIrrf: string;
 }
@@ -32,12 +33,10 @@ export function FolhaComposicao({
   horasExtras = 0,
   dsr = 0,
   decimoTerceiro = 0,
-  horasFalta = 0,
+  valorFaltas = 0,
   faixaInss,
   faixaIrrf,
 }: FolhaComposicaoProps) {
-  const valorFaltas = (totalProventos / 220) * (horasFalta || 0);
-
   const items = [
     {
       label: 'Salário Base + Adicionais',

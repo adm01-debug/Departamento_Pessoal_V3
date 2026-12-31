@@ -153,7 +153,7 @@ export const RPC_ALLOWLIST = new Set<string>([
   // SECURITY DEFINER: quem limita as linhas é a policy tenant de backup_logs
   // (backup_logs_tenant_all) aplicada ao chamador autenticado.
   "alert_stale_backup",
-  "get_audit_trail", "listar_auditoria", "registrar_auditoria", "search_audit_unified",
+  "get_audit_trail", "listar_auditoria", "listar_registros_excluidos", "restaurar_registro_excluido", "registrar_auditoria", "search_audit_unified",
   // Trilha de auditoria recortada por usuario (aba "Por usuario" de
   // /auditoria). SECURITY DEFINER, EXECUTE so para authenticated, mesma
   // familia de get_audit_trail ja admitida; a autorizacao fina fica no
@@ -169,6 +169,12 @@ export const RPC_ALLOWLIST = new Set<string>([
   // folha / financeiro
   "get_personnel_cost_projection", "aprovar_despesa", "rejeitar_despesa", "cancelar_despesa_propria",
   "next_cnab_sequencial", "processar_ajuste_aprovado",
+  // Jornada padrao (20261228140000) e liquido negativo (20261228160000): as
+  // tres sao SECURITY DEFINER com a checagem dentro — is_admin, ou RH que
+  // gerencia todas as empresas; e pode_gerir_rh(empresa da folha) nas duas de
+  // liquido, que recusam com 42501. Sem a entrada, a tela que ja existe para
+  // elas nao alcanca o banco pela bridge.
+  "definir_jornada_padrao", "folha_liquidos_negativos", "registrar_liquido_negativo",
   // Comissao (DD-32): percentual de 4% ajustavel pela Diretora Financeira.
   // salvar/ /autorizar_ checam comissao_pode_ajustar() por dentro (admin ou
   // e-mail autorizado) e gravam historico append-only. Ver
@@ -184,7 +190,7 @@ export const RPC_ALLOWLIST = new Set<string>([
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",
-  "registrar_pagamento_ferias", "solicitar_adiantamento_13_ferias",
+  "registrar_pagamento_ferias", "solicitar_adiantamento_13_ferias", "definir_divisor_hora",
   "programacao_ferias_mover", "programacao_ferias_aprovar_gestor",
   "programacao_ferias_aprovar_rh", "programacao_ferias_rejeitar",
   "programacao_ferias_converter",

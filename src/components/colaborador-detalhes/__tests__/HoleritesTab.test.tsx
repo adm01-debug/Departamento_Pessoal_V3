@@ -24,6 +24,7 @@ const BASE: HoleriteResumoColaborador = {
   valor_inss: 440,
   valor_irrf: 259.5,
   valor_fgts: 320,
+  tabelas_provisorias: [],
 };
 
 // Mesma formatação do componente (`formatCurrency`). O `\u00a0` que o Intl

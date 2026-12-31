@@ -7,7 +7,9 @@
 // (`replace_monthly_provisions`); margem consignável -> `MARGEM_CONSIGNAVEL_TELA`
 // em `NewLoanDialog.tsx` + trigger `trg_consignado_valida_margem`.
 // `calcularPLR` FICA: não há par vivo (nenhuma tela, folha ou edge calcula PLR).
-import { SALARIO_MINIMO_2026, FAIXAS_SEGURO_DESEMPREGO_2026, FAIXAS_PLR_2026 } from './tabelas';
+import { parcelaSeguroDesemprego } from '../../supabase/functions/_shared/seguroDesemprego';
+import { impostoPlr } from '../../supabase/functions/_shared/irrf';
+import { salarioMinimo, type Referencia } from './tabelas';
 import { calcularINSS, calcularIRRF, calcularFGTS } from './impostos';
 import { calcularRescisaoCore } from '@/utils/rescisaoCalc';
 import { roundCents, truncCents } from '@/lib/money';
@@ -83,22 +85,22 @@ export function calcularRescisao(params: {
   };
 }
 
-export function calcularSeguroDesemprego(ultimosSalarios: number[], mesesVinculo = 0) {
-  if (!ultimosSalarios.length) return { valorParcela: SALARIO_MINIMO_2026, parcelas: 3 };
+/** `data` = data do desligamento. `valorParcela` é nulo enquanto a tabela da data não é publicada. */
+export function calcularSeguroDesemprego(ultimosSalarios: number[], mesesVinculo = 0, data: Referencia) {
+  if (!ultimosSalarios.length) return { valorParcela: salarioMinimo(data), parcelas: 3 };
   const media = ultimosSalarios.reduce((a, b) => a + b, 0) / ultimosSalarios.length;
-  const sd = FAIXAS_SEGURO_DESEMPREGO_2026;
-  let valorParcela: number;
-  if (media <= sd.faixa1Limite) valorParcela = media * sd.faixa1Mult;
-  else if (media <= sd.faixa2Limite) valorParcela = sd.faixa2Base + (media - sd.faixa1Limite) * sd.faixa2Mult;
-  else valorParcela = sd.teto;
-  valorParcela = Math.max(SALARIO_MINIMO_2026, round2(valorParcela));
   const ref = mesesVinculo > 0 ? mesesVinculo : ultimosSalarios.length;
-  return { valorParcela, parcelas: ref >= 24 ? 5 : ref >= 12 ? 4 : 3 };
+  return { valorParcela: parcelaSeguroDesemprego(media, data), parcelas: ref >= 24 ? 5 : ref >= 12 ? 4 : 3 };
 }
 
-export function calcularEncargos(salarioBase: number, percentualRAT = 0.03, percentualTerceiros = 0.058, ano: number) {
-  const inssEmpregado = calcularINSS(salarioBase, ano);
-  const irrfEmpregado = calcularIRRF(salarioBase, 0, 0, false, ano);
+export function calcularEncargos(
+  salarioBase: number,
+  percentualRAT = 0.03,
+  percentualTerceiros = 0.058,
+  competencia: Referencia
+) {
+  const inssEmpregado = calcularINSS(salarioBase, competencia);
+  const irrfEmpregado = calcularIRRF(salarioBase, 0, 0, false, competencia);
   const fgts = calcularFGTS(salarioBase);
 
   const inssPatronal = Math.trunc(salarioBase * 0.2 * 100) / 100;
@@ -124,13 +126,8 @@ export function calcularProRata(salarioBase: number, diasTrabalhados: number): n
   return round2((salarioBase / 30) * diasTrabalhados);
 }
 
-export function calcularPLR(valor: number) {
-  let irrf = 0;
-  for (const faixa of FAIXAS_PLR_2026) {
-    if (valor <= faixa.limite) {
-      irrf = Math.max(0, Math.trunc((valor * faixa.aliquota - faixa.deducao) * 100) / 100);
-      break;
-    }
-  }
+/** `competencia` = mês do pagamento; `valor` = tudo que a pessoa recebeu de PLR no ano. */
+export function calcularPLR(valor: number, competencia: Referencia) {
+  const irrf = impostoPlr(valor, competencia);
   return { bruto: round2(valor), irrf, liquido: round2(valor - irrf) };
 }

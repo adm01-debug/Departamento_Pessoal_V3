@@ -25,6 +25,8 @@ import {
   validarInicioFerias,
   validarSaldoFerias,
 } from '@/utils/regrasSolicitacaoFerias';
+import { currentCompetenciaLocal } from '@/utils/dateLocal';
+import { tabelaPublicada } from '@/utils/folha/folhaProvisoria';
 import type { Insertable } from '@/integrations/supabase/database.types';
 
 interface FeriasFormProps {
@@ -180,7 +182,7 @@ function FeriasFormBody({
         diasFerias: base.dias_gozo,
         diasAbono: abono,
         emDobra: periodo.em_dobra === true,
-        ano: new Date().getFullYear(),
+        competencia: currentCompetenciaLocal(),
       });
     } catch (e) {
       // Exercício sem tabela oficial de INSS/IRRF: avisa em vez de falhar calado.
@@ -377,6 +379,11 @@ function FeriasFormBody({
                 </dd>
               </div>
             </dl>
+            {dataInicio && !tabelaPublicada(dataInicio.slice(0, 7)) && (
+              <p className="mt-1.5 font-medium text-warning">
+                PROVISÓRIO: a tabela oficial do mês das férias ainda não saiu. Será preciso recalcular.
+              </p>
+            )}
             <p className="mt-1.5 text-[10px] leading-snug text-muted-foreground">
               O valor final é recalculado pelo servidor no momento da solicitação.
             </p>
