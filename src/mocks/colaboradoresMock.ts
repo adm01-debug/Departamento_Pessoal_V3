@@ -15,7 +15,7 @@ import { formatDateLocalISO, addDaysLocal } from '@/utils/dateLocal';
 // useNovasTabelas.ts, useTabelasReferencia.ts, useBeneficiosColaborador.ts,
 // useDocumentos.ts, useHistoricoContratos.ts, useSSTColaborador.ts,
 // useDesenvolvimentoColaborador.ts, useComplianceColaborador.ts,
-// useHistoricoColaborador.ts, usePonto.ts, useOrganograma.ts, useBeneficios.ts
+// useHistoricoColaborador.ts, useOrganograma.ts, useBeneficios.ts
 // e colaboradorService.ts.
 //
 // ⚠️ Os botões "Adicionar/Salvar" dessas sub-abas continuam chamando as
