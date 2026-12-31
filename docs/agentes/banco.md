@@ -69,7 +69,10 @@ Checklist de PR que toca `supabase/migrations/`: `infra/runbooks/MIGRATIONS.md`.
 ## RLS e isolamento por empresa
 
 Tabela ou coluna nova: RLS **ligada** e policies por `empresa_id` — o isolamento multiempresa é feito na policy, não
-no front. O gateway `external-db-bridge` também escopa por `empresa_id`, mas não substitui a policy.
+no front. A migration que cria tabela termina com `SELECT public.aplicar_trilha_exclusao();`: sem isso o excluído some
+sem ir para `registros_excluidos`, e o sidecar da `20261226230000` reprova o lote inteiro. Se a tela regrava a lista toda,
+ponha a tabela em `c_listas` dessa função, senão a trava de exclusão em massa barra a gravação.
+O gateway `external-db-bridge` também escopa por `empresa_id`, mas não substitui a policy.
 
 Quem cobra isso no CI (`ci.yml`, job "Integridade do banco canônico (live)"): `scripts/audit-rls-pii.mjs`
 (regressão de RLS sobre PII), `audit-rls-least-privilege.mjs` (papel no caminho de escrita) e
