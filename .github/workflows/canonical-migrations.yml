@@ -696,7 +696,6 @@ jobs:
                       20261219140100_consignado_margem_rpc.sql \
           20261219150000_rpc_substituir_folha_transacional.sql \
           20261219170000_encerramento_empresa_lgpd.sql \
-          20261226230000_exclusao_logica_com_trilha.sql \
           20261220170000_fix_chave_evento_colaborador_atualizado.sql \
           20261220180000_fix_ferias_evento_sem_coluna_tipo.sql \
           20261221110000_secdef_rpc_prova_autorizacao.sql \
@@ -707,6 +706,7 @@ jobs:
           20261225130000_carga_colaboradores_bitrix.sql \
           20261225200000_acesso_por_papel_tabelas_abertas.sql \
           20261226210000_pausa_rotinas_de_expurgo.sql \
+          20261226230000_exclusao_logica_com_trilha.sql \
           20261227090000_base_carga_unica_pessoas.sql \
           20261227093000_relogio_pessoa_em_duas_sedes.sql \
           20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql \
