@@ -50,7 +50,7 @@ Também foram conferidas as 276 versões de arquivo que só existiram em commits
 
 O que a releitura encontrou:
 
-- **Perda real:** a prova "falta lançada recalcula o período de férias", de `claude/fix-periodos-ferias-rh-261228-1750`. Volta na PR 2220. A regra nunca saiu (`20261029000000_gaps_v2_verificacao.sql:30-63`).
+- **Perda real:** a prova "falta lançada recalcula o período de férias", de `claude/fix-periodos-ferias-rh-261228-1750`. Voltou na PR 2220. A regra nunca saiu (`20261029000000_gaps_v2_verificacao.sql:30-63`).
 - **Fora das PRs de origem, só em tag:** 1a9a8f975 (PR 2200: a visão mantém as 3 colunas `bitrix_*`, regra do dono) e 94012791a (PR 2201: o desfazer recria as 11 views dependentes; sem isso o `DROP VIEW` falha). As branches foram apagadas por outro agente.
 - **Defeitos deixados por junções:** botões de editar e excluir invisíveis no teclado em 7 telas (`opacity-100` colado na classe seguinte, desde a 962d8e744) e "N?o foi poss?vel" na agenda de férias. PRs 2214 e 2220. Falta `AuditoriaPage.tsx:256`, em uso na PR 2216.
 - **PR #2183:** segundo a PR 2207, ela apagou por engano trabalho de 27/12. As 288 linhas aceitas como "trocadas" foram relidas: 3 citam essa PR, e nenhuma é perda. As regras de `claude/fix-13-irrf-verbas-261227-0950` estão em `_shared/avos.ts:16`, `_shared/decimoTerceiroRescisao.ts:71-72` e `_shared/salarioFamilia.ts:18`. Um teste não existe mais, o da recusa sem tabela de INSS: a regra virou "provisória" (`_shared/tabelasLegais.ts:26`).
@@ -249,10 +249,12 @@ O que a releitura encontrou:
 
 | Branch                                        | SHA                                        | Último commit (UTC) | Autor       | À frente/atrás | PRs           | Veredito | Prova ou o que falta                                   |
 | --------------------------------------------- | ------------------------------------------ | ------------------- | ----------- | -------------- | ------------- | -------- | ------------------------------------------------------ |
-| `claude/fix-telas-holerite-folha-261231-1215` | `626e2026c2a8f0cb93246fd3878c211f61a57d75` | 31/12/26 12:12      | Claude      | 1/1            | 2213 mergeada | EXCLUÍDA | desta auditoria; squash 05b2c97e0                      |
-| `claude/chore-corrige-auditoria-261231-1230`  | `85524f20abdde80879d15b884245253c24b30e60` | 31/12/26 12:19      | Claude      | 1/1            | 2215 aberta   | ATIVA    | desta auditoria: este relatório; sai no merge          |
-| `claude/fix-aviso-exclusao-261231-1225`       | `963c44fa9a27a244f172a8345bec0f8cdd3c2875` | 31/12/26 13:02      | Claude      | 2/1            | 2214 aberta   | ATIVA    | desta auditoria: espera a `20261226230000` em produção |
-| `claude/fix-protecao-substitutos-261231-1259` | `8fdf54f84c441f19287a948971a10a4796a96958` | 31/12/26 13:05      | Claude      | 2/0            | 2219 aberta   | ATIVA    | desta auditoria: migration, espera o dono (regra 8)    |
-| `claude/fix-telas-e-prova-ferias-261231-1259` | `6948df0748762298615a93a94315921f1dfb8277` | 31/12/26 13:02      | Claude      | 1/0            | 2220 aberta   | ATIVA    | desta auditoria: espera o CI                           |
-| `claude/fix-exportacao-2055-261231-2100`      | `cb2bab714a936e7bf018aff58af3f5f5ababb916` | 31/12/26 12:35      | Copilot App | 7/2            | 2216 aberta   | ATIVA    | de outro agente                                        |
-| `fix-2196-types`                              | `fe8d382fe1dd1d6f580fa34031e5cff034db7cc8` | 31/12/26 12:50      | adm01-debug | 2/9            | —             | ATIVA    | de outro agente: 2 commits sobre a PR 2196             |
+| `claude/fix-telas-holerite-folha-261231-1215` | `626e2026c2a8f0cb93246fd3878c211f61a57d75` | 31/12/26 12:12      | Claude      | 1/2            | 2213 mergeada | EXCLUÍDA | desta auditoria; squash 05b2c97e0                      |
+| `claude/chore-corrige-auditoria-261231-1230`  | `ponta da PR 2215`                         | 31/12/26 13:15      | Claude      | 2/1            | 2215 aberta   | ATIVA    | desta auditoria: este relatório; excluída no merge     |
+| `claude/fix-aviso-exclusao-261231-1225`       | `963c44fa9a27a244f172a8345bec0f8cdd3c2875` | 31/12/26 13:02      | Claude      | 2/2            | 2214 aberta   | ATIVA    | desta auditoria: espera a `20261226230000` em produção |
+| `claude/fix-protecao-substitutos-261231-1259` | `8fdf54f84c441f19287a948971a10a4796a96958` | 31/12/26 13:05      | Claude      | 2/1            | 2219 aberta   | ATIVA    | desta auditoria: migration, espera o dono (regra 8)    |
+| `claude/fix-telas-e-prova-ferias-261231-1259` | `6948df0748762298615a93a94315921f1dfb8277` | 31/12/26 13:02      | Claude      | 1/1            | 2220 mergeada | EXCLUÍDA | desta auditoria; squash 44df54ba0                      |
+| `claude/fix-exportacao-2055-261231-2100`      | `15783c08c07e869b7c987db1e21ddcd1052a4b50` | 31/12/26 13:31      | adm01-debug | 8/3            | 2216 aberta   | ATIVA    | de outro agente                                        |
+| `claude/fix-fila-ponto-cheia-261231-1029`     | `8d90c5b27ec816449588cd8658c487224f4185bb` | 31/12/26 13:30      | Claude      | 1/1            | 2221 aberta   | ATIVA    | de outro agente                                        |
+| `claude/fix-fila-ponto-sync-261231-1031`      | `a283e9ac1abb1f8e1563d0b9458593d4221bed19` | 31/12/26 13:36      | Claude      | 1/1            | 2222 aberta   | ATIVA    | de outro agente                                        |
+| `fix-2196-types`                              | `fe8d382fe1dd1d6f580fa34031e5cff034db7cc8` | 31/12/26 12:50      | adm01-debug | 2/10           | —             | ATIVA    | de outro agente: 2 commits sobre a PR 2196             |
