@@ -94,7 +94,7 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "simulacoes_fiscais", "sindicatos", "sinistros_seguro", "solicitacoes_ajuste_ponto",
   "solicitacoes_hora_extra", "sst_cat", "sst_cat_anexos", "sst_cat_testemunhas",
   "sst_exposicao_riscos", "sst_extintores", "sst_extintores_inspecoes", "sst_incidentes",
-  "sst_ltcat_laudos", "sst_ordens_servico", "sst_programas", "sst_regimento_assinaturas",
+  "sst_ltcat_laudos", "sst_ordens_servico", "sst_programas",   "sst_regimento_assinaturas", "sst_regimento_papel",
   "sst_regimento_documentos", "sst_regimento_interno", "sst_riscos_ambientais",
   "tarefas_onboarding", "taxas_cambio", "tempos_residencia", "times", "times_brindes",
   "tipos_admissao", "tipos_aviso_previo", "tipos_beneficio", "tipos_deficiencia",
@@ -135,6 +135,13 @@ export const TABLE_ALLOWLIST = new Set<string>([
   // Sem esta linha a bridge devolve 403 TABLE_NOT_CATALOGED e o botao de
   // adiantamento nunca sabe se o colaborador tem direito.
   "v_ferias_adiant13_elegibilidade",
+  // Porta da equipe (20261229120000 e 20261229122000). As duas nascem com
+  // security_invoker=false e security_barrier=true: quem corta a linha e o
+  // WHERE da propria view (RH da empresa, gestor direto ou a propria pessoa,
+  // decidido dentro de SECURITY DEFINER), nao a policy da tabela de origem.
+  // Sem estas linhas o deny-by-default devolve 403 TABLE_NOT_CATALOGED e a
+  // aba "Minha equipe" quebra em runtime.
+  "ausencias_da_equipe",
   "v_ferias_folha_reconciliacao", "vaga_entrevistas", "vaga_etapas", "vagas", "vales_alimentacao",
   "vales_transporte", "valores_campos_customizados", "verbas_rescisorias", "verification_tokens",
   "versao_banco", "vinculos", "vw_alertas_compensacao", "vw_alertas_rh", "vw_banco_horas_saldo",
