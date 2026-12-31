@@ -7,6 +7,11 @@ test.describe('Checklist Operacional e Auditoria de Rotas', () => {
     test(`Acesso administrativo e integridade: ${rota}`, async ({ page }) => {
       await page.goto(rota);
 
+      // Sessão falsa/vencida cai em /login (ProtectedRoute → Navigate) e a
+      // página de login não tem <nav>: sem esta checagem o teste mediria a
+      // tela de login e passaria mesmo sem permissão (alarme 9339).
+      await expect(page).not.toHaveURL(/\/login/, { timeout: 15_000 });
+
       // Valida se não há erros 404/500
       const title = await page.title();
       expect(title).not.toContain('404');
