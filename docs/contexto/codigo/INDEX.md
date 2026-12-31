@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `44df54ba063da4ab2889429ad6e80d6cf7dc8099` (2026-12-31T10:49:43-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `49b8c7c627f28fe328955d9fdc81f6f7594ff65b` (2026-12-31T11:54:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5787 |
+| arquivos_total | 5788 |
 | arquivos_codigo | 3222 |
 | linhas_codigo | 612198 |
 | rotas | 128 |
@@ -441,8 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40625 nós · 90872 arestas · 3662 comunidades · grafo do commit `44df54ba`
-- comunidades maiores: cn (697), @tanstack/react-query (688), button.tsx (654), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (427), createErrorResponse (422), ref_node_fs (375), client.ts (369), tabelasLegais.ts (347), Plano Exaustivo de Correções e Melhorias — 100 Etapas (239), react (234)
+- 40628 nós · 90875 arestas · 3707 comunidades · grafo do commit `49b8c7c6`
+- comunidades maiores: cn (594), lucide-react (579), @tanstack/react-query (551), canonical_schema.sql (502), 20260831_corrected_public.sql (492), useEmpresas (490), vitest (482), ref_node_fs (399), client.ts (377), createErrorResponse (339), App.tsx (280), nineBoxComum.ts (240)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), formatCurrency() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -706,7 +706,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/V17_INDEX.md` — 📚 V17 - ÍNDICE DE DOCUMENTAÇÃO (48 linhas)
 - `docs/VISAO_FUTURA.md` — Visão futura — E-100 (59 linhas)
 - `docs/WORKFLOWS.md` — 🔄 WORKFLOWS.md - Fluxos de Trabalho (26 linhas)
-- `docs/auditoria-branches-261231.md` — Auditoria de branches — 31/12/2026 (212 linhas)
+- `docs/auditoria-branches-261231.md` — Auditoria de branches — 31/12/2026 (261 linhas)
 - `docs/motion-regua-global.md` — Régua global de motion (durações e curvas) (460 linhas)
 - `docs/ninebox-aprovacao-gestor-implantacao.md` — Aprovação do gestor — implantação para a conta de homologação (432 linhas)
 - `docs/ninebox-aprovacao-gestor-ui.md` — Nine-Box — Aprovação do gestor na interface (subaba "Aguardando gestor") (100 linhas)
@@ -728,6 +728,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-31 `49b8c7c` docs: relatório completo da auditoria de branches, com prova linha a linha (#2215)
 - 2026-12-31 `44df54b` fix: botoes de editar e excluir reaparecem no teclado e a agenda de ferias mostra o erro legivel (#2220)
 - 2026-12-31 `05b2c97` fix: corrige telas de holerite, folha, afastamento e configurações (#2213)
 - 2026-12-31 `ce0556f` chore: relatório da auditoria de branches de 31/12/2026 (#2212)
@@ -742,7 +743,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `ce2e49c` feat(folha): tabelas legais por competência, férias na folha do mês e divisor 210 (substitui a #2095) (#2183)
 - 2026-12-30 `57b2066` feat(empresas): campo CNAE principal no cadastro de empresa (#2191)
 - 2026-12-30 `fc1d585` chore(ci): para de publicar prévia da Vercel em ramo de agente (#2073)
-- 2026-12-30 `35dbd47` chore: troca documento interno de segurança por ponteiro (#2049)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

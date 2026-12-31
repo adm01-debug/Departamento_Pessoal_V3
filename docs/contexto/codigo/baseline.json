@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "44df54ba063da4ab2889429ad6e80d6cf7dc8099",
+  "commit": "49b8c7c627f28fe328955d9fdc81f6f7594ff65b",
   "branch": "main",
-  "data_commit": "2026-12-31T10:49:43-03:00",
+  "data_commit": "2026-12-31T11:54:19-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "49b8c7c",
+    "data": "2026-12-31",
+    "assunto": "docs: relatório completo da auditoria de branches, com prova linha a linha (#2215)"
+   },
    {
     "sha": "44df54b",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "e7cd874",
     "data": "2026-12-29",
     "assunto": "fix(design): registro de ponto no topo e grade dos gráficos no token (PLANO-150 E091, E096) (#2164)"
-   },
-   {
-    "sha": "c7e2ae0",
-    "data": "2026-12-29",
-    "assunto": "feat(colaboradores): tela de conferencia das diferencas e do cadastro incompleto (E231) (#2176)"
    }
   ],
-  "arquivos_mudados_7d": 1501,
+  "arquivos_mudados_7d": 1502,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 151
+    "mudancas": 150
    },
    {
     "pasta": "src/components/treinamentos",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5787,
+  "arquivos_total": 5788,
   "arquivos_codigo": 3222,
   "linhas_codigo": 612198,
   "rotas": 128,

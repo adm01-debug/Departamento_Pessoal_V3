@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "44df54ba063da4ab2889429ad6e80d6cf7dc8099",
+  "sha": "49b8c7c627f28fe328955d9fdc81f6f7594ff65b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-31 14:03 UTC",
-  "files_total": 5805,
+  "generated_at": "2026-12-31 15:23 UTC",
+  "files_total": 5806,
   "code_files": 5046,
   "code_lines": 742097
  },
@@ -436485,10 +436485,20 @@
   }
  },
  "git": {
-  "sha": "44df54ba063da4ab2889429ad6e80d6cf7dc8099",
+  "sha": "49b8c7c627f28fe328955d9fdc81f6f7594ff65b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "49b8c7c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs: relatório completo da auditoria de branches, com prova linha a linha (#2215)",
+    "files": [
+     "docs/auditoria-branches-261231-linhas.csv",
+     "docs/auditoria-branches-261231.md"
+    ]
+   },
    {
     "sha": "44df54b",
     "date": "2026-12-31",
@@ -437106,22 +437116,6 @@
      "src/pages/ColaboradorFormPage.tsx",
      "src/pages/ColaboradoresPage.tsx"
     ]
-   },
-   {
-    "sha": "2ac1af5",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(design): concluir E005 e E048 e marcar as etapas ja implementadas (#2173)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/beneficios/BeneficiosDashboard.tsx",
-     "src/components/folha/FolhaPipeline.tsx",
-     "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
-     "src/components/ponto/CentralAjustesCabecalho.tsx",
-     "src/components/turnos/CabecalhoTurnos.tsx",
-     "src/pages/DesignSystemPage.tsx",
-     "src/pages/ProvisoesPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -437138,10 +437132,6 @@
     4
    ],
    [
-    "src/components/beneficios/BeneficiosDashboard.tsx",
-    4
-   ],
-   [
     "src/components/metabase/MetabaseEmbed.tsx",
     4
    ],
@@ -437150,15 +437140,15 @@
     4
    ],
    [
-    "src/pages/ProvisoesPage.tsx",
-    4
-   ],
-   [
     "src/schemas/tableColumns.ts",
     3
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
+    3
+   ],
+   [
+    "src/components/beneficios/BeneficiosDashboard.tsx",
     3
    ],
    [
@@ -437178,12 +437168,12 @@
     3
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
+    "src/pages/ProvisoesPage.tsx",
     3
    ],
    [
-    "src/components/turnos/CabecalhoTurnos.tsx",
-    3
+    "docs/auditoria-branches-261231.md",
+    2
    ],
    [
     "src/components/dashboard/WorkforceHealthScore.tsx",
@@ -437203,6 +437193,10 @@
    ],
    [
     "graphify-out/GRAPH_REPORT.md",
+    2
+   ],
+   [
+    "graphify-out/manifest.json",
     2
    ]
   ]
