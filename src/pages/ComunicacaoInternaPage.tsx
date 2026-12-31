@@ -281,7 +281,7 @@ export default function ComunicacaoInternaPage() {
                     size="icon"
                     variant="ghost"
                     aria-label="Editar"
-                    className="h-8 w-8 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100rounded-lg"
+                    className="h-8 w-8 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 rounded-lg"
                     onClick={() => abrirEdicao(c)}
                   >
                     <Pencil className="h-3.5 w-3.5" />
@@ -292,7 +292,7 @@ export default function ComunicacaoInternaPage() {
                         size="icon"
                         variant="ghost"
                         aria-label="Excluir"
-                        className="h-8 w-8 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100text-destructive rounded-lg"
+                        className="h-8 w-8 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 text-destructive rounded-lg"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
