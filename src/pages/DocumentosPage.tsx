@@ -124,10 +124,7 @@ export default function DocumentosPage() {
   const deleteMutation = useMutation({
     mutationFn: async (doc: DocumentoListItem) => {
       if (!empresaId) throw new Error('Empresa ativa não carregada.');
-      if (doc.storage_path || doc.url) {
-        const path = doc.storage_path || doc.url.split(`${BUCKET}/`).pop();
-        if (path) await supabase.storage.from(BUCKET).remove([path]);
-      }
+      // Exclusão lógica: o arquivo permanece no cofre e volta com a restauração.
       await documentoService.excluir(doc.id, empresaId);
     },
     onSuccess: () => {
@@ -502,7 +499,7 @@ export default function DocumentosPage() {
                             </Button>
                           }
                           titulo={`Excluir o documento ${doc.nome || doc.nome_arquivo || ''}?`}
-                          descricao="O arquivo também é apagado do cofre de documentos e não há como desfazer."
+                          descricao="O documento sai desta lista. O RH pode restaurá-lo em Registros excluídos."
                           onConfirm={() => deleteMutation.mutateAsync(doc)}
                           pendente={deleteMutation.isPending}
                         />

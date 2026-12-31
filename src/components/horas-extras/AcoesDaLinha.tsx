@@ -133,7 +133,8 @@ export function AcoesDaLinha({ solicitacao: s, onVerDetalhes, onExcluir, classNa
             <AlertDialogHeader>
               <AlertDialogTitle>Excluir solicitação</AlertDialogTitle>
               <AlertDialogDescription>
-                Excluir a solicitação de horas extras de {nomeDoColaborador(s)}? Esta ação não poderá ser desfeita.
+                Excluir a solicitação de horas extras de {nomeDoColaborador(s)}? O RH pode restaurar em Registros
+                excluídos.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

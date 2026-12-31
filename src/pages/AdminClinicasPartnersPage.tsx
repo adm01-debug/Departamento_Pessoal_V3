@@ -563,7 +563,7 @@ export default function AdminClinicasPartnersPage() {
                               </Button>
                             }
                             titulo={`Remover ${c.razao_social}?`}
-                            descricao="A clínica sai da lista de parceiras e deixa de receber encaminhamentos. Não há como desfazer."
+                            descricao="A clínica sai da lista de parceiras e deixa de receber encaminhamentos. O RH pode restaurar em Registros excluídos."
                             textoConfirmar="Remover"
                             onConfirm={() => deleteMutation.mutate(c.id)}
                             pendente={deleteMutation.isPending}

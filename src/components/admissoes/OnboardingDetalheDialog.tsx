@@ -143,7 +143,7 @@ function LinhaTarefa({
       {onExcluir && tarefa.id != null && (
         <ConfirmDialog
           titulo={`Excluir "${tarefa.titulo || 'tarefa sem título'}"?`}
-          descricao="A tarefa sai do checklist desta admissão. Não há como desfazer."
+          descricao="A tarefa sai do checklist desta admissão. O RH pode restaurar em Registros excluídos."
           pendente={!!excluindo}
           onConfirm={() => onExcluir(String(tarefa.id))}
           trigger={

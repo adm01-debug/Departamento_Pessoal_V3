@@ -224,7 +224,7 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
                         </DropdownMenuItem>
                       }
                       titulo={`Excluir o afastamento de ${af.colaborador?.nome_completo || 'colaborador'}?`}
-                      descricao="O registro sai da lista de afastamentos e não aparece mais no histórico. Não há como desfazer."
+                      descricao="O registro sai da lista de afastamentos e não aparece mais no histórico. O RH pode restaurar em Registros excluídos."
                       onConfirm={() => handleExcluir(af.id)}
                     />
                   </DropdownMenuContent>

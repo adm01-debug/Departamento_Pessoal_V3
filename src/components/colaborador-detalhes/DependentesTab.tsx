@@ -197,7 +197,7 @@ export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
                         </Button>
                       }
                       titulo="Excluir dependente?"
-                      descricao={`${d.nome || 'O dependente'} sai da ficha do colaborador e deixa de contar em IR e salário-família. Não há como desfazer.`}
+                      descricao={`${d.nome || 'O dependente'} sai da ficha do colaborador e deixa de contar em IR e salário-família. O RH pode restaurar em Registros excluídos.`}
                       onConfirm={() => excluir.mutateAsync(d.id).then(() => undefined)}
                       pendente={excluir.isPending}
                     />

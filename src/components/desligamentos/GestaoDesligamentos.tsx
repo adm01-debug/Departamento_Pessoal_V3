@@ -452,7 +452,7 @@ function AcoesDropdown({ d, onOpenDetalhes, onCalcular, onExcluir }: { d: Deslig
             </DropdownMenuItem>
           }
           titulo="Excluir este desligamento?"
-          descricao="O registro sai da lista de desligamentos e não entra mais em relatórios. Não há como desfazer."
+          descricao="O registro sai da lista de desligamentos e não entra mais em relatórios. O RH pode restaurar em Registros excluídos."
           onConfirm={() => onExcluir(String(d.id))}
         />
       </DropdownMenuContent>

@@ -181,7 +181,7 @@ function MenuAcoes({
             </DropdownMenuItem>
           }
           titulo={`Excluir a pesquisa ${pesquisa.titulo}?`}
-          descricao="O registro sai da lista e não pode ser recuperado."
+          descricao="O registro sai da lista. O RH pode restaurar em Registros excluídos."
           onConfirm={() => onExcluir(pesquisa)}
         />
       </DropdownMenuContent>

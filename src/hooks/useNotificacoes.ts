@@ -98,24 +98,6 @@ export function useNotificacoes() {
     onSuccess: () => invalidarNotificacoes(queryClient),
   });
 
-  const limparAntigas = useMutation({
-    mutationFn: async () => {
-      const dataLimite = addDays(new Date(), -30).toISOString();
-      const { error } = await supabase
-        .from('notificacoes')
-        .delete()
-        .lt('created_at', dataLimite)
-        .eq('lida', true)
-        .eq('empresa_id', empresaAtualId!);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      invalidarNotificacoes(queryClient);
-      toast.success('Notificações antigas apagadas');
-    },
-    onError: () => toast.error('Não foi possível apagar as notificações antigas'),
-  });
-
   const criarNotificacao = useMutation({
     mutationFn: async (data: {
       tipo: string;
@@ -353,8 +335,6 @@ export function useNotificacoes() {
     marcarComoLida: marcarComoLida.mutate,
     marcarTodasComoLidas: marcarTodasComoLidas.mutate,
     excluirNotificacao: excluirNotificacao.mutate,
-    limparAntigas: limparAntigas.mutateAsync,
-    limpandoAntigas: limparAntigas.isPending,
     gerarNotificacoesAutomaticas: gerarNotificacoesAutomaticas.mutate,
     criarNotificacao: criarNotificacao.mutateAsync,
     isGerando: gerarNotificacoesAutomaticas.isPending,

@@ -83,14 +83,7 @@ export default function NotificacoesPage() {
   const [filtroTipo, setFiltroTipo] = useState('todos');
   const [filtroStatus, setFiltroStatus] = useState('todas');
   const [busca, setBusca] = useState('');
-  const {
-    notificacoes: notificacoesHook,
-    naoLidas,
-    gerarNotificacoesAutomaticas,
-    isGerando,
-    limparAntigas,
-    limpandoAntigas,
-  } = useNotificacoes();
+  const { notificacoes: notificacoesHook, naoLidas, gerarNotificacoesAutomaticas, isGerando } = useNotificacoes();
 
   // Realtime subscription for instant notifications
   useEffect(() => {
@@ -225,25 +218,6 @@ export default function NotificacoesPage() {
               <Zap className="h-4 w-4 mr-1" />
               {isGerando ? 'Gerando...' : 'Gerar Alertas'}
             </Button>
-            <ConfirmDialog
-              trigger={
-                <Button variant="outline" size="sm" className="rounded-xl font-body">
-                  <Trash2 className="h-4 w-4 mr-1" />
-                  Limpar Antigas
-                </Button>
-              }
-              titulo="Apagar as notificações lidas com mais de 30 dias?"
-              descricao="Elas saem da lista e não podem ser recuperadas."
-              textoConfirmar="Apagar"
-              onConfirm={async () => {
-                try {
-                  await limparAntigas();
-                } catch {
-                  /* erro já sinalizado pelo toast da mutation */
-                }
-              }}
-              pendente={limpandoAntigas}
-            />
             {naoLidas > 0 && (
               <MutationButton
                 mutation={marcarTodasLidas}
@@ -422,7 +396,7 @@ export default function NotificacoesPage() {
                                   </Button>
                                 }
                                 titulo="Excluir esta notificação?"
-                                descricao="Sai da lista e não pode ser recuperada. Sem volta."
+                                descricao="A notificação sai da sua lista."
                                 onConfirm={() => excluirNotificacao.mutateAsync(n.id)}
                                 pendente={excluirNotificacao.isPending && excluirNotificacao.variables === n.id}
                               />

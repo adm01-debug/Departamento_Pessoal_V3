@@ -294,7 +294,7 @@ export default function PromoBrindesPage() {
                               </Button>
                             }
                             titulo={`Excluir o brinde ${item.nome}?`}
-                            descricao="O brinde sai do catálogo de brindes Promo e deixa de estar disponível para alocação. Não há como desfazer."
+                            descricao="O brinde sai do catálogo de brindes Promo e deixa de estar disponível para alocação. O RH pode restaurar em Registros excluídos."
                             onConfirm={() => excluir.mutate(item.id)}
                             pendente={excluir.isPending}
                           />

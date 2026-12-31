@@ -131,7 +131,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                                 </Button>
                               }
                               titulo={`Excluir o EPI ${e.nome}?`}
-                              descricao="O item sai do catálogo e não pode ser recuperado."
+                              descricao="O item sai do catálogo. O RH pode restaurar em Registros excluídos."
                               onConfirm={() => onExcluir(e.id)}
                             />
                           </TooltipTrigger>
@@ -212,7 +212,7 @@ export function EpiCatalogoTable({ data, onExcluir, onEditar }: EpiCatalogoTable
                         </Button>
                       }
                       titulo={`Excluir o EPI ${e.nome}?`}
-                      descricao="O item sai do catálogo e não pode ser recuperado."
+                      descricao="O item sai do catálogo. O RH pode restaurar em Registros excluídos."
                       onConfirm={() => onExcluir(e.id)}
                     />
                   </div>

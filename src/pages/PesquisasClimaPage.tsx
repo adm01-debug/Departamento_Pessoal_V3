@@ -1016,7 +1016,7 @@ export default function PesquisasClimaPage() {
             if (!aberto) setPesquisaParaExcluir(null);
           }}
           titulo={`Excluir a pesquisa ${pesquisaParaExcluir?.titulo ?? ''}?`}
-          descricao="A pesquisa, as perguntas e as respostas registradas saem do sistema e não podem ser recuperadas."
+          descricao="A pesquisa, as perguntas e as respostas registradas saem do sistema. O RH pode restaurar em Registros excluídos."
           pendente={!!pesquisaParaExcluir && excluir.isPending}
           onConfirm={async () => {
             if (!pesquisaParaExcluir) return;
