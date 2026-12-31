@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(banco): tabelas novas da estrutura por cargo entram na guarda de excluídos (#2219)",
    "feat(ponto): a pessoa pede, acompanha e cancela o ajuste do proprio ponto (#2232)",
    "feat(ferias): media de horas extras so do ponto aprovado, recusa calculo sem ponto e registra quem informou (#2229)",
    "docs: relatório completo da auditoria de branches, com prova linha a linha (#2215)",
-   "fix: botoes de editar e excluir reaparecem no teclado e a agenda de ferias mostra o erro legivel (#2220)",
-   "fix: corrige telas de holerite, folha, afastamento e configurações (#2213)"
+   "fix: botoes de editar e excluir reaparecem no teclado e a agenda de ferias mostra o erro legivel (#2220)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

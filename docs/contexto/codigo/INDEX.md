@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `30c670b6a471f4e739dbca43521619d11f4a00ad` (2026-12-31T19:08:30Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7a6b9071ed37ba54bee99221c747ded741c189a8` (2026-12-31T19:55:07Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -441,7 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40674 nós · 91011 arestas · 3732 comunidades · grafo do commit `30c670b6`
+- 40674 nós · 91011 arestas · 3732 comunidades · grafo do commit `7a6b9071`
 - comunidades maiores: cn (703), @tanstack/react-query (648), card.tsx (552), canonical_schema.sql (502), 20260831_corrected_public.sql (492), ref_node_fs (464), vitest (456), useEmpresas (374), createErrorResponse (355), @testing-library/user-event (226), ColaboradorDetalhesPage.tsx (202), react (200)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), formatCurrency() (src/utils/format.ts), formatDateLocalISO() (src/utils/dateLocal.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -728,6 +728,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-31 `7a6b907` fix(banco): tabelas novas da estrutura por cargo entram na guarda de excluídos (#2219)
 - 2026-12-31 `30c670b` feat(ponto): a pessoa pede, acompanha e cancela o ajuste do proprio ponto (#2232)
 - 2026-12-31 `032f134` feat(ferias): media de horas extras so do ponto aprovado, recusa calculo sem ponto e registra quem informou (#2229)
 - 2026-12-31 `49b8c7c` docs: relatório completo da auditoria de branches, com prova linha a linha (#2215)
@@ -742,7 +743,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `ff41aab` feat(rescisao): 13º do ano já pago, avo do ano seguinte e base do FGTS (#2197)
 - 2026-12-30 `37248b6` feat(jornadas): tela da jornada semanal por data, ligada de ponta a ponta (#2194)
 - 2026-12-30 `b5756b2` fix(design): centro das colunas Identificacao e Posicao na lista de colaboradores (E014) (#2195)
-- 2026-12-30 `ce2e49c` feat(folha): tabelas legais por competência, férias na folha do mês e divisor 210 (substitui a #2095) (#2183)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

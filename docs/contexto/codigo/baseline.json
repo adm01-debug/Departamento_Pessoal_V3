@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "30c670b6a471f4e739dbca43521619d11f4a00ad",
+  "commit": "7a6b9071ed37ba54bee99221c747ded741c189a8",
   "branch": "main",
-  "data_commit": "2026-12-31T19:08:30Z",
+  "data_commit": "2026-12-31T19:55:07Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "7a6b907",
+    "data": "2026-12-31",
+    "assunto": "fix(banco): tabelas novas da estrutura por cargo entram na guarda de excluídos (#2219)"
+   },
    {
     "sha": "30c670b",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "04d3897",
     "data": "2026-12-29",
     "assunto": "fix(design): fecha a cauda de bordas fracas que sobrou do painel executivo (#2182)"
-   },
-   {
-    "sha": "e765afc",
-    "data": "2026-12-29",
-    "assunto": "fix(design): painel executivo, indicadores, provisoes e seguranca leem os mesmos tokens (era #2169) (#2181)"
    }
   ],
-  "arquivos_mudados_7d": 1510,
+  "arquivos_mudados_7d": 1511,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 150
+    "mudancas": 149
    },
    {
     "pasta": "src/components/treinamentos",
