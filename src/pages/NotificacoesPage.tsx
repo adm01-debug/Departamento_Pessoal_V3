@@ -369,7 +369,7 @@ export default function NotificacoesPage() {
                                 {new Date(n.created_at).toLocaleString('pt-BR')}
                               </p>
                             </div>
-                            <div className="flex gap-1 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-opacity">
+                            <div className="flex gap-1 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 transition-opacity">
                               {!n.lida && (
                                 <Button
                                   aria-label={`Marcar notificação ${n.titulo} como lida`}
