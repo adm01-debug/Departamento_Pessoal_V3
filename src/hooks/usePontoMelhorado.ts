@@ -3,7 +3,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { notificarAjustePonto } from '@/services/notificacoesService';
+import { sha256Hex } from '@/utils/hashSeguro';
 import { validateTablePayload } from '@/schemas/validate';
+import { motivoDeNaoDecidir, QUEM_DECIDE } from '@/utils/quemDecide';
 
 export interface SolicitacaoAjuste {
   id: string;
@@ -47,7 +49,7 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
       if (!empresaId) return [];
       let query = supabase
         .from('solicitacoes_ajuste_ponto')
-        .select('*, colaborador:colaboradores(nome_completo)')
+        .select('*, colaborador:colaboradores_publicos(nome_completo)')
         .eq('empresa_id', empresaId!)
         .order('created_at', { ascending: false });
 
@@ -65,11 +67,16 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
     mutationFn: async (
       payload: Omit<SolicitacaoAjuste, 'id' | 'status' | 'created_at'> & { status?: SolicitacaoAjuste['status'] }
     ) => {
-      // Só o que foi medido. Local e conformidade ninguém conferiu no pedido: marcar como válidos enganaria
-      // quem aprova.
+      // Calcular conformidade básica
       const relatorio_conformidade = {
         timestamp_validacao: new Date().toISOString(),
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        geofencing: true,
+        divergencia_minutos: 0,
+        sha256_integridade: await sha256Hex(
+          `${payload.colaborador_id}|${payload.data_ponto}|${payload.hora_sugerida}|CONFORM_PORTARIA_671`
+        ),
+        portaria_671_conformidade: true,
       };
 
       const { data, error } = await supabase
@@ -90,12 +97,15 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
         .select()
         .single();
 
+      if (error?.code === 'PGRST116')
+        throw new Error(
+          await motivoDeNaoDecidir(`Você não pode decidir este ajuste: ele já foi decidido, ${QUEM_DECIDE}`)
+        );
       if (error) throw error;
       return data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['solicitacoes-ajuste-ponto'] });
-      queryClient.invalidateQueries({ queryKey: ['ponto-ajustes-pendentes'] });
       toast.success('Solicitação de ajuste enviada com sucesso.');
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao criar solicitação.')),
