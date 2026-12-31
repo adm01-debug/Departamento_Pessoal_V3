@@ -726,6 +726,7 @@ jobs:
           20261228110000_relogio_com_lancamento_no_dia.sql \
           20261228120000_funcoes_que_falhavam_ao_ler.sql \
           20261228125000_contrato_limite_de_tentativas.sql \
+          20261228130000_calendario_por_unidade.sql \
           20261228140000_jornada_padrao_por_data.sql \
           20261228150000_aviso_ferias_sem_aprovacao.sql \
           20261228160000_folha_liquido_negativo_com_decisao.sql \
