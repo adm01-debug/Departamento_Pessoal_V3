@@ -1,5 +1,5 @@
 import { StatusBadge } from '@/components/ui/status-badge';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useCargos } from '@/hooks/useCargos';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -85,9 +85,11 @@ export default function CargosPage() {
   const { data: substitutosGravados, salvar: salvarSubstitutos } = useSubstitutosDoDialogo(editing);
 
   // A lista gravada é a verdade ao abrir; a tela só a substitui quando o usuário mexe.
-  useEffect(() => {
+  const [inicial, setInicial] = useState(substitutosGravados);
+  if (substitutosGravados !== inicial) {
+    setInicial(substitutosGravados);
     if (substitutosGravados) setSubstitutos(substitutosGravados);
-  }, [substitutosGravados]);
+  }
 
   const substitutosMudaram = (id: string) =>
     !!substitutosGravados &&
