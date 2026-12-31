@@ -13,6 +13,7 @@
 | public.motivos_afastamento_id_seq | integer | 1 | 1 | não | public.parametros_fiscais.id |
 | public.nacionalidades_id_seq | integer | 1 | 1 | não | public.parametros_fiscais.ativo |
 | public.paises_id_seq | integer | 1 | 1 | não | public.parametros_fiscais.created_at |
+| public.registros_excluidos_id_seq | bigint | 1 | 1 | não | public.registros_excluidos.id |
 | public.relacionamentos_contato_emergencia_id_seq | integer | 1 | 1 | não | public.parametros_sistema.id |
 | public.relacionamentos_dependentes_id_seq | integer | 1 | 1 | não | public.parametros_sistema.tipo_dado |
 | public.tempos_residencia_id_seq | integer | 1 | 1 | não | public.parametros_sistema.created_at |

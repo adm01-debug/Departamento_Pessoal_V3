@@ -70,6 +70,10 @@
 | trg_colaborador_cargos_historico_protege | BEFORE | DELETE OR UPDATE | ROW | enabled | public.fn_colaborador_cargos_historico_protege |
 | trg_colaborador_cargos_historico_protege_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.fn_colaborador_cargos_historico_protege |
 | trg_comissao_historico_publicar | AFTER | INSERT | ROW | enabled | public.fn_comissao_historico_publicar |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

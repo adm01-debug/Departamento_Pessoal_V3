@@ -10,6 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.vw_colaboradores_situacao_cadastro |
 
 
 ## Colunas
@@ -31,6 +32,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | feriados_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id)` | NO ACTION | NO ACTION | sim |
+| feriados_lugar_chk | CHECK | `CHECK ((tipo::text <> 'estadual'::text OR uf IS NOT NULL) AND (tipo::text <> 'municipal'::text OR uf IS NOT NULL AND cidade IS NOT NULL))` |  |  | sim |
 | feriados_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | feriados_tipo_check | CHECK | `CHECK (tipo::text = ANY (ARRAY['nacional'::character varying::text, 'estadual'::character varying::text, 'municipal'::character varying::text, 'facultativo'::character varying::text]))` |  |  | sim |
 
@@ -91,6 +93,10 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_feriados_publicar_evento | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.feriados_publicar_evento |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

@@ -2225,7 +2225,7 @@ SELECT c.id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.colaboradores, public.colaboradores_conferencia |
+| depende de | public.cargos, public.colaboradores, public.colaboradores_conferencia, public.departamentos, public.feriados |
 | populada | n/a |
 | comentário | O que falta em cada cadastro: para ativar (obrigatorios) e para completar. Vale a RLS de colaboradores. |
 
@@ -2254,7 +2254,7 @@ SELECT id AS colaborador_id,
             ELSE NULL::text
         END,
         CASE
-            WHEN NOT salario_base > 0::numeric THEN 'salario_base'::text
+            WHEN NOT salario_base > 0::numeric AND (COALESCE(tipo_contrato::text, ''::text) <> ALL (ARRAY['pj'::text, 'representante'::text])) THEN 'salario_base'::text
             ELSE NULL::text
         END], NULL::text) AS falta_para_ativar,
     array_remove(ARRAY[
@@ -2271,11 +2271,13 @@ SELECT id AS colaborador_id,
             ELSE NULL::text
         END,
         CASE
-            WHEN jornada_id IS NULL THEN 'jornada_id'::text
+            WHEN jornada_id IS NULL AND (horario_entrada IS NULL OR horario_saida IS NULL) AND (COALESCE(tipo_contrato::text, ''::text) <> ALL (ARRAY['pj'::text, 'representante'::text])) AND NOT (EXISTS ( SELECT 1
+               FROM departamentos d
+              WHERE d.empresa_id = c.empresa_id AND lower(btrim(d.nome)) = lower(btrim(c.departamento)) AND d.ativo IS NOT FALSE AND num_nulls(d.expediente_dias, d.expediente_entrada, d.expediente_saida, d.expediente_intervalo_minutos) = 0)) THEN 'jornada_id'::text
             ELSE NULL::text
         END,
         CASE
-            WHEN pis_pasep IS NULL THEN 'pis_pasep'::text
+            WHEN pis_pasep IS NULL AND (COALESCE(tipo_contrato::text, ''::text) <> ALL (ARRAY['pj'::text, 'representante'::text])) THEN 'pis_pasep'::text
             ELSE NULL::text
         END,
         CASE
@@ -2284,6 +2286,37 @@ SELECT id AS colaborador_id,
         END,
         CASE
             WHEN status = 'desligado'::status_colaborador AND data_desligamento IS NULL THEN 'data_desligamento'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN (COALESCE(tipo_contrato::text, ''::text) <> ALL (ARRAY['pj'::text, 'representante'::text])) AND NOT (EXISTS ( SELECT 1
+               FROM local_do_colaborador(c.id) l(uf, cidade)
+                 JOIN feriados f ON f.tipo::text = 'municipal'::text AND (f.empresa_id = c.empresa_id OR f.empresa_id IS NULL)
+              WHERE l.cidade IS NOT NULL AND feriado_vale_em(f.uf::text, f.cidade::text, l.uf, l.cidade))) THEN 'cidade_do_departamento'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN empregador_id IS NULL AND (COALESCE(tipo_contrato::text, ''::text) <> ALL (ARRAY['pj'::text, 'representante'::text])) THEN 'empregador_id'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN usa_sistema IS NULL THEN 'usa_sistema'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN usa_sistema AND colaborador_email_corporativo(c.*) IS NULL THEN 'email_corporativo'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN usa_sistema AND (EXISTS ( SELECT 1
+               FROM colaboradores o
+              WHERE o.id <> c.id AND o.status <> 'desligado'::status_colaborador AND colaborador_email_corporativo(o.*) = colaborador_email_corporativo(c.*))) THEN 'email_corporativo_repetido'::text
+            ELSE NULL::text
+        END,
+        CASE
+            WHEN tipo_contrato IS NOT NULL AND (( SELECT k.tipo_contrato_padrao
+               FROM cargos k
+              WHERE k.id = c.cargo_id)) <> tipo_contrato THEN 'tipo_contrato_do_cargo'::text
             ELSE NULL::text
         END], NULL::text) AS falta_completar,
     ( SELECT count(*) AS count

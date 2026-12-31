@@ -151,6 +151,11 @@
 | tr_gerar_conformidade_ponto | BEFORE | UPDATE | ROW | enabled | public.gerar_relatorio_conformidade_ponto |
 | trg_ajuste_aprovado_vira_batida | AFTER | UPDATE | ROW | enabled | public.fn_ajuste_aprovado_vira_batida |
 | trg_ajuste_ponto_decisao | BEFORE | UPDATE | ROW | enabled | public.fn_ajuste_ponto_decisao |
+| trg_representante_fora_da_clt | BEFORE | INSERT | ROW | enabled | public.fn_representante_fora_da_clt |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

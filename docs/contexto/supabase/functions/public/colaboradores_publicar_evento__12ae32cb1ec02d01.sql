@@ -39,8 +39,9 @@ BEGIN
                     OR (v_novo ->> 'departamento') IS DISTINCT FROM (v_velho ->> 'departamento');
       IF NEW.status::text = 'desligado' AND OLD.status::text IS DISTINCT FROM 'desligado' THEN
         v_tipo := 'colaborador.desligado';
+        -- A hora entra na chave: so com a data, quem voltava e era desligado de novo no mesmo dia nao gerava o segundo aviso.
         v_chave := 'dp:colaborador:' || NEW.id || ':desligado:'
-                   || coalesce(NEW.data_desligamento::text, to_char(now(), 'YYYY-MM-DD'));
+                   || coalesce(NEW.data_desligamento::text, to_char(now(), 'YYYY-MM-DD')) || ':' || clock_timestamp()::text;
       ELSIF v_cargo_mudou THEN
         v_tipo := 'colaborador.cargo.alterado';
         v_chave := 'dp:colaborador:' || NEW.id || ':cargo:' || NEW.updated_at::text;

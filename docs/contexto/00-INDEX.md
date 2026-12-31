@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-31 20:47 UTC · HEAD `7a6b9071ed` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-31 20:55 UTC · HEAD `7a6b9071ed` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -8,9 +8,9 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 
 | Preciso de… | Fonte (dona do fato) | Onde ler | Estado |
 |---|---|---|---|
-| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 11 min atrás |
-| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | parcial · 75 min atrás · ⚠️ 5 erro(s) de coleta no manifest (erros); 5 seção(ões) com erro em errors.md |
-| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 12 min atrás |
+| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 19 min atrás |
+| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | parcial · 0 min atrás · ⚠️ 5 erro(s) de coleta no manifest (erros); 5 seção(ões) com erro em errors.md |
+| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 21 min atrás |
 
 ## Ordem de leitura antes de qualquer tarefa ou planejamento
 
@@ -102,13 +102,13 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/public/candidaturas.md`
 - `docs/contexto/supabase/tables/public/cargo_faixas_salariais.md`
 - `docs/contexto/supabase/tables/public/cargos.md`
+- `docs/contexto/supabase/tables/public/cargos_substitutos.md`
 - `docs/contexto/supabase/tables/public/catalogo_cursos.md`
 - `docs/contexto/supabase/tables/public/catalogo_infracoes.md`
 - `docs/contexto/supabase/tables/public/categorias_trabalhador.md`
 - `docs/contexto/supabase/tables/public/cbo.md`
 - `docs/contexto/supabase/tables/public/centros_custo.md`
-- `docs/contexto/supabase/tables/public/certificados_digitais.md`
-- … +378
+- … +382
 
 </details>
 

@@ -8,6 +8,7 @@ DECLARE
   v_alerta RECORD;
   v_user RECORD;
   v_count INT := 0;
+  v_novas INT;
   v_titulo TEXT;
   v_msg TEXT;
 BEGIN
@@ -23,7 +24,8 @@ BEGIN
     END;
     v_msg := format(
       'Colaborador %s — início %s (em %s dia(s)). Confirme o pagamento no painel de Férias.',
-      v_alerta.colaborador_id, to_char(v_alerta.data_inicio, 'DD/MM/YYYY'), v_alerta.dias_ate_inicio
+      coalesce((SELECT c.nome_completo FROM public.colaboradores c WHERE c.id = v_alerta.colaborador_id), 'sem nome'),
+      to_char(v_alerta.data_inicio, 'DD/MM/YYYY'), v_alerta.dias_ate_inicio
     );
 
     FOR v_user IN
@@ -37,12 +39,21 @@ BEGIN
       INSERT INTO public.notificacoes (
         user_id, empresa_id, tipo, titulo, mensagem,
         entidade_tipo, entidade_id, data_referencia, lida
-      ) VALUES (
-        v_user.user_id, v_alerta.empresa_id, 'ferias_pagamento_d5',
-        v_titulo, v_msg, 'ferias', v_alerta.id, CURRENT_DATE, false
       )
+      SELECT v_user.user_id, v_alerta.empresa_id, 'ferias_pagamento_d5',
+             v_titulo, v_msg, 'ferias', v_alerta.id, CURRENT_DATE, false
+       WHERE NOT EXISTS (
+         SELECT 1 FROM public.notificacoes n
+          WHERE n.user_id = v_user.user_id
+            AND n.tipo = 'ferias_pagamento_d5'
+            AND n.entidade_id = v_alerta.id
+            AND n.titulo = v_titulo
+            AND position('início ' || to_char(v_alerta.data_inicio, 'DD/MM/YYYY') IN n.mensagem) > 0
+            AND (v_alerta.severidade <> 'violacao_grave' OR n.data_referencia > CURRENT_DATE - 7)
+       )
       ON CONFLICT DO NOTHING;
-      v_count := v_count + 1;
+      GET DIAGNOSTICS v_novas = ROW_COUNT;
+      v_count := v_count + v_novas;
     END LOOP;
   END LOOP;
 

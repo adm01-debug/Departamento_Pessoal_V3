@@ -98,6 +98,10 @@
 |---|---|---|---|---|---|
 | trg_regimento_ass_no_delete | BEFORE | DELETE | ROW | enabled | public.sst_regimento_ass_imutavel |
 | trg_regimento_ass_no_update | BEFORE | UPDATE | ROW | enabled | public.sst_regimento_ass_imutavel |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

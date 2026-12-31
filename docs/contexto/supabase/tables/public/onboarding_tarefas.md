@@ -124,6 +124,10 @@
 |---|---|---|---|---|---|
 | audit_onboarding_tarefas | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.onboarding_log_audit_change |
 | tr_updated_at_onboarding_tarefas | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

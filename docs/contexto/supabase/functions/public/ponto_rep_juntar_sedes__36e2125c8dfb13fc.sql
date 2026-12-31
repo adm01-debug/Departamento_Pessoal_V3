@@ -11,8 +11,11 @@ DECLARE
   v_ordens integer[] := '{}';
   v_afetadas integer := 0;
 BEGIN
+  -- Lancamento feito por pessoa fica na ordem 13 em diante e nao disputa posicao com o relogio. So vai para o RH
+  -- decidir quando houver batida de outra origem numa posicao do relogio, ou marcacao demais para as 12 posicoes.
   IF EXISTS (SELECT 1 FROM public.batidas_ponto b
-              WHERE b.colaborador_id = _colaborador_id AND b.data = _data AND b.origem IS DISTINCT FROM 'relogio') THEN
+              WHERE b.colaborador_id = _colaborador_id AND b.data = _data AND b.origem IS DISTINCT FROM 'relogio'
+                AND (b.ordem <= 12 OR (SELECT count(DISTINCT (m.hora, m.tipo)) FROM public.ponto_rep_marcacoes_do_dia(_colaborador_id, _data) m) > 6)) THEN
     RETURN NULL;
   END IF;
 
@@ -25,13 +28,13 @@ BEGIN
       SELECT b.id, b.hora, b.tipo, b.dispositivo_id,
              row_number() OVER (PARTITION BY b.dispositivo_id, b.tipo ORDER BY b.hora) AS n
         FROM public.batidas_ponto b
-       WHERE b.colaborador_id = _colaborador_id AND b.data = _data
+       WHERE b.colaborador_id = _colaborador_id AND b.data = _data AND b.origem = 'relogio'
          AND NOT EXISTS (SELECT 1 FROM alvo a WHERE a.hora = b.hora AND a.tipo = b.tipo)
     ), falta AS (
       SELECT a.*, row_number() OVER (PARTITION BY a.dispositivo_id, a.tipo ORDER BY a.hora) AS n
         FROM alvo a
        WHERE NOT EXISTS (SELECT 1 FROM public.batidas_ponto b
-                          WHERE b.colaborador_id = _colaborador_id AND b.data = _data AND b.hora = a.hora AND b.tipo = a.tipo)
+                          WHERE b.colaborador_id = _colaborador_id AND b.data = _data AND b.origem = 'relogio' AND b.hora = a.hora AND b.tipo = a.tipo)
     )
     SELECT s.id, s.hora AS hora_antiga, s.tipo, f.hora, f.dispositivo_id
       FROM sobra s JOIN falta f ON f.dispositivo_id::text = s.dispositivo_id AND f.tipo = s.tipo AND f.n = s.n
@@ -60,10 +63,10 @@ BEGIN
                       FROM public.ponto_rep_marcacoes_do_dia(_colaborador_id, _data) m
                     UNION ALL
                     SELECT b2.hora, b2.tipo, b2.dispositivo_id FROM public.batidas_ponto b2
-                     WHERE b2.colaborador_id = _colaborador_id AND b2.data = _data) u
+                     WHERE b2.colaborador_id = _colaborador_id AND b2.data = _data AND b2.origem = 'relogio') u
              ORDER BY u.hora, u.tipo, u.dispositivo_id) x
       LEFT JOIN public.batidas_ponto b
-        ON b.colaborador_id = _colaborador_id AND b.data = _data AND b.hora = x.hora AND b.tipo = x.tipo
+        ON b.colaborador_id = _colaborador_id AND b.data = _data AND b.origem = 'relogio' AND b.hora = x.hora AND b.tipo = x.tipo
      ORDER BY x.hora, (x.tipo = 'entrada')
   LOOP
     v_ordem := v_ordem + CASE WHEN (v_ordem % 2 = 0) = (v_batida.tipo = 'entrada') THEN 1 ELSE 2 END;

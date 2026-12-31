@@ -189,6 +189,11 @@ Uso e tamanho em `stats.md`.
 | public.cargos | idx_cargos_departamento_id | btree | departamento_id | não | sim |  |
 | public.cargos | idx_cargos_empresa_id | btree | empresa_id | não | sim |  |
 | public.cargos | uq_cargos_empresa_nome_ativo | btree | empresa_id | sim | sim | `ativo` |
+| public.cargos_substitutos | cargos_substitutos_ordem_uq | btree | cargo_id, ordem | sim | sim |  |
+| public.cargos_substitutos | cargos_substitutos_par_uq | btree | cargo_id, substituto_id | sim | sim |  |
+| public.cargos_substitutos | cargos_substitutos_pkey | btree | id | sim | sim |  |
+| public.cargos_substitutos | idx_cargos_substitutos_empresa | btree | empresa_id | não | sim |  |
+| public.cargos_substitutos | idx_cargos_substitutos_substituto | btree | substituto_id | não | sim |  |
 | public.catalogo_cursos | catalogo_cursos_pkey | btree | id | sim | sim |  |
 | public.catalogo_cursos | idx_catalogo_cursos_empresa_id | btree | empresa_id | não | sim |  |
 | public.catalogo_infracoes | catalogo_infracoes_empresa_id_codigo_key | btree | empresa_id, codigo | sim | sim |  |
@@ -268,6 +273,7 @@ Uso e tamanho em `stats.md`.
 | public.colaboradores | idx_colaboradores_cpf_last4 | btree | cpf_last4 | não | sim | `(cpf_last4 IS NOT NULL)` |
 | public.colaboradores | idx_colaboradores_created_by | btree | created_by | não | sim |  |
 | public.colaboradores | idx_colaboradores_dep_cargo | btree | empresa_id, departamento, cargo | não | sim |  |
+| public.colaboradores | idx_colaboradores_empregador_id | btree | empregador_id | não | sim | `(empregador_id IS NOT NULL)` |
 | public.colaboradores | idx_colaboradores_empresa | btree | empresa_id | não | sim |  |
 | public.colaboradores | idx_colaboradores_empresa_ativos | btree | empresa_id, created_at | não | sim | `(status = 'ativo'::status_colaborador)` |
 | public.colaboradores | idx_colaboradores_empresa_created | btree | empresa_id, created_at | não | sim |  |
@@ -290,6 +296,8 @@ Uso e tamanho em `stats.md`.
 | public.colaboradores_pin | idx_colaboradores_pin_updated_by | btree | updated_by | não | sim |  |
 | public.colaboradores_pin | idx_colaboradores_pin_updated_by_fk | btree | updated_by | não | sim |  |
 | public.colaboradores_pin_origem | colaboradores_pin_origem_pkey | btree | colaborador_id, origem | sim | sim |  |
+| public.comissao_destinos | comissao_destinos_pkey | btree | id | sim | sim |  |
+| public.comissao_destinos | comissao_destinos_vinculo_uq | btree | empresa_id, tipo_contrato | sim | sim |  |
 | public.comissao_percentual_autorizados | comissao_percentual_autorizados_pkey | btree | id | sim | sim |  |
 | public.comissao_percentual_autorizados | comissao_percentual_autorizados_uniq | btree | empresa_id, user_id | sim | sim |  |
 | public.comissao_percentual_historico | comissao_percentual_historico_pkey | btree | id | sim | sim |  |
@@ -416,9 +424,13 @@ Uso e tamanho em `stats.md`.
 | public.deficiencias | deficiencias_pkey | btree | id | sim | sim |  |
 | public.departamentos | departamentos_empresa_nome_key | btree | empresa_id, nome | sim | sim |  |
 | public.departamentos | departamentos_pkey | btree | id | sim | sim |  |
+| public.departamentos | idx_departamentos_cargo_chefe_id | btree | cargo_chefe_id | não | sim | `(cargo_chefe_id IS NOT NULL)` |
 | public.departamentos | idx_departamentos_departamento_pai_id | btree | departamento_pai_id | não | sim |  |
 | public.departamentos | idx_departamentos_empresa_id | btree | empresa_id | não | sim |  |
 | public.departamentos | idx_departamentos_responsavel_id | btree | responsavel_id | não | sim |  |
+| public.departamentos_de_para | departamentos_de_para_pkey | btree | id | sim | sim |  |
+| public.departamentos_de_para | idx_departamentos_de_para_departamento | btree | departamento_id | não | sim |  |
+| public.departamentos_de_para | uq_departamentos_de_para | btree | empresa_id | sim | sim |  |
 | public.dependentes | dependentes_pkey | btree | id | sim | sim |  |
 | public.dependentes | idx_dependentes_colaborador_id | btree | colaborador_id | não | sim |  |
 | public.dependentes | idx_dependentes_genero_documento_id | btree | genero_documento_id | não | sim |  |
@@ -1235,6 +1247,9 @@ Uso e tamanho em `stats.md`.
 | public.recrutamento_entrevistas | recrutamento_entrevistas_pkey | btree | id | sim | sim |  |
 | public.recrutamento_testes | idx_recrutamento_testes_candidatura_id | btree | candidatura_id | não | sim |  |
 | public.recrutamento_testes | recrutamento_testes_pkey | btree | id | sim | sim |  |
+| public.registros_excluidos | idx_registros_excluidos_empresa | btree | empresa_id, id | não | sim |  |
+| public.registros_excluidos | idx_registros_excluidos_lote | btree | lote | não | sim |  |
+| public.registros_excluidos | registros_excluidos_pkey | btree | id | sim | sim |  |
 | public.registros_ponto | idx_registros_ponto_colab_aprovado | btree | colaborador_id, data | não | sim | `(aprovado = true)` |
 | public.registros_ponto | idx_registros_ponto_colab_data | btree | colaborador_id, data | não | sim |  |
 | public.registros_ponto | idx_registros_ponto_colaborador_id | btree | colaborador_id | não | sim |  |

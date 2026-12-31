@@ -129,6 +129,10 @@
 | set_candidaturas_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | tr_update_candidatura_history | BEFORE | UPDATE | ROW | enabled | public.fn_update_candidatura_history |
 | tr_updated_at_candidaturas | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

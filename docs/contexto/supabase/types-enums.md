@@ -18,6 +18,6 @@
 | public.status_folha | enum | aberta, calculada, fechada, paga | public.folhas_pagamento.status |
 | public.tipo_afastamento | enum | doenca, acidente_trabalho, acidente_trajeto, licenca_maternidade, licenca_paternidade, licenca_casamento, licenca_obito, licenca_nao_remunerada, servico_militar, mandato_sindical, suspensao_disciplinar, outros | public.afastamentos.tipo, public.config_afastamentos.tipo, public.mv_afastamento_summary.tipo_afastamento |
 | public.tipo_conta | enum | corrente, poupanca, salario | public.colaboradores.tipo_conta, public.v_colaboradores_pii_projetada.tipo_conta |
-| public.tipo_contrato | enum | clt, pj, estagiario, temporario, intermitente, aprendiz | public.colaboradores.tipo_contrato, public.v_colaboradores_pii_projetada.tipo_contrato |
+| public.tipo_contrato | enum | clt, pj, estagiario, temporario, intermitente, aprendiz, representante | public.cargos.tipo_contrato_padrao, public.colaboradores.tipo_contrato, public.v_colaboradores_pii_projetada.tipo_contrato |
 | public.tipo_desligamento | enum | sem_justa_causa, justa_causa, pedido_demissao, acordo, fim_contrato, falecimento | public.desligamentos.tipo |
 | public.tipo_evento_folha | enum | provento, desconto, informativo | public.lancamentos_folha.tipo, public.rubricas_folha.tipo |

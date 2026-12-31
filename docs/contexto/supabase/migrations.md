@@ -1342,6 +1342,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261225200000 | [acesso_por_papel_tabelas_abertas](migrations/20261225200000_acesso_por_papel_tabelas_abertas.sql) | 1 |
 | 20261226210000 | [pausa_rotinas_de_expurgo](migrations/20261226210000_pausa_rotinas_de_expurgo.sql) | 1 |
 | 20261226220000 | [empresas_cnae](migrations/20261226220000_empresas_cnae.sql) | 1 |
+| 20261226230000 | [exclusao_logica_com_trilha](migrations/20261226230000_exclusao_logica_com_trilha.sql) | 1 |
 | 20261227090000 | [base_carga_unica_pessoas](migrations/20261227090000_base_carga_unica_pessoas.sql) | 1 |
 | 20261227093000 | [relogio_pessoa_em_duas_sedes](migrations/20261227093000_relogio_pessoa_em_duas_sedes.sql) | 1 |
 | 20261227100000 | [gestor_ve_equipe_sem_dado_pessoal](migrations/20261227100000_gestor_ve_equipe_sem_dado_pessoal.sql) | 1 |
@@ -1357,11 +1358,18 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261228090000 | [folha_provisoria_nao_fecha](migrations/20261228090000_folha_provisoria_nao_fecha.sql) | 1 |
 | 20261228091000 | [adiantamento_13_ferias_metade_do_salario](migrations/20261228091000_adiantamento_13_ferias_metade_do_salario.sql) | 1 |
 | 20261228092000 | [divisor_da_hora_por_data](migrations/20261228092000_divisor_da_hora_por_data.sql) | 1 |
+| 20261228100000 | [estrutura_por_cargo](migrations/20261228100000_estrutura_por_cargo.sql) | 1 |
+| 20261228110000 | [relogio_com_lancamento_no_dia](migrations/20261228110000_relogio_com_lancamento_no_dia.sql) | 1 |
 | 20261228120000 | [funcoes_que_falhavam_ao_ler](migrations/20261228120000_funcoes_que_falhavam_ao_ler.sql) | 1 |
 | 20261228125000 | [contrato_limite_de_tentativas](migrations/20261228125000_contrato_limite_de_tentativas.sql) | 1 |
+| 20261228130000 | [calendario_por_unidade](migrations/20261228130000_calendario_por_unidade.sql) | 1 |
 | 20261228140000 | [jornada_padrao_por_data](migrations/20261228140000_jornada_padrao_por_data.sql) | 1 |
 | 20261228150000 | [aviso_ferias_sem_aprovacao](migrations/20261228150000_aviso_ferias_sem_aprovacao.sql) | 1 |
 | 20261228160000 | [folha_liquido_negativo_com_decisao](migrations/20261228160000_folha_liquido_negativo_com_decisao.sql) | 1 |
+| 20261228170000 | [aviso_pagamento_ferias_sem_repetir](migrations/20261228170000_aviso_pagamento_ferias_sem_repetir.sql) | 1 |
+| 20261228172000 | [usa_sistema_e_email_corporativo](migrations/20261228172000_usa_sistema_e_email_corporativo.sql) | 1 |
+| 20261228175000 | [desligamento_repetido_avisa](migrations/20261228175000_desligamento_repetido_avisa.sql) | 1 |
+| 20261228180000 | [colaborador_de_teste](migrations/20261228180000_colaborador_de_teste.sql) | 1 |
 | 20261229100000 | [regra_da_empresa_pelo_registro_pai](migrations/20261229100000_regra_da_empresa_pelo_registro_pai.sql) | 1 |
 | 20261229101000 | [quem_grava_cadastros_e_registros](migrations/20261229101000_quem_grava_cadastros_e_registros.sql) | 1 |
 | 20261229102000 | [leitura_de_registro_de_pessoa](migrations/20261229102000_leitura_de_registro_de_pessoa.sql) | 1 |

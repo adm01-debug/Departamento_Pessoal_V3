@@ -113,6 +113,10 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trigger_auditoria_sst_riscos | AFTER | INSERT OR UPDATE | ROW | enabled | public.registrar_auditoria_sst |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

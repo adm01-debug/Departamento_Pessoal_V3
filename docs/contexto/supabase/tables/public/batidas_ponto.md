@@ -152,10 +152,15 @@
 | trg_impedir_delete_batida_periodo_fechado | BEFORE | DELETE | ROW | enabled | public.impedir_alteracao_batida_em_periodo_fechado |
 | trg_impedir_insert_batida_periodo_fechado | BEFORE | INSERT | ROW | enabled | public.impedir_alteracao_batida_em_periodo_fechado |
 | trg_prevent_empty_empresa_batidas_ponto | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |
-| trg_relogio_confirma_lancamento | BEFORE | INSERT | ROW | enabled | public.fn_relogio_confirma_lancamento |
+| trg_relogio_confirma_lancamento | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_relogio_confirma_lancamento |
+| trg_representante_fora_da_clt | BEFORE | INSERT | ROW | enabled | public.fn_representante_fora_da_clt |
 | trg_revogar_espelho_ao_alterar_batida | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_revogar_espelho_ao_alterar_batida |
 | trigger_detectar_fraude_ponto | AFTER | INSERT | ROW | enabled | public.trg_detectar_fraude_ponto |
 | trigger_imutabilidade_ponto | BEFORE | DELETE | ROW | enabled | public.proibir_delete_ponto |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

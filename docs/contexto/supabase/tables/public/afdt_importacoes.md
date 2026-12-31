@@ -42,7 +42,7 @@
 |---|---|---|---|---|---|
 | afdt_importacoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | afdt_importacoes_status_check | CHECK | `CHECK (status = ANY (ARRAY['processando'::text, 'concluido'::text, 'erro'::text, 'parcial'::text]))` |  |  | sim |
-| afdt_importacoes_tipo_check | CHECK | `CHECK (tipo = ANY (ARRAY['AFDT'::text, 'ACJEF'::text, 'AEJ'::text]))` |  |  | sim |
+| afdt_importacoes_tipo_check | CHECK | `CHECK (tipo = ANY (ARRAY['AFD'::text, 'AFDT'::text, 'ACJEF'::text, 'AEJ'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -119,6 +119,10 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_afdt_imp_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

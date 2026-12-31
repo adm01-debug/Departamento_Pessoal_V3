@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.calendario_somar_horas_uteis(p_empresa_id uuid, p_inicio timestamp with time zone, p_horas numeric, p_expediente_inicio time without time zone DEFAULT '08:00:00'::time without time zone, p_expediente_fim time without time zone DEFAULT '18:00:00'::time without time zone, p_fuso text DEFAULT 'America/Sao_Paulo'::text)
+CREATE OR REPLACE FUNCTION public.calendario_somar_horas_uteis(p_empresa_id uuid, p_inicio timestamp with time zone, p_horas numeric, p_expediente_inicio time without time zone DEFAULT '08:00:00'::time without time zone, p_expediente_fim time without time zone DEFAULT '18:00:00'::time without time zone, p_fuso text DEFAULT 'America/Sao_Paulo'::text, p_uf text DEFAULT NULL::text, p_cidade text DEFAULT NULL::text)
  RETURNS timestamp with time zone
  LANGUAGE plpgsql
  STABLE
@@ -41,7 +41,7 @@ BEGIN
         USING ERRCODE = '22023';
     END IF;
 
-    IF v_hora < p_expediente_fim AND public.calendario_eh_dia_util(p_empresa_id, v_dia) THEN
+    IF v_hora < p_expediente_fim AND public.calendario_eh_dia_util(p_empresa_id, v_dia, p_uf, p_cidade) THEN
       IF v_hora < p_expediente_inicio THEN
         v_hora := p_expediente_inicio;
       END IF;

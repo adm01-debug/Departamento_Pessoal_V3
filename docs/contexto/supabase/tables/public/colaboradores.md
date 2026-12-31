@@ -171,6 +171,8 @@
 | 152 | `periculosidade` | `boolean` | não | `false` |  | Adicional de periculosidade de 30% do salario base (CLT art. 193). |
 | 153 | `cadastro_incompleto` | `boolean` | não | `false` |  |  |
 | 154 | `jornada_id` | `uuid` | sim |  |  |  |
+| 155 | `empregador_id` | `uuid` | sim |  |  | CNPJ em que a pessoa e registrada. Vazio = ainda nao definido. |
+| 156 | `usa_sistema` | `boolean` | sim |  |  | A pessoa usa algum sistema da empresa? Vazio = ninguem respondeu. Sim pede e-mail corporativo. |
 
 
 ## Constraints
@@ -187,6 +189,7 @@
 | colaboradores_cpf_key | UNIQUE | `UNIQUE (cpf)` |  |  | sim |
 | colaboradores_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | colaboradores_desligamento_coerente | CHECK | `CHECK (data_desligamento IS NULL OR data_desligamento >= data_admissao)` |  |  | sim |
+| colaboradores_empregador_id_fkey | FOREIGN KEY | `FOREIGN KEY (empregador_id) REFERENCES empresas(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_genero_documento_id_fkey | FOREIGN KEY | `FOREIGN KEY (genero_documento_id) REFERENCES generos_documento(id)` | NO ACTION | NO ACTION | sim |
 | colaboradores_gestor_ferias_id_fkey | FOREIGN KEY | `FOREIGN KEY (gestor_ferias_id) REFERENCES colaboradores(id)` | NO ACTION | NO ACTION | sim |
@@ -349,6 +352,7 @@
 | idx_colaboradores_cpf_last4 | btree | cpf_last4 | não | sim | `(cpf_last4 IS NOT NULL)` | `CREATE INDEX idx_colaboradores_cpf_last4 ON public.colaboradores USING btree (cpf_last4) WHERE (cpf_last4 IS NOT NULL)` |
 | idx_colaboradores_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_colaboradores_created_by ON public.colaboradores USING btree (created_by)` |
 | idx_colaboradores_dep_cargo | btree | empresa_id, departamento, cargo | não | sim |  | `CREATE INDEX idx_colaboradores_dep_cargo ON public.colaboradores USING btree (empresa_id, departamento, cargo)` |
+| idx_colaboradores_empregador_id | btree | empregador_id | não | sim | `(empregador_id IS NOT NULL)` | `CREATE INDEX idx_colaboradores_empregador_id ON public.colaboradores USING btree (empregador_id) WHERE (empregador_id IS NOT NULL)` |
 | idx_colaboradores_empresa | btree | empresa_id | não | sim |  | `CREATE INDEX idx_colaboradores_empresa ON public.colaboradores USING btree (empresa_id)` |
 | idx_colaboradores_empresa_ativos | btree | empresa_id, created_at | não | sim | `(status = 'ativo'::status_colaborador)` | `CREATE INDEX idx_colaboradores_empresa_ativos ON public.colaboradores USING btree (empresa_id, created_at DESC) WHERE (status = 'ativo'::status_colaborador)` |
 | idx_colaboradores_empresa_created | btree | empresa_id, created_at | não | sim |  | `CREATE INDEX idx_colaboradores_empresa_created ON public.colaboradores USING btree (empresa_id, created_at DESC)` |
@@ -417,15 +421,22 @@
 | tr_auto_start_workflow_on_hiring | AFTER | INSERT | ROW | enabled | public.fn_start_workflow_on_colaborador_create |
 | tr_increment_version_colab | BEFORE | UPDATE | ROW | enabled | public.increment_version |
 | trg_audit_delete_colaboradores | BEFORE | DELETE | ROW | enabled | public.audit_delete_operation |
+| trg_chefia_acompanha_cargo | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_chefia_acompanha_cargo |
 | trg_colab_cpf_hash | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_colab_cpf_hash |
 | trg_colaborador_cargo_historico | AFTER | INSERT OR UPDATE | ROW | enabled | public.fn_colaborador_cargo_historico |
 | trg_colaborador_conclui_cadastro | BEFORE | UPDATE | ROW | enabled | public.fn_colaborador_conclui_cadastro |
 | trg_colaborador_liga_cargo | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_colaborador_liga_cargo |
+| trg_colaborador_teste_protege | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_colaborador_teste_protege |
 | trg_colaborador_vinculo_protegido | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fn_colaborador_vinculo_protegido |
 | trg_colaboradores_publicar_evento | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.colaboradores_publicar_evento |
 | trg_comissao_colaborador_publicar | AFTER | INSERT OR UPDATE | ROW | enabled | public.fn_comissao_colaborador_publicar |
 | trg_prevent_empty_empresa_colaboradores | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |
 | update_colaboradores_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_barrada | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_cadastro_principal |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

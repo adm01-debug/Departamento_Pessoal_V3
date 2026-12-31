@@ -128,6 +128,10 @@
 |---|---|---|---|---|---|
 | audit_ajustes_ponto | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_change |
 | trg_zz_ponto_aprovacao_vale_o_aprovado | BEFORE | UPDATE | ROW | enabled | public.fn_ponto_aprovacao_vale_o_aprovado |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

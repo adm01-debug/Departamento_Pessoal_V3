@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.eh_dia_valido_inicio_ferias(p_empresa_id uuid, p_data date)
+CREATE OR REPLACE FUNCTION public.eh_dia_valido_inicio_ferias(p_empresa_id uuid, p_data date, p_uf text DEFAULT NULL::text, p_cidade text DEFAULT NULL::text)
  RETURNS TABLE(ok boolean, motivo text)
  LANGUAGE plpgsql
  STABLE
@@ -28,9 +28,10 @@ BEGIN
     END IF;
 
     SELECT id, descricao INTO v_feriado
-    FROM public.feriados
+    FROM public.feriados f
     WHERE data = v_dia
       AND (empresa_id IS NULL OR empresa_id = p_empresa_id)
+      AND (SELECT public.feriado_vale_em(f.uf, f.cidade, l.uf, l.cidade) FROM public.calendario_lugar(p_empresa_id, p_uf, p_cidade) l)
     LIMIT 1;
 
     IF FOUND THEN

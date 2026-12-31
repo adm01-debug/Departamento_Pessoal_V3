@@ -122,6 +122,10 @@ Obrigatório manter atualizado. Auditado pelo Encarregado (DPO).
 |---|---|---|---|---|---|
 | dp_data_catalog_audit | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.dp_track_pii_access |
 | dp_data_catalog_updated_at | BEFORE | UPDATE | ROW | enabled | public.dp_set_updated_at |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

@@ -27,7 +27,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.afd_geracoes | authenticated | INSERT, SELECT |
 | public.afd_geracoes | dp_mcp_role | SELECT |
 | public.afd_geracoes | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.afdt_divergencias | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| public.afdt_divergencias | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, TRIGGER, UPDATE |
 | public.afdt_divergencias | dp_mcp_role | SELECT |
 | public.afdt_divergencias | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.afdt_importacoes | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
@@ -146,6 +146,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.cargos_publicos | authenticated | SELECT |
 | public.cargos_publicos | dp_mcp_role | SELECT |
 | public.cargos_publicos | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.cargos_substitutos | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.cargos_substitutos | dp_mcp_role | SELECT |
+| public.cargos_substitutos | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.catalogo_cursos | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.catalogo_cursos | dp_mcp_role | SELECT |
 | public.catalogo_cursos | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -217,6 +220,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.colaboradores_publicos | authenticated | SELECT |
 | public.colaboradores_publicos | dp_mcp_role | SELECT |
 | public.colaboradores_publicos | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.comissao_destinos | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.comissao_destinos | dp_mcp_role | SELECT |
+| public.comissao_destinos | service_role | SELECT |
 | public.comissao_percentual_autorizados | authenticated | SELECT |
 | public.comissao_percentual_autorizados | dp_mcp_role | SELECT |
 | public.comissao_percentual_autorizados | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -329,6 +335,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.departamentos | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.departamentos | dp_mcp_role | SELECT |
 | public.departamentos | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.departamentos_de_para | authenticated | SELECT |
+| public.departamentos_de_para | dp_mcp_role | SELECT |
+| public.departamentos_de_para | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.dependentes | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.dependentes | dp_mcp_role | SELECT |
 | public.dependentes | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -906,7 +915,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.ponto_rep_dias | authenticated | SELECT |
 | public.ponto_rep_dias | dp_mcp_role | SELECT |
 | public.ponto_rep_dias | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.ponto_rep_dispositivos | authenticated | SELECT |
 | public.ponto_rep_dispositivos | dp_mcp_role | SELECT |
 | public.ponto_rep_dispositivos | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ponto_rep_feriados | authenticated | SELECT |
@@ -1015,6 +1023,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.recrutamento_testes | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.recrutamento_testes | dp_mcp_role | SELECT |
 | public.recrutamento_testes | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.registros_excluidos | dp_mcp_role | SELECT |
+| public.registros_excluidos | service_role | SELECT |
 | public.registros_ponto | authenticated | MAINTAIN, REFERENCES, SELECT, TRIGGER |
 | public.registros_ponto | dp_mcp_role | SELECT |
 | public.registros_ponto | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1456,6 +1466,19 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | coluna | role | privilégios |
 |---|---|---|
+| public.afdt_divergencias.batida_id | authenticated | SELECT |
+| public.afdt_divergencias.colaborador_id | authenticated | SELECT |
+| public.afdt_divergencias.created_at | authenticated | SELECT |
+| public.afdt_divergencias.data_hora_afdt | authenticated | SELECT |
+| public.afdt_divergencias.delta_segundos | authenticated | SELECT |
+| public.afdt_divergencias.empresa_id | authenticated | SELECT |
+| public.afdt_divergencias.id | authenticated | SELECT |
+| public.afdt_divergencias.importacao_id | authenticated | SELECT |
+| public.afdt_divergencias.observacao | authenticated | SELECT |
+| public.afdt_divergencias.pis | authenticated | SELECT |
+| public.afdt_divergencias.registro_raw_id | authenticated | SELECT |
+| public.afdt_divergencias.resolvido | authenticated | SELECT |
+| public.afdt_divergencias.tipo | authenticated | SELECT |
 | public.cargos.cbo | dp_reader | SELECT |
 | public.cargos.id | dp_reader | SELECT |
 | public.cargos.nivel_hierarquico | dp_reader | SELECT |
@@ -1473,6 +1496,20 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.colaboradores.status | dp_reader | SELECT |
 | public.colaboradores.updated_at | dp_reader | SELECT |
 | public.legado_people_hub.colaborador_id | service_role | UPDATE |
+| public.ponto_rep_dispositivos.ativo | authenticated | SELECT |
+| public.ponto_rep_dispositivos.created_at | authenticated | SELECT |
+| public.ponto_rep_dispositivos.empresa_id | authenticated | SELECT |
+| public.ponto_rep_dispositivos.id | authenticated | SELECT |
+| public.ponto_rep_dispositivos.nome | authenticated | SELECT |
+| public.ponto_rep_dispositivos.numero_rep | authenticated | SELECT |
+| public.ponto_rep_dispositivos.revogado_em | authenticated | SELECT |
+| public.ponto_rep_dispositivos.tipo_rep | authenticated | SELECT |
+| public.ponto_rep_dispositivos.token_prefixo | authenticated | SELECT |
+| public.ponto_rep_dispositivos.ultima_marcacao_em | authenticated | SELECT |
+| public.ponto_rep_dispositivos.ultimo_contato_em | authenticated | SELECT |
+| public.ponto_rep_dispositivos.unidade | authenticated | SELECT |
+| public.ponto_rep_dispositivos.updated_at | authenticated | SELECT |
+| public.ponto_rep_dispositivos.versao_coletor | authenticated | SELECT |
 | public.registros_ponto.aprovado | authenticated | UPDATE |
 | public.registros_ponto.aprovado_em | authenticated | UPDATE |
 | public.registros_ponto.aprovado_por | authenticated | UPDATE |
@@ -1523,6 +1560,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.paises_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.paises_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.paises_id_seq | service_role | USAGE, SELECT, UPDATE |
+| public.registros_excluidos_id_seq | anon | USAGE, SELECT, UPDATE |
+| public.registros_excluidos_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.registros_excluidos_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.relacionamentos_contato_emergencia_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.relacionamentos_contato_emergencia_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.relacionamentos_contato_emergencia_id_seq | service_role | USAGE, SELECT, UPDATE |

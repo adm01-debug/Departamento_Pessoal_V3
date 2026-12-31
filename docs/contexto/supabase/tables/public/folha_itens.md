@@ -89,6 +89,10 @@
 |---|---|---|---|---|---|
 | trg_folha_itens_bloquear_pos_pagamento | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_folha_itens_bloquear_pos_pagamento |
 | trg_sync_holerite_folha_item | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_sync_holerite_from_folha_item |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

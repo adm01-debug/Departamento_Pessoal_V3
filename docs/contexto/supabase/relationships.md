@@ -73,6 +73,9 @@
 | public.cargo_faixas_salariais | cargo_id | public.cargos | id | CASCADE | NO ACTION |
 | public.cargos | departamento_id | public.departamentos | id | NO ACTION | NO ACTION |
 | public.cargos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.cargos_substitutos | cargo_id | public.cargos | id | NO ACTION | NO ACTION |
+| public.cargos_substitutos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
+| public.cargos_substitutos | substituto_id | public.cargos | id | NO ACTION | NO ACTION |
 | public.catalogo_cursos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.catalogo_infracoes | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.centros_custo | empresa_id | public.empresas | id | CASCADE | NO ACTION |
@@ -99,6 +102,7 @@
 | public.colaboradores | categoria_trabalhador_id | public.categorias_trabalhador | id | NO ACTION | NO ACTION |
 | public.colaboradores | centro_custo_id | public.centros_custo | id | NO ACTION | NO ACTION |
 | public.colaboradores | created_by | auth.users | id | SET NULL | NO ACTION |
+| public.colaboradores | empregador_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.colaboradores | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.colaboradores | genero_documento_id | public.generos_documento | id | NO ACTION | NO ACTION |
 | public.colaboradores | gestor_ferias_id | public.colaboradores | id | NO ACTION | NO ACTION |
@@ -113,6 +117,7 @@
 | public.colaboradores_pin | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
 | public.colaboradores_pin | updated_by | auth.users | id | NO ACTION | NO ACTION |
 | public.colaboradores_pin_origem | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
+| public.comissao_destinos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.comissao_percentual_autorizados | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.comissao_percentual_historico | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.comissao_regras | cargo_id | public.cargos | id | NO ACTION | NO ACTION |
@@ -178,9 +183,12 @@
 | public.dados_estrangeiro | tipo_visto_id | public.tipos_visto | id | NO ACTION | NO ACTION |
 | public.dctfweb_declaracoes | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.deficiencias | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
+| public.departamentos | cargo_chefe_id | public.cargos | id | NO ACTION | NO ACTION |
 | public.departamentos | departamento_pai_id | public.departamentos | id | NO ACTION | NO ACTION |
 | public.departamentos | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.departamentos | responsavel_id | public.colaboradores | id | NO ACTION | NO ACTION |
+| public.departamentos_de_para | departamento_id | public.departamentos | id | NO ACTION | NO ACTION |
+| public.departamentos_de_para | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.dependentes | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
 | public.dependentes | genero_documento_id | public.generos_documento | id | NO ACTION | NO ACTION |
 | public.dependentes | relacionamento_id | public.relacionamentos_dependentes | id | NO ACTION | NO ACTION |

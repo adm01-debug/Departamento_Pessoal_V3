@@ -115,6 +115,10 @@
 | trg_impedir_alteracao_holerite_assinado | BEFORE | UPDATE | ROW | enabled | public.impedir_alteracao_holerite_assinado |
 | trg_proibir_delete_holerite_assinado | BEFORE | DELETE | ROW | enabled | public.proibir_delete_holerite_assinado |
 | trigger_provisao_holerite | AFTER | INSERT OR UPDATE | ROW | enabled | public.calcular_provisao_do_holerite |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

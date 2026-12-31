@@ -137,6 +137,10 @@
 | tr_impedir_alteracao_documento_assinado | BEFORE | UPDATE | ROW | enabled | public.impedir_alteracao_documento_assinado |
 | tr_proibir_delete_documento_assinado | BEFORE | DELETE | ROW | enabled | public.proibir_delete_documento_assinado |
 | update_documentos_assinatura_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

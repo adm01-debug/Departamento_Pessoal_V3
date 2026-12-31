@@ -107,7 +107,12 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | tr_audit_ferias_solicitacoes | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.process_ferias_audit |
+| trg_representante_fora_da_clt | BEFORE | INSERT | ROW | enabled | public.fn_representante_fora_da_clt |
 | update_ferias_solicitacoes_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

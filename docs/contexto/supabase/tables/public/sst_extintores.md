@@ -127,6 +127,10 @@
 |---|---|---|---|---|---|
 | trg_extintor_vencimento | BEFORE | INSERT OR UPDATE | ROW | enabled | public.update_extintor_status_vencimento |
 | trg_gerar_qr_extintor | BEFORE | INSERT | ROW | enabled | public.gerar_qr_extintor |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

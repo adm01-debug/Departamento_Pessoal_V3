@@ -19,7 +19,8 @@ BEGIN
          ajustado_por = auth.uid()::text, motivo_ajuste = _motivo, updated_at = now(),
          device_metadata = (COALESCE(b.device_metadata, '{}'::jsonb) - ARRAY['solicitacao_ajuste_id', 'corrige_batida', 'batidas_antes', 'hora_original'])
            || v_detalhe || jsonb_build_object('ajustes', COALESCE(b.device_metadata -> 'ajustes', '[]'::jsonb) || (v_detalhe -> 'ajustes'))
-   WHERE colaborador_id = _colaborador_id AND data = _data AND hora = _hora AND tipo = _tipo AND desconsiderada_em IS NOT NULL
+   WHERE b.id = (SELECT x.id FROM public.batidas_ponto x WHERE x.colaborador_id = _colaborador_id AND x.data = _data AND x.hora = _hora AND x.tipo = _tipo
+                    AND x.desconsiderada_em IS NOT NULL AND x.origem IS DISTINCT FROM 'relogio' ORDER BY x.desconsiderada_em DESC, x.id LIMIT 1)
   RETURNING id INTO v_id;
   IF NOT FOUND THEN
     -- hash_integridade: o gatilho do banco sela o que foi gravado

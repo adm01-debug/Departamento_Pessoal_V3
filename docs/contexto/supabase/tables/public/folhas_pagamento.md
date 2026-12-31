@@ -158,6 +158,10 @@
 | trigger_alerta_divergencia | BEFORE | INSERT OR UPDATE | ROW | enabled | public.verificar_divergencias_folha |
 | trigger_protecao_folha_fechada | BEFORE | UPDATE | ROW | enabled | public.impedir_alteracao_folha_fechada |
 | update_folhas_pagamento_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

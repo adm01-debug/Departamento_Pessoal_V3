@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.calendario_horas_uteis_entre(p_empresa_id uuid, p_inicio timestamp with time zone, p_fim timestamp with time zone, p_expediente_inicio time without time zone DEFAULT '08:00:00'::time without time zone, p_expediente_fim time without time zone DEFAULT '18:00:00'::time without time zone, p_fuso text DEFAULT 'America/Sao_Paulo'::text)
+CREATE OR REPLACE FUNCTION public.calendario_horas_uteis_entre(p_empresa_id uuid, p_inicio timestamp with time zone, p_fim timestamp with time zone, p_expediente_inicio time without time zone DEFAULT '08:00:00'::time without time zone, p_expediente_fim time without time zone DEFAULT '18:00:00'::time without time zone, p_fuso text DEFAULT 'America/Sao_Paulo'::text, p_uf text DEFAULT NULL::text, p_cidade text DEFAULT NULL::text)
  RETURNS numeric
  LANGUAGE plpgsql
  STABLE
@@ -23,7 +23,7 @@ BEGIN
   END IF;
   IF p_fim < p_inicio THEN
     RETURN -public.calendario_horas_uteis_entre(
-      p_empresa_id, p_fim, p_inicio, p_expediente_inicio, p_expediente_fim, p_fuso);
+      p_empresa_id, p_fim, p_inicio, p_expediente_inicio, p_expediente_fim, p_fuso, p_uf, p_cidade);
   END IF;
 
   v_a := p_inicio AT TIME ZONE p_fuso;
@@ -35,7 +35,7 @@ BEGIN
 
   v_dia := v_a::date;
   WHILE v_dia <= v_b::date LOOP
-    IF public.calendario_eh_dia_util(p_empresa_id, v_dia) THEN
+    IF public.calendario_eh_dia_util(p_empresa_id, v_dia, p_uf, p_cidade) THEN
       v_de := GREATEST(v_a, v_dia + p_expediente_inicio);
       v_ate := LEAST(v_b, v_dia + p_expediente_fim);
       IF v_ate > v_de THEN

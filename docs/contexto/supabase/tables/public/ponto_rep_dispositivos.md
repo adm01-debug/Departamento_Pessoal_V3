@@ -32,6 +32,8 @@
 | 12 | `criado_por` | `uuid` | sim |  |  |  |
 | 13 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 14 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 15 | `numero_rep` | `text` | sim |  |  | Numero de fabricacao, 17 digitos. O AEJ da Portaria 671 exige quando ha marcacao original do relogio. |
+| 16 | `tipo_rep` | `smallint` | não | `1` |  | 1 REP-C (relogio de parede), 2 REP-A, 3 REP-P. |
 
 
 ## Constraints
@@ -40,7 +42,9 @@
 |---|---|---|---|---|---|
 | ponto_rep_dispositivos_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | ponto_rep_dispositivos_empresa_unidade_key | UNIQUE | `UNIQUE (empresa_id, unidade)` |  |  | sim |
+| ponto_rep_dispositivos_numero_rep_chk | CHECK | `CHECK (numero_rep ~ '^[0-9]{17}$'::text)` |  |  | sim |
 | ponto_rep_dispositivos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| ponto_rep_dispositivos_tipo_rep_chk | CHECK | `CHECK (tipo_rep = ANY (ARRAY[1, 2, 3]))` |  |  | sim |
 | ponto_rep_dispositivos_token_hash_fmt | CHECK | `CHECK (token_hash ~ '^[0-9a-f]{64}$'::text)` |  |  | sim |
 | ponto_rep_dispositivos_token_hash_key | UNIQUE | `UNIQUE (token_hash)` |  |  | sim |
 
@@ -81,13 +85,37 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| authenticated | SELECT |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| ativo | authenticated | SELECT |
+| created_at | authenticated | SELECT |
+| empresa_id | authenticated | SELECT |
+| id | authenticated | SELECT |
+| nome | authenticated | SELECT |
+| numero_rep | authenticated | SELECT |
+| revogado_em | authenticated | SELECT |
+| tipo_rep | authenticated | SELECT |
+| token_prefixo | authenticated | SELECT |
+| ultima_marcacao_em | authenticated | SELECT |
+| ultimo_contato_em | authenticated | SELECT |
+| unidade | authenticated | SELECT |
+| updated_at | authenticated | SELECT |
+| versao_coletor | authenticated | SELECT |

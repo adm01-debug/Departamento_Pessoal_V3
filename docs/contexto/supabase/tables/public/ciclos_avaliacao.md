@@ -135,6 +135,10 @@
 | ciclos_bloqueio_exclusao_com_dependencias | BEFORE | DELETE | ROW | enabled | public.bloquear_exclusao_ciclo_com_dependencias |
 | ciclos_status_transition | BEFORE | UPDATE | ROW | enabled | public.trg_ciclos_status_transition |
 | update_ciclos_avaliacao_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

@@ -23,7 +23,12 @@ BEGIN
   END IF;
 
   v_data := (v_div.data_hora_afdt AT TIME ZONE 'America/Sao_Paulo')::date;
-  SELECT COALESCE(MAX(ordem), 0) + 1 INTO v_ordem
+  IF EXISTS (SELECT 1 FROM public.batidas_ponto b WHERE b.colaborador_id = v_div.colaborador_id AND b.data = v_data AND b.tipo = _tipo AND b.desconsiderada_em IS NULL
+                AND b.hora = (v_div.data_hora_afdt AT TIME ZONE 'America/Sao_Paulo')::time) THEN
+    RAISE EXCEPTION 'Já existe batida neste horário: marque a divergência como resolvida.' USING ERRCODE = '23505';
+  END IF;
+  -- 1 a 12 sao as posicoes do relogio
+  SELECT GREATEST(COALESCE(MAX(ordem), 0), 12) + 1 INTO v_ordem
     FROM public.batidas_ponto WHERE colaborador_id = v_div.colaborador_id AND data = v_data;
 
   INSERT INTO public.batidas_ponto (

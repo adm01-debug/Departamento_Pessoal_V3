@@ -161,6 +161,10 @@
 | trg_despesa_propria_so_comprovante | BEFORE | UPDATE | ROW | enabled | public.fn_despesa_propria_so_comprovante |
 | trg_despesas_log | AFTER | INSERT OR UPDATE | ROW | enabled | public.log_despesa_status_change |
 | trg_prevent_empty_empresa_despesas | BEFORE | INSERT OR UPDATE | ROW | enabled | public.prevent_empty_empresa_id |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

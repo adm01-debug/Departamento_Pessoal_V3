@@ -10,7 +10,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.aej_geracoes](tables/public/aej_geracoes.md) | table | sim | 6 | 13 | não |  |
 | [public.afastamentos](tables/public/afastamentos.md) | table | sim | 6 | 32 | sim |  |
 | [public.afd_geracoes](tables/public/afd_geracoes.md) | table | sim | 6 | 13 | não |  |
-| [public.afdt_divergencias](tables/public/afdt_divergencias.md) | table | sim | 5 | 13 | sim |  |
+| [public.afdt_divergencias](tables/public/afdt_divergencias.md) | table | sim | 5 | 14 | sim |  |
 | [public.afdt_importacoes](tables/public/afdt_importacoes.md) | table | sim | 5 | 18 | não |  |
 | [public.afdt_registros_raw](tables/public/afdt_registros_raw.md) | table | sim | 5 | 13 | não |  |
 | [public.ajustes_ponto](tables/public/ajustes_ponto.md) | table | sim | 7 | 12 | não |  |
@@ -48,7 +48,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.candidatos](tables/public/candidatos.md) | table | sim | 5 | 15 | não |  |
 | [public.candidaturas](tables/public/candidaturas.md) | table | sim | 5 | 16 | não |  |
 | [public.cargo_faixas_salariais](tables/public/cargo_faixas_salariais.md) | table | sim | 5 | 7 | não |  |
-| [public.cargos](tables/public/cargos.md) | table | sim | 6 | 13 | não |  |
+| [public.cargos](tables/public/cargos.md) | table | sim | 6 | 15 | não |  |
+| [public.cargos_substitutos](tables/public/cargos_substitutos.md) | table | sim | 4 | 6 | não | Quem responde pelo cargo na ausencia de quem o ocupa, por cargo. |
 | [public.catalogo_cursos](tables/public/catalogo_cursos.md) | table | sim | 7 | 12 | não |  |
 | [public.catalogo_infracoes](tables/public/catalogo_infracoes.md) | table | sim | 7 | 11 | não |  |
 | [public.categorias_trabalhador](tables/public/categorias_trabalhador.md) | table | sim | 1 | 4 | não |  |
@@ -69,10 +70,11 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.colaborador_beneficios](tables/public/colaborador_beneficios.md) | table | sim | 6 | 5 | não |  |
 | [public.colaborador_cargos_historico](tables/public/colaborador_cargos_historico.md) | table | sim | 1 | 9 | não | Cargo de cada pessoa e desde quando vale. So entra linha. Numa data, vale a ultima registrada entre as que ja tinham comecado: ela substitui o que foi registrado antes para dali em diante. |
 | [public.colaborador_lotacoes](tables/public/colaborador_lotacoes.md) | table | sim | 5 | 7 | não | Relacionamento colaborador <-> lotacao (M:N). Uma lotacao pode servir varios colaboradores; um colaborador pode ter mais de uma lotacao, com no maximo uma marcada principal = true (ver indice unico parcial abaixo). UI atual (aba Profissional) so gerencia a lotacao principal. |
-| [public.colaboradores](tables/public/colaboradores.md) | table | sim | 4 | 154 | sim |  |
+| [public.colaboradores](tables/public/colaboradores.md) | table | sim | 4 | 156 | sim |  |
 | [public.colaboradores_conferencia](tables/public/colaboradores_conferencia.md) | table | sim | 1 | 13 | não | Diferenca de cadastro entre origens: valor de cada uma, o escolhido, quem escolheu e quando. So RH. |
 | [public.colaboradores_pin](tables/public/colaboradores_pin.md) | table | sim | 0 | 6 | não |  |
 | [public.colaboradores_pin_origem](tables/public/colaboradores_pin_origem.md) | table | sim | 0 | 5 | não |  |
+| [public.comissao_destinos](tables/public/comissao_destinos.md) | table | sim | 1 | 6 | não | Como a comissao de cada vinculo e paga: folha ou conta a pagar. Sem linha, nao foi decidido. |
 | [public.comissao_percentual_autorizados](tables/public/comissao_percentual_autorizados.md) | table | sim | 1 | 7 | não |  |
 | [public.comissao_percentual_historico](tables/public/comissao_percentual_historico.md) | table | sim | 1 | 8 | não |  |
 | [public.comissao_regras](tables/public/comissao_regras.md) | table | sim | 1 | 19 | não |  |
@@ -109,7 +111,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dados_estrangeiro](tables/public/dados_estrangeiro.md) | table | sim | 5 | 19 | não |  |
 | [public.dctfweb_declaracoes](tables/public/dctfweb_declaracoes.md) | table | sim | 5 | 11 | não |  |
 | [public.deficiencias](tables/public/deficiencias.md) | table | sim | 5 | 10 | não |  |
-| [public.departamentos](tables/public/departamentos.md) | table | sim | 4 | 10 | não |  |
+| [public.departamentos](tables/public/departamentos.md) | table | sim | 4 | 17 | não |  |
+| [public.departamentos_de_para](tables/public/departamentos_de_para.md) | table | sim | 1 | 6 | não | Como outra origem chama cada departamento oficial. |
 | [public.dependentes](tables/public/dependentes.md) | table | sim | 7 | 20 | não |  |
 | [public.dependentes_beneficios](tables/public/dependentes_beneficios.md) | table | sim | 5 | 7 | não |  |
 | [public.descricoes_logradouro](tables/public/descricoes_logradouro.md) | table | sim | 1 | 3 | não |  |
@@ -141,7 +144,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dp_mcp_config](tables/public/dp_mcp_config.md) | table | sim | 1 | 5 | não | Configuracao e versoes do MCP e schema. Usar como fonte de verdade para CI/CD. Item 13: antes de cada deploy, verificar: SELECT config_val FROM dp_mcp_config WHERE config_key='schema_version' |
 | [public.dp_retention_policy](tables/public/dp_retention_policy.md) | table | sim | 1 | 12 | não | Politicas retencao LGPD. dry_run+disabled por padrao — ativar somente apos validar. |
 | [public.dp_user_roles](tables/public/dp_user_roles.md) | table | sim | 3 | 8 | não | Atribuicao de roles a usuarios. Gerenciado pelo role rh ou admin. Integracao: JWT claims devem incluir role via custom claim (Supabase Auth hook). Exemplo de hook SQL: SELECT role FROM dp_user_roles WHERE user_id = uid AND active = true LIMIT 1. |
-| [public.empresas](tables/public/empresas.md) | table | sim | 2 | 33 | não |  |
+| [public.empresas](tables/public/empresas.md) | table | sim | 2 | 35 | não |  |
 | [public.emprestimos_consignados](tables/public/emprestimos_consignados.md) | table | sim | 1 | 14 | não |  |
 | [public.epis](tables/public/epis.md) | table | sim | 8 | 15 | não |  |
 | [public.epis_entregas](tables/public/epis_entregas.md) | table | sim | 8 | 13 | não |  |
@@ -300,7 +303,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.ponto_espelhos_revogacoes](tables/public/ponto_espelhos_revogacoes.md) | table | sim | 2 | 7 | não |  |
 | [public.ponto_regras_aprovacao](tables/public/ponto_regras_aprovacao.md) | table | sim | 4 | 9 | não |  |
 | [public.ponto_rep_dias](tables/public/ponto_rep_dias.md) | table | sim | 1 | 18 | não | Cópia fiel do cartão ponto diário do AtecSoft (tabela CP). |
-| [public.ponto_rep_dispositivos](tables/public/ponto_rep_dispositivos.md) | table | sim | 1 | 14 | não | Coletores do relógio de ponto, um por unidade. Token só em hash. |
+| [public.ponto_rep_dispositivos](tables/public/ponto_rep_dispositivos.md) | table | sim | 1 | 16 | não | Coletores do relógio de ponto, um por unidade. Token só em hash. |
 | [public.ponto_rep_feriados](tables/public/ponto_rep_feriados.md) | table | sim | 1 | 12 | não | Feriados do AtecSoft (tabela FERIADO) por coletor. |
 | [public.ponto_rep_funcionarios](tables/public/ponto_rep_funcionarios.md) | table | sim | 1 | 20 | não | Cadastro de funcionários vindo do AtecSoft e vínculo com colaboradores. |
 | [public.ponto_rep_horarios](tables/public/ponto_rep_horarios.md) | table | sim | 1 | 17 | não | Jornadas do AtecSoft (tabela HORARIO_LINHAS), uma linha por dia da semana. |
@@ -336,6 +339,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.recrutamento_anotacoes](tables/public/recrutamento_anotacoes.md) | table | sim | 5 | 7 | não |  |
 | [public.recrutamento_entrevistas](tables/public/recrutamento_entrevistas.md) | table | sim | 5 | 12 | não |  |
 | [public.recrutamento_testes](tables/public/recrutamento_testes.md) | table | sim | 5 | 12 | não |  |
+| [public.registros_excluidos](tables/public/registros_excluidos.md) | table | sim | 1 | 12 | não | Trilha imutável de exclusões. Sem acesso direto pela API: leitura por listar_registros_excluidos, volta por restaurar_registro_excluido. Sem FK de propósito: a trilha sobrevive ao que foi excluído. |
 | [public.registros_ponto](tables/public/registros_ponto.md) | table | sim | 5 | 47 | sim |  |
 | [public.relacionamentos_contato_emergencia](tables/public/relacionamentos_contato_emergencia.md) | table | sim | 1 | 3 | não |  |
 | [public.relacionamentos_dependentes](tables/public/relacionamentos_dependentes.md) | table | sim | 1 | 5 | não |  |

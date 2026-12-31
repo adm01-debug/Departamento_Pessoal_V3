@@ -10,7 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.cargos_publicos |
+| usada por views | public.cargos_publicos, public.vw_colaboradores_situacao_cadastro |
 
 
 ## Colunas
@@ -30,6 +30,8 @@
 | 11 | `requisitos` | `text` | sim |  |  |  |
 | 12 | `nivel_hierarquico` | `integer` | sim | `1` |  |  |
 | 13 | `version` | `integer` | sim | `1` |  |  |
+| 14 | `tipo_contrato_padrao` | `tipo_contrato` | sim |  |  | Vinculo esperado de quem ocupa o cargo. Diferente no cadastro vira pendencia do RH. |
+| 15 | `substituicao` | `text` | não | `'um'::text` |  | um: responde o primeiro substituto presente. juntos: so vale com todos. |
 
 
 ## Constraints
@@ -39,6 +41,7 @@
 | cargos_departamento_id_fkey | FOREIGN KEY | `FOREIGN KEY (departamento_id) REFERENCES departamentos(id)` | NO ACTION | NO ACTION | sim |
 | cargos_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id)` | NO ACTION | NO ACTION | sim |
 | cargos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| cargos_substituicao_chk | CHECK | `CHECK (substituicao = ANY (ARRAY['um'::text, 'juntos'::text]))` |  |  | sim |
 | trg_comissao_cargo_publicar | t | `TRIGGER DEFERRABLE INITIALLY DEFERRED` |  |  | sim |
 
 
@@ -48,10 +51,13 @@
 |---|---|---|---|
 | public.beneficio_regras_elegibilidade | beneficio_regras_elegibilidade_cargo_id_fkey | cargo_id | NO ACTION |
 | public.cargo_faixas_salariais | cargo_faixas_salariais_cargo_id_fkey | cargo_id | CASCADE |
+| public.cargos_substitutos | cargos_substitutos_cargo_id_fkey | cargo_id | NO ACTION |
+| public.cargos_substitutos | cargos_substitutos_substituto_id_fkey | substituto_id | NO ACTION |
 | public.colaborador_cargos_historico | colaborador_cargos_historico_cargo_id_fkey | cargo_id | NO ACTION |
 | public.colaboradores | colaboradores_cargo_id_fkey | cargo_id | SET NULL |
 | public.comissao_regras | comissao_regras_cargo_id_fkey | cargo_id | NO ACTION |
 | public.contrato_templates | contrato_templates_cargo_id_fkey | cargo_id | SET NULL |
+| public.departamentos | departamentos_cargo_chefe_id_fkey | cargo_chefe_id | NO ACTION |
 | public.pcs_avaliacoes_cargo | pcs_avaliacoes_cargo_cargo_id_fkey | cargo_id | CASCADE |
 | public.pcs_pesquisa_salarial | pcs_pesquisa_salarial_cargo_id_fkey | cargo_id | SET NULL |
 | public.promocoes | promocoes_cargo_anterior_id_fkey | cargo_anterior_id | NO ACTION |
@@ -140,6 +146,10 @@
 | tr_increment_version_cargos | BEFORE | UPDATE | ROW | enabled | public.increment_version |
 | trg_comissao_cargo_publicar | AFTER | UPDATE | ROW | enabled | public.fn_comissao_cargo_publicar |
 | update_cargos_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

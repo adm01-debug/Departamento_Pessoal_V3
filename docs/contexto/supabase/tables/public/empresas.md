@@ -50,6 +50,8 @@
 | 31 | `encerrada_motivo` | `text` | sim |  |  | QA-154: motivo informado pelo administrador no encerramento. |
 | 32 | `encerrada_por` | `uuid` | sim |  |  | QA-154: usuario administrador que executou o encerramento. |
 | 33 | `cnae` | `text` | sim |  |  | CNAE principal (codigo do catalogo public.cnae) |
+| 34 | `prazo_uf` | `text` | sim |  |  |  |
+| 35 | `prazo_cidade` | `text` | sim |  |  | Cidade dos prazos de quem nao informa lugar. Vazio: contam os feriados de todas as unidades. |
 
 
 ## Constraints
@@ -61,6 +63,7 @@
 | empresas_encerrada_consistente | CHECK | `CHECK (encerrada_em IS NULL AND encerrada_por IS NULL OR encerrada_em IS NOT NULL AND COALESCE(ativa, true) = false)` |  |  | sim |
 | empresas_fap_multiplier_check | CHECK | `CHECK (fap >= 0::numeric AND fap <= 2::numeric)` |  |  | sim |
 | empresas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| empresas_prazo_uf_chk | CHECK | `CHECK (prazo_uf ~ '^[A-Z]{2}$'::text)` |  |  | sim |
 | empresas_rat_fraction_check | CHECK | `CHECK (rat >= 0::numeric AND rat <= 0.03)` |  |  | sim |
 | empresas_simples_anexo_check | CHECK | `CHECK (simples_anexo IS NULL OR (simples_anexo = ANY (ARRAY['I'::text, 'II'::text, 'III'::text, 'IV'::text, 'V'::text])))` |  |  | sim |
 | empresas_terceiros_fraction_check | CHECK | `CHECK (terceiros >= 0::numeric AND terceiros <= 0.2)` |  |  | sim |
@@ -89,6 +92,7 @@
 | public.candidatos | candidatos_empresa_id_fkey | empresa_id | CASCADE |
 | public.candidaturas | candidaturas_empresa_id_fkey | empresa_id | CASCADE |
 | public.cargos | cargos_empresa_id_fkey | empresa_id | NO ACTION |
+| public.cargos_substitutos | cargos_substitutos_empresa_id_fkey | empresa_id | NO ACTION |
 | public.catalogo_cursos | catalogo_cursos_empresa_id_fkey | empresa_id | NO ACTION |
 | public.catalogo_infracoes | catalogo_infracoes_empresa_id_fkey | empresa_id | CASCADE |
 | public.centros_custo | centros_custo_empresa_id_fkey | empresa_id | CASCADE |
@@ -99,8 +103,10 @@
 | public.colaborador_beneficios | colaborador_beneficios_empresa_id_fkey | empresa_id | NO ACTION |
 | public.colaborador_cargos_historico | colaborador_cargos_historico_empresa_id_fkey | empresa_id | NO ACTION |
 | public.colaborador_lotacoes | colaborador_lotacoes_empresa_id_fkey | empresa_id | CASCADE |
+| public.colaboradores | colaboradores_empregador_id_fkey | empregador_id | NO ACTION |
 | public.colaboradores | colaboradores_empresa_id_fkey | empresa_id | NO ACTION |
 | public.colaboradores_conferencia | colaboradores_conferencia_empresa_id_fkey | empresa_id | NO ACTION |
+| public.comissao_destinos | comissao_destinos_empresa_id_fkey | empresa_id | NO ACTION |
 | public.comissao_percentual_autorizados | comissao_percentual_autorizados_empresa_id_fkey | empresa_id | CASCADE |
 | public.comissao_percentual_historico | comissao_percentual_historico_empresa_id_fkey | empresa_id | CASCADE |
 | public.comissao_regras | comissao_regras_empresa_id_fkey | empresa_id | NO ACTION |
@@ -126,6 +132,7 @@
 | public.dados_estagiario | dados_estagiario_empresa_id_fkey | empresa_id | CASCADE |
 | public.dctfweb_declaracoes | dctfweb_declaracoes_empresa_id_fkey | empresa_id | NO ACTION |
 | public.departamentos | departamentos_empresa_id_fkey | empresa_id | NO ACTION |
+| public.departamentos_de_para | departamentos_de_para_empresa_id_fkey | empresa_id | NO ACTION |
 | public.desligamentos | desligamentos_empresa_id_fkey | empresa_id | NO ACTION |
 | public.despesas | despesas_empresa_id_fkey | empresa_id | NO ACTION |
 | public.documento_templates | documento_templates_empresa_id_fkey | empresa_id | NO ACTION |
@@ -281,6 +288,11 @@
 | trg_auto_vincular_admins | AFTER | INSERT | ROW | enabled | public.auto_vincular_admins_empresa |
 | trg_empresa_reativada_devolve_vinculos | AFTER | UPDATE | ROW | enabled | public.fn_empresa_reativada_devolve_vinculos |
 | update_empresas_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_barrada | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_cadastro_principal |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

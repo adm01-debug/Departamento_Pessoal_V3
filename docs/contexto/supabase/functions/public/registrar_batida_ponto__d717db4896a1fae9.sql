@@ -75,6 +75,11 @@ BEGIN
     hashtext(p_colaborador_id::text || v_data::text)
   );
 
+  IF EXISTS (SELECT 1 FROM public.batidas_ponto b WHERE b.colaborador_id = p_colaborador_id AND b.data = v_data AND b.hora = v_hora AND b.tipo = p_tipo
+                AND b.desconsiderada_em IS NULL) THEN
+    RAISE EXCEPTION 'Já existe % às % neste dia.', CASE p_tipo WHEN 'entrada' THEN 'entrada' ELSE 'saída' END, to_char(v_hora, 'HH24:MI') USING ERRCODE = '23505';
+  END IF;
+
   -- 1 a 12 sao as posicoes do relogio: o lancamento feito por pessoa vem depois delas
   SELECT GREATEST(COALESCE(MAX(ordem), 0), CASE WHEN v_motivo IS NOT NULL THEN 12 ELSE 0 END) + 1
     INTO v_ordem

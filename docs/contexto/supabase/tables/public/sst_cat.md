@@ -180,6 +180,10 @@
 | tr_proibir_delete_cat_transmitida | BEFORE | DELETE | ROW | enabled | public.proibir_delete_cat_transmitida |
 | tr_updated_at_sst_cat | BEFORE | UPDATE | ROW | enabled | public.set_updated_at_sst_cat |
 | trigger_auditoria_sst_cat | AFTER | INSERT OR UPDATE | ROW | enabled | public.registrar_auditoria_sst |
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants

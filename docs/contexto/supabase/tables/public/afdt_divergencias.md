@@ -29,6 +29,7 @@
 | 11 | `resolvido` | `boolean` | não | `false` |  |  |
 | 12 | `observacao` | `text` | sim |  |  |  |
 | 13 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 14 | `cpf` | `text` | sim |  |  | CPF lido no arquivo: e o que o AFD da Portaria 671 traz. O antigo trazia PIS. Dado pessoal: so admin e RH leem (ver grants de coluna abaixo). |
 
 
 ## Constraints
@@ -107,13 +108,37 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| zz_exclusao_logica | BEFORE | DELETE | ROW | enabled | public.arquivar_registro_excluido |
+| zz_exclusao_logica_inicio | BEFORE | DELETE | STATEMENT | enabled | public.barrar_exclusao_em_massa |
+| zz_exclusao_logica_sem_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.barrar_truncate |
+| zz_exclusao_logica_uma_por_vez | BEFORE | DELETE | ROW | enabled | public.barrar_exclusao_em_massa |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, TRIGGER, UPDATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| batida_id | authenticated | SELECT |
+| colaborador_id | authenticated | SELECT |
+| created_at | authenticated | SELECT |
+| data_hora_afdt | authenticated | SELECT |
+| delta_segundos | authenticated | SELECT |
+| empresa_id | authenticated | SELECT |
+| id | authenticated | SELECT |
+| importacao_id | authenticated | SELECT |
+| observacao | authenticated | SELECT |
+| pis | authenticated | SELECT |
+| registro_raw_id | authenticated | SELECT |
+| resolvido | authenticated | SELECT |
+| tipo | authenticated | SELECT |
