@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (2890)",
    "SQL (1826)",
-   "Markdown (472)",
+   "Markdown (473)",
    "JavaScript (324)",
    "Shell (78)",
    "JSON (64)",
@@ -1646,6 +1646,11 @@
    "arquivo": "docs/WORKFLOWS.md",
    "titulo": "🔄 WORKFLOWS.md - Fluxos de Trabalho",
    "linhas": 26
+  },
+  {
+   "arquivo": "docs/auditoria-branches-261231.md",
+   "titulo": "Auditoria de branches — 31/12/2026",
+   "linhas": 212
   },
   {
    "arquivo": "docs/motion-regua-global.md",

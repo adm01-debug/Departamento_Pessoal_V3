@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `787fd82dde23a9516f19dae504aedf7ad3379423` (2026-12-31T04:29:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ce0556fc3fe1807b41b312527d429367ea41addb` (2026-12-31T09:03:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2890), SQL (1826), Markdown (472), JavaScript (324), Shell (78), JSON (64), YAML (59), Python (9)
+- linguagens: TypeScript (2890), SQL (1826), Markdown (473), JavaScript (324), Shell (78), JSON (64), YAML (59), Python (9)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5786 |
+| arquivos_total | 5787 |
 | arquivos_codigo | 3222 |
 | linhas_codigo | 612165 |
 | rotas | 128 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1279 |
 | workflows | 24 |
 | scripts | 310 |
-| docs_md | 472 |
+| docs_md | 473 |
 
 ## Onde ficam as coisas
 - telas: src/pages (121), src/components (1)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/ci (12)
-- docs: docs (111), (raiz) (32), .github (1)
+- docs: docs (112), (raiz) (32), .github (1)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"camelCase (98%)","edge_functions":"kebab-case (74%)","tabelas":"snake_case (86%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, AGENTS.md, CLAUDE.md
 
@@ -441,8 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40619 nós · 90865 arestas · 3673 comunidades · grafo do commit `787fd82d`
-- comunidades maiores: useEmpresas (753), cn (593), canonical_schema.sql (502), 20260831_corrected_public.sql (492), lucide-react (484), App.tsx (463), vitest (461), react (441), ref_node_fs (377), createErrorResponse (307), @testing-library/user-event (198), framer-motion (192)
+- 40624 nós · 90871 arestas · 3735 comunidades · grafo do commit `ce0556fc`
+- comunidades maiores: cn (594), @tanstack/react-query (564), card.tsx (547), canonical_schema.sql (502), 20260831_corrected_public.sql (492), useEmpresas (470), react (430), ref_node_fs (419), vitest (410), createErrorResponse (336), framer-motion (261), ColaboradorDetalhesPage.tsx (236)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), formatCurrency() (src/utils/format.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -456,9 +456,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (16)
 - inventario/estado/rotas.json (14)
 - src/schemas/tableColumns.ts (14)
-- supabase/functions/external-db-bridge/validation.test.ts (14)
-- supabase/functions/external-db-bridge/validation.ts (14)
 - .github/workflows/ci.yml (13)
+- supabase/functions/external-db-bridge/validation.test.ts (13)
+- supabase/functions/external-db-bridge/validation.ts (13)
 - src/components/metabase/MetabaseEmbed.tsx (11)
 - src/components/ponto/GestaoPontoAnalytics.tsx (10)
 - src/components/ponto/PontoClockRegister.tsx (10)
@@ -706,6 +706,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/V17_INDEX.md` — 📚 V17 - ÍNDICE DE DOCUMENTAÇÃO (48 linhas)
 - `docs/VISAO_FUTURA.md` — Visão futura — E-100 (59 linhas)
 - `docs/WORKFLOWS.md` — 🔄 WORKFLOWS.md - Fluxos de Trabalho (26 linhas)
+- `docs/auditoria-branches-261231.md` — Auditoria de branches — 31/12/2026 (212 linhas)
 - `docs/motion-regua-global.md` — Régua global de motion (durações e curvas) (460 linhas)
 - `docs/ninebox-aprovacao-gestor-implantacao.md` — Aprovação do gestor — implantação para a conta de homologação (432 linhas)
 - `docs/ninebox-aprovacao-gestor-ui.md` — Nine-Box — Aprovação do gestor na interface (subaba "Aguardando gestor") (100 linhas)
@@ -727,6 +728,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-31 `ce0556f` chore: relatório da auditoria de branches de 31/12/2026 (#2212)
 - 2026-12-31 `787fd82` chore(seguranca): imprime as 4 ocorrencias do verificador de segredos (#2208)
 - 2026-12-31 `4b7861b` chore: atualiza o grafo do Graphify [auto] (#2210)
 - 2026-12-31 `0703066` feat(banco): resgata as 6 migrations do lote 3 de 28/12 que ficaram fora da main (#2193)
@@ -741,7 +743,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `35dbd47` chore: troca documento interno de segurança por ponteiro (#2049)
 - 2026-12-30 `126abcb` docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1863)
 - 2026-12-30 `06ec1e6` chore: atualiza o grafo do Graphify [auto] (#2147)
-- 2026-12-30 `f4d3772` infra(banco): coluna empresas.cnae (#2056)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
