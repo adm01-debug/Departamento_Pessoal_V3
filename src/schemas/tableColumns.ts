@@ -4185,6 +4185,16 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'pontos_gravidade',
     'puniciao_sugerida',
   ],
+  sst_regimento_papel: [
+    'anexo',
+    'assinado_em',
+    'colaborador_id',
+    'documento_id',
+    'empresa_id',
+    'id',
+    'registrado_em',
+    'registrado_por',
+  ],
   sst_riscos_ambientais: [
     'agente',
     'categoria',

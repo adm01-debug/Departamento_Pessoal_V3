@@ -194,6 +194,12 @@ export const RPC_ALLOWLIST = new Set<string>([
   "programacao_ferias_mover", "programacao_ferias_aprovar_gestor",
   "programacao_ferias_aprovar_rh", "programacao_ferias_rejeitar",
   "programacao_ferias_converter",
+  // Porta da equipe (20261229120000 a 20261229123000): o gestor direto ve a
+  // ausencia e a solicitacao de quem responde a ele e decide a propria equipe.
+  // As quatro checam sou_gestor_direto()/pode_gerir_rh() por dentro e recusam
+  // a decisao sobre si mesmo; sem elas a tela "Minha equipe" nao chega ao banco.
+  "ferias_para_o_gestor_decidir", "decidir_ferias_da_equipe",
+  "pedidos_da_equipe", "decidir_pedido_da_equipe",
   // ponto / AFDT / AEJ
   "registrar_batida_ponto", "corrigir_batida_ponto", "assinar_espelho_ponto", "verificar_espelho_ponto",
   // revogação da assinatura do espelho: a RPC valida has_role(uid,'admin') e
