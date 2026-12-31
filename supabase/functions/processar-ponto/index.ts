@@ -1,4 +1,3 @@
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import {
@@ -234,7 +233,7 @@ const resolverJornada = async (
 };
 
 
-serve(async (req) => {
+export async function handler(req: Request) {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') {
     return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED', undefined, req);
@@ -715,4 +714,6 @@ serve(async (req) => {
     }
     return createErrorResponse('Erro interno no processamento de ponto', 500, 'INTERNAL_SERVER_ERROR', undefined, req);
   }
-});
+}
+
+if (import.meta.main) Deno.serve(handler);

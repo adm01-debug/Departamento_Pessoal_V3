@@ -7,7 +7,6 @@
 // • Alerta se vencimento cair em fim de semana
 // • Auditoria bloqueante + log de integração
 // • no-store em todas respostas
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
 import { verifyCsrf } from '../_shared/csrf.ts';
@@ -72,7 +71,7 @@ function calcularVencimento(competencia: string, dia: number): { data: string; a
   return { data: dataStr, alertaDiaUtil: dow === 0 || dow === 6 };
 }
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') return json({ success: false, error: 'Method not allowed' }, 405);
 
@@ -423,4 +422,6 @@ serve(async (req: Request): Promise<Response> => {
     try { captureException(error, { fn: 'gerar-guias' }); } catch { /* noop */ }
     return json({ success: false, error: 'Erro interno ao gerar guias', code: 'INTERNAL_SERVER_ERROR' }, 500);
   }
-});
+}
+
+if (import.meta.main) Deno.serve(handler);
