@@ -28,7 +28,6 @@ export { useBeneficiosColaborador } from './useBeneficiosColaborador';
 export { useValeTransporte } from './useValeTransporte';
 export { useContratos } from './useContratos';
 export { useDesligamentos } from './useDesligamentos';
-export { usePonto } from './usePonto';
 export { useDocumentos } from './useDocumentos';
 export { usePDFExport } from './usePDFExport';
 export { useExcelExport } from './useExcelExport';
