@@ -77,4 +77,22 @@ describe('pontoOfflineService.queueRegistro — teto da fila local', () => {
 
     expect(await pontoOfflineService.getQueueSize()).toBeGreaterThan(0);
   });
+
+  it('com a fila cheia de recusadas, a batida nova entra e sai a recusada mais antiga', async () => {
+    const recusadas: string[] = [];
+    for (let i = 0; i < FILA_MAX_REGISTROS; i += 1) {
+      const r = await pontoOfflineService.queueRegistro({
+        ...baseReg,
+        timestamp: '2026-01-01T08:00:00Z',
+        recusa: { motivo: 'Sem permissão', em: '2026-01-01T09:00:00Z' },
+      });
+      recusadas.push(r.id);
+    }
+
+    await pontoOfflineService.queueRegistro({ ...baseReg, timestamp: '2026-01-02T08:00:00Z' });
+
+    const restantes = (await pontoOfflineService.getRecusadas()).map((r) => r.id);
+    expect(await pontoOfflineService.getQueueSize()).toBe(FILA_MAX_REGISTROS);
+    expect(restantes).toEqual(recusadas.slice(1));
+  });
 });
