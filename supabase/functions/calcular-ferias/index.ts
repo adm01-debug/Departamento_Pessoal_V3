@@ -43,7 +43,7 @@ const BodySchema = z.object({
   path: ['dias_abono'],
 });
 
-Deno.serve(async (req) => {
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
