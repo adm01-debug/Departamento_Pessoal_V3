@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4b7861b8da2b9b8790f7a432be4cea7c12676b57",
+  "sha": "787fd82dde23a9516f19dae504aedf7ad3379423",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-31 07:14 UTC",
+  "generated_at": "2026-12-31 08:17 UTC",
   "files_total": 5804,
   "code_files": 5046,
   "code_lines": 742062
@@ -436480,10 +436480,19 @@
   }
  },
  "git": {
-  "sha": "4b7861b8da2b9b8790f7a432be4cea7c12676b57",
+  "sha": "787fd82dde23a9516f19dae504aedf7ad3379423",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "787fd82",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore(seguranca): imprime as 4 ocorrencias do verificador de segredos (#2208)",
+    "files": [
+     ".gitleaksignore"
+    ]
+   },
    {
     "sha": "4b7861b",
     "date": "2026-12-31",
@@ -437147,13 +437156,6 @@
     "date": "2026-12-29",
     "author": "adm01-debug",
     "subject": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático) (#1863) (#2069)",
-    "files": []
-   },
-   {
-    "sha": "451674a",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(telas): abas do cadastro de pessoa, da empresa e do eSocial voltam a abrir (#2153)",
     "files": []
    }
   ],

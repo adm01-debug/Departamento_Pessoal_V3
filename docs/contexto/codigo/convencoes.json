@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(seguranca): imprime as 4 ocorrencias do verificador de segredos (#2208)",
    "chore: atualiza o grafo do Graphify [auto] (#2210)",
    "feat(banco): resgata as 6 migrations do lote 3 de 28/12 que ficaram fora da main (#2193)",
    "fix(férias): aviso de pagamento chega uma vez por fase, não todo dia (#2119)",
-   "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#2185)",
-   "feat(rescisao): 13º do ano já pago, avo do ano seguinte e base do FGTS (#2197)"
+   "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#2185)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

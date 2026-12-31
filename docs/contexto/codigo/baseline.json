@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4b7861b8da2b9b8790f7a432be4cea7c12676b57",
+  "commit": "787fd82dde23a9516f19dae504aedf7ad3379423",
   "branch": "main",
-  "data_commit": "2026-12-31T06:47:58Z",
+  "data_commit": "2026-12-31T04:29:49-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "787fd82",
+    "data": "2026-12-31",
+    "assunto": "chore(seguranca): imprime as 4 ocorrencias do verificador de segredos (#2208)"
+   },
    {
     "sha": "4b7861b",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "aa5165f",
     "data": "2026-12-29",
     "assunto": "fix(design): 124 bordas com opacidade escrita a mao viram border-border (PLANO-150 E083) (#2163)"
-   },
-   {
-    "sha": "4717d78",
-    "data": "2026-12-29",
-    "assunto": "fix(design): altura dos botões em 32, 36 ou 40 px (E075 do PLANO-150) (#2166)"
    }
   ],
   "arquivos_mudados_7d": 1499,
