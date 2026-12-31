@@ -40,12 +40,18 @@ export const colaboradorFormSchema = z.object({
 
   // Profissional
   data_admissao: z.string().min(1, 'Data obrigatória'),
-  salario_base: z.number().positive('Salário deve ser positivo'),
+  salario_base: z.number().min(0, 'Salário não pode ser negativo'),
   cargo: z.string().min(1, 'Cargo obrigatório'),
   departamento: z.string().min(1, 'Departamento obrigatório'),
   // FK para `cargos`, preenchida junto de `cargo` pelo formulário.
   cargo_id: z.string().uuid().nullable().optional(),
-  tipo_contrato: z.enum(['clt', 'pj', 'estagiario', 'temporario', 'intermitente', 'aprendiz']).default('clt'),
+  tipo_contrato: z
+    .enum(['clt', 'pj', 'estagiario', 'temporario', 'intermitente', 'aprendiz', 'representante'])
+    .default('clt'),
+  // Quem usa o sistema entra por conta própria: precisa de e-mail corporativo
+  // válido. Sem uso do sistema, o e-mail é opcional.
+  usa_sistema: z.boolean().nullable().optional(),
+  email_corporativo: z.string().nullish(),
   // Enum fechado, igual ao `status_colaborador` do banco. Era `z.string()`, e
   // por isso a tela conseguia submeter um status que o Postgres recusa — o
   // usuário levava erro cru em vez de validação.
@@ -69,7 +75,21 @@ export const colaboradorFormSchema = z.object({
   pis_pasep: z.string().optional(),
   ctps_numero: z.string().optional(),
   ctps_serie: z.string().optional(),
-});
+})
+  // Representante comercial é remunerado só por comissão: salário fixo zero é
+  // o normal para ele e só para ele.
+  .refine((d) => d.salario_base > 0 || d.tipo_contrato === 'representante', {
+    path: ['salario_base'],
+    message: 'Salário deve ser positivo — só representante comercial fica sem salário fixo',
+  })
+  .refine((d) => !d.email_corporativo || /.+@.+\..+/.test(d.email_corporativo), {
+    path: ['email_corporativo'],
+    message: 'E-mail corporativo inválido',
+  })
+  .refine((d) => !d.usa_sistema || !!d.email_corporativo, {
+    path: ['email_corporativo'],
+    message: 'Quem usa o sistema precisa de e-mail corporativo',
+  });
 
 export type ColaboradorFormData = z.infer<typeof colaboradorFormSchema>;
 export type ColaboradorFormInput = z.input<typeof colaboradorFormSchema>;
