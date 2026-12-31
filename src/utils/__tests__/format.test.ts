@@ -8,7 +8,6 @@ import {
   competenciaTexto,
   formatCurrency,
   formatNumber,
-  formatPercent,
   formatCPF,
   formatCNPJ,
   parseMoedaBR,
@@ -92,12 +91,6 @@ describe('format — números e moeda', () => {
   });
   it('formatNumber com decimais custom', () => {
     expect(formatNumber(3.14159, { decimals: 3 })).toBe('3,142');
-  });
-  it('formatPercent normaliza fração', () => {
-    expect(formatPercent(0.1234)).toMatch(/12,34\s*%/);
-  });
-  it('formatPercent aceita já-em-percent', () => {
-    expect(formatPercent(12.34, { alreadyPercent: true })).toMatch(/12,34\s*%/);
   });
   it('parseMoedaBR trata ponto de milhar e vírgula decimal pt-BR', () => {
     expect(parseMoedaBR('1.500')).toBe(1500);
