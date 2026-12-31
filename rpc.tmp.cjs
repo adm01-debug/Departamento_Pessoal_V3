@@ -1,0 +1,21 @@
+const { createClient } = require('@supabase/supabase-js');
+const url='http://127.0.0.1:55441';
+const anon=process.env.ANON;
+(async()=>{
+  const g = createClient(url, anon, {global:{fetch}});
+  let { error } = await g.auth.signInWithPassword({email:'gestor@teste.local', password:'Teste@123'});
+  console.log('loginG', error? error.message : 'ok');
+  const r1 = await g.rpc('ferias_para_o_gestor_decidir');
+  console.log('RPC', r1.error? r1.error.message : JSON.stringify(r1.data));
+  const r2 = await g.from('ausencias_da_equipe').select('colaborador_id, nome_completo, data_inicio, data_fim').eq('empresa_id','11111111-1111-1111-1111-111111111111').order('data_inicio');
+  console.log('VIEW', r2.error? r2.error.message : JSON.stringify(r2.data));
+  const c = createClient(url, anon, {global:{fetch}});
+  let { error: e2 } = await c.auth.signInWithPassword({email:'colaborador@teste.local', password:'Teste@123'});
+  console.log('loginC', e2? e2.message : 'ok');
+  const r3 = await c.rpc('decidir_ferias_da_equipe', {p_ferias_id:'d0000000-0000-0000-0000-000000000005', p_aprovar:true, p_motivo:null});
+  console.log('decidir-como-comum', r3.error? r3.error.message : 'PERMITIU(erro)');
+  const r4 = await g.rpc('decidir_ferias_da_equipe', {p_ferias_id:'d0000000-0000-0000-0000-000000000005', p_aprovar:true, p_motivo:null});
+  console.log('decidir-outra-equipe', r4.error? r4.error.message : 'PERMITIU(erro)');
+  const r5 = await g.rpc('decidir_ferias_da_equipe', {p_ferias_id:'d0000000-0000-0000-0000-000000000002', p_aprovar:true, p_motivo:null});
+  console.log('decidir-propria-equipe', r5.error? r5.error.message : 'OK');
+})();
