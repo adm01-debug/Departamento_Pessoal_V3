@@ -194,9 +194,9 @@ b2085579cae9099d4c51ef385400311084c235be:supabase/functions/_shared/sentry-masca
 # antigo; a rotacao e do dono no painel Supabase. Fica impressa aqui para o
 # verificador parar de acusar, e sai desta lista quando a chave for revogada.
 8c697704c8da62ddc729d7f4c8debc173c86b539:.env:jwt:2
-61ceb5830126bb85baa0935cdd653eb:src/integrations/supabase/client.ts:jwt:7
+61ceb5830126bb85baa0935cdd653eb51fd30169:src/integrations/supabase/client.ts:jwt:7
 # token de trava da edge function migrate-helper, removida da main em seguida.
 # A funcao nao existe mais; o token nao da acesso a nada (só autenticava nesta
 # funcao). Nao e chave de servico nem de API externa.
-33d93b44e89b:supabase/functions/migrate-helper/index.ts:generic-api-key:5
-7b0ae7b74494:supabase/functions/migrate-helper/index.ts:generic-api-key:5
+33d93b44e89b200c270703058dfc737510c4008f:supabase/functions/migrate-helper/index.ts:generic-api-key:5
+7b0ae7b74494a728e28084298d285f4e846bc0e8:supabase/functions/migrate-helper/index.ts:generic-api-key:5
