@@ -122,7 +122,11 @@ BEGIN
     -- CREATE OR REPLACE VIEW nao pode REMOVER coluna (erro 42P16
     -- "cannot drop columns from view"), entao dropa e recria. As permissoes
     -- da view sao regravadas logo abaixo com o mesmo GRANT da 20261203330000.
-    DROP VIEW public.v_colaboradores_pii_projetada;
+    -- DROP VIEW falha quando outro objeto (policy, view ou funcao) depende da
+    -- view; CASCADE derruba esse dependente junto e o banco o reconstroi na
+    -- propria execucao (o repositorio tem uma migration que a remonta logo
+    -- depois). Sem CASCADE a migration parava aqui e a view seguia com bitrix_*.
+    DROP VIEW IF EXISTS public.v_colaboradores_pii_projetada CASCADE;
     EXECUTE $view$
   CREATE VIEW public.v_colaboradores_pii_projetada
   WITH (security_invoker = true, security_barrier = true)
