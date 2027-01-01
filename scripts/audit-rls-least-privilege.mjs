@@ -32,7 +32,10 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { semAlvo } from './lib/audit-alvo.mjs';
+import { inlineFunctions, parseRows } from './audit-rls-pii.mjs';
 
 /**
  * Tabelas onde um write indevido é dano concreto: dinheiro, saúde, sigilo
@@ -171,6 +174,7 @@ SELECT
   p.tablename,
   p.policyname,
   p.cmd,
+  p.permissive,
   array_to_string(p.roles, ','),
   replace(coalesce(p.qual, '') || ' | ' || coalesce(p.with_check, ''), E'\\n', ' ')
 FROM pg_policies p
@@ -199,38 +203,39 @@ function runQuery(sql) {
   return execFileSync('psql', args, { encoding: 'utf8' });
 }
 
-function parseRows(output, arity) {
-  return output
-    .split('\n')
-    .map((line) => line.replace(/\r$/, ''))
-    .filter((line) => line.trim().length > 0)
-    .map((line) => line.split('\t'))
-    .filter((cols) => cols.length >= arity);
-}
-
-/**
- * Inlina o corpo das funções chamadas no predicado. Sem isso, uma política
- * que delega toda a autorização a um helper pareceria vazia para o gate.
- */
-function inlineFunctions(expression, bodies, depth = 0) {
-  if (depth >= MAX_DEPTH) return expression;
-  let expanded = expression;
-  let changed = false;
-  for (const [name, body] of bodies) {
-    if (new RegExp(`\\b${name}\\s*\\(`, 'i').test(expanded) && !expanded.includes(`/*${name}*/`)) {
-      expanded += ` /*${name}*/ ${body}`;
-      changed = true;
-    }
-  }
-  return changed ? inlineFunctions(expanded, bodies, depth + 1) : expanded;
-}
-
 function verificaPapel(expression) {
   return VERIFICADORES_DE_PAPEL.some((re) => re.test(expression));
 }
 
 function verificaAutoAcesso(expression) {
   return AUTO_ACESSO.some((re) => re.test(expression));
+}
+
+/**
+ * Veredito de menor privilégio para UMA política. Recebe `kind` ('RESTRICTIVE'
+ * ou 'PERMISSIVE'), não o texto bruto da consulta. A política RESTRICTIVE só
+ * subtrai (AND) o que as permissivas concedem — nunca libera acesso —, então
+ * não é reprovada; o resumo de papéis vem das políticas PERMISSIVE.
+ */
+function policyViolationLeastPrivilege({ tablename, cmd, kind, rawExpr, bodies = [] }) {
+  if (kind === 'RESTRICTIVE') return null;
+  if (!TABELAS_SENSIVEIS.has(tablename)) return null;
+  if (!CMDS_AUDITADOS.has(cmd)) return null;
+  const expanded = inlineFunctions(rawExpr, bodies);
+  const temPapel = verificaPapel(expanded);
+  const temAutoAcesso = verificaAutoAcesso(expanded);
+  // `ALL` inclui escrita, então é julgado pela régua de escrita.
+  const ehEscrita = cmd !== 'SELECT';
+  if (!temPapel && !temAutoAcesso) {
+    return `${ehEscrita ? 'escrita' : 'leitura'} liberada a qualquer autenticado do tenant`;
+  }
+  if (ehEscrita && !temPapel && !AUTO_SERVICO_ESCRITA.has(tablename)) {
+    return (
+      'escrita autorizada apenas por auto-acesso; nesta tabela o titular não ' +
+      'pode gravar a própria linha sem destruir o valor probatório do registro'
+    );
+  }
+  return null;
 }
 
 function main() {
@@ -256,11 +261,14 @@ function main() {
   const violacoes = [];
   let inspecionadas = 0;
 
-  for (const [tablename, policyname, cmd, roles, rawExpr] of parseRows(policyOutput, 5)) {
+  for (const [tablename, policyname, cmd, permissive, roles, rawExpr] of parseRows(policyOutput, 6)) {
     if (!TABELAS_SENSIVEIS.has(tablename)) continue;
 
     if (ISENCOES.has(`${tablename}:${policyname}`)) continue;
     if (!CMDS_AUDITADOS.has(cmd)) continue;
+    // Política RESTRICTIVE só subtrai acesso (AND): nunca concede leitura ou
+    // escrita, então não pode ser "liberada a qualquer autenticado".
+    if (permissive === 'RESTRICTIVE') continue;
 
     const roleList = roles
       .split(',')
@@ -270,20 +278,13 @@ function main() {
     if (roleList.length === 1 && roleList[0] === 'service_role') continue;
 
     inspecionadas += 1;
-    const expanded = inlineFunctions(rawExpr, bodies);
-    const temPapel = verificaPapel(expanded);
-    const temAutoAcesso = verificaAutoAcesso(expanded);
-    // `ALL` inclui escrita, então é julgado pela régua de escrita.
-    const ehEscrita = cmd !== 'SELECT';
-
-    let motivo = null;
-    if (!temPapel && !temAutoAcesso) {
-      motivo = `${ehEscrita ? 'escrita' : 'leitura'} liberada a qualquer autenticado do tenant`;
-    } else if (ehEscrita && !temPapel && !AUTO_SERVICO_ESCRITA.has(tablename)) {
-      motivo =
-        'escrita autorizada apenas por auto-acesso; nesta tabela o titular não ' +
-        'pode gravar a própria linha sem destruir o valor probatório do registro';
-    }
+    const motivo = policyViolationLeastPrivilege({
+      tablename,
+      cmd,
+      kind: permissive,
+      rawExpr,
+      bodies,
+    });
 
     if (motivo) {
       violacoes.push({ tablename, policyname, cmd, motivo, expr: rawExpr.slice(0, 180) });
@@ -320,4 +321,9 @@ function main() {
   return 0;
 }
 
-process.exit(main());
+const SELF = fileURLToPath(import.meta.url);
+if (process.argv[1] && resolve(process.argv[1]) === SELF) {
+  process.exit(main());
+}
+
+export { policyViolationLeastPrivilege, QUERY, FUNCTIONS_QUERY };
