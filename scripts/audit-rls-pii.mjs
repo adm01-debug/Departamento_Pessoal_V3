@@ -180,7 +180,9 @@ SELECT
   -- 'PERMISSIVE' | 'RESTRICTIVE' (pg_policies.permissive). Regra RESTRICTIVE só
   -- TIRA acesso; nunca concede. Sozinha, ela não abre a tabela — por isso não
   -- exige escopo por empresa/usuário (ver o loop em main()).
-  CASE WHEN p.permissive THEN 'PERMISSIVE' ELSE 'RESTRICTIVE' END
+  -- p.permissive é text ('PERMISSIVE'/'RESTRICTIVE'), não boolean: CASE WHEN
+  -- direto sobre ele estoura "argument of CASE/WHEN must be type boolean".
+  CASE WHEN p.permissive = 'RESTRICTIVE' THEN 'RESTRICTIVE' ELSE 'PERMISSIVE' END
 FROM pg_policies p
 JOIN pii_tables t ON t.table_name = p.tablename
 WHERE p.schemaname = 'public'
@@ -258,7 +260,10 @@ function usesForgeableClaim(expression) {
  *   regra para liberar o que não deveria.
  */
 function policyViolation({ cmd, kind, rawExpr, expanded }) {
-  const restritiva = String(kind ?? '').trim().toUpperCase() === 'RESTRICTIVE';
+  const restritiva =
+    String(kind ?? '')
+      .trim()
+      .toUpperCase() === 'RESTRICTIVE';
   const correlated = isCorrelated(expanded);
   const entry = { tablename: '', policyname: '', cmd, kind, expr: rawExpr };
   if (usesForgeableClaim(expanded)) {

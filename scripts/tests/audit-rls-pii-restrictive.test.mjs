@@ -9,8 +9,7 @@ import { policyViolation, QUERY, isCorrelated, usesForgeableClaim } from '../aud
 // SELECT, sem empresa_id: a empresa vem de colaboradores). A regra apenas
 // SUBTRAI linhas — não há leitura concedida por ela, então cobrar escopo de
 // empresa aqui reprovava o build em política correta e sem vazamento.
-const DEPENDENTE_ARQUIVADO_NAO_APARECE =
-  '((arquivado_em IS NULL)) | ((arquivado_em IS NULL))';
+const DEPENDENTE_ARQUIVADO_NAO_APARECE = '((arquivado_em IS NULL)) | ((arquivado_em IS NULL))';
 
 test('RESTRICTIVE sem escopo de empresa NAO reprova (so subtrai acesso)', () => {
   const v = policyViolation({
@@ -65,10 +64,12 @@ test('kind ausente ou vazio nao vira restritiva por acidente', () => {
   assert.ok(v, 'sem tipo explicito, permissiva continua reprovada');
 });
 
-test('a consulta le o tipo da politica (pg_policies.permissive)', () => {
+test('a consulta le o tipo da politica e compara como texto', () => {
   assert.match(QUERY, /p\.permissive/);
-  assert.match(QUERY, /PERMISSIVE/);
-  assert.match(QUERY, /RESTRICTIVE/);
+  // pg_policies.permissive vem como text ('PERMISSIVE'/'RESTRICTIVE'): CASE WHEN
+  // direto sobre ele estoura "argument of CASE/WHEN must be type boolean" no banco.
+  assert.match(QUERY, /p\.permissive = 'RESTRICTIVE'/);
+  assert.doesNotMatch(QUERY, /CASE WHEN p\.permissive THEN/);
 });
 
 test('isCorrelated continua reconhecendo escopo e recusando irrestrito', () => {
