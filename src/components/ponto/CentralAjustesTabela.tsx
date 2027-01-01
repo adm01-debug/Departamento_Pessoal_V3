@@ -62,7 +62,7 @@
  * do painel, e sem ela a tabela cabe inteira nos ~770px da coluna esquerda (o
  * pior caso do layout dividido, em 1400px de viewport) sem rolagem horizontal.
  */
-import { ShieldCheck, UserRoundX } from 'lucide-react';
+import { UserRoundX } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -276,12 +276,6 @@ function LinhaAjuste({
             <p className="truncate text-xs leading-tight font-medium" title={nome}>
               {nome}
             </p>
-            {solicitacao.relatorio_conformidade?.portaria_671_conformidade && (
-              <p className="flex items-center gap-0.5 text-caption leading-tight text-success">
-                <ShieldCheck className="h-2.5 w-2.5" aria-hidden="true" />
-                Portaria 671
-              </p>
-            )}
           </div>
         </div>
       </TableCell>

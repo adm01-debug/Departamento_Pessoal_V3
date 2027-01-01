@@ -3,7 +3,7 @@
 ## Registro de Ponto
 
 ### Modalidades
-- Biométrico
+- Web com foto do rosto (guardada para conferência do RH, sem comparação automática)
 - Aplicativo mobile
 - Web com geolocalização
 

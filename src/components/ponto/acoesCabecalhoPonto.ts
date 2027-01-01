@@ -85,7 +85,7 @@ const BASE_ACAO_CABECALHO = cn(
 /**
  * 1. ESPELHO 671 — azul-ciano.
  *
- * `--info` (199 89% 48%/50%) é o MESMO ciano da badge "BIOMETRIA ATIVA" logo
+ * `--info` (199 89% 48%/50%) é o mesmo ciano das badges do banner de ponto, logo
  * abaixo, no banner de certificação: a faixa lê como um bloco só. Borda ciano
  * em alfa baixo (`/30`) porque o botão ainda é secundário — quem manda na
  * hierarquia é o lime do "Gerar AEJ".
