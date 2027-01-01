@@ -9,6 +9,8 @@
  * nada — só traduz o resultado persistido.
  */
 
+import { avisoProvisorio } from '../_shared/tabelasLegais.ts';
+
 export type EventoPersistido = {
   codigo?: string | null;
   descricao?: string | null;
@@ -24,8 +26,21 @@ export type ItemFolhaPersistido = {
   inss_mes?: number | null;
   irrf_mes?: number | null;
   fgts_mes?: number | null;
-  detalhes?: { detalheEventos?: EventoPersistido[] | null; tabelas_provisorias?: string[] | null } | null;
+  detalhes?: {
+    detalheEventos?: EventoPersistido[] | null;
+    /** Tabelas que estavam valendo provisoriamente quando a folha foi calculada. */
+    tabelas_provisorias?: string[] | null;
+  } | null;
 };
+
+/**
+ * Aviso que o holerite leva quando a folha usou tabela provisória. Vem do item
+ * gravado, não do cálculo: o documento mostra o que a folha pagou.
+ */
+export function avisoDoItem(item: ItemFolhaPersistido): string | null {
+  const tabelas = item.detalhes?.tabelas_provisorias ?? [];
+  return tabelas.length > 0 ? avisoProvisorio(tabelas) : null;
+}
 
 /** Espelho `holerites` do motor canônico: retrato do documento no cálculo. */
 export type EspelhoHolerite = {
