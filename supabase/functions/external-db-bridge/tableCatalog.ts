@@ -22,6 +22,11 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "clinicas_partners_servicos", "cnab_configuracoes", "cnab_itens", "cnab_remessas", "cnae",
   "colaborador_beneficios", "colaborador_lotacoes", "colaboradores", "colaboradores_publicos",
   "colaboradores_conferencia", "legado_people_hub", "cargos_publicos",
+  // Estrutura por cargo (20261228100000): as duas tabelas têm RLS FORCE e as
+  // policies checam pode_gerir_pessoas/pode_gerir_rh por dentro. Sem a entrada
+  // aqui, a tela de substitutos e o cartão de destinos de comissão respondem
+  // 403 TABLE_NOT_CATALOGED e não carregam nada.
+  "cargos_substitutos", "comissao_destinos",
   "competencias_config", "competencias_matriz",
   "comissao_percentual_autorizados", "comissao_percentual_historico",
   "comunicados", "comunicados_leituras", "condicoes_ingresso", "config_afastamentos",

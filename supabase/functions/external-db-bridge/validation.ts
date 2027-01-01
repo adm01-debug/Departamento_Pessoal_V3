@@ -187,6 +187,10 @@ export const RPC_ALLOWLIST = new Set<string>([
   "salvar_comissao_regra", "encerrar_comissao_regra", "arquivar_comissao_regra",
   // Conferencia de cadastro (20261227090000): so o RH da empresa, checado por dentro.
   "colaborador_conferencia_resolver",
+  // Estrutura por cargo (20261228100000): SECURITY DEFINER, EXECUTE so para
+  // authenticated, e recusa com 42501 quem nao tem pode_gerir_rh(empresa do
+  // cargo) — checagem dentro do corpo, com o JWT do chamador.
+  "definir_substitutos_do_cargo",
   // férias
   "calcular_dias_ferias", "fn_calculate_periodo_aquisitivo",
   "assinar_aviso_ferias", "registrar_comunicado_ferias_coletivas",

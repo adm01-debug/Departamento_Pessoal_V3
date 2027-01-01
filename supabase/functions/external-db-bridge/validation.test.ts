@@ -400,7 +400,10 @@ Deno.test("listas: sanidade e disjunção", () => {
   // exclusão lógica com trilha (20261226230000), listar_registros_excluidos e
   // restaurar_registro_excluido, SECURITY DEFINER conferindo admin ou RH da
   // empresa por dentro.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 159, "rpc allowlist com tamanho esperado");
+  // 159 -> 160: definir_substitutos_do_cargo (20261228100000), SECURITY DEFINER
+  // que recusa com 42501 quem não tem pode_gerir_rh(empresa do cargo); sem ela
+  // a tela de substitutos do cargo não grava.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 160, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });
