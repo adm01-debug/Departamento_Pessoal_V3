@@ -45,3 +45,24 @@ test('PERMISSIVE correlacionada passa; RESTRICTIVE não é contada', () => {
   assert.equal(r.violations.length, 0);
   assert.equal(r.inspected, 1);
 });
+
+import { auditarPoliticas as auditarLeast } from '../audit-rls-least-privilege.mjs';
+
+test('least-privilege: RESTRICTIVE sem papel não reprova e não conta', () => {
+  const rs = auditarLeast(
+    'dependentes\tdependente_arquivado_nao_aparece\tSELECT\tRESTRICTIVE\tauthenticated\t(arquivado_em IS NULL) | \n',
+    ''
+  );
+  assert.equal(rs.violacoes.length, 0);
+  assert.equal(rs.inspecionadas, 0);
+});
+
+test('least-privilege: PERMISSIVE sem papel continua reprovada', () => {
+  const rs = auditarLeast(
+    'dependentes\tdependentes_select\tSELECT\tPERMISSIVE\tauthenticated\t(empresa_id = get_user_empresa_id()) | \n',
+    'get_user_empresa_id\tSELECT 1\n'
+  );
+  assert.equal(rs.violacoes.length, 1);
+  assert.equal(rs.violacoes[0].policyname, 'dependentes_select');
+  assert.equal(rs.inspecionadas, 1);
+});
