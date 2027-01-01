@@ -25,8 +25,6 @@ export default defineConfig(({ mode }) => {
   const functionsProxyTarget = env.VITE_SUPABASE_URL || 'https://frjbfeamybqsejlvmqbl.supabase.co';
   const functionsProxyOrigin = env.VITE_PROXY_FUNCTIONS_ORIGIN || 'https://departamento-pessoal-v3.vercel.app';
   return {
-    // PREVIA E003 (nao versionado): devtools fora do pre-bundle do otimizador.
-    optimizeDeps: { exclude: ['@tanstack/react-query-devtools'], noDiscovery: true, include: [] },
     server: {
       host: '::',
       // E2E usa uma porta dedicada para nunca reaproveitar acidentalmente outro
