@@ -16,11 +16,9 @@ vi.mock('@/hooks/use-stagger-cards', () => ({ useStaggerCards: vi.fn() }));
 
 import { LazyPage } from '@/App';
 
-const Explode = lazy(
-  async (): Promise<{ default: () => ReactElement }> => {
-    throw new Error('chunk da contratação falhou');
-  }
-);
+const Explode = lazy(async (): Promise<{ default: () => ReactElement }> => {
+  throw new Error('chunk da contratação falhou');
+});
 
 describe('LazyPage — rota quebrada mostra a tela de erro (E046)', () => {
   it('erro ao carregar /contratacao cai no RouteErrorBoundary', async () => {

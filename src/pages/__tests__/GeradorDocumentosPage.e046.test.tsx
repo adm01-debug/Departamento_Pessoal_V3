@@ -11,10 +11,18 @@ vi.mock('@/contexts', () => ({ useEmpresa: () => ({ empresaAtual: { id: 'e1', no
 vi.mock('@/hooks/usePiiMask', () => ({ usePiiMask: () => (v: string) => v }));
 vi.mock('@/services/piiAccessLogService', () => ({ registrarAcessoPII: vi.fn() }));
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: () => ({ select: () => ({ eq: () => ({ eq: () => ({ order: async () => ({ data: [], error: null }) }) }) }) }) },
+  supabase: {
+    from: () => ({
+      select: () => ({ eq: () => ({ eq: () => ({ order: async () => ({ data: [], error: null }) }) }) }),
+    }),
+  },
 }));
-vi.mock('@tanstack/react-query', () => ({ useQuery: () => ({ data: [], isLoading: false, isError: false, refetch: vi.fn() }) }));
-vi.mock('framer-motion', () => ({ motion: { div: ({ children }: { children?: ReactNode }) => <div>{children}</div> } }));
+vi.mock('@tanstack/react-query', () => ({
+  useQuery: () => ({ data: [], isLoading: false, isError: false, refetch: vi.fn() }),
+}));
+vi.mock('framer-motion', () => ({
+  motion: { div: ({ children }: { children?: ReactNode }) => <div>{children}</div> },
+}));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import GeradorDocumentosPage from '../GeradorDocumentosPage';

@@ -944,10 +944,7 @@ export default function App() {
       </Route>
 
       {/* Public route */}
-      <Route
-        path="/contratacao"
-        element={<LazyPage Component={ContratacaoPage} />}
-      />
+      <Route path="/contratacao" element={<LazyPage Component={ContratacaoPage} />} />
     </Routes>
   );
 }

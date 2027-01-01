@@ -8,7 +8,10 @@ const navigate = vi.hoisted(() => vi.fn());
 const EMPRESA = { id: 'emp-42', razao_social: 'ACME LTDA', nome_fantasia: 'Acme', cnpj: '12345678000199' };
 
 vi.mock('react-router-dom', () => ({ useNavigate: () => navigate }));
-vi.mock('@/contexts', () => ({ useEmpresa: () => ({ empresaAtual: { id: 'emp-42' } }), useAuth: () => ({ isAdmin: true }) }));
+vi.mock('@/contexts', () => ({
+  useEmpresa: () => ({ empresaAtual: { id: 'emp-42' } }),
+  useAuth: () => ({ isAdmin: true }),
+}));
 vi.mock('@/hooks/usePiiMask', () => ({ usePiiMask: () => (v: string) => v }));
 vi.mock('@/hooks/useDebounce', () => ({ useDebounce: (v: string) => v }));
 vi.mock('@/components/ui/dialog', () => ({
@@ -42,7 +45,8 @@ vi.mock('@/integrations/supabase/client', () => ({
       b.limit = () => b;
       b.order = () => b;
       b.in = () => b;
-      b.then = (res: (v: unknown) => unknown) => Promise.resolve({ data: tabela === 'empresas' ? [EMPRESA] : [], error: null }).then(res);
+      b.then = (res: (v: unknown) => unknown) =>
+        Promise.resolve({ data: tabela === 'empresas' ? [EMPRESA] : [], error: null }).then(res);
       return b;
     },
     rpc: async () => ({ data: null, error: null }),
