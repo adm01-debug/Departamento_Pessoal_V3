@@ -1,5 +1,5 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { type Acesso, carregar, chamar, EMPRESA, PESSOA, USUARIO } from "../_shared/supabaseFalso.ts";
+import { type Acesso, carregar, chamar, EMPRESA, PESSOA, token, USUARIO } from "../_shared/supabaseFalso.ts";
 
 const handler = await carregar(() => import("./index.ts"));
 const DE_FORA = "44444444-4444-4444-8444-444444444444";
@@ -69,7 +69,7 @@ Deno.test("importacao: responsável e gestor também têm de ser da empresa", as
 });
 
 Deno.test("importacao: pessoa entra com a conta de quem importa; o resto, com a de serviço dizendo quem pediu", async () => {
-  for (const [tabela, conta] of [["colaboradores", "Bearer sessao-rh"], ["cargos", "Bearer servico"]]) {
+  for (const [tabela, conta] of [["colaboradores", `Bearer ${token("rh")}`], ["cargos", "Bearer servico"]]) {
     const r = await chamar(handler, { papel: "rh", corpo: pedido(tabela, { empresaId: EMPRESA }), linhas });
     const gravou = r.acessos.find((a) => a.metodo === "POST" && a.tabela === tabela)!;
     assertEquals([tabela, gravou.cabecalhos.get("authorization")], [tabela, conta]);

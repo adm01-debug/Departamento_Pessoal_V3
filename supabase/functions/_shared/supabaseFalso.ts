@@ -29,10 +29,11 @@ interface Pedido {
 
 const AMBIENTE = { SUPABASE_URL: BASE, SUPABASE_SERVICE_ROLE_KEY: "servico", SUPABASE_ANON_KEY: "publica" };
 
+const AGORA = Math.floor(Date.now() / 1000);
 /** JWT sem assinatura com o claim `aal`: por padrão aal2 (o gate de MFA tem teste próprio em aal2.test.ts). */
-export function token(papel: Papel, aal: "aal1" | "aal2" = "aal2", sub?: string): string {
+export function token(papel: Papel, aal: "aal1" | "aal2" = "aal2"): string {
   const b64 = (o: unknown) => btoa(JSON.stringify(o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  return `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ aal, sub: sub ?? USUARIO[papel], aud: "authenticated", role: "authenticated" })}.sig`;
+  return `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ aal, sub: USUARIO[papel], aud: "authenticated", role: "authenticated", iat: AGORA, exp: AGORA + 3600 })}.sig`;
 }
 
 
