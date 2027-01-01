@@ -13,11 +13,7 @@ import {
   conferirTabelas,
   avisoProvisorio,
 } from '../../../supabase/functions/_shared/tabelasLegais';
-import {
-  conferirTabelas as conferirTela,
-  salarioMinimo as minimoTela,
-  avisoProvisorio as avisoTela,
-} from '../tabelas';
+import { conferirTabelas as conferirTela, salarioMinimo as minimoTela, avisoProvisorio as avisoTela } from '../tabelas';
 import { tabelaIRRF as irrfTela, tabelaINSS as inssTela } from '../impostos';
 
 const RAIZ = process.cwd();
