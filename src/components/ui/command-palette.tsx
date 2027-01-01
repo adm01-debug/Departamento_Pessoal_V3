@@ -508,7 +508,7 @@ export function CommandPalette({
         description: e.cnpj || e.razao_social,
         icon: Building2,
         category: 'empresa',
-        path: `/empresas/${e.id}/editar`,
+        path: `/empresas/editar/${e.id}`,
         gradient: 'from-primary/80 to-primary',
       });
     });

@@ -181,7 +181,7 @@ function RotaCarregada({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-function LazyPage({ Component }: { Component: React.LazyExoticComponent<() => React.ReactElement | null> }) {
+export function LazyPage({ Component }: { Component: React.LazyExoticComponent<() => React.ReactElement | null> }) {
   return (
     <RouteErrorBoundary>
       <Suspense fallback={<PageLoader />}>
@@ -946,11 +946,7 @@ export default function App() {
       {/* Public route */}
       <Route
         path="/contratacao"
-        element={
-          <Suspense fallback={<PageLoader />}>
-            <ContratacaoPage />
-          </Suspense>
-        }
+        element={<LazyPage Component={ContratacaoPage} />}
       />
     </Routes>
   );

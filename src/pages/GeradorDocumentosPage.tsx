@@ -257,6 +257,7 @@ export default function GeradorDocumentosPage() {
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
   const [selectedColaborador, setSelectedColaborador] = useState<string>('');
   const [generating, setGenerating] = useState(false);
+  const [categoriaAtiva, setCategoriaAtiva] = useState<string>('Todos');
 
   const {
     data: colaboradores = [],
@@ -325,7 +326,17 @@ export default function GeradorDocumentosPage() {
           {['Todos', ...new Set(TEMPLATES.map((t) => t.category))].map((cat) => (
             <Badge
               key={cat}
-              variant="outline"
+              variant={categoriaAtiva === cat ? 'default' : 'outline'}
+              role="button"
+              tabIndex={0}
+              aria-pressed={categoriaAtiva === cat}
+              onClick={() => setCategoriaAtiva(cat)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setCategoriaAtiva(cat);
+                }
+              }}
               className="cursor-pointer hover:bg-primary/10 transition-colors font-body"
             >
               {cat}
@@ -335,7 +346,7 @@ export default function GeradorDocumentosPage() {
 
         {/* Templates grid */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {TEMPLATES.map(({ id, title, description, icon: Icon, gradient, category }, i) => (
+          {TEMPLATES.filter((t) => categoriaAtiva === 'Todos' || t.category === categoriaAtiva).map(({ id, title, description, icon: Icon, gradient, category }, i) => (
             <motion.div
               key={id}
               initial={{ opacity: 0, y: 15 }}
