@@ -185,7 +185,6 @@ export interface Portaria671Solicitacao {
     geofencing?: boolean;
     divergencia_minutos?: number;
     sha256_integridade?: string;
-    portaria_671_conformidade?: boolean;
   } | null;
 }
 
@@ -196,7 +195,7 @@ export const exportPortaria671PDF = (solicitacao: Portaria671Solicitacao) => {
 
     // Header
     doc.setFontSize(16);
-    doc.text('Relatório de Conformidade - Portaria 671', 14, 20);
+    doc.text('Relatório de Solicitação de Ajuste', 14, 20);
 
     doc.setFontSize(10);
     doc.setTextColor(100);
@@ -234,7 +233,6 @@ export const exportPortaria671PDF = (solicitacao: Portaria671Solicitacao) => {
       ['Geofencing', relatorio.geofencing ? 'VÁLIDO' : 'NÃO VERIFICADO'],
       ['Divergência', `${relatorio.divergencia_minutos || 0} minutos`],
       ['Integridade SHA256', relatorio.sha256_integridade || 'N/A'],
-      ['Status Portaria 671', relatorio.portaria_671_conformidade ? 'CONFORME' : 'EM ANÁLISE'],
     ];
 
     autoTable(doc, {

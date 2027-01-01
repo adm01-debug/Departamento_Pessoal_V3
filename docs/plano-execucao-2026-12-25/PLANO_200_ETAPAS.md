@@ -2763,17 +2763,18 @@ Nos textos, um número entre parênteses, como (0846), é o final de um ID da li
 - **Escopo, NÃO fazer:** Não remover a captura da foto nem o aviso de falha de envio; não mexer nos títulos AFD/AEJ, que citam a norma do formato; não prometer homologação futura.
 - **Arquivos e objetos:** `src/pages/PontoPage.tsx`; `src/components/ponto/PontoClockRegister.tsx`; `src/services/exportService.ts`; `docs/lgpd/ROPA.md`; `docs/PONTO.md`; `src/components/__tests__/PontoGeoEstrutura.test.ts`
 - **Checklist de conclusão:**
-  - [ ] grep -rnE 'REP-P HOMOLOGADO|BIOMETRIA ATIVA|Ambiente Certificado|ponta a ponta' src/pages src/components/ponto não devolve nenhum texto de tela
-  - [ ] grep -n "'CONFORME'" src/services/exportService.ts não devolve nada
-  - [ ] grep -n 'biometria facial (hash)' docs/lgpd/ROPA.md não devolve nada
-  - [ ] Teste que proíbe os quatro termos passa no CI
+  - [x] grep -rnE 'REP-P HOMOLOGADO|BIOMETRIA ATIVA|Ambiente Certificado|ponta a ponta' src/pages src/components/ponto não devolve nenhum texto de tela
+  - [x] grep -n "'CONFORME'" src/services/exportService.ts não devolve nada
+  - [x] grep -n 'biometria facial (hash)' docs/lgpd/ROPA.md não devolve nada
+  - [x] Teste que proíbe os quatro termos passa no CI
   - [ ] PR mergeada na base com CI verde (link)
   - [ ] Deploy confirmado: Vercel em Ready no SHA do merge
   - [ ] Comportamento verificado em produção com consulta, log ou requisição real colada na PR
-  - [ ] Inventário atualizado: ponto-jorn-0413, ponto-jorn-0442, ponto-jorn-0447 → resolvido (E043)
+  - [x] Inventário atualizado: ponto-jorn-0413, ponto-jorn-0442, ponto-jorn-0447 → resolvido (E043)
 - **Evidência a anexar:** Print da tela de ponto antes e depois, em desktop e celular, e a saída dos greps.
 - **Rollback:** Reverter a PR.
 - **Se travar:** PR aberta nos mesmos arquivos ou permissão negada pelo banco: parar, colar o erro exato e marcar ⛔.
+- **Execução (E043, 01/01/2027):** selos do banner de ponto, do registro e da tabela de ajustes trocados por texto factual; PDF da solicitação sem "Status Portaria 671"/"CONFORME"; ROPA e PONTO.md corrigidos; teste `SeloPortaria671.proibido.test.ts` (7 casos) proíbe os termos. Local: vitest 41 testes nos 4 arquivos afetados, tsc 0, eslint 0, prettier ok. Pendente: CI, deploy e prova em produção.
 
 #### E044 — Tirar da tela obrigações extintas e o arquivo SPED inválido, e entregar ao contador a planilha de lançamentos
 

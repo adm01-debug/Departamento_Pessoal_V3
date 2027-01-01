@@ -494,14 +494,14 @@ export function PontoClockRegister({
             <div className="mt-8 text-center space-y-2">
               <p className="text-sm font-medium animate-pulse text-primary-glow">
                 {scanProgress < 100
-                  ? scanStage || 'Analisando biometria...'
+                  ? scanStage || 'Conferindo a foto...'
                   : scanOutcome === 'pendente'
                     ? '⚠️ Ponto registrado — foto em conferência pelo RH'
                     : '✅ Ponto Registrado!'}
               </p>
               <div className="flex items-center gap-2 justify-center text-caption text-slate-400">
                 <ShieldCheck className="h-3 w-3" />
-                <span>Protocolo de Segurança MTP 671 Ativo</span>
+                <span>Foto do rosto guardada para conferência do RH</span>
               </div>
             </div>
           </div>

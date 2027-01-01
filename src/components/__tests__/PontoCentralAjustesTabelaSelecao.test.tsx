@@ -15,7 +15,7 @@
  *   • o fio entre linhas é hairline (`border-border`);
  *   • checkbox marcado é lime preenchido com check ESCURO
  *     (`data-[state=checked]:bg-primary` + `:text-primary-foreground`);
- *   • cores semânticas de badges (risco e status), selo Portaria 671 e avatar
+ *   • cores semânticas de badges (risco e status) e avatar
  *     seguem intactas — nada da linha pinta por cima delas.
  */
 import { describe, it, expect, vi } from 'vitest';
@@ -200,7 +200,7 @@ describe('CentralAjustesTabela — aparência da linha', () => {
     });
   });
 
-  it('preserva as cores semânticas dos badges, do selo Portaria 671 e do avatar', () => {
+  it('preserva as cores semânticas dos badges e do avatar', () => {
     const container = montar();
     const linha = linhaDe(container, 'Ana Beatriz Souza');
 
@@ -208,7 +208,8 @@ describe('CentralAjustesTabela — aparência da linha', () => {
     expect(within(linha).getByText('Alto')).toHaveClass('bg-destructive');
     expect(within(linha).getByText('Pendente')).toHaveClass('bg-warning/15');
     // Selo de conformidade continua no verde de sucesso (texto, não fundo).
-    expect(within(linha).getByText('Portaria 671')).toHaveClass('text-success');
+    // E043: o selo "Portaria 671" saiu — o banco gravava conformidade fixa em true.
+    expect(within(linha).queryByText('Portaria 671')).toBeNull();
     // Nome/avatar intactos na coluna Colaborador.
     expect(within(linha).getByText('Ana Beatriz Souza')).toHaveClass('truncate', 'font-medium');
   });
