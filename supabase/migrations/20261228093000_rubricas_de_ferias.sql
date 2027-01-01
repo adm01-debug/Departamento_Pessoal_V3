@@ -37,7 +37,14 @@ BEGIN
 
   FOR v_rubrica IN SELECT * FROM jsonb_array_elements(v_rubricas) LOOP
     EXECUTE format('SELECT ($1).%I', v_rubrica->>'campo') INTO v_valor USING v_ferias;
-    IF COALESCE(v_valor, 0) <= 0 THEN CONTINUE; END IF;
+    IF COALESCE(v_valor, 0) <= 0 THEN
+      DELETE FROM public.eventos_variaveis
+       WHERE origem_ferias_id = p_ferias_id
+         AND rubrica_id IN (SELECT id FROM public.rubricas_folha
+                             WHERE codigo = v_rubrica->>'codigo'
+                               AND (empresa_id = v_ferias.empresa_id OR empresa_id IS NULL));
+      CONTINUE;
+    END IF;
 
     SELECT id INTO v_rid FROM public.rubricas_folha
       WHERE codigo = v_rubrica->>'codigo'
@@ -57,7 +64,10 @@ BEGIN
     ON CONFLICT (origem_ferias_id, rubrica_id) WHERE origem_ferias_id IS NOT NULL DO UPDATE
       SET valor = EXCLUDED.valor,
           referencia = EXCLUDED.referencia,
-          observacao = EXCLUDED.observacao;
+          observacao = EXCLUDED.observacao,
+          competencia = EXCLUDED.competencia,
+          colaborador_id = EXCLUDED.colaborador_id,
+          empresa_id = EXCLUDED.empresa_id;
     v_inseridos := v_inseridos + 1;
   END LOOP;
 
