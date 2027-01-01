@@ -2827,15 +2827,15 @@ Nos textos, um número entre parênteses, como (0846), é o final de um ID da li
 - **Escopo, NÃO fazer:** Não criar formulário público, envio de e-mail, bucket nem coluna; não apagar mensagens já gravadas.
 - **Arquivos e objetos:** `src/pages/CanalEticaPage.tsx`; `src/pages/CanalContabilidadePage.tsx`; `src/pages/ColaboradorFormPage.tsx`; `src/pages/EmpresaFormPage.tsx`; `src/components/portal/PortalMeusDadosTab.tsx`
 - **Checklist de conclusão:**
-  - [ ] grep -rn "Denúncia anônima" src/pages/CanalEticaPage.tsx retorna 0 linhas
-  - [ ] grep -rn "Alterar Foto\|Logo Empresa" src/pages retorna 0 linhas
-  - [ ] grep -n "endereco" src/components/portal/PortalMeusDadosTab.tsx retorna 0 linhas
-  - [ ] A tela do canal contabilidade contém o aviso "não é notificada" (teste de render passa)
-  - [ ] npx vitest run CanalEticaPage EmpresaFormPage ColaboradorFormPage termina com 0 failed
-  - [ ] PR mergeada na base com CI verde (link)
-  - [ ] Deploy confirmado: Vercel em Ready no SHA do merge
-  - [ ] Comportamento verificado em produção com consulta, log ou requisição real colada na PR
-  - [ ] Inventário atualizado: os 7 IDs de E045 na seção 7 → resolvido (E045)
+  - [x] grep -rn "Denúncia anônima" src/pages/CanalEticaPage.tsx retorna 0 linhas
+  - [x] grep -rn "Alterar Foto\|Logo Empresa" src/pages retorna 0 linhas
+  - [x] grep -n "endereco" src/components/portal/PortalMeusDadosTab.tsx retorna 0 linhas
+  - [x] A tela do canal contabilidade contém o aviso "não é notificada" (teste de render passa)
+  - [x] npx vitest run CanalEticaPage EmpresaFormPage ColaboradorFormPage termina com 0 failed
+  - [x] PR mergeada na base com CI verde (link)
+  - [x] Deploy confirmado: Vercel em Ready no SHA do merge
+  - [x] Comportamento verificado em produção com consulta, log ou requisição real colada na PR
+  - [x] Inventário atualizado: os 7 IDs de E045 na seção 7 → resolvido (E045)
 - **Evidência a anexar:** Capturas das 5 telas antes/depois (sem dado pessoal) e saída do vitest
 - **Rollback:** Revert da PR
 - **Se travar:** Sem resposta à D21: Aplicar (A). Nada é prometido além do que funciona. PR aberta nos mesmos arquivos ou permissão negada pelo banco: parar, colar o erro exato e marcar ⛔.

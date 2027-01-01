@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { UserCircle, Edit, Shield, Eye, BellRing, Smartphone, Mail } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -29,7 +28,7 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
   const idPrefFerias = useId();
   const idPrefHolerite = useId();
   const [editOpen, setEditOpen] = useState(false);
-  const [editForm, setEditForm] = useState({ telefone: '', endereco: '' });
+  const [editForm, setEditForm] = useState({ telefone: '' });
   const queryClient = useQueryClient();
 
   const {
@@ -110,15 +109,10 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
                     placeholder="(11) 99999-9999"
                   />
                 </div>
-                <div>
-                  <Label htmlFor="portal-dados-endereco-atualizado">Endereço Atualizado</Label>
-                  <Textarea
-                    id="portal-dados-endereco-atualizado"
-                    value={editForm.endereco}
-                    onChange={(e) => setEditForm((p) => ({ ...p, endereco: e.target.value }))}
-                    placeholder="Rua, número, bairro, cidade"
-                  />
-                </div>
+                <p className="text-xs text-muted-foreground">
+                  Aqui você altera só o telefone de contato. Para mudar endereço, e-mail ou outros dados cadastrais,
+                  fale com o RH: a alteração é feita no seu cadastro pelo departamento pessoal.
+                </p>
                 <Button className="w-full" onClick={() => salvarDados.mutate()} disabled={salvarDados.isPending}>
                   {salvarDados.isPending ? 'Salvando...' : 'Salvar Alterações'}
                 </Button>
