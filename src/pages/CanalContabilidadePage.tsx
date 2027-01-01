@@ -193,8 +193,7 @@ export default function CanalContabilidadePage() {
               {contatos.map((c) => (
                 <li key={c.id}>
                   <span className="font-medium">{c.nome}</span>
-                  {c.escritorio ? <span> ({c.escritorio})</span> : null}:{' '}
-                  <span className="font-mono">{c.email}</span>
+                  {c.escritorio ? <span> ({c.escritorio})</span> : null}: <span className="font-mono">{c.email}</span>
                 </li>
               ))}
             </ul>

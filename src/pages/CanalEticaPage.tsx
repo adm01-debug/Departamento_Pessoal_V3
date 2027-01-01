@@ -194,9 +194,8 @@ export default function CanalEticaPage() {
                 </div>
                 <p className="text-xs text-muted-foreground">
                   O relato é gravado com a sua conta: é preciso estar logado para registrar. Quem lê as denúncias e faz
-                  o tratamento é o RH (e administradores) da empresa. Ao marcar, o campo da denúncia fica como
-                  anônima e o seu nome não é exibido na tela; o registro feito com login continua vinculado à sua
-                  conta no banco.
+                  o tratamento é o RH (e administradores) da empresa. Ao marcar, o campo da denúncia fica como anônima e
+                  o seu nome não é exibido na tela; o registro feito com login continua vinculado à sua conta no banco.
                 </p>
                 <MutationButton
                   mutation={criar}

@@ -41,20 +41,16 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: vi.fn((tabela: string) => {
       const chain = makeChain({ data: [denuncia], error: null });
-      const registrar = (payload: unknown) => {
-        (globalThis as unknown as Record<string, unknown>).__ULTIMO_INSERT__ = payload;
-        return chain;
-      };
-      const insert = (payload: unknown) => {
-        if (tabela === 'canal_etica') {
-          (globalThis as unknown as Record<string, unknown>).__ULTIMO_INSERT__ = payload;
-          return Promise.resolve({ data: null, error: null });
-        }
-        return registrar(payload);
-      };
+      if (tabela !== 'canal_etica') return chain;
       return new Proxy(chain as unknown as Record<string, unknown>, {
         get(alvo, prop, rec) {
-          if (prop === 'insert') return insert;
+          if (prop === 'insert') {
+            return (payload: unknown) => {
+              (globalThis as unknown as Record<string, unknown>).__ULTIMO_INSERT__ = payload;
+              // Sem .select(): RETURNING exigiria a policy de SELECT, que é só do RH.
+              return Promise.resolve({ data: null, error: null });
+            };
+          }
           return Reflect.get(alvo, prop, rec);
         },
       }) as typeof chain;
@@ -159,7 +155,12 @@ describe('CanalEticaPage — tratamento de denúncias', () => {
     fireEvent.click(btn);
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Denúncia registrada'));
     const inserido = (globalThis as unknown as { __ULTIMO_INSERT__?: Record<string, unknown> }).__ULTIMO_INSERT__;
-    expect(inserido).toMatchObject({ anonimo: false, categoria: 'assedio', descricao: 'Relato do fato', empresa_id: 'emp-1' });
+    expect(inserido).toMatchObject({
+      anonimo: false,
+      categoria: 'assedio',
+      descricao: 'Relato do fato',
+      empresa_id: 'emp-1',
+    });
   });
 
   it('usuário sem papel RH/admin não vê a ação de tratar', async () => {
