@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { format, startOfMonth, addDays } from 'date-fns';
 
@@ -35,14 +35,15 @@ vi.mock('@/components/ui/separator', () => ({
 import { useFeriasCursor } from '@/hooks/useFeriasCursor';
 import { CalendarioFerias } from '../ferias/CalendarioFerias';
 
-// Datas geradas dinamicamente dentro do mês corrente: o componente filtra
+// Datas geradas dentro do mês fixo abaixo: o componente filtra
 // férias pelo mês exibido (isWithinInterval), então datas fixas (ex.: julho/2026)
-// seriam excluídas quando o mês corrente fosse outro.
+// seriam excluídas quando o mês exibido fosse outro.
+const HOJE_FIXO = new Date('2026-12-15T12:00:00');
 const MOCK_FERIAS = [
   {
     id: 'f1',
-    data_inicio: format(addDays(startOfMonth(new Date()), 1), 'yyyy-MM-dd'),
-    data_fim: format(addDays(startOfMonth(new Date()), 10), 'yyyy-MM-dd'),
+    data_inicio: format(addDays(startOfMonth(HOJE_FIXO), 1), 'yyyy-MM-dd'),
+    data_fim: format(addDays(startOfMonth(HOJE_FIXO), 10), 'yyyy-MM-dd'),
     status: 'aprovada',
     dias_ferias: 30,
     abono_pecuniario: false,
@@ -51,8 +52,8 @@ const MOCK_FERIAS = [
   },
   {
     id: 'f2',
-    data_inicio: format(addDays(startOfMonth(new Date()), 12), 'yyyy-MM-dd'),
-    data_fim: format(addDays(startOfMonth(new Date()), 20), 'yyyy-MM-dd'),
+    data_inicio: format(addDays(startOfMonth(HOJE_FIXO), 12), 'yyyy-MM-dd'),
+    data_fim: format(addDays(startOfMonth(HOJE_FIXO), 20), 'yyyy-MM-dd'),
     status: 'pendente',
     dias_ferias: 10,
     abono_pecuniario: true,
@@ -61,7 +62,19 @@ const MOCK_FERIAS = [
   },
 ];
 
+// RELÓGIO FIXO: o rótulo do mês exibido vem de "hoje" (imens) e o mock da
+// lista é gerado no mês corrente — sem fixar o relógio o teste passava em
+// dez/2026 e falhava a partir de jan/2027 (o rótulo deixava de conter 2026).
 describe('CalendarioFerias', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(HOJE_FIXO);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('renders Calendário de Férias title', () => {
     vi.mocked(useFeriasCursor).mockReturnValue({ data: [], hasMore: false } as never);
     render(<CalendarioFerias />);

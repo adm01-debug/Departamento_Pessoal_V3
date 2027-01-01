@@ -3486,6 +3486,38 @@
       "reason": "Ratchet de asserções fracas, executado por npm run audit:ratchet-weak dentro de ci:verify. O dispatcher não executa esta operação; package.json continua sendo o gatilho."
     },
     {
+      "id": "legacy-audit-rls-least-privilege-restrictive-test",
+      "kind": "legacy",
+      "files": [
+        "scripts/tests/audit-rls-least-privilege-restrictive.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/tests/audit-rls-least-privilege-restrictive.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste unitário do gate audit-rls-least-privilege.mjs (política RESTRICTIVE só subtrai acesso e não é reprovada; PERMISSIVE sem papel continua reprovada), executado por npm run test:rls-least-privilege; nao entra em testSuites do dispatcher."
+    },
+    {
+      "id": "legacy-audit-rls-pii-restrictive-test",
+      "kind": "legacy",
+      "files": [
+        "scripts/tests/audit-rls-pii-restrictive.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/tests/audit-rls-pii-restrictive.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste unitário do gate audit-rls-pii.mjs (política RESTRICTIVE não exige escopo; PERMISSIVE sem escopo continua reprovada), executado por npm run test:rls-pii; nao entra em testSuites do dispatcher."
+    },
+    {
       "id": "legacy-audit-rls-tenant-open-test",
       "kind": "legacy",
       "files": [
@@ -3560,41 +3592,79 @@
     {
       "id": "legacy-healthcheck-pausado",
       "kind": "legacy",
-      "files": ["scripts/tests/healthcheck-pausado.test.mjs"],
-      "manual": ["node", "--test", "scripts/tests/healthcheck-pausado.test.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/tests/healthcheck-pausado.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/tests/healthcheck-pausado.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Roda scripts/healthcheck.sh contra um site de mentira e trava a regra do site pausado: só a pausa da Vercel é aceita; executado pelo CI ao lado do teste de papel."
     },
     {
       "id": "legacy-psql-lote",
       "kind": "legacy",
-      "files": ["scripts/db/psql-lote.sh"],
-      "manual": ["bash", "scripts/db/psql-lote.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/db/psql-lote.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/db/psql-lote.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Usado por .github/workflows/canonical-migrations.yml para simular e aplicar o lote, repetindo a transação em deadlock ou espera de trava. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-psql-lote-test",
       "kind": "legacy",
-      "files": ["scripts/tests/psql-lote.test.mjs"],
-      "manual": ["node", "--test", "scripts/tests/psql-lote.test.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/tests/psql-lote.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/tests/psql-lote.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Regras do psql-lote.sh com um psql de mentira; executado pelo CI ao lado dos outros testes de verificação."
     },
     {
       "id": "legacy-banco-pendente",
       "kind": "legacy",
-      "files": ["scripts/ci/banco-pendente.mjs"],
-      "manual": ["node", "scripts/ci/banco-pendente.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/ci/banco-pendente.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/banco-pendente.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Leitura agendada por .github/workflows/banco-pendente.yml: reprova migration na main e fora do banco além do prazo. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-banco-pendente-test",
       "kind": "legacy",
-      "files": ["scripts/tests/banco-pendente.test.mjs"],
-      "manual": ["node", "--test", "scripts/tests/banco-pendente.test.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/tests/banco-pendente.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/tests/banco-pendente.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Regras e saída do banco-pendente com psql e gh de mentira; executado pelo CI ao lado dos outros testes de verificação."
     },
     {
@@ -3704,6 +3774,21 @@
         "manual"
       ],
       "reason": "Teste em PostgreSQL descartavel da RLS de public.query_telemetry (migration 20261216091000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-trilha-sem-segredo",
+      "kind": "legacy",
+      "files": [
+        "scripts/tests/trilha-sem-segredo.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/tests/trilha-sem-segredo.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste em PostgreSQL descartavel da trilha de exclusoes sem segredo (migration 20260101031000): credencial nao fica na trilha, gatilho com marca errada e recriado e coluna de segredo nova e protegida. Roda por npm run test:trilha-sem-segredo; nao entra em testSuites do dispatcher."
     }
   ],
   "ci": [

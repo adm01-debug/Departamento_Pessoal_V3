@@ -33,6 +33,8 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { semAlvo } from './lib/audit-alvo.mjs';
 
 /** Profundidade máxima de inlining de funções dentro de um predicado. */
@@ -174,7 +176,13 @@ SELECT
   p.policyname,
   p.cmd,
   array_to_string(p.roles, ','),
-  replace(coalesce(p.qual, '') || ' | ' || coalesce(p.with_check, ''), E'\\n', ' ')
+  replace(coalesce(p.qual, '') || ' | ' || coalesce(p.with_check, ''), E'\\n', ' '),
+  -- 'PERMISSIVE' | 'RESTRICTIVE' (pg_policies.permissive). Regra RESTRICTIVE só
+  -- TIRA acesso; nunca concede. Sozinha, ela não abre a tabela — por isso não
+  -- exige escopo por empresa/usuário (ver o loop em main()).
+  -- p.permissive é text ('PERMISSIVE'/'RESTRICTIVE'), não boolean: CASE WHEN
+  -- direto sobre ele estoura "argument of CASE/WHEN must be type boolean".
+  CASE WHEN p.permissive = 'RESTRICTIVE' THEN 'RESTRICTIVE' ELSE 'PERMISSIVE' END
 FROM pg_policies p
 JOIN pii_tables t ON t.table_name = p.tablename
 WHERE p.schemaname = 'public'
@@ -241,6 +249,40 @@ function usesForgeableClaim(expression) {
   return FORGEABLE_CLAIM_RE.test(expression.replace(TRUSTED_CLAIM_RE, ''));
 }
 
+/**
+ * Decide o veredito de UMA política sobre tabela com PII.
+ * Separado para que os testes possam provar a regra sem banco:
+ * - PERMISSIVE sem escopo (nem auth.uid() nem empresa) reprova — ela CONCEDE
+ *   acesso a linha alheia;
+ * - RESTRICTIVE sem escopo não reprova por isso — ela só RETIRA linhas que
+ *   outras políticas já permitiram (ver comentário no loop de main()). Claim
+ *   forjável continua reprovada para os dois tipos: pode cooperar com outra
+ *   regra para liberar o que não deveria.
+ */
+function policyViolation({ cmd, kind, rawExpr, expanded }) {
+  const restritiva =
+    String(kind ?? '')
+      .trim()
+      .toUpperCase() === 'RESTRICTIVE';
+  const correlated = isCorrelated(expanded);
+  const entry = { tablename: '', policyname: '', cmd, kind, expr: rawExpr };
+  if (usesForgeableClaim(expanded)) {
+    return {
+      ...entry,
+      reason:
+        'deriva o tenant de uma claim livre do JWT (auth.jwt() / request.jwt) — ' +
+        'essa claim não é verificada pelo banco e é influenciável pelo próprio usuário',
+    };
+  }
+  if (!correlated && !restritiva) {
+    return {
+      ...entry,
+      reason: 'predicado não correlaciona com auth.uid() nem com o escopo de empresa',
+    };
+  }
+  return null;
+}
+
 function main() {
   if (!hasDatabase()) {
     return semAlvo('rls-pii');
@@ -276,9 +318,11 @@ function main() {
   const warnings = [];
   let inspected = 0;
 
-  for (const [tablename, policyname, cmd, roles, rawExpr] of parseRows(policyOutput, 5)) {
+  for (const [tablename, policyname, cmd, roles, rawExpr, kind] of parseRows(policyOutput, 6)) {
     if (ALLOWLIST.has(tablename)) continue;
     inspected += 1;
+
+    const entry = { tablename, policyname, kind, expr: rawExpr };
 
     const excecao = POLICY_EXCEPTIONS.get(`${tablename}.${policyname}`);
     if (excecao && excecao.cmd === cmd && normalizaPredicado(rawExpr) === excecao.predicado) continue;
@@ -293,23 +337,10 @@ function main() {
     // concatenada já cobre os dois casos.
     const expanded = inlineFunctions(rawExpr, bodies);
     const correlated = isCorrelated(expanded);
-    const entry = { tablename, policyname, cmd, expr: rawExpr };
+    const violation = policyViolation({ cmd, kind, rawExpr: normalizaPredicado(rawExpr), expanded });
 
-    if (usesForgeableClaim(expanded)) {
-      violations.push({
-        ...entry,
-        reason:
-          'deriva o tenant de uma claim livre do JWT (auth.jwt() / request.jwt) — ' +
-          'essa claim não é verificada pelo banco e é influenciável pelo próprio usuário',
-      });
-      continue;
-    }
-
-    if (!correlated) {
-      violations.push({
-        ...entry,
-        reason: 'predicado não correlaciona com auth.uid() nem com o escopo de empresa',
-      });
+    if (violation) {
+      violations.push({ ...entry, ...violation, policyname });
       continue;
     }
 
@@ -363,4 +394,9 @@ function main() {
   return 1;
 }
 
-process.exit(main());
+const SELF = fileURLToPath(import.meta.url);
+if (process.argv[1] && resolve(process.argv[1]) === SELF) {
+  process.exit(main());
+}
+
+export { policyViolation, QUERY, isCorrelated, usesForgeableClaim, inlineFunctions, parseRows };
