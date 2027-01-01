@@ -3486,6 +3486,22 @@
       "reason": "Ratchet de asserções fracas, executado por npm run audit:ratchet-weak dentro de ci:verify. O dispatcher não executa esta operação; package.json continua sendo o gatilho."
     },
     {
+      "id": "legacy-audit-rls-pii-restrictive-test",
+      "kind": "legacy",
+      "files": [
+        "scripts/tests/audit-rls-pii-restrictive.test.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/tests/audit-rls-pii-restrictive.test.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste unitário dos gates audit-rls-pii.mjs e audit-rls-least-privilege.mjs: política RESTRICTIVE não reprova por falta de papel/escopo; PERMISSIVE sem papel ou escopo continua reprovada. Executado por npm run test:rls-pii-restrictive."
+    },
+    {
       "id": "legacy-audit-rls-tenant-open-test",
       "kind": "legacy",
       "files": [

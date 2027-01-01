@@ -32,6 +32,8 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { semAlvo } from './lib/audit-alvo.mjs';
 
 /**
@@ -171,6 +173,7 @@ SELECT
   p.tablename,
   p.policyname,
   p.cmd,
+  p.permissive,
   array_to_string(p.roles, ','),
   replace(coalesce(p.qual, '') || ' | ' || coalesce(p.with_check, ''), E'\\n', ' ')
 FROM pg_policies p
@@ -233,30 +236,14 @@ function verificaAutoAcesso(expression) {
   return AUTO_ACESSO.some((re) => re.test(expression));
 }
 
-function main() {
-  if (!hasDatabase()) {
-    return semAlvo('rls-least-privilege');
-  }
-
-  let policyOutput;
-  let functionOutput;
-  try {
-    policyOutput = runQuery(QUERY);
-    functionOutput = runQuery(FUNCTIONS_QUERY);
-  } catch (error) {
-    // O alvo existe neste caminho; falha de conexão também invalida o gate.
-    console.error('[rls-least-privilege] A consulta de auditoria falhou — gate reprovado.');
-    console.error(String(error.stderr || error.message).trim());
-    return 1;
-  }
-
-  // O corpo pode conter TAB (indentação), que é também o separador de campos:
-  // reagrupa tudo após o nome, senão o helper era truncado no primeiro TAB.
+function auditarPoliticas(policyOutput, functionOutput) {
   const bodies = parseRows(functionOutput, 2).map(([name, ...src]) => [name, src.join(' ')]);
   const violacoes = [];
   let inspecionadas = 0;
 
-  for (const [tablename, policyname, cmd, roles, rawExpr] of parseRows(policyOutput, 5)) {
+  for (const [tablename, policyname, cmd, permissive, roles, rawExpr] of parseRows(policyOutput, 6)) {
+    // RESTRICTIVE só restringe; nunca concede acesso, então não precisa exigir papel.
+    if ((permissive ?? '').toUpperCase() !== 'PERMISSIVE') continue;
     if (!TABELAS_SENSIVEIS.has(tablename)) continue;
 
     if (ISENCOES.has(`${tablename}:${policyname}`)) continue;
@@ -290,6 +277,30 @@ function main() {
     }
   }
 
+  return { violacoes, inspecionadas };
+}
+
+function main() {
+  if (!hasDatabase()) {
+    return semAlvo('rls-least-privilege');
+  }
+
+  let policyOutput;
+  let functionOutput;
+  try {
+    policyOutput = runQuery(QUERY);
+    functionOutput = runQuery(FUNCTIONS_QUERY);
+  } catch (error) {
+    // O alvo existe neste caminho; falha de conexão também invalida o gate.
+    console.error('[rls-least-privilege] A consulta de auditoria falhou — gate reprovado.');
+    console.error(String(error.stderr || error.message).trim());
+    return 1;
+  }
+
+  // O corpo pode conter TAB (indentação), que é também o separador de campos:
+  // reagrupa tudo após o nome, senão o helper era truncado no primeiro TAB.
+  const { violacoes, inspecionadas } = auditarPoliticas(policyOutput, functionOutput);
+
   if (violacoes.length > 0) {
     console.error(`\n[rls-least-privilege] ${violacoes.length} política(s) sem separação de papéis:\n`);
     for (const v of violacoes) {
@@ -320,4 +331,9 @@ function main() {
   return 0;
 }
 
-process.exit(main());
+const SELF = fileURLToPath(import.meta.url);
+if (process.argv[1] && resolve(process.argv[1]) === SELF) {
+  process.exit(main());
+}
+
+export { auditarPoliticas };

@@ -33,6 +33,8 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { semAlvo } from './lib/audit-alvo.mjs';
 
 /** Profundidade máxima de inlining de funções dentro de um predicado. */
@@ -173,6 +175,7 @@ SELECT
   p.tablename,
   p.policyname,
   p.cmd,
+  p.permissive,
   array_to_string(p.roles, ','),
   replace(coalesce(p.qual, '') || ' | ' || coalesce(p.with_check, ''), E'\\n', ' ')
 FROM pg_policies p
@@ -241,43 +244,27 @@ function usesForgeableClaim(expression) {
   return FORGEABLE_CLAIM_RE.test(expression.replace(TRUSTED_CLAIM_RE, ''));
 }
 
-function main() {
-  if (!hasDatabase()) {
-    return semAlvo('rls-pii');
-  }
-
-  let policyOutput;
-  let functionOutput;
-  try {
-    policyOutput = runQuery(QUERY);
-    functionOutput = runQuery(FUNCTIONS_QUERY);
-  } catch (error) {
-    // Havendo alvo configurado, erro de rede e erro SQL impedem o veredito.
-    console.error('[rls-pii] A consulta de auditoria falhou — gate reprovado.');
-    console.error(String(error.stderr || error.message).trim());
-    return 1;
-  }
-
-  // O corpo pode conter TAB (indentação), que é também o separador de campos:
-  // reagrupa tudo após o nome, senão o helper era truncado no primeiro TAB.
-  const bodies = parseRows(functionOutput, 2).map(([name, ...src]) => [name, src.join(' ')]);
-
-  // Guard: banco respondeu mas sem nenhuma função pública → schema vazio ou
-  // sem SELECT em pg_proc; o inlining fica cego e pode deixar passar violações.
-  if (bodies.length === 0) {
-    console.warn(
-      '[rls-pii] Aviso: 0 funções públicas — inlining de predicados desativado. Verifique permissão em pg_proc.'
-    );
-  }
-
-  /** Reprovam o build: a PII fica de fato acessível a quem não deveria. */
+/**
+ * Julga as políticas sobre tabelas com PII (saída tabular de `QUERY`).
+ * Função pura para o teste conseguir alimentar linhas sem banco.
+ * RESTRICTIVE combina por E (só tira acesso), então não precisa de escopo de
+ * tenant; PERMISSIVE dá acesso e continua obrigada a correlacionar com
+ * auth.uid()/empresa — inclusive quando chega à role anon/public.
+ */
+export function auditarPoliticas(policyOutput, bodies) {
   const violations = [];
   /** Não reprovam: higiene de política, sem exposição comprovada. */
   const warnings = [];
   let inspected = 0;
 
-  for (const [tablename, policyname, cmd, roles, rawExpr] of parseRows(policyOutput, 5)) {
+  for (const [tablename, policyname, cmd, permissive, roles, rawExpr] of parseRows(policyOutput, 6)) {
     if (ALLOWLIST.has(tablename)) continue;
+    // RESTRICTIVE combina por E: só tira acesso, nunca dá. Por isso não precisa
+    // (nem pode) carregar o escopo de tenant — uma RESTRICTIVE sem correlação
+    // não abre nada, e o caso clássico é justamente uma condição de linha
+    // (ex.: dependente_arquivado_nao_aparece, "arquivado_em IS NULL"). O escopo
+    // é cobrado das PERMISSIVE, que são as que concedem acesso.
+    if ((permissive ?? '').toUpperCase() !== 'PERMISSIVE') continue;
     inspected += 1;
 
     const excecao = POLICY_EXCEPTIONS.get(`${tablename}.${policyname}`);
@@ -325,6 +312,41 @@ function main() {
     }
   }
 
+  return { violations, warnings, inspected };
+}
+
+function main() {
+  if (!hasDatabase()) {
+    return semAlvo('rls-pii');
+  }
+
+  let policyOutput;
+  let functionOutput;
+  try {
+    policyOutput = runQuery(QUERY);
+    functionOutput = runQuery(FUNCTIONS_QUERY);
+  } catch (error) {
+    // Havendo alvo configurado, erro de rede e erro SQL impedem o veredito.
+    console.error('[rls-pii] A consulta de auditoria falhou — gate reprovado.');
+    console.error(String(error.stderr || error.message).trim());
+    return 1;
+  }
+
+  // O corpo pode conter TAB (indentação), que é também o separador de campos:
+  // reagrupa tudo após o nome, senão o helper era truncado no primeiro TAB.
+  const bodies = parseRows(functionOutput, 2).map(([name, ...src]) => [name, src.join(' ')]);
+
+  // Guard: banco respondeu mas sem nenhuma função pública → schema vazio ou
+  // sem SELECT em pg_proc; o inlining fica cego e pode deixar passar violações.
+  if (bodies.length === 0) {
+    console.warn(
+      '[rls-pii] Aviso: 0 funções públicas — inlining de predicados desativado. Verifique permissão em pg_proc.'
+    );
+  }
+
+  /** Reprovam o build: a PII fica de fato acessível a quem não deveria. */
+  const { violations, warnings, inspected } = auditarPoliticas(policyOutput, bodies);
+
   // Guard de false-green: com alvo conectado, 0 políticas auditadas nunca é
   // "tudo correlacionado" — é schema vazio/alvo errado, heurística de PII
   // desatualizada ou tabelas com PII silenciosamente movidas para o ALLOWLIST.
@@ -363,4 +385,9 @@ function main() {
   return 1;
 }
 
-process.exit(main());
+export { POLICY_EXCEPTIONS };
+
+const SELF = fileURLToPath(import.meta.url);
+if (process.argv[1] && resolve(process.argv[1]) === SELF) {
+  process.exit(main());
+}
