@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 00:34 UTC
+
+- **colunas** adicionado (10): `public.dp_audit_log_2027_03.actor_role`, `public.dp_audit_log_2027_03.actor_user_id`, `public.dp_audit_log_2027_03.created_at`, `public.dp_audit_log_2027_03.event`, `public.dp_audit_log_2027_03.event_type`, `public.dp_audit_log_2027_03.id`, `public.dp_audit_log_2027_03.ip_address`, `public.dp_audit_log_2027_03.payload`, `public.dp_audit_log_2027_03.request_id`, `public.dp_audit_log_2027_03.session_id`
+- **constraints** adicionado (6): `public.dp_audit_log_2027_03.dp_audit_log_2027_03_pkey`, `public.dp_audit_log_2027_03.dp_audit_log_actor_role_valid`, `public.dp_audit_log_2027_03.dp_audit_log_event_length`, `public.dp_audit_log_2027_03.dp_audit_log_event_nonempty`, `public.dp_audit_log_2027_03.dp_audit_log_event_type_valid`, `public.dp_audit_log_2027_03.dp_audit_log_payload_must_be_object`
+- **functions** alterado (4): `public.arquivar_registro_excluido()`, `public.barrar_exclusao_em_massa()`, `public.dp_audit_log_immutable()`, `public.dp_audit_log_prevent_future()`
+- **grants** adicionado (2): `public.dp_audit_log_2027_03:dp_mcp_role`, `public.dp_audit_log_2027_03:service_role`
+- **indexes** adicionado (8): `public.dp_audit_log_2027_03_actor_user_id_idx`, `public.dp_audit_log_2027_03_created_at_idx`, `public.dp_audit_log_2027_03_event_idx`, `public.dp_audit_log_2027_03_event_type_idx`, `public.dp_audit_log_2027_03_ip_address_idx`, `public.dp_audit_log_2027_03_payload_idx`, `public.dp_audit_log_2027_03_pkey`, `public.dp_audit_log_2027_03_request_id_idx`
+- **tabelas** adicionado (1): `public.dp_audit_log_2027_03`
+- **triggers** adicionado (5): `public.dp_audit_log_2027_03.dp_audit_log_integrity_check`, `public.dp_audit_log_2027_03.dp_audit_log_no_delete`, `public.dp_audit_log_2027_03.dp_audit_log_no_update`, `public.dp_audit_log_2027_03.zz_exclusao_logica`, `public.dp_audit_log_2027_03.zz_exclusao_logica_uma_por_vez`
+
 ## 2026-12-31 22:27 UTC
 
 - **colunas** adicionado (20): `public.ausencias_da_equipe.colaborador_id`, `public.ausencias_da_equipe.data_fim`, `public.ausencias_da_equipe.data_inicio`, `public.ausencias_da_equipe.empresa_id`, `public.ausencias_da_equipe.nome_completo`, `public.candidatos.resumo_para_gestor`, `public.colaboradores_pin.conferido_em`, `public.colaboradores_pin.conferido_por`, `public.dependentes.arquivado_em`, `public.dependentes.arquivado_por`, `public.sst_regimento_papel.anexo`, `public.sst_regimento_papel.assinado_em`, `public.sst_regimento_papel.colaborador_id`, `public.sst_regimento_papel.documento_id`, `public.sst_regimento_papel.empresa_id`, `public.sst_regimento_papel.id`, `public.sst_regimento_papel.registrado_em`, `public.sst_regimento_papel.registrado_por`, `public.vagas.solicitada_por`, `public.vw_dashboard_time.ausentes`

@@ -560,6 +560,14 @@ Uso e tamanho em `stats.md`.
 | public.dp_audit_log_2027_02 | dp_audit_log_2027_02_payload_idx | gin | payload | não | sim | `(payload IS NOT NULL)` |
 | public.dp_audit_log_2027_02 | dp_audit_log_2027_02_pkey | btree | id, created_at | sim | sim |  |
 | public.dp_audit_log_2027_02 | dp_audit_log_2027_02_request_id_idx | btree | request_id | não | sim | `(request_id IS NOT NULL)` |
+| public.dp_audit_log_2027_03 | dp_audit_log_2027_03_actor_user_id_idx | btree | actor_user_id | não | sim | `(actor_user_id IS NOT NULL)` |
+| public.dp_audit_log_2027_03 | dp_audit_log_2027_03_created_at_idx | btree | created_at | não | sim |  |
+| public.dp_audit_log_2027_03 | dp_audit_log_2027_03_event_idx | btree | event | não | sim |  |
+| public.dp_audit_log_2027_03 | dp_audit_log_2027_03_event_type_idx | btree | event_type | não | sim |  |
+| public.dp_audit_log_2027_03 | dp_audit_log_2027_03_ip_address_idx | btree | ip_address | não | sim | `(ip_address IS NOT NULL)` |
+| public.dp_audit_log_2027_03 | dp_audit_log_2027_03_payload_idx | gin | payload | não | sim | `(payload IS NOT NULL)` |
+| public.dp_audit_log_2027_03 | dp_audit_log_2027_03_pkey | btree | id, created_at | sim | sim |  |
+| public.dp_audit_log_2027_03 | dp_audit_log_2027_03_request_id_idx | btree | request_id | não | sim | `(request_id IS NOT NULL)` |
 | public.dp_audit_log_default | dp_audit_log_default_actor_user_id_idx | btree | actor_user_id | não | sim | `(actor_user_id IS NOT NULL)` |
 | public.dp_audit_log_default | dp_audit_log_default_created_at_idx | btree | created_at | não | sim |  |
 | public.dp_audit_log_default | dp_audit_log_default_event_idx | btree | event | não | sim |  |
