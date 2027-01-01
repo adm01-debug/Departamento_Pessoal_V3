@@ -186,12 +186,18 @@ export default function CanalEticaPage() {
                 <div className="flex items-center gap-2">
                   <input
                     type="checkbox"
-                    checked={form.anonimo}
-                    onChange={(e) => setForm((p) => ({ ...p, anonimo: e.target.checked }))}
-                    id={`denuncia-anonima-${uid}`}
+                    checked={!form.anonimo}
+                    onChange={(e) => setForm((p) => ({ ...p, anonimo: !e.target.checked }))}
+                    id={`nao-registrar-nome-${uid}`}
                   />
-                  <Label htmlFor={`denuncia-anonima-${uid}`}>Denúncia anônima</Label>
+                  <Label htmlFor={`nao-registrar-nome-${uid}`}>Não registrar meu nome</Label>
                 </div>
+                <p className="text-xs text-muted-foreground">
+                  O relato é gravado com a sua conta: é preciso estar logado para registrar. Quem lê as denúncias e faz
+                  o tratamento é o RH (e administradores) da empresa. Ao marcar, o seu nome fica oculto na tela; a
+                  leitura das respostas está em "Meus relatos" (quando houver algo para responder), mas o registro não
+                  guarda o seu autor no banco.
+                </p>
                 <MutationButton
                   mutation={criar}
                   onClick={() => criar.mutate(form)}
