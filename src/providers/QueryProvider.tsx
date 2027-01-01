@@ -14,7 +14,7 @@ export function QueryProvider({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       {children}
-      <ReactQueryDevtools initialIsOpen={false} />
+      {import.meta.env.VITE_PREVIA_SEM_DEVTOOLS === 'true' ? null : <ReactQueryDevtools initialIsOpen={false} />}
     </QueryClientProvider>
   );
 }

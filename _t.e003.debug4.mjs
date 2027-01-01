@@ -1,0 +1,15 @@
+import { createRequire } from 'node:module';
+const require = createRequire(process.cwd() + '/package.json');
+const { chromium } = require('playwright');
+const br = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+const page = await br.newPage();
+const logs = [];
+page.on('console', m => { const t = m.text(); if (!/fonts\.g|ERR_NETWORK|Failed to load resource|DevTools/.test(t)) logs.push(m.type() + ': ' + t.slice(0, 240)); });
+page.on('pageerror', e => logs.push('pageerror: ' + String(e).slice(0, 240)));
+await page.goto('http://127.0.0.1:55991/login', { waitUntil: 'domcontentloaded', timeout: 60000 });
+await page.waitForTimeout(10000);
+console.log('url', page.url(), '| title', await page.title());
+console.log('body', (await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 300));
+console.log('labels', await page.locator('label').allInnerTexts());
+for (const l of logs.slice(0, 20)) console.log('LOG', l);
+await br.close();
