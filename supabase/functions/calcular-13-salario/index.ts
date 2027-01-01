@@ -12,6 +12,7 @@ import { z } from 'npm:zod@3.23.8';
 import { avos13DoAno } from './avos.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { requireAal2 } from '../_shared/aal2.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody, createValidationErrorResponse } from '../_shared/contract.ts';
 import { calcular13 } from '../_shared/decimoTerceiro.ts';
@@ -95,6 +96,7 @@ serve(async (req: Request): Promise<Response> => {
     if (userErr || !userData?.user?.id) {
       return json({ success: false, error: 'Sessão inválida', code: 'UNAUTHORIZED' }, 401);
     }
+    const aal = requireAal2(req); if (!aal.ok) return aal.response!;
     const userId = userData.user.id;
 
     const supabase = createClient(supabaseUrl, serviceKey, {

@@ -11,6 +11,7 @@ import { z } from 'npm:zod@3.23.8';
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { requireAal2 } from '../_shared/aal2.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { tryWrite } from '../_shared/db-write.ts';
 import { calcularINSS } from '../_shared/inss.ts';
@@ -77,6 +78,7 @@ export async function handler(req: Request): Promise<Response> {
     if (claimsErr || !claims?.user?.id) {
       return createErrorResponse('Sessão inválida', 401, 'UNAUTHORIZED');
     }
+    const aal = requireAal2(req); if (!aal.ok) return aal.response!;
     const userId = claims.user.id;
 
     const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);

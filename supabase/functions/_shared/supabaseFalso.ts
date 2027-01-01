@@ -17,6 +17,8 @@ type Handler = (req: Request) => Response | Promise<Response>;
 export interface Acesso { metodo: string; tabela: string; filtros: URLSearchParams; corpo: unknown; cabecalhos: Headers }
 interface Pedido {
   papel?: Papel; // sem papel = sem sessão
+  /** Nível do segundo fator no token; padrão aal2 (o gate de MFA tem teste próprio). */
+  aal?: "aal1" | "aal2";
   corpo?: unknown;
   ambiente?: Record<string, string>;
   /** Linhas de cada tabela ou retorno de rpc; o que não vier responde vazio. Um Response vai como está (erro do banco). */
@@ -26,6 +28,13 @@ interface Pedido {
 }
 
 const AMBIENTE = { SUPABASE_URL: BASE, SUPABASE_SERVICE_ROLE_KEY: "servico", SUPABASE_ANON_KEY: "publica" };
+
+/** JWT sem assinatura com o claim `aal`: por padrão aal2 (o gate de MFA tem teste próprio em aal2.test.ts). */
+export function token(papel: Papel, aal: "aal1" | "aal2" = "aal2", sub?: string): string {
+  const b64 = (o: unknown) => btoa(JSON.stringify(o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ aal, sub: sub ?? USUARIO[papel], aud: "authenticated", role: "authenticated" })}.sig`;
+}
+
 
 async function comAmbiente<T>(extra: Record<string, string>, fazer: () => Promise<T>): Promise<T> {
   const novo = { ...AMBIENTE, ...extra };
@@ -95,7 +104,7 @@ export async function chamar(handler: Handler, p: Pedido) {
           headers: {
             "Content-Type": "application/json",
             Origin: "https://departamento-pessoal-v3.vercel.app",
-            ...(p.papel ? { Authorization: `Bearer sessao-${p.papel}` } : {}),
+            ...(p.papel ? { Authorization: `Bearer ${token(p.papel, p.aal)}` } : {}),
           },
           body: JSON.stringify(p.corpo ?? {}),
         }),

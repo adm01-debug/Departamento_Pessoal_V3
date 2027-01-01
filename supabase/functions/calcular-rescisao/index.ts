@@ -10,6 +10,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { requireAal2 } from '../_shared/aal2.ts';
 import { respostaTabelaAusente } from '../_shared/respostaTabelaAusente.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { tryWrite } from '../_shared/db-write.ts';
@@ -78,6 +79,7 @@ Deno.serve(async (req) => {
     });
     const { data: userData, error: userErr } = await userClient.auth.getUser();
     if (userErr || !userData?.user) return json({ error: 'Sessão inválida', code: 'UNAUTHORIZED' }, 401);
+    const aal = requireAal2(req); if (!aal.ok) return aal.response!;
     const userId = userData.user.id;
 
     const { body: parsedBody, errorResponse: payloadErr } = await parseJsonBody(req);
