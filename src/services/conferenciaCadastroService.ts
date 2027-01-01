@@ -119,13 +119,7 @@ export const conferenciaCadastroService = {
    * também atualiza o cadastro e recusa quem não é do RH. Devolve falso quando a escolha
    * ficou só registrada, sem mudar o cadastro.
    */
-  async resolver(escolha: {
-    id: string;
-    origem: string;
-    /** valor de um candidato que veio em `valores`, para escolher uma origem que nao trouxe valor proprio */
-    valor?: string;
-    observacao?: string;
-  }): Promise<boolean> {
+  async resolver(escolha: { id: string; origem: string; valor?: string; observacao?: string }): Promise<boolean> {
     const { data, error } = await supabase.rpc('colaborador_conferencia_resolver', {
       _conferencia_id: escolha.id,
       _origem: escolha.origem,
