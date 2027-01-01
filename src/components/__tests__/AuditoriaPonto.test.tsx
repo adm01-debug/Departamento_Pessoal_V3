@@ -7,7 +7,7 @@
  * das linhas, timeline paginada, painel que acompanha a seleção, busca/limpeza
  * de filtros, parecer de integridade e o "exportar".
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { addDaysLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import { digestDaBatida, normalizarEventos, type LinhaAuditoriaCrua } from '../ponto/centralAuditoria';
@@ -52,6 +52,10 @@ vi.mock('@tanstack/react-query', () => ({
 import { AuditoriaPonto } from '../ponto/AuditoriaPonto';
 
 /** Data local deslocada em dias — mantém as linhas dentro do período de 30 dias. */
+// RELÓGIO FIXO: o cenário usa datas relativas a "hoje" e a tela tem período
+// padrão de 30 dias — sem fixar o relógio, os testes passavam em dez/2026 e
+// falhavam a partir de jan/2027 (as linhas deixavam de cair na janela).
+const HOJE_FIXO = new Date('2026-12-31T12:00:00');
 const dia = (offset: number) => formatDateLocalISO(addDaysLocal(new Date(), offset));
 
 /**
@@ -153,10 +157,16 @@ async function cenarioPadrao(): Promise<LinhaAuditoriaCrua[]> {
 }
 
 beforeEach(async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(HOJE_FIXO);
   cenario.linhas = (await cenarioPadrao()) as unknown as Record<string, unknown>[];
   cenario.carregando = false;
   cenario.erro = null;
   cenario.exportar.mockClear();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe('AuditoriaPonto — cabeçalho e KPIs', () => {

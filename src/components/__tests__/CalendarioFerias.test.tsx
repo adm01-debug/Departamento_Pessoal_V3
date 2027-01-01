@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { format, startOfMonth, addDays } from 'date-fns';
 
@@ -61,7 +61,21 @@ const MOCK_FERIAS = [
   },
 ];
 
+// RELÓGIO FIXO: o rótulo do mês exibido vem de "hoje" (imens) e o mock da
+// lista é gerado no mês corrente — sem fixar o relógio o teste passava em
+// dez/2026 e falhava a partir de jan/2027 (o rótulo deixava de conter 2026).
+const HOJE_FIXO = new Date('2026-12-15T12:00:00');
+
 describe('CalendarioFerias', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(HOJE_FIXO);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('renders Calendário de Férias title', () => {
     vi.mocked(useFeriasCursor).mockReturnValue({ data: [], hasMore: false } as never);
     render(<CalendarioFerias />);
