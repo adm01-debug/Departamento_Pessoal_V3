@@ -125,7 +125,7 @@ export default function CanalContabilidadePage() {
       qc.invalidateQueries({ queryKey: ['contab-threads', empresaAtual?.id] });
       setNewThreadOpen(false);
       setThreadForm({ assunto: '', categoria: 'outro', prioridade: 'normal', contato_id: '', mensagemInicial: '' });
-      toast.success('Solicitação enviada à contabilidade');
+      toast.success('Solicitação registrada no canal');
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar solicitação.')),
   });
@@ -177,11 +177,33 @@ export default function CanalContabilidadePage() {
 
   return (
     <>
-      <PageTitle title="Canal Contabilidade" description="Comunicação direta com contabilidade externa" />
+      <PageTitle title="Canal Contabilidade" description="Registro interno das solicitações à contabilidade" />
       <PageLayout
         title="Canal Contabilidade"
-        description="Envie solicitações, arquivos e acompanhe respostas da contabilidade em um só lugar."
+        description="Registro interno das solicitações e dos arquivos separados para o escritório de contabilidade."
       >
+        <div className="rounded-md border bg-muted/40 p-3 text-sm">
+          <p>
+            Este canal é um registro interno do RH: guarda o histórico das solicitações e dos arquivos. A contabilidade{' '}
+            <strong>não é notificada</strong> e não tem acesso ao sistema. Para cobrar prazo ou resposta, o RH precisa
+            avisar o contador pelo e-mail cadastrado nos contatos.
+          </p>
+          {contatos.length > 0 ? (
+            <ul className="mt-2 space-y-1">
+              {contatos.map((c) => (
+                <li key={c.id}>
+                  <span className="font-medium">{c.nome}</span>
+                  {c.escritorio ? <span> ({c.escritorio})</span> : null}:{' '}
+                  <span className="font-mono">{c.email}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-2 text-muted-foreground">
+              Nenhum contato cadastrado ainda. Cadastre o e-mail do contador na aba Contatos para o RH avisar.
+            </p>
+          )}
+        </div>
         <Tabs value={aba} onValueChange={setAba}>
           <TabsList>
             <TabsTrigger value="mensagens">

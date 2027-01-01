@@ -23,9 +23,8 @@ import { colaboradorService } from '@/services';
 import { normalizarPayloadColaborador } from './colaboradorPayload';
 import { colaboradorFormSchema, type ColaboradorFormData, type ColaboradorFormInput } from './colaboradorFormSchema';
 import { useNotification } from '@/contexts';
-import { User, MapPin, Landmark, Briefcase, FileText, Save, Loader2, Camera } from 'lucide-react';
+import { User, MapPin, Landmark, Briefcase, FileText, Save, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { Badge } from '@/components/ui/badge';
 import { useDepartamentos } from '@/hooks/useDepartamentos';
 import { useAbaNaUrl } from '@/hooks/useAbaNaUrl';
 import { useCargos } from '@/hooks/useCargos';
@@ -249,15 +248,12 @@ export default function ColaboradorFormPage() {
                 <CardContent className="space-y-6">
                   <div className="flex flex-col md:flex-row gap-6">
                     <div className="flex flex-col items-center gap-3">
-                      <div className="h-32 w-32 rounded-3xl bg-muted flex items-center justify-center border-2 border-dashed border-border relative group cursor-pointer hover:bg-muted/80 transition-colors">
-                        <Camera className="h-8 w-8 text-muted-foreground group-hover:text-primary transition-colors" />
-                        <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 rounded-3xl transition-opacity flex items-center justify-center">
-                          <span className="text-overline text-primary">Alterar Foto</span>
-                        </div>
+                      <div
+                        className="h-32 w-32 rounded-3xl bg-muted flex items-center justify-center border border-border"
+                        aria-hidden="true"
+                      >
+                        <User className="h-10 w-10 text-muted-foreground" />
                       </div>
-                      <Badge variant="outline" className="rounded-full">
-                        Foto DP
-                      </Badge>
                     </div>
                     <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
                       <FormField

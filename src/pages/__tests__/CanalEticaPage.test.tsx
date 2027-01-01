@@ -19,7 +19,7 @@ vi.mock('@/components/layout', () => ({
 }));
 vi.mock('@/components/PageTitle', () => ({ PageTitle: () => null }));
 vi.mock('@/services/comunicacaoService', () => ({
-  comunicacaoService: { atualizarDenuncia: vi.fn() },
+  comunicacaoService: { atualizarDenuncia: vi.fn(), criarDenuncia: createSpy },
 }));
 
 const denuncia = {
@@ -36,10 +36,31 @@ const denuncia = {
   updated_at: null,
 };
 
+const createSpy = vi.hoisted(() => vi.fn());
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: vi.fn(() => makeChain({ data: [denuncia], error: null })) },
+  supabase: {
+    from: vi.fn((tabela: string) => {
+      const chain = makeChain({ data: [denuncia], error: null });
+      const registrar = (payload: unknown) => {
+        (globalThis as unknown as Record<string, unknown>).__ULTIMO_INSERT__ = payload;
+        return chain;
+      };
+      const insert = (payload: unknown) => {
+        if (tabela === 'canal_etica') {
+          (globalThis as unknown as Record<string, unknown>).__ULTIMO_INSERT__ = payload;
+          return Promise.resolve({ data: null, error: null });
+        }
+        return registrar(payload);
+      };
+      return new Proxy(chain as unknown as Record<string, unknown>, {
+        get(alvo, prop, rec) {
+          if (prop === 'insert') return insert;
+          return Reflect.get(alvo, prop, rec);
+        },
+      }) as typeof chain;
+    }),
+  },
 }));
-
 function renderPage() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
@@ -118,6 +139,27 @@ describe('CanalEticaPage — tratamento de denúncias', () => {
     } finally {
       denuncia.anonimo = true;
     }
+  });
+
+  it('não promete denúncia anônima: diz que precisa de login e quem lê, e grava anonimo=false quando a caixa fica desmarcada', async () => {
+    renderPage();
+    fireEvent.click(await screen.findByRole('button', { name: /Nova Denúncia/i }));
+    const caixa = screen.getByRole('checkbox', { name: 'Não registrar meu nome' });
+    expect(screen.queryByText(/Denúncia anônima/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/é preciso estar logado/i)).toBeInTheDocument();
+    expect(screen.getByText(/Quem lê as denúncias/i)).toBeInTheDocument();
+    // Marca e desmarca: o envio fica não anônimo mesmo (o registro carrega a conta).
+    fireEvent.click(caixa);
+    fireEvent.click(caixa);
+    fireEvent.change(screen.getByLabelText('Descrição'), { target: { value: 'Relato do fato' } });
+    if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
+    fireEvent.keyDown(screen.getByLabelText('Categoria'), { key: 'ArrowDown' });
+    fireEvent.click(await screen.findByRole('option', { name: 'Assédio' }));
+    const btn = screen.getByRole('button', { name: 'Registrar' });
+    fireEvent.click(btn);
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Denúncia registrada'));
+    const inserido = (globalThis as unknown as { __ULTIMO_INSERT__?: Record<string, unknown> }).__ULTIMO_INSERT__;
+    expect(inserido).toMatchObject({ anonimo: false, categoria: 'assedio', descricao: 'Relato do fato', empresa_id: 'emp-1' });
   });
 
   it('usuário sem papel RH/admin não vê a ação de tratar', async () => {
