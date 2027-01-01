@@ -75,6 +75,7 @@
     "test:drift-gate": "node --test scripts/tests/audit-schema-drift-warn-only.test.mjs",
     "test:secdef-gate": "node --test scripts/tests/audit-secdef-authz-warn-only.test.mjs",
     "test:rls-tenant-open": "node --test scripts/tests/audit-rls-tenant-open.test.mjs",
+    "test:rls-pii": "node --test scripts/tests/audit-rls-pii-restrictive.test.mjs",
     "test:db-audit-contract": "bash scripts/tests/db-audit-fail-closed.sh",
     "test:deploy-pat": "bash scripts/tests/deploy-token-pat.test.sh",
     "test:canonical-db-url": "node scripts/tests/validate-canonical-db-url.test.mjs",
