@@ -1,4 +1,4 @@
-export type Json =
+﻿export type Json =
   | string
   | number
   | boolean
@@ -27887,6 +27887,7 @@ export type Database = {
         | "temporario"
         | "intermitente"
         | "aprendiz"
+        | "representante"
       tipo_desligamento:
         | "sem_justa_causa"
         | "justa_causa"

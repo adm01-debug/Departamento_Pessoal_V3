@@ -23,6 +23,13 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "colaborador_beneficios", "colaborador_lotacoes", "colaboradores", "colaboradores_publicos",
   "colaboradores_conferencia", "legado_people_hub", "cargos_publicos",
   "competencias_config", "competencias_matriz",
+  // Estrutura por cargo (20261228100000): destino da comissao por vinculo
+  // (CLT/PJ/estagiario/...), RH da empresa. Ver ComissaoDestinosCard.tsx.
+  "comissao_destinos",
+  // Cargos substitutos (20261228100000): quem substitui o cargo em ferias/
+  // ausencias, escrita so pela RPC definir_substitutos_do_cargo. Ver
+  // useSubstitutosDoCargo.ts e SubstitutosDoCargo.tsx.
+  "cargos_substitutos",
   "comissao_percentual_autorizados", "comissao_percentual_historico",
   "comunicados", "comunicados_leituras", "condicoes_ingresso", "config_afastamentos",
   "config_alertas_indicadores", "configuracoes", "configuracoes_alertas", "configuracoes_esocial",

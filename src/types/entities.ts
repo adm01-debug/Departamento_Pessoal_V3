@@ -5,6 +5,9 @@ export interface Cargo {
   cbo?: string;
   nivel_hierarquico?: number;
   salario_base?: number;
+  tipo_contrato_padrao?:
+    'clt' | 'pj' | 'estagiario' | 'temporario' | 'intermitente' | 'aprendiz' | 'representante' | null;
+  substituicao?: string | null;
   ativo?: boolean;
   empresa_id?: string;
   version?: number;
@@ -18,6 +21,13 @@ export interface Departamento {
   departamento_pai_id?: string;
   ativo?: boolean;
   empresa_id?: string;
+  cargo_chefe_id?: string | null;
+  cidade?: string | null;
+  uf?: string | null;
+  expediente_dias?: number[] | null;
+  expediente_entrada?: string | null;
+  expediente_saida?: string | null;
+  expediente_intervalo_minutos?: number | null;
   created_at?: string;
 }
 

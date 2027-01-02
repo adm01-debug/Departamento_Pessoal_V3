@@ -48,6 +48,13 @@ vi.mock('@/hooks/useDepartamentos', () => ({
   })),
 }));
 
+vi.mock('@/hooks/useCargos', () => ({
+  useCargos: vi.fn(() => ({
+    cargos: [],
+    isLoading: false,
+  })),
+}));
+
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('@/services/departamentoService', () => ({
@@ -136,7 +143,22 @@ describe('NovoDepartamentoDialog', () => {
 
     it('inativa quando não há colaboradores vinculados', async () => {
       const { atualizar, onOpenChange } = setup(0);
-      await waitFor(() => expect(atualizar).toHaveBeenCalledWith({ id: 'd1', data: { nome: 'RH', ativo: false } }));
+      await waitFor(() =>
+        expect(atualizar).toHaveBeenCalledWith({
+          id: 'd1',
+          data: {
+            nome: 'RH',
+            ativo: false,
+            cargo_chefe_id: null,
+            cidade: null,
+            uf: null,
+            expediente_dias: null,
+            expediente_entrada: null,
+            expediente_saida: null,
+            expediente_intervalo_minutos: null,
+          },
+        })
+      );
       expect(onOpenChange).toHaveBeenCalledWith(false);
     });
   });
