@@ -101,7 +101,9 @@ async function cenarioPadrao(): Promise<LinhaAuditoriaCrua[]> {
 
   return [
     await batida({ id: 'aud-1' }),
-    await batida({ ...divergente, dados_novos: dados }),
+    // Sem o spread do overrides: espalhar `...divergente` depois reinjetava o
+    // `dados_novos` original (com o digest intacto) e a linha saía "verificada".
+    { ...divergente, dados_novos: dados },
     {
       id: 'aud-3',
       tabela: 'registros_ponto',
