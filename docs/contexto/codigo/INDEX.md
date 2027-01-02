@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `28f1aff5f3812cad4b42be21803a0d240e983c9e` (2027-01-02T10:33:09-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e75bcac10f4081d2585371e31af5376d54354c9d` (2027-01-02T10:50:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5796 |
 | arquivos_codigo | 3215 |
-| linhas_codigo | 609786 |
+| linhas_codigo | 609801 |
 | rotas | 128 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -441,7 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40626 nós · 90745 arestas · 3642 comunidades · grafo do commit `28f1aff5`
+- 40626 nós · 90745 arestas · 3642 comunidades · grafo do commit `e75bcac1`
 - comunidades maiores: @tanstack/react-query (716), lucide-react (608), react (505), canonical_schema.sql (502), 20260831_corrected_public.sql (492), vitest (386), ref_node_fs (386), cn (350), createErrorResponse (327), ColaboradorDetalhesPage.tsx (255), Plano Exaustivo de Correções e Melhorias — 100 Etapas (236), ColaboradorFormPage.tsx (193)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), formatCurrency() (src/utils/format.ts), formatDateLocalISO() (src/utils/dateLocal.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -729,6 +729,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2027-01-02 `e75bcac` test(e2e): prova das faixas de INSS e IRRF não quebra na virada do ano (#2261)
 - 2027-01-02 `28f1aff` fix(ui): tira quatro promessas falsas das telas (E045) (#2252)
 - 2027-01-02 `429b108` test(folha): 13º, INSS da 1ª parcela, PLR e seguro-desemprego conferidos contra a lei (E689) (#2248)
 - 2027-01-02 `5e82fc6` fix: aviso de exclusão diz que o RH pode restaurar (só mergear depois da migration 20261226230000) (#2214)
@@ -743,7 +744,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `032f134` feat(ferias): media de horas extras so do ponto aprovado, recusa calculo sem ponto e registra quem informou (#2229)
 - 2026-12-31 `49b8c7c` docs: relatório completo da auditoria de branches, com prova linha a linha (#2215)
 - 2026-12-31 `44df54b` fix: botoes de editar e excluir reaparecem no teclado e a agenda de ferias mostra o erro legivel (#2220)
-- 2026-12-31 `05b2c97` fix: corrige telas de holerite, folha, afastamento e configurações (#2213)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -223,7 +223,7 @@
   {
    "arquivo": "e2e/authenticated/telas-ligadas.spec.ts",
    "tipo": "e2e",
-   "linhas": 56,
+   "linhas": 71,
    "testa": [],
    "casos": 2
   },

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "28f1aff5f3812cad4b42be21803a0d240e983c9e",
+  "commit": "e75bcac10f4081d2585371e31af5376d54354c9d",
   "branch": "main",
-  "data_commit": "2027-01-02T10:33:09-03:00",
+  "data_commit": "2027-01-02T10:50:56-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "e75bcac",
+    "data": "2027-01-02",
+    "assunto": "test(e2e): prova das faixas de INSS e IRRF não quebra na virada do ano (#2261)"
+   },
    {
     "sha": "28f1aff",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "b5756b2",
     "data": "2026-12-30",
     "assunto": "fix(design): centro das colunas Identificacao e Posicao na lista de colaboradores (E014) (#2195)"
-   },
-   {
-    "sha": "ce2e49c",
-    "data": "2026-12-30",
-    "assunto": "feat(folha): tabelas legais por competência, férias na folha do mês e divisor 210 (substitui a #2095) (#2183)"
    }
   ],
-  "arquivos_mudados_7d": 1241,
+  "arquivos_mudados_7d": 1229,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5796,
   "arquivos_codigo": 3215,
-  "linhas_codigo": 609786,
+  "linhas_codigo": 609801,
   "rotas": 128,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -356,7 +356,7 @@
   },
   "e2e/authenticated": {
    "arquivos": 25,
-   "linhas": 2566
+   "linhas": 2581
   },
   "e2e/authenticated-non-admin": {
    "arquivos": 1,
@@ -1527,7 +1527,7 @@
  ],
  "qualidade": {
   "any": 281,
-  "console_log": 720,
+  "console_log": 721,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 33,
