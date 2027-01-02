@@ -187,6 +187,19 @@ describe('FeriasForm', () => {
     vi.useRealTimers();
   });
 
+  it.each([
+    ['01/2027 (sem portaria do INSS)', '2027-01-15T12:00:00', true],
+    ['12/2026 (tabela oficial)', '2026-12-15T12:00:00', false],
+  ])('estimativa em %s: aviso de provisório mesmo sem data de início', (_caso, hoje, provisorio) => {
+    vi.setSystemTime(new Date(hoje));
+    render(<FeriasForm open onOpenChange={vi.fn()} onSubmit={vi.fn()} />);
+    fireEvent.change(screen.getAllByTestId('select')[0], {
+      target: { value: '11111111-1111-4111-8111-111111111111' },
+    });
+
+    expect(screen.getByTestId('preview-ferias').textContent?.includes('PROVISÓRIO')).toBe(provisorio);
+  });
+
   it('não renderiza quando fechado', () => {
     const { container } = render(<FeriasForm open={false} onOpenChange={vi.fn()} onSubmit={vi.fn()} />);
     expect(container.firstChild).toBeNull();

@@ -155,7 +155,8 @@ describe('integridade da evidência', () => {
   it('acusa divergência quando o digest gravado não corresponde', async () => {
     const corrompida = await linhaBatida();
     const dados: Record<string, unknown> = { ...(corrompida.dados_novos ?? {}) };
-    dados.hash_integridade = `0${String(dados.hash_integridade).slice(1)}`;
+    const hash = String(dados.hash_integridade);
+    dados.hash_integridade = `${hash[0] === '0' ? '1' : '0'}${hash.slice(1)}`;
     const parecer = await evidenciaDoEvento(evento({ ...corrompida, dados_novos: dados }));
     expect(parecer.estado).toBe('divergente');
     expect(parecer.hashCalculado).not.toBe(parecer.hashRegistrado);
