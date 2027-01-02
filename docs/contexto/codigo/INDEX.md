@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0de6ae73dda57dd27e0744fe30e25db91cc1dcbb` (2027-01-02T04:42:13-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5e82fc61dc9b51a1ecdca1d94f78a2c864d2ba04` (2027-01-02T12:23:54Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5795 |
 | arquivos_codigo | 3214 |
-| linhas_codigo | 609717 |
+| linhas_codigo | 609607 |
 | rotas | 128 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -441,13 +441,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 40626 nós · 90741 arestas · 3787 comunidades · grafo do commit `0de6ae73`
-- comunidades maiores: useEmpresas (751), @tanstack/react-query (593), lucide-react (587), react (558), cn (551), canonical_schema.sql (502), 20260831_corrected_public.sql (492), createErrorResponse (459), ref_node_fs (433), vitest (428), tabelasLegais.ts (340), @testing-library/user-event (212)
+- 40622 nós · 90734 arestas · 3696 comunidades · grafo do commit `5e82fc61`
+- comunidades maiores: lucide-react (625), useEmpresas (608), react (562), canonical_schema.sql (502), client.ts (497), 20260831_corrected_public.sql (492), cn (481), ref_node_fs (438), createErrorResponse (436), vitest (405), tabelasLegais.ts (338), ColaboradorDetalhesPage.tsx (262)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), dataLocal() (src/utils/dateLocal.ts), formatDate() (src/utils/format.ts), formatCurrency() (src/utils/format.ts), formatDateLocalISO() (src/utils/dateLocal.ts), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/canonical-migrations.yml (53)
+- .github/workflows/canonical-migrations.yml (52)
 - docs/qa/05-PROGRESSO.md (27)
 - package.json (21)
 - src/integrations/supabase/types.ts (19)
@@ -729,6 +729,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2027-01-02 `5e82fc6` fix: aviso de exclusão diz que o RH pode restaurar (só mergear depois da migration 20261226230000) (#2214)
 - 2027-01-02 `0de6ae7` fix(folha): aviso de INSS provisório nas telas de férias e rescisão (E028) (#2259)
 - 2027-01-02 `f89d5cc` test(folha): prova a troca das tabelas de 2027 e o aviso no holerite (#2260)
 - 2027-01-01 `1e71232` fix(testes): deixa a main verde na virada do ano e na auditoria de política restritiva (#2256)
@@ -743,7 +744,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `05b2c97` fix: corrige telas de holerite, folha, afastamento e configurações (#2213)
 - 2026-12-31 `ce0556f` chore: relatório da auditoria de branches de 31/12/2026 (#2212)
 - 2026-12-31 `787fd82` chore(seguranca): imprime as 4 ocorrencias do verificador de segredos (#2208)
-- 2026-12-31 `4b7861b` chore: atualiza o grafo do Graphify [auto] (#2210)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

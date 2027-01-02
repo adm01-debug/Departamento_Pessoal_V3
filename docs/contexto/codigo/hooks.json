@@ -2977,7 +2977,7 @@
    "hooks_exportados": [
     "useNotificacoes"
    ],
-   "linhas": 363,
+   "linhas": 370,
    "dominio": "hooks",
    "tabelas": [
     "ferias",

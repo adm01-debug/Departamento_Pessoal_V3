@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0de6ae73dd` · branch `main` · 2027-01-02 07:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5e82fc61dc` · branch `main` · 2027-01-02 12:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -400,8 +400,6 @@
 | status | valor `sem_registro` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/processar-ponto/index.ts`<br>`escreve:supabase/functions/processar-ponto/index.ts` |
 | status | valor `recebido_nao_processado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook/index.ts` |
 | status | valor `Etapa` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/desligamentos/trilhaDerivacoes.ts` |
-| status | valor `banco` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/portal/PortalDocumentosTab.tsx` |
-| status | valor `banco-sem-arquivo` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/portal/PortalDocumentosTab.tsx` |
 | status | valor `outras` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/recrutamento/PipelineBoard.tsx`<br>`compara:src/components/recrutamento/vagasComum.ts` |
 | status | valor `primeira` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/desligamentos/DecimoTerceiroPagoField.tsx`<br>`compara:src/components/desligamentos/decimoTerceiroPago.ts`<br>`escreve:src/components/desligamentos/decimoTerceiroPago.ts` |
 | status | valor `duas` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/desligamentos/DecimoTerceiroPagoField.tsx`<br>`compara:src/components/desligamentos/decimoTerceiroPago.ts`<br>`escreve:src/components/desligamentos/decimoTerceiroPago.ts` |
@@ -647,7 +645,9 @@
 | segurança | função `detectar_fraude_ponto` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `cleanup_expired_rate_limits` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260719160000_security_hardening_audit_retention.sql` |
 | segurança | função `cleanup_old_login_attempts` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260719160000_security_hardening_audit_retention.sql` |
-| … +24 linhas — lista completa em `context.json` | | |
+| segurança | função `encrypt_pii` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260726100000_p1_025_encryption_pgcrypto.NAO_APLICADA.sql` |
+| segurança | função `decrypt_pii` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260726100000_p1_025_encryption_pgcrypto.NAO_APLICADA.sql` |
+| … +22 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

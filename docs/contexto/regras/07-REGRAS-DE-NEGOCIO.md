@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0de6ae73dd` · branch `main` · 2027-01-02 07:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5e82fc61dc` · branch `main` · 2027-01-02 12:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1711,8 +1711,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `estado` | `verificada` | escreve | `src/components/ponto/centralAuditoria.ts` |
 | `etapa` | `Etapa` | escreve | `src/components/desligamentos/trilhaDerivacoes.ts` |
 | `etapa` | `assinatura` | compara | `src/components/admissoes/AdmissoesDashboard.tsx`<br>`src/components/admissoes/kanbanComum.ts` |
-| `etapa` | `banco` | compara | `src/components/portal/PortalDocumentosTab.tsx` |
-| `etapa` | `banco-sem-arquivo` | compara | `src/components/portal/PortalDocumentosTab.tsx` |
 | `etapa` | `calculo` | escreve | `src/components/desligamentos/desligamentosComum.ts` |
 | `etapa` | `calculo_rescisao` | escreve | `src/services/rescisaoService.ts` |
 | `etapa` | `cancelada` | compara, escreve | `src/components/admissoes/AdmissoesDashboard.tsx`<br>`src/components/admissoes/DetalhesAdmissaoDialog.tsx`<br>`src/components/admissoes/GestaoCandidatos.tsx`<br>`src/components/admissoes/KanbanCard.tsx`<br>`src/components/admissoes/kanbanComum.ts`<br>… +3 |
@@ -1735,7 +1733,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `12x36` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `13` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `13_primeira` | filtra | `src/services/decimoTerceiroPagoService.ts` |
-| … +327 linhas — lista completa em `context.json` | | | |
+| `tipo` | `13_salario` | escreve | `supabase/functions/calcular-provisoes/index.ts` |
+| `tipo` | `13_segunda` | compara | `src/services/decimoTerceiroPagoService.ts` |
+| … +325 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -6380,7 +6380,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `admin` | `supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql` |
 
-## K. Testes como especificação (13521 testes em 1229 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13518 testes em 1229 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6488,7 +6488,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/folha/__tests__/calculoLoteService.test.ts` | 25 | calculoLoteService.processarLote · solicitacao de hora extra aprovada entra na base da folha (ponto-jorn-0021) · usa somente relações existentes e lê jornada do colaborador canônico · aplica eventos variáveis da competência via rubrica e dependentes de IRRF … |
 | `supabase/functions/_shared/promo-tarefas/envelope.test.ts` | 25 | lerChaves: vazio nao devolve chave nenhuma (fail-closed) · lerChaves: formato v1 (texto e virgula) continua valendo · lerChaves: JSON com nomes · lerChaves: JSON por sistema vira sistema.nome … |
 | `src/calculators/__tests__/calculatorExtra.test.ts` | 24 | calcularProRata · full month (30 days) equals salarioBase · half month (15 days) = salarioBase / 2 · single day = salarioBase / 30 … |
-| `src/components/__tests__/PortalDocumentosTab.test.tsx` | 24 | PortalDocumentosTab · renders Gestão de Documentos title · renders Enviar Novo button · shows loading spinner when loading … |
 | `src/components/treinamentos/__tests__/trilhasDerivacoes.test.ts` | 24 | título, nível e status · lê titulo ou nome (as duas colunas existentes) · traduz os três níveis reais e nunca inventa · distingue ativo=false de ativo ausente … |
 | `src/hooks/__tests__/validators.test.ts` | 24 | required · rejeita null, undefined e string vazia · aceita valores presentes, incluindo 0 e false · isValidEmail … |
 | `src/services/__tests__/avaliacaoCriacaoSegura.test.ts` | 24 | flag do Nine-Box desligada NÃO bloqueia a escrita de UUID real · criarFeedbackSeguro chama a RPC com IDs reais · finalizarFeedback chama a RPC com feedback real · finalizarFeedback sem auditoria NÃO é aceito como persistência confirmada … |
@@ -6517,6 +6516,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/uploadValidation.test.ts` | 22 | validateUploadFile · accepts a valid PDF file · accepts a valid JPEG image · throws when file exceeds size limit … |
 | `scripts/autofix/regras/dados.test.mjs` | 21 | tokenizador: comentário de bloco aninhado e dollar-quote aninhado · tokenizador: em E · CREATE POLICY  · DO que só VERIFICA (cita pg_class e  … |
 | `src/components/__tests__/FeriasForm.test.tsx` | 21 | FeriasForm · mostra a estimativa do c\u00e1lculo em tempo real com o mesmo motor do envio · sem sal\u00e1rio base cadastrado n\u00e3o exibe estimativa · não renderiza quando fechado … |
+| `src/components/__tests__/PortalDocumentosTab.test.tsx` | 21 | PortalDocumentosTab · renders Gestão de Documentos title · renders Enviar Novo button · shows loading spinner when loading … |
 | `src/components/integracoes/__tests__/ConfigPanels.test.tsx` | 21 | CnabConfigPanel · Salvar Configurações grava os dados editados e invalida a configuração · não salva sem os campos obrigatórios · Salvar Configurações fica desabilitado enquanto a config carrega … |
 | `src/components/recrutamento/__tests__/desempenhoVagasModal.test.tsx` | 21 | filtros da tabela de desempenho · busca por vaga, departamento e situação, sem acento e sem caixa · recorta por situação e ordena pelas quatro opções · só considera filtro ativo o que sai do padrão … |
 | `src/components/treinamentos/__tests__/turmasDerivacoes.test.ts` | 21 | turmasDerivacoes — datas · lê YYYY-MM-DD no fuso local sem recuar um dia · expõe horário apenas quando o timestamp tem hora · inicia a semana na segunda-feira e formata o intervalo … |
@@ -7059,4 +7059,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Regra do módulo: TODOS os controles executam a ação que prometem, nos DOIS | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | arquivos de mock — as fixtures continuam intocadas e são apenas a BASE. | `src/components/avaliacao/desempenhoDemoStore.ts` |
 | * Reinicializa SOMENTE o que foi alterado na vitrine (criados, patches e | `src/components/avaliacao/desempenhoDemoStore.ts` |
-| … +1594 linhas — lista completa em `context.json` | |
+| … +1593 linhas — lista completa em `context.json` | |

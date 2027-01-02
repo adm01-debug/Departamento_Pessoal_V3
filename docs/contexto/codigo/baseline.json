@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0de6ae73dda57dd27e0744fe30e25db91cc1dcbb",
+  "commit": "5e82fc61dc9b51a1ecdca1d94f78a2c864d2ba04",
   "branch": "main",
-  "data_commit": "2027-01-02T04:42:13-03:00",
+  "data_commit": "2027-01-02T12:23:54Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "5e82fc6",
+    "data": "2027-01-02",
+    "assunto": "fix: aviso de exclusão diz que o RH pode restaurar (só mergear depois da migration 20261226230000) (#2214)"
+   },
    {
     "sha": "0de6ae7",
     "data": "2027-01-02",
@@ -126,18 +131,13 @@
     "sha": "fc1d585",
     "data": "2026-12-30",
     "assunto": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#2073)"
-   },
-   {
-    "sha": "35dbd47",
-    "data": "2026-12-30",
-    "assunto": "chore: troca documento interno de segurança por ponteiro (#2049)"
    }
   ],
-  "arquivos_mudados_7d": 1228,
+  "arquivos_mudados_7d": 1238,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 501
+    "mudancas": 503
    },
    {
     "pasta": "src/components/ponto",
@@ -145,23 +145,23 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 193
+    "mudancas": 202
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 189
    },
    {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 174
+   },
+   {
     "pasta": "supabase/functions/_shared",
     "mudancas": 174
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 173
-   },
-   {
     "pasta": "src/components/avaliacao",
-    "mudancas": 155
+    "mudancas": 156
    },
    {
     "pasta": "src/services/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/treinamentos",
-    "mudancas": 138
+    "mudancas": 141
    },
    {
     "pasta": "src/components/recrutamento",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 115
+    "mudancas": 116
    },
    {
     "pasta": "src/components/dashboard",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/folha",
-    "mudancas": 102
+    "mudancas": 104
    },
    {
     "pasta": "src/components/ferias",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 53
+    "mudancas": 52
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5795,
   "arquivos_codigo": 3214,
-  "linhas_codigo": 609717,
+  "linhas_codigo": 609607,
   "rotas": 128,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1316,7 +1316,7 @@
   },
   "src/components": {
    "arquivos": 1377,
-   "linhas": 262679
+   "linhas": 262563
   },
   "src/constants": {
    "arquivos": 15,
@@ -1332,7 +1332,7 @@
   },
   "src/hooks": {
    "arquivos": 265,
-   "linhas": 32159
+   "linhas": 32168
   },
   "src/integrations": {
    "arquivos": 12,
@@ -1352,7 +1352,7 @@
   },
   "src/pages": {
    "arquivos": 202,
-   "linhas": 68862
+   "linhas": 68859
   },
   "src/providers": {
    "arquivos": 6,
@@ -1502,7 +1502,7 @@
   },
   {
    "arquivo": "src/pages/RecrutamentoPage.tsx",
-   "linhas": 1069
+   "linhas": 1070
   },
   {
    "arquivo": "src/components/avaliacao/aprovacaoGestor.ts",

@@ -1821,7 +1821,7 @@
     "ColaboradorDocuments"
    ],
    "export_default": null,
-   "linhas": 318,
+   "linhas": 316,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useDocumentos",
@@ -2027,7 +2027,7 @@
     "DocumentosDigitaisCard"
    ],
    "export_default": null,
-   "linhas": 339,
+   "linhas": 337,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useDocumentos",
@@ -2044,7 +2044,7 @@
     "DocumentosPessoaisCard"
    ],
    "export_default": null,
-   "linhas": 370,
+   "linhas": 368,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useCriarDocumentoPessoal",
@@ -2177,7 +2177,7 @@
     "DocumentosPessoaisTab"
    ],
    "export_default": null,
-   "linhas": 322,
+   "linhas": 320,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useCriarDocumentoPessoal",
@@ -5112,7 +5112,7 @@
     "AcoesDaLinhaProps"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 158,
    "dominio": "components/horas-extras",
    "hooks_locais": [],
    "tabelas": [],
@@ -5464,7 +5464,7 @@
     "TransitionEffect"
    ],
    "export_default": null,
-   "linhas": 250,
+   "linhas": 251,
    "dominio": "components/layout",
    "hooks_locais": [],
    "tabelas": [],
@@ -7147,7 +7147,7 @@
     "PortalDocumentosTab"
    ],
    "export_default": null,
-   "linhas": 489,
+   "linhas": 437,
    "dominio": "components/portal",
    "hooks_locais": [],
    "tabelas": [
@@ -8472,7 +8472,7 @@
     "SSTProgramasTab"
    ],
    "export_default": null,
-   "linhas": 514,
+   "linhas": 515,
    "dominio": "components/sst",
    "hooks_locais": [
     "useEmpresa",
@@ -8489,7 +8489,7 @@
     "SSTRiscosTab"
    ],
    "export_default": null,
-   "linhas": 386,
+   "linhas": 387,
    "dominio": "components/sst",
    "hooks_locais": [
     "useEmpresa",
@@ -11614,7 +11614,7 @@
     "DocumentosPage"
    ],
    "export_default": "DocumentosPage",
-   "linhas": 723,
+   "linhas": 720,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -12524,7 +12524,7 @@
     "RecrutamentoPage"
    ],
    "export_default": "RecrutamentoPage",
-   "linhas": 1069,
+   "linhas": 1070,
    "dominio": "pages",
    "hooks_locais": [
     "useAbaNaUrl",
@@ -12637,7 +12637,7 @@
     "SegurosVidaPage"
    ],
    "export_default": "SegurosVidaPage",
-   "linhas": 943,
+   "linhas": 942,
    "dominio": "pages",
    "hooks_locais": [
     "useAbaNaUrl",

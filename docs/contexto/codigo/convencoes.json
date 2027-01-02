@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: aviso de exclusão diz que o RH pode restaurar (só mergear depois da migration 20261226230000) (#2214)",
    "fix(folha): aviso de INSS provisório nas telas de férias e rescisão (E028) (#2259)",
    "test(folha): prova a troca das tabelas de 2027 e o aviso no holerite (#2260)",
    "fix(testes): deixa a main verde na virada do ano e na auditoria de política restritiva (#2256)",
-   "fix: fila offline de ponto cheia não descarta a batida nova (#2221)",
-   "fix(banco): criterio unico do gestor entra completo, com o tipo de sst_regimento_papel (#2225)"
+   "fix: fila offline de ponto cheia não descarta a batida nova (#2221)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -3595,7 +3595,7 @@
   {
    "arquivo": "src/components/__tests__/NotificationCenter.test.tsx",
    "tipo": "unit",
-   "linhas": 55,
+   "linhas": 54,
    "testa": [
     "src/components/ui/notification-center.tsx"
    ],
@@ -4150,13 +4150,13 @@
   {
    "arquivo": "src/components/__tests__/PortalDocumentosTab.test.tsx",
    "tipo": "unit",
-   "linhas": 441,
+   "linhas": 382,
    "testa": [
     "src/components/portal/PortalDocumentosTab.tsx",
     "src/services/documentoService.ts",
     "src/services/index.ts"
    ],
-   "casos": 23
+   "casos": 20
   },
   {
    "arquivo": "src/components/__tests__/PortalFinanceiroTab.test.tsx",
@@ -7173,7 +7173,7 @@
   {
    "arquivo": "src/hooks/__tests__/useNotificacoes.test.ts",
    "tipo": "unit",
-   "linhas": 386,
+   "linhas": 388,
    "testa": [
     "src/hooks/useNotificacoes.ts"
    ],
