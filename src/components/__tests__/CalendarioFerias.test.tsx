@@ -130,8 +130,9 @@ describe('CalendarioFerias', () => {
   it('displays current month label', () => {
     vi.mocked(useFeriasCursor).mockReturnValue({ data: [], hasMore: false } as never);
     render(<CalendarioFerias />);
-    // Should show a month/year string
-    const monthLabel = screen.getByText(/2026/i);
+    // Should show a month/year string — o ano vem do relógio (o calendário abre no mês atual)
+    const year = String(new Date().getFullYear());
+    const monthLabel = screen.getByText(new RegExp(year));
     expect(monthLabel).toBeInTheDocument();
   });
 });
