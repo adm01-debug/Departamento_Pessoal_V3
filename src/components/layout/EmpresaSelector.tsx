@@ -212,7 +212,7 @@ function SeletorConteudo({
                       <span className="text-xs font-body truncate flex-1">
                         {ue.empresa?.nome_fantasia || ue.empresa?.razao_social}
                       </span>
-                      {ehPadrao && <span className="text-[10px] font-body text-muted-foreground shrink-0">Padrão</span>}
+                      {ehPadrao && <span className="text-xs font-body text-muted-foreground shrink-0">Padrão</span>}
                       {ehAtual && <Check className="h-3.5 w-3.5 shrink-0" />}
                     </button>
                     {podeDefinirPadrao && !ehPadrao && (
