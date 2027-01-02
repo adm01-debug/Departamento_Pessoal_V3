@@ -2613,6 +2613,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/desligamentos/DesligamentoDetailSheet.tsx": [
+   "src/calculators/tabelas.ts",
    "src/components/desligamentos/AssinaturaRescisao.tsx",
    "src/components/desligamentos/DecimoTerceiroPagoField.tsx",
    "src/components/desligamentos/DesligamentoChecklist.tsx",

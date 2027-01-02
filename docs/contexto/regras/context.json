@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f89d5cc6374bbf3747af59f177e80e0f0d6bb4d5",
+  "sha": "0de6ae73dda57dd27e0744fe30e25db91cc1dcbb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2027-01-02 06:33 UTC",
-  "files_total": 5810,
-  "code_files": 5050,
-  "code_lines": 741516
+  "generated_at": "2027-01-02 07:43 UTC",
+  "files_total": 5813,
+  "code_files": 5053,
+  "code_lines": 741779
  },
  "version": "1.3.2",
- "facts_hash": "254bc0eb531f0fa3",
+ "facts_hash": "3eda0118f06c27aa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -423,8 +423,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1841,
-   ".ts": 1514,
-   ".tsx": 1369,
+   ".ts": 1515,
+   ".tsx": 1371,
    ".mjs": 298,
    ".cjs": 12,
    ".js": 10,
@@ -113864,7 +113864,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 179
+    "deps_count": 180
    },
    {
     "path": "",
@@ -124566,7 +124566,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1376,
+  "components_count": 1377,
   "hooks": [
    {
     "name": "useContacts",
@@ -126366,8 +126366,8 @@
   },
   {
    "module": "src/calculators",
-   "files": 33,
-   "lines": 3322,
+   "files": 34,
+   "lines": 3362,
    "tables": [],
    "exports": [
     "adicionalNoturno.ts: HORA_NOTURNA_INICIO_MIN, HORA_NOTURNA_FIM_MIN, FATOR_HORA_REDUZIDA, horaParaMinutos, minutosNoturnos, ResultadoAdicionalNoturno",
@@ -126417,6 +126417,7 @@
     "src/calculators/__tests__/calculatorExtra.test.ts",
     "src/calculators/__tests__/dsr-unificado-346.test.ts",
     "src/calculators/__tests__/exercicio-2027.test.ts",
+    "src/calculators/__tests__/faixas2027Oficiais.test.ts",
     "src/calculators/__tests__/faixasDoBanco.test.ts",
     "src/calculators/__tests__/ferias-dobra-137.test.ts",
     "src/calculators/__tests__/ferias-paridade-115.test.ts",
@@ -126437,8 +126438,8 @@
   },
   {
    "module": "src/components",
-   "files": 1376,
-   "lines": 262576,
+   "files": 1377,
+   "lines": 262679,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -127262,8 +127263,8 @@
   },
   {
    "module": "src/pages",
-   "files": 201,
-   "lines": 68752,
+   "files": 202,
+   "lines": 68862,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -128167,7 +128168,7 @@
   {
    "module": "src/utils",
    "files": 100,
-   "lines": 12455,
+   "lines": 12465,
    "tables": [
     "asos",
     "colaboradores",
@@ -143905,6 +143906,10 @@
    {
     "file": "src/pages/EscalasPage.tsx",
     "msg": "Escala não encontrada ou sem permissão para editar."
+   },
+   {
+    "file": "src/pages/FeriasPage.tsx",
+    "msg": " className="
    },
    {
     "file": "src/pages/FeriasPage.tsx",
@@ -207988,6 +207993,22 @@
     "name": "em 2026 aceita R$ 1.621; admissão ou edição em 2027 exige R$ 1.743"
    },
    {
+    "file": "src/calculators/__tests__/faixas2027Oficiais.test.ts",
+    "name": "E028: INSS na borda de cada faixa"
+   },
+   {
+    "file": "src/calculators/__tests__/faixas2027Oficiais.test.ts",
+    "name": "base %s paga %s em 12/2026 e em 01/2027"
+   },
+   {
+    "file": "src/calculators/__tests__/faixas2027Oficiais.test.ts",
+    "name": "E028: tabela do IRRF de 01/2027"
+   },
+   {
+    "file": "src/calculators/__tests__/faixas2027Oficiais.test.ts",
+    "name": "tem as faixas, deduções e a redução publicadas pela Receita"
+   },
+   {
     "file": "src/calculators/__tests__/faixasDoBanco.test.ts",
     "name": "vigências"
    },
@@ -213594,6 +213615,10 @@
    {
     "file": "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
     "name": "não oferece o pagamento antes da homologação"
+   },
+   {
+    "file": "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
+    "name": "DesligamentoDetailSheet — rescisão calculada com tabela provisória (E028)"
    },
    {
     "file": "src/components/__tests__/DesligamentoFilters.test.tsx",
@@ -225222,6 +225247,26 @@
    {
     "file": "src/components/__tests__/auditoriaDerivacoes.test.ts",
     "name": "formata a data/hora com fallback para valor inválido"
+   },
+   {
+    "file": "src/components/__tests__/avisoProvisorio2027.test.tsx",
+    "name": "E028: conferência da folha"
+   },
+   {
+    "file": "src/components/__tests__/avisoProvisorio2027.test.tsx",
+    "name": "01/2027 mostra o aviso de PROVISÓRIO"
+   },
+   {
+    "file": "src/components/__tests__/avisoProvisorio2027.test.tsx",
+    "name": "12/2026 não mostra o aviso"
+   },
+   {
+    "file": "src/components/__tests__/avisoProvisorio2027.test.tsx",
+    "name": "E028: vigência de 2027 do salário-família lançada na fonte"
+   },
+   {
+    "file": "src/components/__tests__/avisoProvisorio2027.test.tsx",
+    "name": "o cálculo de 01/2027 usa a cota e o limite novos, e 12/2026 não muda"
    },
    {
     "file": "src/components/__tests__/centralAjustes.test.ts",
@@ -240450,6 +240495,18 @@
    {
     "file": "src/pages/__tests__/FeriadosPage.test.tsx",
     "name": "exclui feriado da empresa filtrando por empresa_id"
+   },
+   {
+    "file": "src/pages/__tests__/FeriasPageAvisoProvisorio.test.tsx",
+    "name": "E028: calculadora de férias e o aviso de provisório"
+   },
+   {
+    "file": "src/pages/__tests__/FeriasPageAvisoProvisorio.test.tsx",
+    "name": "01/2027: mostra PROVISÓRIO no resultado local e no do servidor"
+   },
+   {
+    "file": "src/pages/__tests__/FeriasPageAvisoProvisorio.test.tsx",
+    "name": "12/2026: sem aviso"
    },
    {
     "file": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
@@ -343055,6 +343112,18 @@
     "em 2026 aceita R$ 1.621; admissão ou edição em 2027 exige R$ 1.743"
    ]
   },
+  "src/calculators/__tests__/faixas2027Oficiais.test.ts": {
+   "path": "src/calculators/__tests__/faixas2027Oficiais.test.ts",
+   "lines": 40,
+   "is_test": true,
+   "doc": "E028: 01/2027 contra as tabelas oficiais, conferidas em 02/01/2027. INSS (provisório, Portaria MPS/MF nº 13, de 09/01/2026): gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal IRRF (Lei nº 15.191/2025 e Lei nº 15.270/2025): gov.br/receitafederal/pt-br/assunto …",
+   "tests": [
+    "E028: INSS na borda de cada faixa",
+    "base %s paga %s em 12/2026 e em 01/2027",
+    "E028: tabela do IRRF de 01/2027",
+    "tem as faixas, deduções e a redução publicadas pela Receita"
+   ]
+  },
   "src/calculators/__tests__/faixasDoBanco.test.ts": {
    "path": "src/calculators/__tests__/faixasDoBanco.test.ts",
    "lines": 232,
@@ -345650,7 +345719,7 @@
   },
   "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx": {
    "path": "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
-   "lines": 398,
+   "lines": 415,
    "is_test": true,
    "rule_comments": [
     "nenhum desconto de aviso não cumprido (art. 487 §2º), nenhuma indenização dos",
@@ -345679,7 +345748,8 @@
     "não rebaixa a etapa de um cadastro já adiantado",
     "DesligamentoDetailSheet — pagamento da rescisão",
     "registra o pagamento pela edge quando a homologação terminou",
-    "não oferece o pagamento antes da homologação"
+    "não oferece o pagamento antes da homologação",
+    "DesligamentoDetailSheet — rescisão calculada com tabela provisória (E028)"
    ]
   },
   "src/components/__tests__/DesligamentoFilters.test.tsx": {
@@ -346962,7 +347032,7 @@
   },
   "src/components/__tests__/FeriasForm.test.tsx": {
    "path": "src/components/__tests__/FeriasForm.test.tsx",
-   "lines": 402,
+   "lines": 415,
    "is_test": true,
    "errors": [
     ")).textContent).toMatch(/14 dias/);\n    expect(onSubmit).not.toHaveBeenCalled();\n  });\n\n  it(",
@@ -350935,6 +351005,19 @@
     "conta por etapa, lista responsáveis e tipos de evento",
     "ordena por data, candidato e status (atenção primeiro)",
     "formata a data/hora com fallback para valor inválido"
+   ]
+  },
+  "src/components/__tests__/avisoProvisorio2027.test.tsx": {
+   "path": "src/components/__tests__/avisoProvisorio2027.test.tsx",
+   "lines": 66,
+   "is_test": true,
+   "doc": "E028: competência 01/2027 sem portaria do INSS. O aviso aparece na conferência da folha e a vigência lançada na fonte também troca o salário-família. Os valores de 2027 abaixo são FICTÍCIOS e existem só neste teste.",
+   "tests": [
+    "E028: conferência da folha",
+    "01/2027 mostra o aviso de PROVISÓRIO",
+    "12/2026 não mostra o aviso",
+    "E028: vigência de 2027 do salário-família lançada na fonte",
+    "o cálculo de 01/2027 usa a cota e o limite novos, e 12/2026 não muda"
    ]
   },
   "src/components/__tests__/centralAjustes.test.ts": {
@@ -359949,7 +360032,7 @@
   },
   "src/components/desligamentos/DesligamentoDetailSheet.tsx": {
    "path": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
-   "lines": 1347,
+   "lines": 1353,
    "exports": [
     "function DesligamentoDetailSheet"
    ],
@@ -361630,7 +361713,7 @@
   },
   "src/components/ferias/FeriasForm.tsx": {
    "path": "src/components/ferias/FeriasForm.tsx",
-   "lines": 416,
+   "lines": 417,
    "exports": [
     "function FeriasForm"
    ],
@@ -391018,11 +391101,12 @@
   },
   "src/pages/FeriasPage.tsx": {
    "path": "src/pages/FeriasPage.tsx",
-   "lines": 609,
+   "lines": 614,
    "exports": [
     "function FeriasPage"
    ],
    "errors": [
+    " className=",
     "Falha ao atualizar os dados de férias"
    ],
    "status_values": [
@@ -394740,6 +394824,28 @@
     "lista feriado nacional sem botões de editar/excluir",
     "cadastra feriado com empresa_id da empresa atual",
     "exclui feriado da empresa filtrando por empresa_id"
+   ]
+  },
+  "src/pages/__tests__/FeriasPageAvisoProvisorio.test.tsx": {
+   "path": "src/pages/__tests__/FeriasPageAvisoProvisorio.test.tsx",
+   "lines": 105,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent(/PROVISÓRIO: .* de INSS\\./);\n    expect(await screen.findByText(/321,09/)).toBeInTheDocument();\n    expect(screen.getByRole(",
+    ")).toHaveTextContent(/PROVISÓRIO: .* de INSS\\./);\n  });\n\n  it("
+   ],
+   "doc": "E028: a calculadora de férias mostra INSS e líquido. Enquanto a tabela oficial de INSS da competência não sai, o resultado precisa dizer que é provisório.",
+   "calc_fns": [
+    {
+     "name": "calcular",
+     "params": "",
+     "body": "render( <MemoryRouter> <FeriasPage /> </MemoryRouter> ); fireEvent.change(screen.getByLabelText(/Salário/i), { target: { value: '3000' } }); fireEvent.click(screen.getByRole('button', { name: /^Calcular$/ }));"
+    }
+   ],
+   "tests": [
+    "E028: calculadora de férias e o aviso de provisório",
+    "01/2027: mostra PROVISÓRIO no resultado local e no do servidor",
+    "12/2026: sem aviso"
    ]
   },
   "src/pages/__tests__/GovernancaDadosPage.test.tsx": {
@@ -410284,7 +410390,7 @@
   },
   "src/utils/calculoFerias.ts": {
    "path": "src/utils/calculoFerias.ts",
-   "lines": 75,
+   "lines": 85,
    "exports": [
     "interface CalculoFeriasParams",
     "interface CalculoFeriasResult",
@@ -436098,10 +436204,27 @@
   }
  },
  "git": {
-  "sha": "f89d5cc6374bbf3747af59f177e80e0f0d6bb4d5",
+  "sha": "0de6ae73dda57dd27e0744fe30e25db91cc1dcbb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "0de6ae7",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(folha): aviso de INSS provisório nas telas de férias e rescisão (E028) (#2259)",
+    "files": [
+     "src/calculators/__tests__/faixas2027Oficiais.test.ts",
+     "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
+     "src/components/__tests__/FeriasForm.test.tsx",
+     "src/components/__tests__/avisoProvisorio2027.test.tsx",
+     "src/components/desligamentos/DesligamentoDetailSheet.tsx",
+     "src/components/ferias/FeriasForm.tsx",
+     "src/pages/FeriasPage.tsx",
+     "src/pages/__tests__/FeriasPageAvisoProvisorio.test.tsx",
+     "src/utils/calculoFerias.ts"
+    ]
+   },
    {
     "sha": "f89d5cc",
     "date": "2027-01-02",
@@ -436679,22 +436802,6 @@
     "author": "adm01-debug",
     "subject": "ci: guarda de configuração exige a trava de banco pelo nome (#2118)",
     "files": []
-   },
-   {
-    "sha": "04d3897",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(design): fecha a cauda de bordas fracas que sobrou do painel executivo (#2182)",
-    "files": [
-     "src/components/beneficios/BeneficiosDashboard.tsx",
-     "src/components/ferias/FeriasDashboard.tsx",
-     "src/components/metabase/MetabaseEmbed.tsx",
-     "src/components/ponto/GestaoPontoAnalytics.tsx",
-     "src/pages/DashboardExecutivoPage.tsx",
-     "src/pages/IndicadoresPessoalPage.tsx",
-     "src/pages/PassivoTrabalhistaPage.tsx",
-     "src/pages/ProvisoesPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -436727,6 +436834,26 @@
     3
    ],
    [
+    "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
+    2
+   ],
+   [
+    "src/components/desligamentos/DesligamentoDetailSheet.tsx",
+    2
+   ],
+   [
+    "src/components/ferias/FeriasForm.tsx",
+    2
+   ],
+   [
+    "src/pages/FeriasPage.tsx",
+    2
+   ],
+   [
+    "src/utils/calculoFerias.ts",
+    2
+   ],
+   [
     "src/components/__tests__/CalendarioFerias.test.tsx",
     2
    ],
@@ -436756,26 +436883,6 @@
    ],
    [
     "docs/auditoria-branches-261231.md",
-    2
-   ],
-   [
-    "src/pages/HoleritesPage.tsx",
-    2
-   ],
-   [
-    "supabase/functions/calcular-folha/ferias.test.ts",
-    2
-   ],
-   [
-    "graphify-out/GRAPH_REPORT.md",
-    2
-   ],
-   [
-    "graphify-out/manifest.json",
-    2
-   ],
-   [
-    "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
     2
    ]
   ]

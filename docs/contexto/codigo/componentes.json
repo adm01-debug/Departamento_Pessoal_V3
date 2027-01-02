@@ -3646,7 +3646,7 @@
     "DesligamentoDetailSheet"
    ],
    "export_default": null,
-   "linhas": 1347,
+   "linhas": 1353,
    "dominio": "components/desligamentos",
    "hooks_locais": [
     "useDecimoTerceiroRegistrado"
@@ -4382,7 +4382,7 @@
     "FeriasForm"
    ],
    "export_default": null,
-   "linhas": 416,
+   "linhas": 417,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useCalculoFeriasPreview",
@@ -11773,7 +11773,7 @@
     "FeriasPage"
    ],
    "export_default": "FeriasPage",
-   "linhas": 609,
+   "linhas": 614,
    "dominio": "pages",
    "hooks_locais": [
     "useAbaNaUrl",

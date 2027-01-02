@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f89d5cc637` · branch `main` · 2027-01-02 06:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0de6ae73dd` · branch `main` · 2027-01-02 07:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6287,7 +6287,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Não foi possível gerar o link. | `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx` |
 | ; import { Badge } from  | `src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx` |
 | ; import { Badge } from  | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
-| … +959 linhas — lista completa em `context.json` | |
+| … +960 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6380,7 +6380,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `admin` | `supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql` |
 
-## K. Testes como especificação (13508 testes em 1226 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13521 testes em 1229 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6504,6 +6504,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/importacao/__tests__/columnMap.test.ts` | 23 | normalizeHeader · lowercases the header · trims surrounding whitespace · strips diacritics … |
 | `src/calculators/__tests__/faixasDoBanco.test.ts` | 22 | vigências · %s: sem buraco nem sobreposição, com norma e link em cada valor · usa a tabela da competência, não a de hoje · IRRF de 2025 troca em maio (Lei 15.191/2025) e a redução só começa em 2026 … |
 | `src/components/__tests__/AuditoriaPonto.test.tsx` | 22 | AuditoriaPonto — cabeçalho e KPIs · mostra o título, o subtítulo e as duas ações do cabeçalho · deriva os quatro KPIs das linhas do período · AuditoriaPonto — timeline e painel … |
+| `src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx` | 22 | DesligamentoDetailSheet — parâmetros do cálculo da rescisão · a tela oferece os parâmetros que o motor aceita · manda ao motor os parâmetros escolhidos na tela, não defaults fixos · não calcula quando %s sobre o 13º já pago … |
 | `src/components/__tests__/PontoClockRegister.test.tsx` | 22 | PontoClockRegister · renders Registrar Ponto title · renders Entrada button · renders Saída Almoço button … |
 | `src/hooks/__tests__/useBruteForceProtection.test.ts` | 22 | useBruteForceProtection · estado inicial · começa destravado e sem tentativas · superfície de rede … |
 | `src/hooks/__tests__/useExecutiveDashboard.test.ts` | 22 | useExecutiveKPIs · is disabled when no empresaId · returns data when empresaId provided · returns totalAtivos=0 when no employees … |
@@ -6515,7 +6516,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/safeUrl.test.ts` | 22 | isAllowedUrl · allows known supabase host · blocks non-canonical Supabase hosts · allows lovable.app subdomain … |
 | `src/utils/__tests__/uploadValidation.test.ts` | 22 | validateUploadFile · accepts a valid PDF file · accepts a valid JPEG image · throws when file exceeds size limit … |
 | `scripts/autofix/regras/dados.test.mjs` | 21 | tokenizador: comentário de bloco aninhado e dollar-quote aninhado · tokenizador: em E · CREATE POLICY  · DO que só VERIFICA (cita pg_class e  … |
-| `src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx` | 21 | DesligamentoDetailSheet — parâmetros do cálculo da rescisão · a tela oferece os parâmetros que o motor aceita · manda ao motor os parâmetros escolhidos na tela, não defaults fixos · não calcula quando %s sobre o 13º já pago … |
 | `src/components/__tests__/FeriasForm.test.tsx` | 21 | FeriasForm · mostra a estimativa do c\u00e1lculo em tempo real com o mesmo motor do envio · sem sal\u00e1rio base cadastrado n\u00e3o exibe estimativa · não renderiza quando fechado … |
 | `src/components/integracoes/__tests__/ConfigPanels.test.tsx` | 21 | CnabConfigPanel · Salvar Configurações grava os dados editados e invalida a configuração · não salva sem os campos obrigatórios · Salvar Configurações fica desabilitado enquanto a config carrega … |
 | `src/components/recrutamento/__tests__/desempenhoVagasModal.test.tsx` | 21 | filtros da tabela de desempenho · busca por vaga, departamento e situação, sem acento e sem caixa · recorta por situação e ordena pelas quatro opções · só considera filtro ativo o que sai do padrão … |
@@ -6684,7 +6684,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/pages/__tests__/ConferenciaCadastroPage.test.tsx` | 13 | Conferência de Cadastro · a rota pede a permissão do RH e o segundo fator · mostra o valor de cada origem, por pessoa, e registra quem abriu · grava as escolhas da pessoa de uma vez, inclusive um valor digitado … |
 | `src/pages/__tests__/folhaResumo.test.ts` | 13 | buildFolhaResumo · aggregates only the item rows attached to the selected payroll header · keeps the selected header identity and state when it has no item rows · buildFolhaResumo — custo patronal pelo cadastro da empresa … |
 | `src/services/__tests__/historicoContratoService.test.ts` | 13 | historicoContratoService.listar · returns historico for given colaboradorId · returns empty array when data is null · filters by colaborador_id … |
-| … +926 linhas — lista completa em `context.json` | | |
+| … +929 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

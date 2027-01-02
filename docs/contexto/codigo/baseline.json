@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f89d5cc6374bbf3747af59f177e80e0f0d6bb4d5",
+  "commit": "0de6ae73dda57dd27e0744fe30e25db91cc1dcbb",
   "branch": "main",
-  "data_commit": "2027-01-02T03:32:47-03:00",
+  "data_commit": "2027-01-02T04:42:13-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "0de6ae7",
+    "data": "2027-01-02",
+    "assunto": "fix(folha): aviso de INSS provisório nas telas de férias e rescisão (E028) (#2259)"
+   },
    {
     "sha": "f89d5cc",
     "data": "2027-01-02",
@@ -126,18 +131,13 @@
     "sha": "35dbd47",
     "data": "2026-12-30",
     "assunto": "chore: troca documento interno de segurança por ponteiro (#2049)"
-   },
-   {
-    "sha": "126abcb",
-    "data": "2026-12-30",
-    "assunto": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1863)"
    }
   ],
-  "arquivos_mudados_7d": 1224,
+  "arquivos_mudados_7d": 1228,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 498
+    "mudancas": 501
    },
    {
     "pasta": "src/components/ponto",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 114
+    "mudancas": 115
    },
    {
     "pasta": "src/components/dashboard",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/ferias",
-    "mudancas": 89
+    "mudancas": 90
    },
    {
     "pasta": "src/components/turnos",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5792,
-  "arquivos_codigo": 3211,
-  "linhas_codigo": 609454,
+  "arquivos_total": 5795,
+  "arquivos_codigo": 3214,
+  "linhas_codigo": 609717,
   "rotas": 128,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 467,
   "migrations": 1716,
   "cron_jobs": 47,
-  "testes": 1277,
+  "testes": 1280,
   "workflows": 24,
   "scripts": 305,
   "docs_md": 473
@@ -1311,12 +1311,12 @@
    "linhas": 3
   },
   "src/calculators": {
-   "arquivos": 33,
-   "linhas": 3322
+   "arquivos": 34,
+   "linhas": 3362
   },
   "src/components": {
-   "arquivos": 1376,
-   "linhas": 262576
+   "arquivos": 1377,
+   "linhas": 262679
   },
   "src/constants": {
    "arquivos": 15,
@@ -1351,8 +1351,8 @@
    "linhas": 9543
   },
   "src/pages": {
-   "arquivos": 201,
-   "linhas": 68752
+   "arquivos": 202,
+   "linhas": 68862
   },
   "src/providers": {
    "arquivos": 6,
@@ -1384,7 +1384,7 @@
   },
   "src/utils": {
    "arquivos": 100,
-   "linhas": 12455
+   "linhas": 12465
   },
   "stylelint.config.js": {
    "arquivos": 1,
@@ -1478,7 +1478,7 @@
   },
   {
    "arquivo": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
-   "linhas": 1347
+   "linhas": 1353
   },
   {
    "arquivo": "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx",

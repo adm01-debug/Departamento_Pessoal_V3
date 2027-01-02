@@ -34,7 +34,7 @@
   {
    "modulo": "calculators",
    "arquivos": 10,
-   "testes": 23,
+   "testes": 24,
    "linhas": 852,
    "itens_menu": [],
    "telas": [],
@@ -71,6 +71,7 @@
    },
    "importado_por_outros_modulos": [
     "components/calculadoraRescisao",
+    "components/desligamentos",
     "components/folha",
     "components/settings",
     "hooks",
@@ -238,7 +239,7 @@
   {
    "modulo": "components/__tests__",
    "arquivos": 0,
-   "testes": 380,
+   "testes": 381,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -2862,7 +2863,7 @@
    "modulo": "components/desligamentos",
    "arquivos": 21,
    "testes": 2,
-   "linhas": 7301,
+   "linhas": 7307,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2939,6 +2940,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "calculators",
     "components/dashboard",
     "components/organograma",
     "components/ui",
@@ -3323,7 +3325,7 @@
    "modulo": "components/ferias",
    "arquivos": 24,
    "testes": 2,
-   "linhas": 4046,
+   "linhas": 4047,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10717,7 +10719,7 @@
    "modulo": "pages",
    "arquivos": 127,
    "testes": 0,
-   "linhas": 57392,
+   "linhas": 57397,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -12041,7 +12043,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 74,
+   "testes": 75,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -13745,7 +13747,7 @@
    "modulo": "utils",
    "arquivos": 39,
    "testes": 0,
-   "linhas": 5390,
+   "linhas": 5400,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

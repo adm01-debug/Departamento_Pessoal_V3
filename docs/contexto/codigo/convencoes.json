@@ -22,7 +22,7 @@
    "src/lib (32)"
   ],
   "testes": [
-   "co-localizado (__tests__) (1018)",
+   "co-localizado (__tests__) (1021)",
    "co-localizado (*.test) (191)",
    "e2e/ (38)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(folha): aviso de INSS provisório nas telas de férias e rescisão (E028) (#2259)",
    "test(folha): prova a troca das tabelas de 2027 e o aviso no holerite (#2260)",
    "fix(testes): deixa a main verde na virada do ano e na auditoria de política restritiva (#2256)",
    "fix: fila offline de ponto cheia não descarta a batida nova (#2221)",
-   "fix(banco): criterio unico do gestor entra completo, com o tipo de sst_regimento_papel (#2225)",
-   "chore(limpeza): remover codigo sem uso e unificar mascaras (E120) (#2237)"
+   "fix(banco): criterio unico do gestor entra completo, com o tipo de sst_regimento_papel (#2225)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

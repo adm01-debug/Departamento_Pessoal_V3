@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2883)",
+   "TypeScript (2886)",
    "SQL (1841)",
    "Markdown (473)",
    "JavaScript (320)",
@@ -2179,6 +2179,10 @@
     "arquivos": 3
    },
    {
+    "host": "www.gov.br",
+    "arquivos": 3
+   },
+   {
     "host": "api.deepseek.com",
     "arquivos": 2
    },
@@ -2220,10 +2224,6 @@
    },
    {
     "host": "www.esocial.gov.br",
-    "arquivos": 2
-   },
-   {
-    "host": "www.gov.br",
     "arquivos": 2
    },
    {
@@ -2575,7 +2575,7 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 42
+    "ocorrencias": 43
    },
    {
     "papel": "tablist",

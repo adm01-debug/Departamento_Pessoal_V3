@@ -6869,7 +6869,7 @@
     "toFeriasCalcView"
    ],
    "export_default": null,
-   "linhas": 75,
+   "linhas": 85,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7275,7 +7275,7 @@
     "services",
     "services/folha"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

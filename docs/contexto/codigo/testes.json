@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1277,
+ "total": 1280,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1227
+  "unit": 1230
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 1018
+   "arquivos": 1021
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -841,6 +841,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/calculators/__tests__/faixas2027Oficiais.test.ts",
+   "tipo": "unit",
+   "linhas": 40,
+   "testa": [
+    "supabase/functions/_shared/inss.ts",
+    "supabase/functions/_shared/tabelasLegais.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/calculators/__tests__/faixasDoBanco.test.ts",
    "tipo": "unit",
    "linhas": 232,
@@ -1376,6 +1386,20 @@
     "src/components/premiacoes/premiacoesComum.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/__tests__/avisoProvisorio2027.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/calculators/tabelas.ts",
+    "src/components/folha/FolhaValidationAlerts.tsx",
+    "src/pages/folhaResumo.ts",
+    "src/utils/folha/folhaProvisoria.ts",
+    "supabase/functions/_shared/salarioFamilia.ts",
+    "supabase/functions/_shared/tabelasLegais.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/__tests__/BancoHorasCabecalho.test.tsx",
@@ -2027,11 +2051,11 @@
   {
    "arquivo": "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
    "tipo": "unit",
-   "linhas": 398,
+   "linhas": 415,
    "testa": [
     "src/components/desligamentos/DesligamentoDetailSheet.tsx"
    ],
-   "casos": 16
+   "casos": 17
   },
   {
    "arquivo": "src/components/__tests__/desligamentoEtapasBanco.test.ts",
@@ -2700,11 +2724,11 @@
   {
    "arquivo": "src/components/__tests__/FeriasForm.test.tsx",
    "tipo": "unit",
-   "linhas": 402,
+   "linhas": 415,
    "testa": [
     "src/components/ferias/FeriasForm.tsx"
    ],
-   "casos": 20
+   "casos": 21
   },
   {
    "arquivo": "src/components/__tests__/FeriasInsights.test.tsx",
@@ -8244,6 +8268,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/pages/__tests__/FeriasPageAvisoProvisorio.test.tsx",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [
+    "src/pages/FeriasPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/__tests__/folhaResumo.test.ts",
    "tipo": "unit",
    "linhas": 122,
@@ -11948,7 +11981,7 @@
   "src/calculators/index.ts": 1,
   "src/calculators/passivoTrabalhista.ts": 1,
   "src/calculators/rescisao.ts": 4,
-  "src/calculators/tabelas.ts": 5,
+  "src/calculators/tabelas.ts": 6,
   "src/calculators/trabalhista-base.ts": 4,
   "src/calculators/trabalhistas.ts": 1,
   "src/components/AdminRoute.tsx": 1,
@@ -12223,7 +12256,7 @@
   "src/components/folha/FolhaESocialSync.tsx": 1,
   "src/components/folha/FolhaKPIs.tsx": 1,
   "src/components/folha/FolhaPipeline.tsx": 1,
-  "src/components/folha/FolhaValidationAlerts.tsx": 2,
+  "src/components/folha/FolhaValidationAlerts.tsx": 3,
   "src/components/folha/ForaDaFolhaAviso.tsx": 1,
   "src/components/folha/HistoricoSimulacoesDialog.tsx": 1,
   "src/components/folha/LiquidoNegativoCard.tsx": 1,
@@ -12714,6 +12747,7 @@
   "src/pages/DespesasPage.tsx": 1,
   "src/pages/ESocialPage.tsx": 1,
   "src/pages/FeriadosPage.tsx": 1,
+  "src/pages/FeriasPage.tsx": 1,
   "src/pages/FolhaPage.tsx": 1,
   "src/pages/GovernancaDadosPage.tsx": 1,
   "src/pages/HoleritesPage.tsx": 1,
@@ -12747,7 +12781,7 @@
   "src/pages/adminCatEdicao.ts": 1,
   "src/pages/colaboradorFormSchema.ts": 3,
   "src/pages/colaboradorPayload.ts": 2,
-  "src/pages/folhaResumo.ts": 2,
+  "src/pages/folhaResumo.ts": 3,
   "src/pages/verificarCiencia.ts": 1,
   "src/providers/QueryProvider.tsx": 2,
   "src/schemas/admissao.ts": 2,
@@ -12897,6 +12931,7 @@
   "src/utils/esocialXmlGenerator.ts": 1,
   "src/utils/evaluationPDF.ts": 1,
   "src/utils/feriasPDF.ts": 2,
+  "src/utils/folha/folhaProvisoria.ts": 1,
   "src/utils/folha/mensagensFechamento.ts": 1,
   "src/utils/folha/pontoIntegracaoUtils.ts": 2,
   "src/utils/folha/validadorFolha.ts": 2,
@@ -12953,7 +12988,7 @@
   "supabase/functions/_shared/escape.ts": 1,
   "supabase/functions/_shared/feriasNaFolha.ts": 1,
   "supabase/functions/_shared/idempotency.ts": 1,
-  "supabase/functions/_shared/inss.ts": 4,
+  "supabase/functions/_shared/inss.ts": 5,
   "supabase/functions/_shared/integrityHash.ts": 3,
   "supabase/functions/_shared/irrf.ts": 4,
   "supabase/functions/_shared/janelaPontoOffline.ts": 1,
@@ -12976,12 +13011,13 @@
   "supabase/functions/_shared/rateLimit.ts": 1,
   "supabase/functions/_shared/registroIa.ts": 1,
   "supabase/functions/_shared/resendDelivery.ts": 1,
+  "supabase/functions/_shared/salarioFamilia.ts": 1,
   "supabase/functions/_shared/sanitize.ts": 1,
   "supabase/functions/_shared/seguroDesemprego.ts": 1,
   "supabase/functions/_shared/sentry.ts": 1,
   "supabase/functions/_shared/ssrf-guard.ts": 1,
   "supabase/functions/_shared/supabaseFalso.ts": 14,
-  "supabase/functions/_shared/tabelasLegais.ts": 10,
+  "supabase/functions/_shared/tabelasLegais.ts": 12,
   "supabase/functions/_shared/timestamp.ts": 1,
   "supabase/functions/_shared/trainingImages/allowlist.ts": 1,
   "supabase/functions/_shared/trainingImages/briefing.ts": 1,
@@ -13111,7 +13147,6 @@
    "src/pages/EscalasPage.tsx",
    "src/pages/ExamesPage.tsx",
    "src/pages/FaltasPage.tsx",
-   "src/pages/FeriasPage.tsx",
    "src/pages/FeriasProgramacaoPage.tsx",
    "src/pages/FinanceiroBancarioPage.tsx",
    "src/pages/FolhaCompliancePage.tsx",
