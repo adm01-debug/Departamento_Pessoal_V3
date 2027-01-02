@@ -171,6 +171,7 @@ SELECT
   p.tablename,
   p.policyname,
   p.cmd,
+  p.permissive,
   array_to_string(p.roles, ','),
   replace(coalesce(p.qual, '') || ' | ' || coalesce(p.with_check, ''), E'\\n', ' ')
 FROM pg_policies p
@@ -256,7 +257,9 @@ function main() {
   const violacoes = [];
   let inspecionadas = 0;
 
-  for (const [tablename, policyname, cmd, roles, rawExpr] of parseRows(policyOutput, 5)) {
+  for (const [tablename, policyname, cmd, permissive, roles, rawExpr] of parseRows(policyOutput, 6)) {
+    // RESTRICTIVE só restringe (combina por E) e nunca concede acesso: quem autoriza é a PERMISSIVE.
+    if ((permissive ?? '').toUpperCase() !== 'PERMISSIVE') continue;
     if (!TABELAS_SENSIVEIS.has(tablename)) continue;
 
     if (ISENCOES.has(`${tablename}:${policyname}`)) continue;
