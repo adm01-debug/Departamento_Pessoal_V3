@@ -26097,7 +26097,7 @@ export type Database = {
       _purge_audit_log_internal: { Args: { _dias?: number }; Returns: number }
       _scan_status_anomalies_global: { Args: never; Returns: number }
       admin_list_profiles: {
-        Args: never
+        Args: { p_empresa_id?: string }
         Returns: {
           avatar_url: string | null
           cargo: string | null

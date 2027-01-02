@@ -7,6 +7,7 @@ import UsuariosPage from '@/pages/UsuariosPage';
 
 const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),
+  from: vi.fn(),
   convidar: vi.fn(),
   desativar: vi.fn(),
   listarBloqueios: vi.fn(),
@@ -15,7 +16,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { rpc: mocks.rpc },
+  supabase: { rpc: mocks.rpc, from: mocks.from },
 }));
 
 vi.mock('@/contexts/EmpresaContext', () => ({
@@ -55,24 +56,56 @@ const renderPage = () => {
 };
 
 const PERFIS = [
-  { id: 'u1', nome: 'Ana Souza', telefone: '11999990000', role_display: 'RH' },
-  { id: 'u2', nome: 'Bruno Lima', telefone: null, role_display: 'Gestor' },
+  { id: 'u1', user_id: 'u1', nome: 'Ana Souza', telefone: '11999990000', role_display: 'RH' },
+  { id: 'u2', user_id: 'u2', nome: 'Bruno Lima', telefone: null, role_display: 'Gestor' },
+  { id: 'u3', user_id: 'u3', nome: 'Carla Outra Empresa', telefone: null, role_display: 'RH' },
 ];
+
+// E069: a listagem já filtra por empresa dentro da RPC admin_list_profiles
+// (p_empresa_id) — o mock devolve só os perfis da empresa ativa.
+const PERFIS_EMPRESA = PERFIS.filter((p) => p.user_id !== 'u3');
+
+function mockPerfis(data: typeof PERFIS = PERFIS_EMPRESA, error: { message: string } | null = null) {
+  mocks.rpc.mockResolvedValue({ data, error });
+}
 
 describe('UsuariosPage — convite e desativação', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.rpc.mockResolvedValue({ data: PERFIS, error: null });
+    mockPerfis();
     mocks.convidar.mockResolvedValue({ user_id: 'u3' });
     mocks.desativar.mockResolvedValue({ user_id: 'u2', bloqueado: true, papeis_removidos: ['gestor'] });
     mocks.listarBloqueios.mockResolvedValue({ bloqueios: [] });
   });
 
-  it('lista os usuários vindos de admin_list_profiles', async () => {
+  it('lista os usuários da empresa atual via admin_list_profiles(p_empresa_id)', async () => {
     renderPage();
     expect(await screen.findByText('Ana Souza')).toBeInTheDocument();
     expect(screen.getByText('Bruno Lima')).toBeInTheDocument();
-    expect(mocks.rpc).toHaveBeenCalledWith('admin_list_profiles');
+    expect(mocks.rpc).toHaveBeenCalledWith('admin_list_profiles', {
+      p_empresa_id: '11111111-1111-1111-1111-111111111111',
+    });
+  });
+
+  it('mostra só os usuários vinculados à empresa atual (sem ler user_empresas no front)', async () => {
+    renderPage();
+    expect(await screen.findByText('Ana Souza')).toBeInTheDocument();
+    expect(screen.queryByText('Carla Outra Empresa')).toBeNull();
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it('lista vazia quando ninguém está vinculado à empresa atual', async () => {
+    mockPerfis([]);
+    renderPage();
+    expect(await screen.findByText(/Nenhum usuário/i)).toBeInTheDocument();
+    expect(screen.queryByText('Ana Souza')).toBeNull();
+  });
+
+  it('mostra erro (e não a lista inteira) quando a RPC falha', async () => {
+    mockPerfis(PERFIS, { message: 'permission denied for function admin_list_profiles' });
+    renderPage();
+    expect(await screen.findByTestId('usuarios-erro')).toBeInTheDocument();
+    expect(screen.queryByText('Ana Souza')).toBeNull();
   });
 
   it('só deixa enviar o convite com e-mail válido', async () => {
@@ -141,7 +174,7 @@ describe('UsuariosPage — convite e desativação', () => {
 describe('UsuariosPage — contas travadas por erro de senha', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.rpc.mockResolvedValue({ data: PERFIS, error: null });
+    mockPerfis();
     mocks.listarBloqueios.mockResolvedValue({
       bloqueios: [
         {

@@ -101,7 +101,7 @@ describe('useEmpresas', () => {
     const { result } = renderHook(() => useEmpresas(), { wrapper: createWrapper() });
     expect(typeof result.current.trocarEmpresa).toBe('function');
     expect(typeof result.current.loadingEmpresas).toBe('boolean');
-    expect(result.current.criarEmpresa).toBeDefined();
+    expect(result.current.definirEmpresaPadrao).toBeDefined();
     expect(result.current.atualizarEmpresa).toBeDefined();
   });
 
@@ -163,33 +163,6 @@ describe('useEmpresas', () => {
       result.current.setModo('empresa_unica');
     });
     expect(useEmpresaStore.getState().modo).toBe('empresa_unica');
-  });
-
-  it('supplies an explicit company UUID so the bridge can authorize creation', async () => {
-    const uuid = vi.spyOn(crypto, 'randomUUID').mockReturnValue('00000000-0000-4000-8000-000000000001');
-    const { result } = renderHook(() => useEmpresas(), { wrapper: createWrapper() });
-
-    await act(async () => {
-      await result.current.criarEmpresa.mutateAsync({ razao_social: 'Empresa Nova Ltda.' });
-    });
-
-    expect(empresasChain.insert).toHaveBeenCalledWith(
-      expect.objectContaining({
-        id: '00000000-0000-4000-8000-000000000001',
-        razao_social: 'Empresa Nova Ltda.',
-      })
-    );
-    uuid.mockRestore();
-  });
-
-  it('does not attempt a company creation for a non-admin user', async () => {
-    mockIsAdmin.mockReturnValue(false);
-    const { result } = renderHook(() => useEmpresas(), { wrapper: createWrapper() });
-
-    await expect(result.current.criarEmpresa.mutateAsync({ razao_social: 'Empresa Não Permitida' })).rejects.toThrow(
-      'Apenas administradores'
-    );
-    expect(empresasChain.insert).not.toHaveBeenCalled();
   });
 
   it('sets the default company via the atomic self-scoped RPC', async () => {

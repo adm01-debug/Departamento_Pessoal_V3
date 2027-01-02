@@ -43,6 +43,8 @@ export default function UsuariosPage() {
   const { empresaAtualId } = useEmpresa();
   // RLS de profiles só retorna a própria linha — a listagem admin sai por
   // RPC SECURITY DEFINER estreita (verifica is_admin dentro do banco).
+  // E069: a RPC devolve todos os profiles; só os vinculados à empresa atual
+  // entram na lista (user_empresas tem policy de leitura para admin da empresa).
   const {
     data: profiles,
     isLoading,
@@ -51,7 +53,11 @@ export default function UsuariosPage() {
   } = useQuery({
     queryKey: ['usuarios-profiles', empresaAtualId],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('admin_list_profiles');
+      // A RPC recebe a empresa e filtra os vínculos dentro do banco
+      // (user_empresas está na denylist do gateway — nunca consultar direto).
+      const { data, error } = await supabase.rpc('admin_list_profiles', {
+        p_empresa_id: empresaAtualId ?? undefined,
+      });
       if (error) throw error;
       return data || [];
     },
