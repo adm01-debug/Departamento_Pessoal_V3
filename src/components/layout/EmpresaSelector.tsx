@@ -49,19 +49,14 @@ export function EmpresaSelector(props: EmpresaSelectorProps = {}) {
   // Com props explícitas (sidebar via AppSidebar e testes), usa só elas. Sem
   // props (sidebar sem props), puxa de useEmpresas, que é a fonte onde
   // userEmpresas e todasEmpresas vivem separados.
-  if (!props.empresaAtual && !props.userEmpresas) return <SeletorLigado collapsed={props.collapsed} variant={props.variant} />;
+  if (!props.empresaAtual && !props.userEmpresas)
+    return <SeletorLigado collapsed={props.collapsed} variant={props.variant} />;
   return <SeletorConteudo {...props} />;
 }
 
 function SeletorLigado(props: Pick<EmpresaSelectorProps, 'collapsed' | 'variant'>) {
-  const {
-    empresaAtual,
-    userEmpresas,
-    todasEmpresas,
-    temMultiplasEmpresas,
-    trocarEmpresa,
-    definirEmpresaPadrao,
-  } = useEmpresas();
+  const { empresaAtual, userEmpresas, todasEmpresas, temMultiplasEmpresas, trocarEmpresa, definirEmpresaPadrao } =
+    useEmpresas();
   const vinculadas = (userEmpresas ?? [])
     .map((ue) => {
       const empresa = ue.empresa ?? todasEmpresas?.find((e) => e.id === ue.empresa_id);
@@ -217,9 +212,7 @@ function SeletorConteudo({
                       <span className="text-xs font-body truncate flex-1">
                         {ue.empresa?.nome_fantasia || ue.empresa?.razao_social}
                       </span>
-                      {ehPadrao && (
-                        <span className="text-[10px] font-body text-muted-foreground shrink-0">Padrão</span>
-                      )}
+                      {ehPadrao && <span className="text-[10px] font-body text-muted-foreground shrink-0">Padrão</span>}
                       {ehAtual && <Check className="h-3.5 w-3.5 shrink-0" />}
                     </button>
                     {podeDefinirPadrao && !ehPadrao && (

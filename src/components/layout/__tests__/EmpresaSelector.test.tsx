@@ -62,7 +62,7 @@ describe('EmpresaSelector — consolidação E069 / Etapa 105', () => {
 
   it('AppSidebar consome o seletor do layout e renderiza o EmpresaSwitcher', () => {
     const src = ler('src/components/layout/AppSidebar.tsx');
-    expect(src).toContain("@/components/layout/EmpresaSelector");
+    expect(src).toContain('@/components/layout/EmpresaSelector');
     expect(src).not.toContain('@/components/empresa/EmpresaSelector');
     expect(src).toContain('EmpresaSwitcher');
   });

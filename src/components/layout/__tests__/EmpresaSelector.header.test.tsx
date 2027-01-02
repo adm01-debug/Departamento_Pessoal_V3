@@ -32,15 +32,15 @@ const VINCULOS = [
 
 function renderizar(props: Partial<Parameters<typeof EmpresaSelector>[0]> = {}) {
   return render(
-      <EmpresaSelector
-        collapsed={false}
-        empresaAtual={EMPRESA_ATUAL}
-        userEmpresas={VINCULOS}
-        temMultiplasEmpresas
-        trocarEmpresa={vi.fn()}
-        variant="header"
-        {...props}
-      />
+    <EmpresaSelector
+      collapsed={false}
+      empresaAtual={EMPRESA_ATUAL}
+      userEmpresas={VINCULOS}
+      temMultiplasEmpresas
+      trocarEmpresa={vi.fn()}
+      variant="header"
+      {...props}
+    />
   );
 }
 
@@ -151,14 +151,14 @@ describe('EmpresaSelector — definir padrão e conta sem vínculo', () => {
 describe('EmpresaSelector — variante sidebar (padrão)', () => {
   it('mantém o disclosure INLINE que empurra o conteúdo', () => {
     render(
-          <EmpresaSelector
-          collapsed={false}
-          empresaAtual={EMPRESA_ATUAL}
-          userEmpresas={VINCULOS}
-          temMultiplasEmpresas
-          trocarEmpresa={vi.fn()}
-        />
-      );
+      <EmpresaSelector
+        collapsed={false}
+        empresaAtual={EMPRESA_ATUAL}
+        userEmpresas={VINCULOS}
+        temMultiplasEmpresas
+        trocarEmpresa={vi.fn()}
+      />
+    );
 
     const chip = screen.getByRole('button', { name: /Empresa: Promo Brindes/i });
     expect(chip).toHaveClass('gap-2.5', 'px-3', 'py-2.5');

@@ -53,16 +53,13 @@ export default function UsuariosPage() {
   } = useQuery({
     queryKey: ['usuarios-profiles', empresaAtualId],
     queryFn: async () => {
-      const [{ data, error }, vinculos] = await Promise.all([
-        supabase.rpc('admin_list_profiles'),
-        empresaAtualId
-          ? supabase.from('user_empresas').select('user_id').eq('empresa_id', empresaAtualId)
-          : Promise.resolve({ data: [] as { user_id: string }[], error: null }),
-      ]);
+      // A RPC recebe a empresa e filtra os vínculos dentro do banco
+      // (user_empresas está na denylist do gateway — nunca consultar direto).
+      const { data, error } = await supabase.rpc('admin_list_profiles', {
+        p_empresa_id: empresaAtualId ?? undefined,
+      });
       if (error) throw error;
-      if (vinculos.error) throw vinculos.error;
-      const ids = new Set((vinculos.data ?? []).map((v) => v.user_id));
-      return (data || []).filter((p) => ids.has(p.user_id));
+      return data || [];
     },
   });
 

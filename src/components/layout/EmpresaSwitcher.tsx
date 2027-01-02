@@ -35,12 +35,7 @@ export function EmpresaSwitcher({ collapsed = false }: EmpresaSwitcherProps) {
     userEmpresas,
     definirEmpresaPadrao,
   } = useEmpresas();
-  const {
-    empresas: empresasDoGrupo,
-    coresPorEmpresa,
-    regimePorEmpresa,
-    totalAtivas: totalAtivasGrupo,
-  } = useGrupo();
+  const { empresas: empresasDoGrupo, coresPorEmpresa, regimePorEmpresa, totalAtivas: totalAtivasGrupo } = useGrupo();
   const [open, setOpen] = useState(false);
 
   // E069: lista montada cruzando vínculos com todasEmpresas por empresa_id
@@ -55,10 +50,7 @@ export function EmpresaSwitcher({ collapsed = false }: EmpresaSwitcherProps) {
       .filter((e): e is NonNullable<typeof e> => !!e);
   }, [todasEmpresas, userEmpresas, empresasDoGrupo]);
 
-  const empresasVisiveis = useMemo(
-    () => empresasEscopo.filter((e) => e.ativa !== false),
-    [empresasEscopo]
-  );
+  const empresasVisiveis = useMemo(() => empresasEscopo.filter((e) => e.ativa !== false), [empresasEscopo]);
 
   // E069: consolidado ↔ empresa única só faz sentido com mais de uma empresa
   // ativa no escopo do usuário. Com zero ou uma, o seletor não é renderizado.

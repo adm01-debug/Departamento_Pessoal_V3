@@ -41,7 +41,7 @@ export function useEmpresasMockModule() {
     setModo: vi.fn(),
     loadingEmpresas: false,
     loadingTodas: false,
-      atualizarEmpresa: { mutate: vi.fn(), mutateAsync: vi.fn(), isPending: false },
+    atualizarEmpresa: { mutate: vi.fn(), mutateAsync: vi.fn(), isPending: false },
     associarUsuario: { mutate: vi.fn(), mutateAsync: vi.fn(), isPending: false },
     definirEmpresaPadrao: { mutate: vi.fn(), mutateAsync: vi.fn(), isPending: false },
     trocarEmpresa: vi.fn(),

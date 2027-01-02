@@ -154,7 +154,10 @@ describe('EmpresaSwitcher', () => {
 
   it('renderiza quando há dois vínculos sem o objeto empresa (cruza com todasEmpresas)', () => {
     setupEmpresas({
-      userEmpresas: [{ empresa_id: 'e1', is_default: true }, { empresa_id: 'e2', is_default: false }],
+      userEmpresas: [
+        { empresa_id: 'e1', is_default: true },
+        { empresa_id: 'e2', is_default: false },
+      ],
     });
     render(<EmpresaSwitcher />);
     expect(screen.getByRole('tab', { name: /Grupo/i })).toBeInTheDocument();

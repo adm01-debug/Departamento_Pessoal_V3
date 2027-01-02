@@ -82,7 +82,13 @@ describe('useEmpresa', () => {
   });
 
   it('com 2 vínculos (RPC só com ids) devolve 2 empresas com nome', () => {
-    const outra = { id: 'emp-2', razao_social: 'Filial Norte LTDA', nome_fantasia: 'Filial Norte', cnpj: null, ativa: true };
+    const outra = {
+      id: 'emp-2',
+      razao_social: 'Filial Norte LTDA',
+      nome_fantasia: 'Filial Norte',
+      cnpj: null,
+      ativa: true,
+    };
     mockUseEmpresas.mockReturnValue({
       userEmpresas: [
         { id: 'ue-1', user_id: 'u1', empresa_id: 'emp-1', is_default: true },
