@@ -87,6 +87,18 @@ describe('useOrganograma', () => {
     expect(result.current.dados[0].colaboradores).toHaveLength(1);
   });
 
+  it('filtra departamentos pela empresa selecionada (E069)', async () => {
+    const chains: Record<string, ReturnType<typeof buildChain>> = {};
+    mockFrom.mockImplementation((table: string) => {
+      chains[table] = buildChain([]);
+      return chains[table];
+    });
+    const { result } = renderHook(() => useOrganograma(), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(chains.departamentos.eq).toHaveBeenCalledWith('empresa_id', 'emp-1');
+    expect(chains.v_colaboradores_pii_projetada.eq).toHaveBeenCalledWith('empresa_id', 'emp-1');
+  });
+
   it('exposes refetch function', async () => {
     const { result } = renderHook(() => useOrganograma(), { wrapper });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
