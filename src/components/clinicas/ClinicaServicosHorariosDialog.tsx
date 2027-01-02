@@ -342,7 +342,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
                             </Button>
                           }
                           titulo={`Remover ${s.tipo_exame}?`}
-                          descricao="O exame sai da lista desta clínica. Não há como desfazer."
+                          descricao="O exame sai da lista desta clínica. O RH pode restaurar em Registros excluídos."
                           textoConfirmar="Remover"
                           onConfirm={() => excluirServico.mutate(s.id)}
                           pendente={excluirServico.isPending}
@@ -472,7 +472,7 @@ export function ClinicaServicosHorariosDialog({ clinica, open, onOpenChange }: C
                             </Button>
                           }
                           titulo={`Remover o horário de ${DIAS[h.dia_semana] ?? h.dia_semana}?`}
-                          descricao="A faixa sai da agenda desta clínica. Não há como desfazer."
+                          descricao="A faixa sai da agenda desta clínica. O RH pode restaurar em Registros excluídos."
                           textoConfirmar="Remover"
                           onConfirm={() => excluirHorario.mutate(h.id)}
                           pendente={excluirHorario.isPending}

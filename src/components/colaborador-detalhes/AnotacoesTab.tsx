@@ -124,7 +124,7 @@ export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
                         </Button>
                       }
                       titulo={`Excluir a anotação "${a.titulo}"?`}
-                      descricao="A anotação some da ficha do colaborador. Não há como desfazer."
+                      descricao="A anotação some da ficha do colaborador. O RH pode restaurar em Registros excluídos."
                       onConfirm={() => excluir.mutateAsync(a.id).then(() => undefined)}
                       pendente={excluir.isPending}
                     />
