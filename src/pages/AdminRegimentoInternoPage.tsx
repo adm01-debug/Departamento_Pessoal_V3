@@ -3,6 +3,8 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { csvEscapeCell } from '@/utils/csv';
 import { supabase } from '@/integrations/supabase/client';
+import { RegimentoEmPapel } from '@/components/sst/RegimentoEmPapel';
+import { useRegimentoEmPapel } from '@/hooks/useRegimentoEmPapel';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -133,6 +135,10 @@ const AdminRegimentoInternoPage = () => {
   const dash = regimentoQuery.data?.dash ?? null;
   const pendentes = regimentoQuery.data?.pendentes ?? EMPTY_PEND;
   const loading = regimentoQuery.isPending && !!empresaId;
+
+  // A cópia assinada em papel acompanha o documento vigente: é dele que a pessoa está pendente.
+  const documentoId = dash?.documento?.id;
+  const papel = useRegimentoEmPapel(empresaId ?? undefined, documentoId);
 
   const carregar = () => {
     void regimentoQuery.refetch();
@@ -464,6 +470,7 @@ const AdminRegimentoInternoPage = () => {
                     <TableHead>Departamento</TableHead>
                     <TableHead>Usuário</TableHead>
                     <TableHead>Última Notificação</TableHead>
+                    <TableHead>Assinado em papel</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -486,6 +493,20 @@ const AdminRegimentoInternoPage = () => {
                       </TableCell>
                       <TableCell className="text-xs text-muted-foreground">
                         {p.ultima_notificacao ? new Date(p.ultima_notificacao).toLocaleString('pt-BR') : '—'}
+                      </TableCell>
+                      <TableCell>
+                        {empresaId && documentoId ? (
+                          <RegimentoEmPapel
+                            empresaId={empresaId}
+                            documentoId={documentoId}
+                            colaboradorId={p.colaborador_id}
+                            nome={p.nome}
+                            registro={papel.data?.get(p.colaborador_id)}
+                            falhou={papel.isError}
+                          />
+                        ) : (
+                          <span className="text-xs text-muted-foreground">Publique o documento para registrar</span>
+                        )}
                       </TableCell>
                     </TableRow>
                   ))}

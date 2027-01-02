@@ -19,15 +19,19 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { useSyncedState } from '@/hooks/useSyncedState';
 import { toast } from 'sonner';
 import { Building2, Save } from 'lucide-react';
+import { ExpedienteDoDepartamento } from './ExpedienteDoDepartamento';
+import { FormSelect } from '@/components/forms/FormSelect';
+import { UFS } from '@/constants/ufs';
+import { useCargos } from '@/hooks/useCargos';
 
 interface Props {
   open: boolean;
   onOpenChange: (o: boolean) => void;
   departamento?: Departamento | null;
 }
-
 export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Props) {
   const { criar, atualizar, empresaId } = useDepartamentos();
+  const { cargos } = useCargos();
   const [saving, setSaving] = useState(false);
   // Formulário derivado do departamento em edição; ressincroniza a cada abertura do diálogo.
   const [form, setForm] = useSyncedState(
@@ -39,9 +43,48 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
     open
   );
 
+  // Horario do departamento: so vale para o ponto quando esta inteiro.
+  const [expediente, setExpediente] = useSyncedState(
+    departamento,
+    (d) => ({
+      dias: (d?.expediente_dias ?? []) as number[],
+      entrada: (d?.expediente_entrada ?? '').slice(0, 5),
+      saida: (d?.expediente_saida ?? '').slice(0, 5),
+      intervalo: d?.expediente_intervalo_minutos == null ? '' : String(d.expediente_intervalo_minutos),
+    }),
+    open
+  );
+
+  // Cargo que chefia e cidade: a cidade so vale com o estado.
+  const [chefia, setChefia] = useSyncedState(
+    departamento,
+    (d) => ({
+      cargo_chefe_id: d?.cargo_chefe_id ?? '',
+      cidade: d?.cidade ?? '',
+      uf: d?.uf ?? '',
+    }),
+    open
+  );
+
+  // Vazio vai como null: a constraint do banco exige a semana fechada ou nada.
+  const expedienteData = () => ({
+    expediente_dias: expediente.dias.length > 0 ? expediente.dias : null,
+    expediente_entrada: expediente.entrada || null,
+    expediente_saida: expediente.saida || null,
+    expediente_intervalo_minutos: expediente.intervalo === '' ? null : Number(expediente.intervalo),
+    cargo_chefe_id: chefia.cargo_chefe_id || null,
+    cidade: chefia.cidade.trim() || null,
+    uf: chefia.uf || null,
+  });
+
   const handleSave = async () => {
     if (!form.nome.trim()) {
       toast.error('Informe o nome do departamento');
+      return;
+    }
+    // Cidade e estado andam juntos: uma sem a outra deixaria o cadastro pela metade.
+    if ((chefia.cidade.trim() === '') !== (chefia.uf === '')) {
+      toast.error('Informe a cidade e o estado juntos.');
       return;
     }
     setSaving(true);
@@ -63,9 +106,12 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
             return;
           }
         }
-        await atualizar({ id: departamento.id, data: form });
+        await atualizar({
+          id: departamento.id,
+          data: { nome: form.nome.trim(), ativo: form.ativo, ...expedienteData() },
+        });
       } else {
-        await criar(form);
+        await criar({ ...form, ...expedienteData() });
       }
       onOpenChange(false);
     } catch (e) {
@@ -110,6 +156,39 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
               checked={form.ativo}
               onCheckedChange={(v) => setForm((p) => ({ ...p, ativo: v }))}
             />
+          </div>
+
+          <ExpedienteDoDepartamento value={expediente} onChange={setExpediente} />
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="space-y-2 sm:col-span-3">
+              <FormSelect
+                label="Cargo que chefia"
+                value={chefia.cargo_chefe_id}
+                onChange={(v) => setChefia((p) => ({ ...p, cargo_chefe_id: v }))}
+                options={[{ value: '', label: 'Não define' }, ...cargos.map((c) => ({ value: c.id, label: c.nome }))]}
+              />
+              <p className="text-xs text-muted-foreground">
+                Com uma pessoa nesse cargo, ela é o responsável; sem ninguém ou com duas, fica vazio.
+              </p>
+            </div>
+            <div className="space-y-2 sm:col-span-2">
+              <Label htmlFor="dep-cidade">Cidade</Label>
+              <Input
+                id="dep-cidade"
+                value={chefia.cidade}
+                onChange={(e) => setChefia((p) => ({ ...p, cidade: e.target.value }))}
+                placeholder="Ex: Rio Verde"
+              />
+            </div>
+            <div className="space-y-2">
+              <FormSelect
+                label="Estado"
+                value={chefia.uf}
+                onChange={(v) => setChefia((p) => ({ ...p, uf: v }))}
+                options={[{ value: '', label: '—' }, ...UFS.map((u) => ({ value: u, label: u }))]}
+              />
+            </div>
           </div>
         </div>
 
