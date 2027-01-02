@@ -75,7 +75,7 @@ describe('BeneficiosPage — remover plano', () => {
 
     await user.click(await screen.findByTestId('acao-remover-ben-1'));
     expect(await screen.findByText(/Excluir Vale Cultura\?/i)).toBeInTheDocument();
-    expect(screen.getByText(/exclusão é definitiva/i)).toBeInTheDocument();
+    expect(screen.getByText(/RH pode restaurar em Registros excluídos/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Excluir' }));
     await waitFor(() => expect(beneficioService.excluir).toHaveBeenCalledWith('ben-1', 'emp-1'));

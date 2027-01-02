@@ -233,7 +233,7 @@ export default function NotificacoesPage() {
                 </Button>
               }
               titulo="Apagar as notificações lidas com mais de 30 dias?"
-              descricao="Elas saem da lista e não podem ser recuperadas."
+              descricao="Elas saem da sua lista."
               textoConfirmar="Apagar"
               onConfirm={async () => {
                 try {
@@ -395,7 +395,7 @@ export default function NotificacoesPage() {
                                 {new Date(n.created_at).toLocaleString('pt-BR')}
                               </p>
                             </div>
-                            <div className="flex gap-1 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-opacity">
+                            <div className="flex gap-1 opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 transition-opacity">
                               {!n.lida && (
                                 <Button
                                   aria-label={`Marcar notificação ${n.titulo} como lida`}
@@ -422,7 +422,7 @@ export default function NotificacoesPage() {
                                   </Button>
                                 }
                                 titulo="Excluir esta notificação?"
-                                descricao="Sai da lista e não pode ser recuperada. Sem volta."
+                                descricao="A notificação sai da sua lista."
                                 onConfirm={() => excluirNotificacao.mutateAsync(n.id)}
                                 pendente={excluirNotificacao.isPending && excluirNotificacao.variables === n.id}
                               />

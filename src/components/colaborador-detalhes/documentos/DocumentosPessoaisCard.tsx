@@ -168,11 +168,9 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
     }
   };
 
-  const handleExcluir = async (doc: { id: string; storage_path?: string | null }) => {
+  const handleExcluir = async (doc: { id: string }) => {
     try {
-      // Arquivo primeiro: se o Storage recusar, a linha continua no banco e o
-      // documento segue visível, em vez de virar um objeto órfão com PII.
-      if (doc.storage_path) await removeDocumentFile(BUCKET, doc.storage_path);
+      // Exclusão lógica: o arquivo permanece no cofre e volta com a restauração.
       await excluir.mutateAsync(doc.id);
     } catch (e) {
       toast.error(safeErrorMessage(e, 'Erro ao excluir documento.'));
@@ -351,7 +349,7 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
                             </Button>
                           }
                           titulo="Excluir documento?"
-                          descricao="O arquivo é apagado do armazenamento e some da ficha do colaborador. Não há como desfazer."
+                          descricao="O documento some da ficha do colaborador. O RH pode restaurar em Registros excluídos."
                           onConfirm={() => handleExcluir(d)}
                           pendente={excluir.isPending}
                         />

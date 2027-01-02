@@ -250,7 +250,7 @@ export default function BeneficiosPage() {
                                   descricao={
                                     adesoes > 0
                                       ? `${adesoes} colaborador(es) recebem este benefício. Para não apagar esse histórico, ele será inativado: para de entrar em novos cálculos e em novas adesões, e as adesões atuais continuam registradas.`
-                                      : 'Nenhum colaborador recebe este benefício. A exclusão é definitiva; se quiser manter o histórico, use Inativar.'
+                                      : 'Nenhum colaborador recebe este benefício. O RH pode restaurar em Registros excluídos. Para manter o histórico na lista, use Inativar.'
                                   }
                                   textoConfirmar={adesoes > 0 ? 'Inativar' : 'Excluir'}
                                   reversivel={adesoes > 0}

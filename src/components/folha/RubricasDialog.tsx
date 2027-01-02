@@ -410,7 +410,7 @@ export function RubricasDialog() {
                             </Button>
                           }
                           titulo={`Excluir a rubrica ${rubrica.codigo}?`}
-                          descricao="Ela sai da lista de rubricas e deixa de ser oferecida na folha. Não há como desfazer."
+                          descricao="Ela sai da lista de rubricas e deixa de ser oferecida na folha. O RH pode restaurar em Registros excluídos."
                           onConfirm={() => deleteMutation.mutate(rubrica.id)}
                           pendente={deleteMutation.isPending}
                         />
