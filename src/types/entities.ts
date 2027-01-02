@@ -16,6 +16,8 @@ export interface Departamento {
   nome: string;
   codigo_centro_custo?: string;
   departamento_pai_id?: string;
+  gestor_id?: string | null;
+  responsavel_id?: string | null;
   ativo?: boolean;
   empresa_id?: string;
   created_at?: string;

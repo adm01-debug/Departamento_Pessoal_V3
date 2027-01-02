@@ -45,8 +45,61 @@ vi.mock('@/hooks/useDepartamentos', () => ({
   useDepartamentos: vi.fn(() => ({
     criar: vi.fn(),
     atualizar: vi.fn(),
+    departamentos: [],
   })),
 }));
+
+vi.mock('@/hooks/useColaboradores', () => ({
+  useColaboradores: vi.fn(() => ({ colaboradores: [] })),
+}));
+
+function extrair(children: ReactNode) {
+  let trigger: string | undefined;
+  let placeholder: string | undefined;
+  const items: Array<[string, string]> = [];
+  const visit = (node: ReactNode) => {
+    if (Array.isArray(node)) return node.forEach(visit);
+    if (!node || typeof node !== 'object') return;
+    const el = node as { type?: unknown; props?: Record<string, unknown> };
+    const props = el.props ?? {};
+    const fn = el.type as ((p: Record<string, unknown>) => unknown) | undefined;
+    if (typeof fn === 'function') {
+      const rendered = fn(props) as { type?: { name?: string }; props?: Record<string, unknown> } | null;
+      const nome = rendered?.type?.name;
+      const rp = rendered?.props ?? {};
+      if (nome === 'SelectTrigger') trigger = String(rp.id ?? '');
+      else if (nome === 'SelectValue') placeholder = String(rp.placeholder ?? '');
+      else if (nome === 'SelectItem') {
+        items.push([String(rp.value), String(rp.children)]);
+        return;
+      }
+    }
+    if (props.children) visit(props.children as ReactNode);
+  };
+  visit(children);
+  return { trigger, placeholder, items };
+}
+
+vi.mock('@/components/ui/select', () => {
+  const SelectTrigger = ({ id }: { id?: string }) => <span data-trigger={id} />;
+  const SelectValue = ({ placeholder }: { placeholder?: string }) => <span>{placeholder}</span>;
+  const SelectContent = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
+  const SelectItem = ({ value, children }: { value: string; children?: ReactNode }) => <option value={value}>{children}</option>;
+  const Select = ({ value, onValueChange, children }: { value?: string; onValueChange?: (v: string) => void; children?: ReactNode }) => {
+    const { trigger, placeholder, items } = extrair(children);
+    const opcoes: Array<[string, string]> = items.length || value ? items : [['', placeholder ?? '']];
+    return (
+      <select data-trigger={trigger} value={value ?? ''} onChange={(e) => onValueChange?.(e.target.value)}>
+        {opcoes.map(([v, label]) => (
+          <option key={v} value={v}>
+            {label}
+          </option>
+        ))}
+      </select>
+    );
+  };
+  return { Select, SelectTrigger, SelectValue, SelectContent, SelectItem };
+});
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
@@ -57,6 +110,7 @@ vi.mock('@/services/departamentoService', () => ({
 import { toast } from 'sonner';
 import { useDepartamentos } from '@/hooks/useDepartamentos';
 import { departamentoService } from '@/services/departamentoService';
+
 import { NovoDepartamentoDialog } from '../departamentos/NovoDepartamentoDialog';
 
 describe('NovoDepartamentoDialog', () => {
@@ -111,6 +165,7 @@ describe('NovoDepartamentoDialog', () => {
         criar: vi.fn(),
         atualizar,
         empresaId: 'emp-1',
+        departamentos: [],
       } as unknown as ReturnType<typeof useDepartamentos>);
       vi.mocked(departamentoService.contarColaboradoresVinculados).mockResolvedValue(vinculados);
       const onOpenChange = vi.fn();
@@ -136,8 +191,92 @@ describe('NovoDepartamentoDialog', () => {
 
     it('inativa quando não há colaboradores vinculados', async () => {
       const { atualizar, onOpenChange } = setup(0);
-      await waitFor(() => expect(atualizar).toHaveBeenCalledWith({ id: 'd1', data: { nome: 'RH', ativo: false } }));
+      await waitFor(() =>
+        expect(atualizar).toHaveBeenCalledWith({
+          id: 'd1',
+          data: {
+            nome: 'RH',
+            ativo: false,
+            departamento_pai_id: null,
+            gestor_id: null,
+            responsavel_id: null,
+          },
+        })
+      );
       expect(onOpenChange).toHaveBeenCalledWith(false);
+    });
+  });
+
+  describe('hierarquia (E069)', () => {
+    const lista = [
+      { id: 'd1', nome: 'Diretoria', ativo: true },
+      { id: 'd2', nome: 'RH', ativo: true, departamento_pai_id: 'd1' },
+      { id: 'd3', nome: 'Recrutamento', ativo: true, departamento_pai_id: 'd2' },
+      { id: 'd4', nome: 'Financeiro', ativo: true },
+    ];
+
+    function mockLista() {
+      const atualizar = vi.fn().mockResolvedValue({});
+      const criar = vi.fn().mockResolvedValue({});
+      vi.mocked(useDepartamentos).mockReturnValue({
+        criar,
+        atualizar,
+        empresaId: 'emp-1',
+        departamentos: lista,
+      } as unknown as ReturnType<typeof useDepartamentos>);
+      return { atualizar, criar };
+    }
+
+    it('oferece departamentos pai e exclui o próprio e seus subordinados', () => {
+      mockLista();
+      render(
+        <NovoDepartamentoDialog
+          open={true}
+          onOpenChange={vi.fn()}
+          departamento={{ id: 'd2', nome: 'RH', ativo: true, departamento_pai_id: 'd1' }}
+        />
+      );
+      const opcoes = Array.from(screen.getAllByRole('option')).map((o) => o.textContent);
+      expect(opcoes).toContain('Diretoria');
+      expect(opcoes).toContain('Financeiro');
+      expect(opcoes).not.toContain('RH');
+      expect(opcoes).not.toContain('Recrutamento');
+    });
+
+    it('grava o pai escolhido e trata "nenhum" como nulo', async () => {
+      const { criar } = mockLista();
+      const onOpenChange = vi.fn();
+      render(<NovoDepartamentoDialog open={true} onOpenChange={onOpenChange} />);
+      fireEvent.change(document.getElementById('novo-dep-nome')!, { target: { value: 'Compras' } });
+      const selects = screen.getAllByRole('combobox');
+      fireEvent.change(selects[0], { target: { value: 'd4' } });
+      fireEvent.change(selects[1], { target: { value: 'c9' } });
+      fireEvent.click(screen.getByRole('button', { name: /Criar Departamento/i }));
+      await waitFor(() =>
+        expect(criar).toHaveBeenCalledWith({
+          nome: 'Compras',
+          ativo: true,
+          departamento_pai_id: 'd4',
+          gestor_id: 'c9',
+          responsavel_id: null,
+        })
+      );
+    });
+
+    it('bloqueia escolher a si mesmo ou um subordinado como pai', async () => {
+      const { atualizar } = mockLista();
+      render(
+        <NovoDepartamentoDialog
+          open={true}
+          onOpenChange={vi.fn()}
+          departamento={{ id: 'd2', nome: 'RH', ativo: true, departamento_pai_id: 'd1' }}
+        />
+      );
+      const selects = screen.getAllByRole('combobox');
+      fireEvent.change(selects[0], { target: { value: 'd3' } });
+      fireEvent.click(screen.getByRole('button', { name: /Salvar/i }));
+      await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('subordinado')));
+      expect(atualizar).not.toHaveBeenCalled();
     });
   });
 });
