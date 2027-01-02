@@ -140,21 +140,6 @@ export default function PremiacoesPage() {
   const [detalhe, setDetalhe] = React.useState<MetricasCampanha | null>(null);
   const [visaoGeralExpandida, setVisaoGeralExpandida] = React.useState(false);
 
-  /**
-   * Cada ativação da aba Simulador ROI recebe um token novo: os KPIs do
-   * simulador usam esse token para rodar a contagem UMA vez por acesso.
-   */
-  const selecionarAba = (valor: string) => {
-    if (valor === 'simulador' && activeTab !== 'simulador') {
-      try {
-        sessionStorage.setItem('dp-premiacoes-roi-kpi-acesso', String(Date.now()));
-      } catch {
-        /* sessionStorage indisponível: a contagem segue pelo guard de mount */
-      }
-    }
-    setAba(valor);
-  };
-
   const {
     data: campanhas = [],
     isLoading: loadCampanhas,
@@ -393,7 +378,7 @@ export default function PremiacoesPage() {
   };
   const irParaAba = (destino: string) => {
     setDetalhe(null);
-    selecionarAba(destino);
+    setAba(destino);
   };
 
   const mensagemVazia =
@@ -418,14 +403,14 @@ export default function PremiacoesPage() {
             `initial={false}` do `PageTransition` bloquearia o keyframe `hidden`
             dos `motion.*` descendentes. Não renderiza DOM próprio. */}
         <EntradaPresenca>
-          <Tabs value={activeTab} onValueChange={selecionarAba} className="space-y-3.5">
+          <Tabs value={activeTab} onValueChange={setAba} className="space-y-3.5">
             {/* 1 · Navegação: a MESMA tablist de Gestão de Desempenho, mais a
                 exportação (com trilha LGPD) e a criação de campanha. */}
             <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center">
               <motion.div {...entradaCard(indiceEntrada('navegacao', 0))} className="min-w-0 lg:flex-1">
                 <AnimatedTabsList
                   value={activeTab}
-                  onValueChange={selecionarAba}
+                  onValueChange={setAba}
                   containerClassName="h-11 w-full rounded-xl border border-border bg-card/50 p-1 overflow-x-auto lg:min-w-0 lg:flex-1 lg:overflow-visible"
                   highlightClassName="rounded-lg bg-background shadow-xs"
                   listClassName="flex h-full w-full items-center justify-start gap-1 text-muted-foreground lg:grid lg:grid-cols-4"

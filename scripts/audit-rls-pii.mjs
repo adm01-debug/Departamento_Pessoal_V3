@@ -33,6 +33,8 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { semAlvo } from './lib/audit-alvo.mjs';
 
 /** Profundidade máxima de inlining de funções dentro de um predicado. */
@@ -173,6 +175,7 @@ SELECT
   p.tablename,
   p.policyname,
   p.cmd,
+  p.permissive,
   array_to_string(p.roles, ','),
   replace(coalesce(p.qual, '') || ' | ' || coalesce(p.with_check, ''), E'\\n', ' ')
 FROM pg_policies p
@@ -258,6 +261,11 @@ function main() {
     return 1;
   }
 
+  return auditarPoliticas(policyOutput, functionOutput).ok ? 0 : 1;
+}
+
+function auditarPoliticas(policyOutput, functionOutput) {
+  // Função pura para teste: recebe as saídas texto das consultas do auditor.
   // O corpo pode conter TAB (indentação), que é também o separador de campos:
   // reagrupa tudo após o nome, senão o helper era truncado no primeiro TAB.
   const bodies = parseRows(functionOutput, 2).map(([name, ...src]) => [name, src.join(' ')]);
@@ -276,8 +284,12 @@ function main() {
   const warnings = [];
   let inspected = 0;
 
-  for (const [tablename, policyname, cmd, roles, rawExpr] of parseRows(policyOutput, 5)) {
+  for (const [tablename, policyname, cmd, permissive, roles, rawExpr] of parseRows(policyOutput, 6)) {
     if (ALLOWLIST.has(tablename)) continue;
+    // RESTRICTIVE so restringe: combina por E e nunca concede acesso, entao nao
+    // precisa (nem pode) carregar escopo de tenant. Ex.: condicao de linha
+    // "arquivado_em IS NULL" em dependentes. So PERMISSIVE precisa correlacionar.
+    if ((permissive ?? '').toUpperCase() !== 'PERMISSIVE') continue;
     inspected += 1;
 
     const excecao = POLICY_EXCEPTIONS.get(`${tablename}.${policyname}`);
@@ -334,7 +346,7 @@ function main() {
       '[rls-pii] ERRO: 0 políticas sobre tabelas com PII auditadas — schema vazio ou alvo errado; ' +
         'revise também a heurística PII_COLUMN_RE e o ALLOWLIST. Falso verde bloqueado.'
     );
-    return 1;
+    return { inspected, violations, warnings, ok: false };
   }
 
   for (const w of warnings) {
@@ -346,7 +358,7 @@ function main() {
       `[rls-pii] OK — ${inspected} política(s) sobre tabelas com PII, todas correlacionadas ` +
         `(${warnings.length} aviso(s) não bloqueante(s)).`
     );
-    return 0;
+    return { inspected, violations, warnings, ok: true };
   }
 
   console.error(`\n[rls-pii] ${violations.length} política(s) sobre PII sem isolamento comprovado:\n`);
@@ -360,7 +372,12 @@ function main() {
       '  com auth.uid(), e restrinja a role para "authenticated".\n' +
       '  Tabela de referência sem PII de pessoa? Justifique na ALLOWLIST de scripts/audit-rls-pii.mjs.\n'
   );
-  return 1;
+  return { inspected, violations, warnings, ok: false };
 }
 
-process.exit(main());
+const SELF = fileURLToPath(import.meta.url);
+if (process.argv[1] && resolve(process.argv[1]) === SELF) {
+  process.exit(main());
+}
+
+export { auditarPoliticas };
