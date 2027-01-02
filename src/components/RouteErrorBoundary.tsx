@@ -90,8 +90,21 @@ export class RouteErrorBoundary extends Component<Props, State> {
     window.location.href = '/dashboard';
   };
 
-  handleReport = () => {
-    toast.success('Relatório de erro enviado para a equipe técnica.');
+  handleReport = async () => {
+    try {
+      // E046: o relatório vai pelo loggerService (mesmo caminho do erro capturado em
+      // componentDidCatch — banco + Sentry). `log` é o que rejeita quando não gravou.
+      const erro = this.state.error;
+      await loggerService.log(
+        'error',
+        `Relatório manual de erro na tela: ${erro?.message ?? 'erro desconhecido'}`,
+        { origem: 'RouteErrorBoundary' },
+        erro?.stack
+      );
+      toast.success('Relatório de erro enviado para a equipe técnica.');
+    } catch {
+      toast.error('Não foi possível enviar o relatório agora. Tente novamente.');
+    }
   };
 
   render() {

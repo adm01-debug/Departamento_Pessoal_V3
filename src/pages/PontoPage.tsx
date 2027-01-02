@@ -555,21 +555,10 @@ export default function PontoPage() {
         <div className="flex flex-wrap items-center gap-2 text-caption text-muted-foreground">
           {' '}
           <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-          <p>ambiente certificado MTP 671/21</p>
+          <p>cada batida guarda data, hora, local e selo de integridade</p>
           <p className="hidden md:inline">
-            — integridade de dados garantida por criptografia de ponta a ponta e auditoria em tempo real.
+            — a foto do registro fica guardada para conferência do RH quando a empresa exige.
           </p>
-          <div className="hidden items-center gap-2 md:flex">
-            <Badge
-              variant="outline"
-              className="text-caption font-bold bg-success/10 text-success border-success/30 px-2 py-1"
-            >
-              REP-P HOMOLOGADO
-            </Badge>
-            <Badge variant="outline" className="text-badge font-bold bg-info/10 text-info border-info/30 px-2 py-1">
-              BIOMETRIA ATIVA
-            </Badge>
-          </div>
         </div>
 
         {carregandoPonto ? (
