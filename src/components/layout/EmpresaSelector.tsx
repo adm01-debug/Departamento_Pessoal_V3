@@ -200,6 +200,8 @@ function SeletorConteudo({
                 return (
                   <div key={ue.empresa_id} className="flex items-center gap-0.5">
                     <button
+                      type="button"
+                      aria-current={ehAtual ? 'true' : undefined}
                       onClick={() => {
                         trocarEmpresa?.(ue.empresa_id);
                         setMenuOpen(false);

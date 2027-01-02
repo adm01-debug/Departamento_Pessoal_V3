@@ -768,6 +768,7 @@ export function AppSidebar({ onSearchOpen, collapsed = false, onToggleCollapsed 
   const navigate = useNavigate();
   const { user, signOut, isAdmin } = useAuth();
   const { pode } = usePermissions();
+  const { temMultiplasEmpresas } = useEmpresas();
   const veComissao = useVeComissao(!!user && !isAdmin && !pode('folha', 'read'));
   const visibleGroups = useMemo(() => filtrarMenu(menuGroups, isAdmin, pode, veComissao), [isAdmin, pode, veComissao]);
   const { isInstallable, installApp } = usePWA();
@@ -861,7 +862,7 @@ export function AppSidebar({ onSearchOpen, collapsed = false, onToggleCollapsed 
           {!collapsed && (
             <div className="pt-1">
               <EmpresaSelector collapsed={false} />
-              <EmpresaSwitcher />
+              {temMultiplasEmpresas && <EmpresaSwitcher />}
             </div>
           )}
         </div>
