@@ -16,7 +16,6 @@
  */
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { MemoryRouter } from 'react-router-dom';
 import { EmpresaSelector } from '../EmpresaSelector';
 
 const EMPRESA_ATUAL = {
@@ -33,17 +32,15 @@ const VINCULOS = [
 
 function renderizar(props: Partial<Parameters<typeof EmpresaSelector>[0]> = {}) {
   return render(
-    <MemoryRouter>
-      <EmpresaSelector
-        collapsed={false}
-        empresaAtual={EMPRESA_ATUAL}
-        userEmpresas={VINCULOS}
-        temMultiplasEmpresas
-        trocarEmpresa={vi.fn()}
-        variant="header"
-        {...props}
-      />
-    </MemoryRouter>
+    <EmpresaSelector
+      collapsed={false}
+      empresaAtual={EMPRESA_ATUAL}
+      userEmpresas={VINCULOS}
+      temMultiplasEmpresas
+      trocarEmpresa={vi.fn()}
+      variant="header"
+      {...props}
+    />
   );
 }
 
@@ -118,18 +115,49 @@ describe('EmpresaSelector — variante header', () => {
   });
 });
 
+describe('EmpresaSelector — definir padrão e conta sem vínculo', () => {
+  it('oferece o botão "Definir como padrão" só para a empresa que não é padrão e chama o callback', () => {
+    const definirEmpresaPadrao = vi.fn();
+    renderizar({ definirEmpresaPadrao, empresaPadraoId: 'e1' });
+
+    fireEvent.click(screen.getByRole('button', { name: /Empresa: Promo Brindes/i }));
+
+    expect(screen.queryByRole('button', { name: /Definir Promo Brindes \(Demo\) como padrão/i })).toBeNull();
+    const botaoPadrao = screen.getByRole('button', { name: /Definir Filial Norte \(Demo\) como padrão/i });
+    fireEvent.click(botaoPadrao);
+
+    expect(definirEmpresaPadrao).toHaveBeenCalledTimes(1);
+    expect(definirEmpresaPadrao).toHaveBeenCalledWith('e2');
+  });
+
+  it('sem o callback não exibe o botão de definir padrão', () => {
+    renderizar();
+    fireEvent.click(screen.getByRole('button', { name: /Empresa: Promo Brindes/i }));
+
+    expect(screen.queryByRole('button', { name: /Definir .* como padrão/i })).toBeNull();
+  });
+
+  it('conta sem empresa recebe aviso de status sem ação que escreve em banco (Etapa 105)', () => {
+    renderizar({ empresaAtual: null, userEmpresas: [], temMultiplasEmpresas: false });
+
+    const aviso = screen.getByRole('status');
+    expect(aviso).toHaveTextContent(/não está vinculada a nenhuma empresa/i);
+    expect(aviso).toHaveTextContent(/administrador do RH/i);
+    expect(aviso.querySelector('a, button')).toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+});
+
 describe('EmpresaSelector — variante sidebar (padrão)', () => {
   it('mantém o disclosure INLINE que empurra o conteúdo', () => {
     render(
-      <MemoryRouter>
-        <EmpresaSelector
-          collapsed={false}
-          empresaAtual={EMPRESA_ATUAL}
-          userEmpresas={VINCULOS}
-          temMultiplasEmpresas
-          trocarEmpresa={vi.fn()}
-        />
-      </MemoryRouter>
+      <EmpresaSelector
+        collapsed={false}
+        empresaAtual={EMPRESA_ATUAL}
+        userEmpresas={VINCULOS}
+        temMultiplasEmpresas
+        trocarEmpresa={vi.fn()}
+      />
     );
 
     const chip = screen.getByRole('button', { name: /Empresa: Promo Brindes/i });

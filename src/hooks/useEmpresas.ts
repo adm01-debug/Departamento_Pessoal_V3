@@ -12,8 +12,8 @@ import { persist } from 'zustand/middleware';
 import { safeErrorMessage } from '@/utils/safeError';
 
 import type { RegimeTributario } from '@/constants/regimes';
-import type { Tables } from '@/integrations/supabase/types';
 import { validateTablePayload } from '@/schemas/validate';
+import type { Tables } from '@/integrations/supabase/types';
 
 export interface Empresa {
   id: string;
@@ -132,7 +132,6 @@ interface UseEmpresasReturn {
   setModo: (modo: EmpresaModo) => void;
   loadingEmpresas: boolean;
   loadingTodas: boolean;
-  criarEmpresa: UseMutationResult<Tables<'empresas'>, Error, Partial<Empresa>>;
   atualizarEmpresa: UseMutationResult<Tables<'empresas'>, Error, Partial<Empresa> & { id: string }>;
   associarUsuario: UseMutationResult<unknown, Error, { userId: string; empresaId: string; isDefault?: boolean }>;
   definirEmpresaPadrao: UseMutationResult<void, Error, string>;
@@ -228,55 +227,8 @@ export function useEmpresas(): UseEmpresasReturn {
     }
   }, [primeiraEmpresaId, empresaAtualId, empresaDefault?.id, setEmpresaAtual]);
 
-  // Criar empresa
-  const criarEmpresa = useMutation({
-    mutationFn: async (empresa: Partial<Empresa>) => {
-      // UX guard only; the bridge independently verifies global admin scope
-      // because its external service key bypasses database RLS.
-      if (!isAdmin) throw new Error('Apenas administradores podem criar empresas.');
-      const insertData = {
-        // The generic bridge must authorize tenant writes before Postgres
-        // generates defaults. Supplying the UUID makes new-company creation
-        // explicitly scopeable and rejects unscoped inserts server-side.
-        id: crypto.randomUUID(),
-        razao_social: empresa.razao_social || '',
-        nome_fantasia: empresa.nome_fantasia,
-        cnpj: empresa.cnpj,
-        inscricao_estadual: empresa.inscricao_estadual,
-        inscricao_municipal: empresa.inscricao_municipal,
-        cep: empresa.cep,
-        logradouro: empresa.logradouro,
-        numero: empresa.numero,
-        complemento: empresa.complemento,
-        bairro: empresa.bairro,
-        cidade: empresa.cidade,
-        uf: empresa.uf,
-        telefone: empresa.telefone,
-        email: empresa.email,
-        logo_url: empresa.logo_url,
-        ativa: empresa.ativa ?? true,
-      };
-
-      const { data, error } = await supabase
-        .from('empresas')
-        .insert(validateTablePayload('empresas', insertData, 'useEmpresas:empresas'))
-        .select()
-        .maybeSingle();
-
-      if (error) throw error;
-      return ensureSingleResult(data, 'empresa');
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['todas-empresas'] });
-      queryClient.invalidateQueries({ queryKey: ['user-empresas'] });
-      toast.success('Empresa criada com sucesso!');
-    },
-    onError: (error: Error) => {
-      toast.error(safeErrorMessage(error, 'Erro ao criar empresa.'));
-    },
-  });
-
   // Atualizar empresa
+  // (tipo original: o retorno do PostgREST vem com colunas anuláveis; o tipo do hook é o mesmo do main)
   const atualizarEmpresa = useMutation({
     mutationFn: async ({ id, ...dados }: Partial<Empresa> & { id: string }) => {
       if (!isAdmin) throw new Error('Apenas administradores podem atualizar empresas.');
@@ -299,7 +251,6 @@ export function useEmpresas(): UseEmpresasReturn {
       toast.error(safeErrorMessage(error, 'Erro ao atualizar empresa.'));
     },
   });
-
   // Associar usuário a empresa
   const associarUsuario = useMutation({
     mutationFn: async ({
@@ -329,7 +280,6 @@ export function useEmpresas(): UseEmpresasReturn {
       toast.error(safeErrorMessage(error, 'Erro ao associar usuário.'));
     },
   });
-
   // Definir empresa padrão
   const definirEmpresaPadrao = useMutation({
     mutationFn: async (empresaId: string) => {
@@ -371,7 +321,6 @@ export function useEmpresas(): UseEmpresasReturn {
     setModo,
     loadingEmpresas,
     loadingTodas,
-    criarEmpresa,
     atualizarEmpresa,
     associarUsuario,
     definirEmpresaPadrao,

@@ -10,7 +10,7 @@
  * tela para facilitar a gestão do grupo".
  */
 import { useMemo, useState } from 'react';
-import { Building2, Check, ChevronDown, Layers, Sparkles } from 'lucide-react';
+import { Building2, Check, ChevronDown, Layers, Sparkles, Star } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useGrupo } from '@/hooks/useGrupo';
@@ -24,11 +24,45 @@ interface EmpresaSwitcherProps {
 }
 
 export function EmpresaSwitcher({ collapsed = false }: EmpresaSwitcherProps) {
-  const { empresaAtual, empresaAtualId, isConsolidado, setModo, trocarEmpresa, temMultiplasEmpresas } = useEmpresas();
-  const { empresas, coresPorEmpresa, regimePorEmpresa, totalAtivas } = useGrupo();
+  const {
+    empresaAtual,
+    empresaAtualId,
+    isConsolidado,
+    setModo,
+    trocarEmpresa,
+    temMultiplasEmpresas,
+    todasEmpresas,
+    userEmpresas,
+    definirEmpresaPadrao,
+  } = useEmpresas();
+  const { empresas: empresasDoGrupo, coresPorEmpresa, regimePorEmpresa, totalAtivas: totalAtivasGrupo } = useGrupo();
   const [open, setOpen] = useState(false);
 
-  const empresasVisiveis = useMemo(() => empresas.filter((e) => e.ativa), [empresas]);
+  // E069: lista montada cruzando vínculos com todasEmpresas por empresa_id
+  // (get_my_user_empresas não traz o objeto `empresa`). Sem vínculos, o escopo
+  // do usuário é `todasEmpresas`; `useGrupo` só entra como fallback nos testes
+  // que não mockam useEmpresas com listas.
+  const empresasEscopo = useMemo(() => {
+    const todas = todasEmpresas ?? [];
+    if (!userEmpresas?.length) return todas.length > 0 ? todas : empresasDoGrupo;
+    return userEmpresas
+      .map((ue) => ue.empresa ?? todas.find((e) => e.id === ue.empresa_id))
+      .filter((e): e is NonNullable<typeof e> => !!e);
+  }, [todasEmpresas, userEmpresas, empresasDoGrupo]);
+
+  const empresasVisiveis = useMemo(() => empresasEscopo.filter((e) => e.ativa !== false), [empresasEscopo]);
+
+  // E069: consolidado ↔ empresa única só faz sentido com mais de uma empresa
+  // ativa no escopo do usuário. Com zero ou uma, o seletor não é renderizado.
+  if (empresasVisiveis.length <= 1) return null;
+  // O rótulo do modo consolidado é a contagem do grupo (useGrupo); o guard é o
+  // escopo ativo do usuário.
+  const totalAtivas = totalAtivasGrupo;
+  const multi = temMultiplasEmpresas && empresasVisiveis.length > 1;
+  // E069 item 4: com mais de uma empresa no escopo, o seletor também permite
+  // marcar a empresa padrão de abertura (RPC set_own_default_empresa).
+  const padraoId = userEmpresas?.find((ue) => ue.is_default)?.empresa_id ?? null;
+  const podeDefinirPadrao = !!definirEmpresaPadrao?.mutate;
 
   const labelPrincipal = isConsolidado
     ? 'Grupo Consolidado'
@@ -167,47 +201,61 @@ export function EmpresaSwitcher({ collapsed = false }: EmpresaSwitcherProps) {
 
               {empresasVisiveis.map((e) => {
                 const ativa = !isConsolidado && e.id === empresaAtualId;
+                const ehPadrao = e.id === padraoId;
                 const regime = regimePorEmpresa[e.id];
                 const cor = coresPorEmpresa[e.id];
                 return (
-                  <button
-                    key={e.id}
-                    type="button"
-                    onClick={() => {
-                      setModo('empresa_unica');
-                      trocarEmpresa(e.id);
-                      setOpen(false);
-                    }}
-                    className={cn(
-                      'w-full flex items-center gap-2.5 px-2 py-2 rounded-md text-left transition-colors',
-                      'hover:bg-accent focus-visible:outline-none focus-visible:bg-accent',
-                      ativa && 'bg-accent'
-                    )}
-                  >
-                    <span
-                      className="h-2.5 w-2.5 rounded-full shrink-0 ring-2 ring-background"
-                      style={{ background: cor }}
-                      aria-hidden
-                    />
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate">{e.nome_fantasia ?? e.razao_social}</p>
-                      <p className="text-caption text-muted-foreground truncate">{e.cnpj ?? 'Sem CNPJ'}</p>
-                    </div>
-                    <Badge
-                      variant="outline"
-                      className="text-badge px-1.5 py-0 font-medium shrink-0"
-                      style={{ borderColor: cor, color: cor }}
+                  <div key={e.id} className="flex items-center gap-0.5">
+                    <button
+                      type="button"
+                      aria-current={ativa ? 'true' : undefined}
+                      onClick={() => {
+                        setModo('empresa_unica');
+                        trocarEmpresa(e.id);
+                        setOpen(false);
+                      }}
+                      className={cn(
+                        'flex-1 min-w-0 flex items-center gap-2.5 px-2 py-2 rounded-md text-left transition-colors',
+                        'hover:bg-accent focus-visible:outline-none focus-visible:bg-accent',
+                        ativa && 'bg-accent'
+                      )}
                     >
-                      {regime?.labelCurto ?? '—'}
-                    </Badge>
-                    {ativa && <Check className="h-4 w-4 text-primary shrink-0" />}
-                  </button>
+                      <span
+                        className="h-2.5 w-2.5 rounded-full shrink-0 ring-2 ring-background"
+                        style={{ background: cor }}
+                        aria-hidden
+                      />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium truncate">{e.nome_fantasia ?? e.razao_social}</p>
+                        <p className="text-caption text-muted-foreground truncate">{e.cnpj ?? 'Sem CNPJ'}</p>
+                      </div>
+                      <Badge
+                        variant="outline"
+                        className="text-badge px-1.5 py-0 font-medium shrink-0"
+                        style={{ borderColor: cor, color: cor }}
+                      >
+                        {regime?.labelCurto ?? '—'}
+                      </Badge>
+                      {ativa && <Check className="h-4 w-4 text-primary shrink-0" />}
+                    </button>
+                    {podeDefinirPadrao && !ehPadrao && (
+                      <button
+                        type="button"
+                        onClick={() => definirEmpresaPadrao.mutate(e.id)}
+                        aria-label={`Definir ${e.nome_fantasia ?? e.razao_social ?? 'empresa'} como padrão`}
+                        title="Definir como padrão"
+                        className="h-7 w-7 flex items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-primary transition-colors shrink-0"
+                      >
+                        <Star className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
                 );
               })}
             </div>
           </ScrollArea>
 
-          {!temMultiplasEmpresas && empresasVisiveis.length <= 1 && (
+          {!multi && (
             <div className="px-3 py-2 border-t bg-muted/30 text-caption text-muted-foreground">
               Cadastre mais empresas para habilitar a visão consolidada.
             </div>

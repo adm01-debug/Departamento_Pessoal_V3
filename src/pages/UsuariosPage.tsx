@@ -43,6 +43,8 @@ export default function UsuariosPage() {
   const { empresaAtualId } = useEmpresa();
   // RLS de profiles só retorna a própria linha — a listagem admin sai por
   // RPC SECURITY DEFINER estreita (verifica is_admin dentro do banco).
+  // E069: a RPC devolve todos os profiles; só os vinculados à empresa atual
+  // entram na lista (user_empresas tem policy de leitura para admin da empresa).
   const {
     data: profiles,
     isLoading,
@@ -51,9 +53,16 @@ export default function UsuariosPage() {
   } = useQuery({
     queryKey: ['usuarios-profiles', empresaAtualId],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('admin_list_profiles');
+      const [{ data, error }, vinculos] = await Promise.all([
+        supabase.rpc('admin_list_profiles'),
+        empresaAtualId
+          ? supabase.from('user_empresas').select('user_id').eq('empresa_id', empresaAtualId)
+          : Promise.resolve({ data: [] as { user_id: string }[], error: null }),
+      ]);
       if (error) throw error;
-      return data || [];
+      if (vinculos.error) throw vinculos.error;
+      const ids = new Set((vinculos.data ?? []).map((v) => v.user_id));
+      return (data || []).filter((p) => ids.has(p.user_id));
     },
   });
 
