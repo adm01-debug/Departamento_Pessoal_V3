@@ -300,7 +300,7 @@ export function ContasBancariasTab({ colaboradorId }: { colaboradorId: string })
                         </Button>
                       }
                       titulo="Excluir conta bancária?"
-                      descricao={`A conta ${c.banco_nome || ''} ${c.agencia || ''}/${c.conta || ''} sai da ficha do colaborador e deixa de ser usada em pagamentos. Não há como desfazer.`}
+                      descricao={`A conta ${c.banco_nome || ''} ${c.agencia || ''}/${c.conta || ''} sai da ficha do colaborador e deixa de ser usada em pagamentos. O RH pode restaurar em Registros excluídos.`}
                       onConfirm={() => excluir.mutateAsync(c.id).then(() => undefined)}
                       pendente={excluir.isPending}
                     />

@@ -362,7 +362,8 @@ export function SSTRiscosTab() {
           <DialogHeader>
             <DialogTitle>Excluir risco ambiental</DialogTitle>
             <DialogDescription>
-              O agente sai do inventário e deixa de aparecer no PGR gerado pelo sistema. Não há como desfazer.
+              O agente sai do inventário e deixa de aparecer no PGR gerado pelo sistema. O RH pode restaurar em
+              Registros excluídos.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

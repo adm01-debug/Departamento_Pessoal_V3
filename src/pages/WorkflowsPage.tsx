@@ -425,7 +425,7 @@ export default function WorkflowsPage() {
                               </Button>
                             }
                             titulo={`Excluir o workflow ${w.nome}?`}
-                            descricao="Novas movimentações deixam de seguir este fluxo. Não há como desfazer."
+                            descricao="Novas movimentações deixam de seguir este fluxo. O RH pode restaurar em Registros excluídos."
                             onConfirm={() => excluir.mutateAsync(w.id)}
                             pendente={excluir.isPending}
                           />
