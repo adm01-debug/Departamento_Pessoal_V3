@@ -21045,6 +21045,61 @@ export type Database = {
           },
         ]
       }
+      sst_regimento_papel: {
+        Row: {
+          anexo: string
+          assinado_em: string
+          colaborador_id: string
+          documento_id: string
+          empresa_id: string
+          id: string
+          registrado_em: string
+          registrado_por: string
+        }
+        Insert: {
+          anexo: string
+          assinado_em: string
+          colaborador_id: string
+          documento_id: string
+          empresa_id: string
+          id?: string
+          registrado_em?: string
+          registrado_por?: string
+        }
+        Update: {
+          anexo?: string
+          assinado_em?: string
+          colaborador_id?: string
+          documento_id?: string
+          empresa_id?: string
+          id?: string
+          registrado_em?: string
+          registrado_por?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sst_regimento_papel_colaborador_id_fkey"
+            columns: ["colaborador_id"]
+            isOneToOne: false
+            referencedRelation: "colaboradores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sst_regimento_papel_documento_id_fkey"
+            columns: ["documento_id"]
+            isOneToOne: false
+            referencedRelation: "sst_regimento_documentos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sst_regimento_papel_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sst_regimento_documentos: {
         Row: {
           conteudo_html: string

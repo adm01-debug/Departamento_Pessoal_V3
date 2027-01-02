@@ -556,4 +556,7 @@ $fn$;
 REVOKE ALL ON FUNCTION public.estrutura_carregar(uuid, jsonb, boolean) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.estrutura_carregar(uuid, jsonb, boolean) TO authenticated, service_role;
 
+-- Tabelas novas entram na guarda de excluidos (20261226230000).
+SELECT public.aplicar_trilha_exclusao();
+
 RESET lock_timeout;
