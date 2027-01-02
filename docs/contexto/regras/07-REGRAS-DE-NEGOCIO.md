@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1e71232132` · branch `main` · 2027-01-02 01:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f89d5cc637` · branch `main` · 2027-01-02 06:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6380,7 +6380,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `admin` | `supabase/rollback/20261228091000_adiantamento_13_ferias_metade_do_salario_rollback.sql` |
 
-## K. Testes como especificação (13500 testes em 1224 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (13508 testes em 1226 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6684,7 +6684,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/pages/__tests__/ConferenciaCadastroPage.test.tsx` | 13 | Conferência de Cadastro · a rota pede a permissão do RH e o segundo fator · mostra o valor de cada origem, por pessoa, e registra quem abriu · grava as escolhas da pessoa de uma vez, inclusive um valor digitado … |
 | `src/pages/__tests__/folhaResumo.test.ts` | 13 | buildFolhaResumo · aggregates only the item rows attached to the selected payroll header · keeps the selected header identity and state when it has no item rows · buildFolhaResumo — custo patronal pelo cadastro da empresa … |
 | `src/services/__tests__/historicoContratoService.test.ts` | 13 | historicoContratoService.listar · returns historico for given colaboradorId · returns empty array when data is null · filters by colaborador_id … |
-| … +924 linhas — lista completa em `context.json` | | |
+| … +926 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

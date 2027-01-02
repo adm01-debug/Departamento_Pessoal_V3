@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1e712321329b1f90e4c2e7e2394e320ede6f1062",
+  "commit": "f89d5cc6374bbf3747af59f177e80e0f0d6bb4d5",
   "branch": "main",
-  "data_commit": "2027-01-01T22:37:16-03:00",
+  "data_commit": "2027-01-02T03:32:47-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "f89d5cc",
+    "data": "2027-01-02",
+    "assunto": "test(folha): prova a troca das tabelas de 2027 e o aviso no holerite (#2260)"
+   },
    {
     "sha": "1e71232",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "126abcb",
     "data": "2026-12-30",
     "assunto": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#1863)"
-   },
-   {
-    "sha": "06ec1e6",
-    "data": "2026-12-30",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#2147)"
    }
   ],
-  "arquivos_mudados_7d": 1306,
+  "arquivos_mudados_7d": 1224,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5790,
-  "arquivos_codigo": 3209,
-  "linhas_codigo": 609307,
+  "arquivos_total": 5792,
+  "arquivos_codigo": 3211,
+  "linhas_codigo": 609454,
   "rotas": 128,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 467,
   "migrations": 1716,
   "cron_jobs": 47,
-  "testes": 1275,
+  "testes": 1277,
   "workflows": 24,
   "scripts": 305,
   "docs_md": 473
@@ -1311,8 +1311,8 @@
    "linhas": 3
   },
   "src/calculators": {
-   "arquivos": 32,
-   "linhas": 3244
+   "arquivos": 33,
+   "linhas": 3322
   },
   "src/components": {
    "arquivos": 1376,
@@ -1383,8 +1383,8 @@
    "linhas": 1050
   },
   "src/utils": {
-   "arquivos": 99,
-   "linhas": 12386
+   "arquivos": 100,
+   "linhas": 12455
   },
   "stylelint.config.js": {
    "arquivos": 1,

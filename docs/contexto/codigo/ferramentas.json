@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2881)",
+   "TypeScript (2883)",
    "SQL (1841)",
    "Markdown (473)",
    "JavaScript (320)",
@@ -2223,6 +2223,10 @@
     "arquivos": 2
    },
    {
+    "host": "www.gov.br",
+    "arquivos": 2
+   },
+   {
     "host": "x.supabase.co",
     "arquivos": 2
    },
@@ -2460,10 +2464,6 @@
    },
    {
     "host": "updates.push.services.mozilla.com",
-    "arquivos": 1
-   },
-   {
-    "host": "www.gov.br",
     "arquivos": 1
    },
    {

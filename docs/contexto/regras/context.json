@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1e712321329b1f90e4c2e7e2394e320ede6f1062",
+  "sha": "f89d5cc6374bbf3747af59f177e80e0f0d6bb4d5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2027-01-02 01:38 UTC",
-  "files_total": 5808,
-  "code_files": 5048,
-  "code_lines": 741369
+  "generated_at": "2027-01-02 06:33 UTC",
+  "files_total": 5810,
+  "code_files": 5050,
+  "code_lines": 741516
  },
  "version": "1.3.2",
- "facts_hash": "528bafb9e0f8337e",
+ "facts_hash": "254bc0eb531f0fa3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -423,7 +423,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1841,
-   ".ts": 1512,
+   ".ts": 1514,
    ".tsx": 1369,
    ".mjs": 298,
    ".cjs": 12,
@@ -126366,8 +126366,8 @@
   },
   {
    "module": "src/calculators",
-   "files": 32,
-   "lines": 3244,
+   "files": 33,
+   "lines": 3322,
    "tables": [],
    "exports": [
     "adicionalNoturno.ts: HORA_NOTURNA_INICIO_MIN, HORA_NOTURNA_FIM_MIN, FATOR_HORA_REDUZIDA, horaParaMinutos, minutosNoturnos, ResultadoAdicionalNoturno",
@@ -126431,6 +126431,7 @@
     "src/calculators/__tests__/scenarios.test.ts",
     "src/calculators/__tests__/tabelas.test.ts",
     "src/calculators/__tests__/trabalhista-base.test.ts",
+    "src/calculators/__tests__/trocaVigencia2027.test.ts",
     "src/calculators/__tests__/verbas-oficiais.test.ts"
    ]
   },
@@ -128165,8 +128166,8 @@
   },
   {
    "module": "src/utils",
-   "files": 99,
-   "lines": 12386,
+   "files": 100,
+   "lines": 12455,
    "tables": [
     "asos",
     "colaboradores",
@@ -128294,6 +128295,7 @@
     "src/utils/__tests__/auditIntegration.test.ts",
     "src/utils/__tests__/auditLogger.test.ts",
     "src/utils/__tests__/avisoFeriasPDF.test.ts",
+    "src/utils/__tests__/avisoProvisorioHolerite.test.ts",
     "src/utils/__tests__/calculoFerias.test.ts",
     "src/utils/__tests__/cofreLocal.test.ts",
     "src/utils/__tests__/comunicadoFeriasColetivasPDF.test.ts",
@@ -128329,8 +128331,7 @@
     "src/utils/__tests__/safeUrl.test.ts",
     "src/utils/__tests__/sanitizeHtml.test.ts",
     "src/utils/__tests__/secureJson.test.ts",
-    "src/utils/__tests__/toError.test.ts",
-    "src/utils/__tests__/uploadValidation.test.ts"
+    "src/utils/__tests__/toError.test.ts"
    ]
   },
   {
@@ -208831,6 +208832,26 @@
     "name": "proportional for 1 month"
    },
    {
+    "file": "src/calculators/__tests__/trocaVigencia2027.test.ts",
+    "name": "E028: portaria de 2027 lançada na fonte"
+   },
+   {
+    "file": "src/calculators/__tests__/trocaVigencia2027.test.ts",
+    "name": "antes da portaria, 01/2027 é provisório e o aviso aparece"
+   },
+   {
+    "file": "src/calculators/__tests__/trocaVigencia2027.test.ts",
+    "name": "com a portaria, o motor real de INSS de 01/2027 usa a tabela nova"
+   },
+   {
+    "file": "src/calculators/__tests__/trocaVigencia2027.test.ts",
+    "name": "com a portaria, o aviso de provisório some (e 12/2026 não muda)"
+   },
+   {
+    "file": "src/calculators/__tests__/trocaVigencia2027.test.ts",
+    "name": "a troca não invade competência fechada: o teto de 12/2026 continua o oficial"
+   },
+   {
     "file": "src/calculators/__tests__/verbas-oficiais.test.ts",
     "name": "INSS 2026 — Portaria MPS/MF 13/2026, cortando os centavos em cada faixa (MOS eSocial S-1.3, 2.13)"
    },
@@ -253885,6 +253906,18 @@
    {
     "file": "src/utils/__tests__/avisoFeriasPDF.test.ts",
     "name": "handles missing assinatura (returns pending placeholder hash)"
+   },
+   {
+    "file": "src/utils/__tests__/avisoProvisorioHolerite.test.ts",
+    "name": "PDF do holerite e o aviso de tabela provisória"
+   },
+   {
+    "file": "src/utils/__tests__/avisoProvisorioHolerite.test.ts",
+    "name": "com tabela provisória, o documento mostra a frase PROVISÓRIO"
+   },
+   {
+    "file": "src/utils/__tests__/avisoProvisorioHolerite.test.ts",
+    "name": "sem tabela provisória, o documento não mostra PROVISÓRIO"
    },
    {
     "file": "src/utils/__tests__/calculoFerias.test.ts",
@@ -343368,6 +343401,19 @@
     "proportional for 1 month"
    ]
   },
+  "src/calculators/__tests__/trocaVigencia2027.test.ts": {
+   "path": "src/calculators/__tests__/trocaVigencia2027.test.ts",
+   "lines": 78,
+   "is_test": true,
+   "doc": "E028, ponto 3 do coordenador: com uma vigência de 2027 já lançada na fonte, o cálculo de 01/2027 passa a usar a tabela nova e o aviso de provisório some. Os valores abaixo são FICTÍCIOS e existem só neste teste: não vão para a fonte real (`supabase/functions/_shared/tabelasLegais.ts`) nem para produ …",
+   "tests": [
+    "E028: portaria de 2027 lançada na fonte",
+    "antes da portaria, 01/2027 é provisório e o aviso aparece",
+    "com a portaria, o motor real de INSS de 01/2027 usa a tabela nova",
+    "com a portaria, o aviso de provisório some (e 12/2026 não muda)",
+    "a troca não invade competência fechada: o teto de 12/2026 continua o oficial"
+   ]
+  },
   "src/calculators/__tests__/verbas-oficiais.test.ts": {
    "path": "src/calculators/__tests__/verbas-oficiais.test.ts",
    "lines": 234,
@@ -411448,6 +411494,17 @@
     "handles missing assinatura (returns pending placeholder hash)"
    ]
   },
+  "src/utils/__tests__/avisoProvisorioHolerite.test.ts": {
+   "path": "src/utils/__tests__/avisoProvisorioHolerite.test.ts",
+   "lines": 69,
+   "is_test": true,
+   "doc": "E028: o aviso de PROVISÓRIO sai no documento que o colaborador recebe. Este teste lê o texto realmente entregue ao PDF (mock do jsPDF), não só o código.",
+   "tests": [
+    "PDF do holerite e o aviso de tabela provisória",
+    "com tabela provisória, o documento mostra a frase PROVISÓRIO",
+    "sem tabela provisória, o documento não mostra PROVISÓRIO"
+   ]
+  },
   "src/utils/__tests__/calculoFerias.test.ts": {
    "path": "src/utils/__tests__/calculoFerias.test.ts",
    "lines": 148,
@@ -436041,10 +436098,20 @@
   }
  },
  "git": {
-  "sha": "1e712321329b1f90e4c2e7e2394e320ede6f1062",
+  "sha": "f89d5cc6374bbf3747af59f177e80e0f0d6bb4d5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "f89d5cc",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "test(folha): prova a troca das tabelas de 2027 e o aviso no holerite (#2260)",
+    "files": [
+     "src/calculators/__tests__/trocaVigencia2027.test.ts",
+     "src/utils/__tests__/avisoProvisorioHolerite.test.ts"
+    ]
+   },
    {
     "sha": "1e71232",
     "date": "2027-01-01",
@@ -436627,23 +436694,6 @@
      "src/pages/IndicadoresPessoalPage.tsx",
      "src/pages/PassivoTrabalhistaPage.tsx",
      "src/pages/ProvisoesPage.tsx"
-    ]
-   },
-   {
-    "sha": "e765afc",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(design): painel executivo, indicadores, provisoes e seguranca leem os mesmos tokens (era #2169) (#2181)",
-    "files": [
-     "src/components/beneficios/BeneficiosDashboard.tsx",
-     "src/components/ferias/FeriasDashboard.tsx",
-     "src/components/metabase/MetabaseEmbed.tsx",
-     "src/components/ponto/GestaoPontoAnalytics.tsx",
-     "src/pages/DashboardExecutivoPage.tsx",
-     "src/pages/IndicadoresPessoalPage.tsx",
-     "src/pages/PassivoTrabalhistaPage.tsx",
-     "src/pages/ProvisoesPage.tsx",
-     "src/pages/SegurancaPage.tsx"
     ]
    }
   ],

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1275,
+ "total": 1277,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1225
+  "unit": 1227
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 1016
+   "arquivos": 1018
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -974,6 +974,16 @@
     "src/calculators/trabalhista-base.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/calculators/__tests__/trocaVigencia2027.test.ts",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "supabase/functions/_shared/inss.ts",
+    "supabase/functions/_shared/tabelasLegais.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/calculators/__tests__/verbas-oficiais.test.ts",
@@ -10132,6 +10142,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/utils/__tests__/avisoProvisorioHolerite.test.ts",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/utils/holeritePDF.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/utils/__tests__/calculoFerias.test.ts",
    "tipo": "unit",
    "linhas": 148,
@@ -12883,7 +12902,7 @@
   "src/utils/folha/validadorFolha.ts": 2,
   "src/utils/folhaCalc.ts": 4,
   "src/utils/format.ts": 3,
-  "src/utils/holeritePDF.ts": 1,
+  "src/utils/holeritePDF.ts": 2,
   "src/utils/importacao/columnMap.ts": 3,
   "src/utils/importacao/excelDownload.ts": 1,
   "src/utils/importacao/parser.ts": 1,
@@ -12934,7 +12953,7 @@
   "supabase/functions/_shared/escape.ts": 1,
   "supabase/functions/_shared/feriasNaFolha.ts": 1,
   "supabase/functions/_shared/idempotency.ts": 1,
-  "supabase/functions/_shared/inss.ts": 3,
+  "supabase/functions/_shared/inss.ts": 4,
   "supabase/functions/_shared/integrityHash.ts": 3,
   "supabase/functions/_shared/irrf.ts": 4,
   "supabase/functions/_shared/janelaPontoOffline.ts": 1,
@@ -12962,7 +12981,7 @@
   "supabase/functions/_shared/sentry.ts": 1,
   "supabase/functions/_shared/ssrf-guard.ts": 1,
   "supabase/functions/_shared/supabaseFalso.ts": 14,
-  "supabase/functions/_shared/tabelasLegais.ts": 9,
+  "supabase/functions/_shared/tabelasLegais.ts": 10,
   "supabase/functions/_shared/timestamp.ts": 1,
   "supabase/functions/_shared/trainingImages/allowlist.ts": 1,
   "supabase/functions/_shared/trainingImages/briefing.ts": 1,

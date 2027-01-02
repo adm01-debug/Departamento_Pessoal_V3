@@ -34,7 +34,7 @@
   {
    "modulo": "calculators",
    "arquivos": 10,
-   "testes": 22,
+   "testes": 23,
    "linhas": 852,
    "itens_menu": [],
    "telas": [],
@@ -13890,7 +13890,7 @@
   {
    "modulo": "utils/__tests__",
    "arquivos": 0,
-   "testes": 41,
+   "testes": 42,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
