@@ -13,6 +13,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 
 import type { RegimeTributario } from '@/constants/regimes';
 import { validateTablePayload } from '@/schemas/validate';
+import type { Tables } from '@/integrations/supabase/types';
 
 export interface Empresa {
   id: string;
@@ -131,7 +132,7 @@ interface UseEmpresasReturn {
   setModo: (modo: EmpresaModo) => void;
   loadingEmpresas: boolean;
   loadingTodas: boolean;
-  atualizarEmpresa: UseMutationResult<Empresa, Error, Partial<Empresa> & { id: string }>;
+  atualizarEmpresa: UseMutationResult<Tables<'empresas'>, Error, Partial<Empresa> & { id: string }>;
   associarUsuario: UseMutationResult<unknown, Error, { userId: string; empresaId: string; isDefault?: boolean }>;
   definirEmpresaPadrao: UseMutationResult<void, Error, string>;
   trocarEmpresa: (empresaId: string) => void;
@@ -227,6 +228,7 @@ export function useEmpresas(): UseEmpresasReturn {
   }, [primeiraEmpresaId, empresaAtualId, empresaDefault?.id, setEmpresaAtual]);
 
   // Atualizar empresa
+  // (tipo original: o retorno do PostgREST vem com colunas anuláveis; o tipo do hook é o mesmo do main)
   const atualizarEmpresa = useMutation({
     mutationFn: async ({ id, ...dados }: Partial<Empresa> & { id: string }) => {
       if (!isAdmin) throw new Error('Apenas administradores podem atualizar empresas.');
