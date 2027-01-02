@@ -3558,6 +3558,14 @@
       "reason": "Roda scripts/healthcheck.sh contra um backend local de mentira e trava a conferência do usuário comum; executado pelo CI ao lado do teste de CORS."
     },
     {
+      "id": "legacy-audit-rls-pii-permissive-test",
+      "kind": "legacy",
+      "files": ["scripts/tests/audit-rls-pii-permissive.test.mjs"],
+      "manual": ["node", "--test", "scripts/tests/audit-rls-pii-permissive.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Teste unitário do gate audit-rls-pii.mjs: política RESTRICTIVE não exige escopo; PERMISSIVE sem escopo continua reprovando."
+    },
+    {
       "id": "legacy-healthcheck-pausado",
       "kind": "legacy",
       "files": ["scripts/tests/healthcheck-pausado.test.mjs"],

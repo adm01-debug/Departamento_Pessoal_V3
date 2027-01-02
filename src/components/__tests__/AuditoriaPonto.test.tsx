@@ -96,7 +96,8 @@ async function batida(overrides: Partial<LinhaAuditoriaCrua> = {}): Promise<Linh
 async function cenarioPadrao(): Promise<LinhaAuditoriaCrua[]> {
   const divergente = await batida({ id: 'aud-divergente', registro_id: 'bp-2' });
   const dados: Record<string, unknown> = { ...(divergente.dados_novos ?? {}) };
-  dados.hash_integridade = `0${String(dados.hash_integridade).slice(1)}`;
+  const hash = String(dados.hash_integridade);
+  dados.hash_integridade = `${hash[0] === '0' ? '1' : '0'}${hash.slice(1)}`;
 
   return [
     await batida({ id: 'aud-1' }),
