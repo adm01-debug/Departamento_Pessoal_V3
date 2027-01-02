@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1274,
+ "total": 1275,
  "por_tipo": {
   "contrato": 3,
   "e2e": 41,
   "pytest": 4,
-  "unit": 1224
+  "unit": 1225
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 190
+   "arquivos": 191
   },
   {
    "padrao": "e2e/",
@@ -557,6 +557,15 @@
    "linhas": 55,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "scripts/tests/audit-rls-pii-permissive.test.mjs",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "scripts/audit-rls-pii.mjs"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "scripts/tests/audit-rls-tenant-open.test.mjs",
@@ -1340,7 +1349,7 @@
   {
    "arquivo": "src/components/__tests__/AuditoriaPonto.test.tsx",
    "tipo": "unit",
-   "linhas": 409,
+   "linhas": 410,
    "testa": [
     "src/components/ponto/AuditoriaPonto.tsx",
     "src/components/ponto/centralAuditoria.ts",
@@ -1507,7 +1516,7 @@
   {
    "arquivo": "src/components/__tests__/CalendarioFerias.test.tsx",
    "tipo": "unit",
-   "linhas": 138,
+   "linhas": 139,
    "testa": [
     "src/components/ferias/CalendarioFerias.tsx",
     "src/hooks/useFeriasCursor.ts"
@@ -1593,7 +1602,7 @@
   {
    "arquivo": "src/components/__tests__/centralAuditoria.test.ts",
    "tipo": "unit",
-   "linhas": 312,
+   "linhas": 313,
    "testa": [
     "src/components/ponto/centralAuditoria.ts"
    ],
@@ -11891,6 +11900,7 @@
   "scripts/audit-funcoes-gravacao.mjs": 1,
   "scripts/audit-migration-sidecar.mjs": 1,
   "scripts/audit-migrations-ledger.mjs": 1,
+  "scripts/audit-rls-pii.mjs": 1,
   "scripts/audit-rls-tenant-open.mjs": 1,
   "scripts/autofix/lib.mjs": 1,
   "scripts/autofix/regras/dados.mjs": 1,

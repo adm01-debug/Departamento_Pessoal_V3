@@ -1623,7 +1623,7 @@
   {
    "arquivo": "scripts/audit-rls-least-privilege.mjs",
    "descricao": "* Gate de menor privilégio em RLS.",
-   "linhas": 324,
+   "linhas": 327,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -1640,7 +1640,7 @@
   {
    "arquivo": "scripts/audit-rls-pii.mjs",
    "descricao": "* Gate de regressão de RLS: políticas sobre tabelas com PII precisam",
-   "linhas": 367,
+   "linhas": 384,
    "env": [
     "DATABASE_URL",
     "PGHOST",

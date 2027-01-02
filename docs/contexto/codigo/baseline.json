@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "915ae2deef31b36bde2ee93407a3fb62d94e6c87",
+  "commit": "1e712321329b1f90e4c2e7e2394e320ede6f1062",
   "branch": "main",
-  "data_commit": "2026-12-31T22:25:41Z",
+  "data_commit": "2027-01-01T22:37:16-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "1e71232",
+    "data": "2027-01-01",
+    "assunto": "fix(testes): deixa a main verde na virada do ano e na auditoria de política restritiva (#2256)"
+   },
    {
     "sha": "915ae2d",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "06ec1e6",
     "data": "2026-12-30",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#2147)"
-   },
-   {
-    "sha": "f4d3772",
-    "data": "2026-12-30",
-    "assunto": "infra(banco): coluna empresas.cnae (#2056)"
    }
   ],
-  "arquivos_mudados_7d": 1560,
+  "arquivos_mudados_7d": 1306,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 495
+    "mudancas": 498
    },
    {
     "pasta": "src/components/ponto",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5789,
-  "arquivos_codigo": 3208,
-  "linhas_codigo": 609228,
+  "arquivos_total": 5790,
+  "arquivos_codigo": 3209,
+  "linhas_codigo": 609307,
   "rotas": 128,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 467,
   "migrations": 1716,
   "cron_jobs": 47,
-  "testes": 1274,
+  "testes": 1275,
   "workflows": 24,
   "scripts": 305,
   "docs_md": 473
@@ -1080,11 +1080,11 @@
   },
   "scripts/audit-rls-least-privilege.mjs": {
    "arquivos": 1,
-   "linhas": 324
+   "linhas": 327
   },
   "scripts/audit-rls-pii.mjs": {
    "arquivos": 1,
-   "linhas": 367
+   "linhas": 384
   },
   "scripts/audit-rls-tenant-open.mjs": {
    "arquivos": 1,
@@ -1267,8 +1267,8 @@
    "linhas": 320
   },
   "scripts/tests": {
-   "arquivos": 33,
-   "linhas": 3830
+   "arquivos": 34,
+   "linhas": 3886
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1316,7 +1316,7 @@
   },
   "src/components": {
    "arquivos": 1376,
-   "linhas": 262573
+   "linhas": 262576
   },
   "src/constants": {
    "arquivos": 15,
