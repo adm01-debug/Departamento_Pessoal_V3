@@ -21,10 +21,9 @@ import type { Empresa } from '@/types/entities';
 import { empresaSchema, type EmpresaSchema, type EmpresaSchemaInput } from '@/schemas';
 
 import { useNotification } from '@/contexts';
-import { Building2, MapPin, Phone, Mail, ArrowLeft, Save, Loader2, Camera, ShieldCheck } from 'lucide-react';
+import { Building2, MapPin, Phone, Mail, ArrowLeft, Save, Loader2, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { useFormGuard } from '@/hooks/useFormGuard';
@@ -190,15 +189,12 @@ export default function EmpresaFormPage() {
                 <CardContent className="space-y-6">
                   <div className="flex flex-col md:flex-row gap-6">
                     <div className="flex flex-col items-center gap-3">
-                      <div className="h-32 w-32 rounded-3xl bg-muted flex items-center justify-center border-2 border-dashed border-border relative group cursor-pointer hover:bg-muted/80 transition-colors">
-                        <Camera className="h-8 w-8 text-muted-foreground group-hover:text-primary transition-colors" />
-                        <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 rounded-3xl transition-opacity flex items-center justify-center">
-                          <span className="text-[10px] font-bold uppercase text-primary">Logo Empresa</span>
-                        </div>
+                      <div
+                        className="h-32 w-32 rounded-3xl bg-muted flex items-center justify-center border border-border"
+                        aria-hidden="true"
+                      >
+                        <Building2 className="h-10 w-10 text-muted-foreground" />
                       </div>
-                      <Badge variant="outline" className="rounded-full">
-                        PNG / SVG
-                      </Badge>
                     </div>
                     <div className="flex-1 space-y-4">
                       <div className="grid grid-cols-1 md:grid-cols-1 gap-4">
