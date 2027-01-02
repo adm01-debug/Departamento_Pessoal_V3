@@ -30,6 +30,11 @@ export function EmpresaSwitcher({ collapsed = false }: EmpresaSwitcherProps) {
 
   const empresasVisiveis = useMemo(() => empresas.filter((e) => e.ativa), [empresas]);
 
+  // E069: consolidado ↔ empresa única só faz sentido com mais de uma empresa
+  // ativa. Com zero ou uma, o seletor não oferece escolha de modo.
+  const empresasAtivas = empresas.length > 0 ? empresasVisiveis.length : totalAtivas;
+  if (empresasAtivas <= 1 && !temMultiplasEmpresas) return null;
+
   const labelPrincipal = isConsolidado
     ? 'Grupo Consolidado'
     : empresaAtual?.nome_fantasia || empresaAtual?.razao_social || 'Selecionar empresa';

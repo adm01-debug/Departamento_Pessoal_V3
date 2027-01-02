@@ -22,10 +22,14 @@ const EmpresaContext = createContext<EmpresaContextType | undefined>(undefined);
  */
 export function EmpresaProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
-  const { userEmpresas, empresaAtual, loadingEmpresas, trocarEmpresa } = useEmpresas();
+  const { userEmpresas, todasEmpresas, empresaAtual, loadingEmpresas, trocarEmpresa } = useEmpresas();
 
-  // Map userEmpresas to flat Empresa[] for backward compat
-  const empresas: Empresa[] = (userEmpresas || []).map((ue) => ue.empresa).filter((e): e is Empresa => !!e);
+  // get_my_user_empresas devolve só os ids do vínculo (sem `empresa`); os dados
+  // vêm de `todasEmpresas`. Mantém `ue.empresa` como fallback para quem ainda
+  // fornece o objeto embutido.
+  const empresas: Empresa[] = (userEmpresas || [])
+    .map((ue) => ue.empresa ?? todasEmpresas?.find((e) => e.id === ue.empresa_id))
+    .filter((e): e is Empresa => !!e);
 
   const setEmpresaAtual = (empresa: Empresa | null) => {
     if (empresa) trocarEmpresa(empresa.id);

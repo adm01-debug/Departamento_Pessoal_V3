@@ -3,9 +3,10 @@ import { renderHook, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 
-const { mockTrocarEmpresa, mockInvalidateQueries } = vi.hoisted(() => ({
+const { mockTrocarEmpresa, mockInvalidateQueries, mockUseEmpresas } = vi.hoisted(() => ({
   mockTrocarEmpresa: vi.fn(),
   mockInvalidateQueries: vi.fn().mockResolvedValue(undefined),
+  mockUseEmpresas: vi.fn(),
 }));
 
 const sampleEmpresa = {
@@ -17,13 +18,18 @@ const sampleEmpresa = {
 };
 
 vi.mock('@/hooks/useEmpresas', () => ({
-  useEmpresas: () => ({
+  useEmpresas: () => mockUseEmpresas(),
+}));
+
+beforeEach(() => {
+  mockUseEmpresas.mockReturnValue({
     userEmpresas: [{ id: 'ue-1', user_id: 'u1', empresa_id: 'emp-1', is_default: true, empresa: sampleEmpresa }],
+    todasEmpresas: [sampleEmpresa],
     empresaAtual: sampleEmpresa,
     loadingEmpresas: false,
     trocarEmpresa: mockTrocarEmpresa,
-  }),
-}));
+  });
+});
 
 import { EmpresaProvider, useEmpresa } from '../EmpresaContext';
 
@@ -73,6 +79,22 @@ describe('useEmpresa', () => {
       result.current.setEmpresaAtual(null);
     });
     expect(mockTrocarEmpresa).not.toHaveBeenCalled();
+  });
+
+  it('com 2 vínculos (RPC só com ids) devolve 2 empresas com nome', () => {
+    const outra = { id: 'emp-2', razao_social: 'Filial Norte LTDA', nome_fantasia: 'Filial Norte', cnpj: null, ativa: true };
+    mockUseEmpresas.mockReturnValue({
+      userEmpresas: [
+        { id: 'ue-1', user_id: 'u1', empresa_id: 'emp-1', is_default: true },
+        { id: 'ue-2', user_id: 'u1', empresa_id: 'emp-2', is_default: false },
+      ],
+      todasEmpresas: [sampleEmpresa, outra],
+      empresaAtual: sampleEmpresa,
+      loadingEmpresas: false,
+      trocarEmpresa: mockTrocarEmpresa,
+    });
+    const { result } = renderHook(() => useEmpresa(), { wrapper: createWrapper() });
+    expect(result.current.empresas.map((e) => e.nome_fantasia)).toEqual(['Teste', 'Filial Norte']);
   });
 
   it('refresh calls queryClient.invalidateQueries for expected keys', async () => {
