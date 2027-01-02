@@ -10,6 +10,7 @@ import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { requireAal2 } from '../_shared/aal2.ts';
 import { mustWrite } from '../_shared/db-write.ts';
 import { captureException } from '../_shared/sentry.ts';
 import {
@@ -76,6 +77,7 @@ Deno.serve(async (req) => {
     if (claimsErr || !claims?.user?.id) {
       return createErrorResponse('Não autenticado', 401, 'UNAUTHORIZED');
     }
+    const aal = requireAal2(req); if (!aal.ok) return aal.response!;
     const userId = claims.user.id;
 
     const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);

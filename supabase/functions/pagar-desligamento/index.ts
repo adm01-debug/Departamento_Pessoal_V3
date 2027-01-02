@@ -19,6 +19,7 @@ import {
 } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { requireAal2 } from '../_shared/aal2.ts';
 import { captureException } from '../_shared/sentry.ts';
 import {
   beginIdempotency,
@@ -68,6 +69,7 @@ serve(async (req: Request): Promise<Response> => {
     });
     const { data: { user }, error: userError } = await userClient.auth.getUser();
     if (userError || !user) return createErrorResponse('Sessão inválida', 401, 'UNAUTHORIZED', undefined, req);
+    const aal = requireAal2(req); if (!aal.ok) return aal.response!;
 
     const { data: body, errorResponse } = await validateRequest(req, BodySchema);
     if (errorResponse) return errorResponse;

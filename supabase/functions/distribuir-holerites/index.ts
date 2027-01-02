@@ -6,6 +6,7 @@ import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { requireAal2 } from '../_shared/aal2.ts';
 import { logRpcError } from '../_shared/rpc-error-logging.ts';
 import { avaliarDistribuicao } from './distribuicao.ts';
 import { emLotes, lerTodasAsPaginas, TAMANHO_PAGINA } from './lote.ts';
@@ -109,6 +110,7 @@ serve(async (req: Request): Promise<Response> => {
   if (userErr || !userData?.user) {
     return createErrorResponse('Sessão inválida', 401, 'UNAUTHORIZED');
   }
+  const aal = requireAal2(req); if (!aal.ok) return aal.response!;
   const userId = userData.user.id;
 
   const rlClient = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -420,4 +422,3 @@ serve(async (req: Request): Promise<Response> => {
     return createErrorResponse('Erro interno. Nenhuma nova distribuição ficou bloqueada — verifique os holerites antes de repetir.', 500, 'INTERNAL_SERVER_ERROR');
   }
 });
-
