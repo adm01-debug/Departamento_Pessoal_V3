@@ -47,7 +47,6 @@ import {
   Simulador13Dialog,
   SimuladorWhatIf,
   CNABDialog,
-  RelatorioContabilDialog,
   RubricasDialog,
   CalculoFolhaWizard,
   PagamentoBancarioWizard,
@@ -333,7 +332,6 @@ export default function FolhaPagamentoPage() {
           {/* Folha provisória não fecha nem vai para o banco: precisa ser recalculada antes. */}
           {resumo?.id && !provisoria && <PagamentoBancarioWizard folhaId={resumo.id} />}
           {resumo?.id && !provisoria && <CNABDialog folhaId={resumo.id} />}
-          {resumo?.id && <RelatorioContabilDialog folhaId={resumo.id} />}
         </div>
 
         <FolhaKPIs resumo={resumo} isLoading={isLoading} />

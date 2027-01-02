@@ -29,8 +29,6 @@ export { useValeTransporte } from './useValeTransporte';
 export { useContratos } from './useContratos';
 export { useDesligamentos } from './useDesligamentos';
 export { useDocumentos } from './useDocumentos';
-export { usePDFExport } from './usePDFExport';
-export { useExcelExport } from './useExcelExport';
 export { useESocial } from './useESocial';
 export { useLocaisTrabalho } from './useLocaisTrabalho';
 export { useHistoricoContratos } from './useHistoricoContratos';

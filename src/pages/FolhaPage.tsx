@@ -10,17 +10,7 @@ import { EmptyList } from '@/components/ui/empty-state';
 import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import {
-  Eye,
-  FileText,
-  DollarSign,
-  TrendingUp,
-  TrendingDown,
-  Banknote,
-  Download,
-  FileSpreadsheet,
-  ClipboardList,
-} from 'lucide-react';
+import { Eye, FileText, DollarSign, TrendingUp, TrendingDown, Banknote, ClipboardList } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { FolhaAuditoriaTable } from '@/components/folha/FolhaAuditoriaTable';
 import { CalculoFolhaWizard } from '@/components/folha/CalculoFolhaWizard';
@@ -28,23 +18,13 @@ import { motion } from 'framer-motion';
 
 import { cn } from '@/lib/utils';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
-import { useExcelExport } from '@/hooks/useExcelExport';
-import { usePDFExport } from '@/hooks/usePDFExport';
 import { useFolha } from '@/hooks/useFolha';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function FolhaPage() {
   const [competencia, setCompetencia] = useState('');
   const navigate = useNavigate();
-  const { exportarExcel } = useExcelExport();
-  const { exportarPDF } = usePDFExport();
   const { folhas, isLoading, isError, refetch } = useFolha(competencia || undefined);
 
   // Summary KPIs from loaded data
@@ -57,22 +37,7 @@ export default function FolhaPage() {
     }),
     { proventos: 0, descontos: 0, liquido: 0, count: 0 }
   );
-  const handleExportExcel = () => {
-    if (!folhas?.length) return;
-    exportarExcel('Histórico de Folhas', folhas, [
-      'competencia',
-      'tipo',
-      'total_proventos',
-      'total_descontos',
-      'total_liquido',
-      'status',
-    ]);
-  };
 
-  const handleExportPDF = () => {
-    if (!folhas?.length) return;
-    exportarPDF('Histórico de Folhas', folhas, ['competencia', 'tipo', 'total_liquido', 'status']);
-  };
   return (
     <>
       <PageTitle title="Folha de Pagamento" description="Gestão de folha de pagamento" />
@@ -83,29 +48,7 @@ export default function FolhaPage() {
         gradient="from-primary-glow to-primary"
         actions={
           <div className="flex flex-wrap items-center gap-2">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="rounded-xl font-body flex gap-1.5"
-                  disabled={!folhas?.length}
-                >
-                  <Download className="h-4 w-4" />
-                  Exportar
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="rounded-xl">
-                <DropdownMenuItem onClick={handleExportExcel} className="gap-2 cursor-pointer">
-                  <FileSpreadsheet className="h-4 w-4 text-success" />
-                  Excel (.xlsx)
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleExportPDF} className="gap-2 cursor-pointer">
-                  <FileText className="h-4 w-4 text-destructive" />
-                  PDF (.pdf)
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            className="rounded-xl font-body flex gap-1.5"
             <CalculoFolhaWizard competencia={currentCompetenciaLocal()} />
           </div>
         }

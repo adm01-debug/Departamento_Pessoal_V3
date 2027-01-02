@@ -2,12 +2,12 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/AppSidebar.tsx e os imports de cada tela)",
   "resumo": {
-    "urls": 128,
-    "telas": 121,
-    "itens_de_menu": 101,
-    "urls_admin": 25,
+    "urls": 127,
+    "telas": 120,
+    "itens_de_menu": 100,
+    "urls_admin": 24,
     "urls_publicas": 10,
-    "hooks_distintos": 216,
+    "hooks_distintos": 213,
     "problemas": 0
   },
   "urls": [
@@ -270,15 +270,6 @@
       "layout": false,
       "protegida": true,
       "admin": false,
-      "redireciona": null
-    },
-    {
-      "caminho": "/backup",
-      "componente": "BackupPage",
-      "arquivo": "src/pages/BackupPage.tsx",
-      "layout": false,
-      "protegida": true,
-      "admin": true,
       "redireciona": null
     },
     {
@@ -1687,12 +1678,6 @@
       "so_admin": true
     },
     {
-      "grupo": "Administração",
-      "rotulo": "Backup e Exportação",
-      "caminho": "/backup",
-      "so_admin": true
-    },
-    {
       "grupo": null,
       "rotulo": "Meu Portal",
       "caminho": "/portal"
@@ -2945,7 +2930,7 @@
           "rotulo": "Regimento Interno"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3028,7 +3013,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-        "record_pii_access",
         "set_own_default_empresa",
         "sst_regimento_dashboard",
         "sst_regimento_notificar_pendentes",
@@ -3262,7 +3246,7 @@
           "rotulo": "Telemetria"
         }
       ],
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3364,7 +3348,7 @@
           "rotulo": "Admissões"
         }
       ],
-      "arquivos_lidos": 206,
+      "arquivos_lidos": 203,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -3730,7 +3714,7 @@
           "rotulo": "Afastamentos"
         }
       ],
-      "arquivos_lidos": 56,
+      "arquivos_lidos": 55,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -4394,7 +4378,7 @@
           "rotulo": "Auditoria"
         }
       ],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4409,10 +4393,6 @@
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
-          "nome": "useExcelExport",
-          "arquivo": "src/hooks/useExcelExport.ts"
-        },
-        {
           "nome": "useGrupo",
           "arquivo": "src/hooks/useGrupo.ts"
         },
@@ -4423,10 +4403,6 @@
         {
           "nome": "usePermissions",
           "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePiiMask",
-          "arquivo": "src/hooks/usePiiMask.ts"
         },
         {
           "nome": "usePWA",
@@ -4484,7 +4460,6 @@
         "get_security_alerts_summary",
         "listar_auditoria",
         "log_frontend_error",
-        "record_pii_access",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
@@ -4526,7 +4501,7 @@
           "rotulo": "Avaliação & Performance"
         }
       ],
-      "arquivos_lidos": 243,
+      "arquivos_lidos": 237,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4820,112 +4795,6 @@
       "imports_quebrados": []
     },
     {
-      "arquivo": "src/pages/BackupPage.tsx",
-      "componente": "BackupPage",
-      "urls": [
-        "/backup"
-      ],
-      "menu": [
-        {
-          "grupo": "Administração",
-          "rotulo": "Backup e Exportação"
-        }
-      ],
-      "arquivos_lidos": 31,
-      "hooks": [
-        {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useEmpresa",
-          "arquivo": "src/contexts/EmpresaContext.tsx"
-        },
-        {
-          "nome": "useEmpresas",
-          "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePermissions",
-          "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        },
-        {
-          "nome": "useVeComissao",
-          "arquivo": "src/hooks/useVeComissao.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "admin-retencao-auditoria",
-        "admin-usuarios",
-        "alertas-dp",
-        "assinaturaDigital",
-        "auditoria",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "cnab-remessa",
-        "criptografia",
-        "dctfweb",
-        "emprestimo-consignado",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "importacao",
-        "limpeza",
-        "manutencao-observabilidade",
-        "metricas",
-        "notificacao",
-        "pix-lote",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit"
-      ],
-      "rpcs": [
-        "admin_associar_usuario_empresa",
-        "comissao_pode_ver",
-        "get_my_user_empresas",
-        "get_security_alerts_summary",
-        "log_frontend_error",
-        "record_pii_access",
-        "set_own_default_empresa"
-      ],
-      "tabelas": [
-        "empresas",
-        "permissions",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
-      ],
-      "imports_quebrados": []
-    },
-    {
       "arquivo": "src/pages/BancoHorasPage.tsx",
       "componente": "BancoHorasPage",
       "urls": [
@@ -4937,7 +4806,7 @@
           "rotulo": "Banco de Horas"
         }
       ],
-      "arquivos_lidos": 201,
+      "arquivos_lidos": 195,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5757,7 +5626,7 @@
           "rotulo": "Canal Contabilidade"
         }
       ],
-      "arquivos_lidos": 180,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -6066,7 +5935,7 @@
           "rotulo": "Canal de Ética"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6412,7 +6281,7 @@
           "rotulo": "Centros de Custo"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6731,7 +6600,7 @@
         "/colaboradores/:id"
       ],
       "menu": [],
-      "arquivos_lidos": 234,
+      "arquivos_lidos": 231,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -6968,10 +6837,6 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePDFExport",
-          "arquivo": "src/hooks/usePDFExport.ts"
         },
         {
           "nome": "usePendenciasColaborador",
@@ -7334,7 +7199,7 @@
           "rotulo": "Colaboradores"
         }
       ],
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 39,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7349,20 +7214,12 @@
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
-          "nome": "useExcelExport",
-          "arquivo": "src/hooks/useExcelExport.ts"
-        },
-        {
           "nome": "useGenericCrud",
           "arquivo": "src/hooks/useGenericCrud.ts"
         },
         {
           "nome": "useMovimentoReduzido",
           "arquivo": "src/lib/motionMode.ts"
-        },
-        {
-          "nome": "usePDFExport",
-          "arquivo": "src/hooks/usePDFExport.ts"
         },
         {
           "nome": "usePiiMask",
@@ -7404,7 +7261,7 @@
         "/colaboradores/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 187,
+      "arquivos_lidos": 184,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -7843,7 +7700,7 @@
           "rotulo": "Comunicação Interna"
         }
       ],
-      "arquivos_lidos": 178,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -8253,7 +8110,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 199,
+      "arquivos_lidos": 194,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -8884,7 +8741,7 @@
           "rotulo": "Contratos Gerados"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8973,7 +8830,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-        "record_pii_access",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -9129,7 +8985,7 @@
           "rotulo": "Controle de Acesso"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9430,7 +9286,7 @@
           "rotulo": "Convênios"
         }
       ],
-      "arquivos_lidos": 181,
+      "arquivos_lidos": 178,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -10166,7 +10022,7 @@
           "rotulo": "Descontos & Consignados"
         }
       ],
-      "arquivos_lidos": 187,
+      "arquivos_lidos": 184,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -10492,7 +10348,7 @@
           "rotulo": "Desligamentos"
         }
       ],
-      "arquivos_lidos": 69,
+      "arquivos_lidos": 64,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -10599,7 +10455,6 @@
         "get_security_alerts_summary",
         "listar_auditoria",
         "log_frontend_error",
-        "record_pii_access",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
@@ -10628,7 +10483,7 @@
           "rotulo": "Despesas"
         }
       ],
-      "arquivos_lidos": 180,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11452,7 +11307,7 @@
           "rotulo": "EPIs"
         }
       ],
-      "arquivos_lidos": 183,
+      "arquivos_lidos": 180,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -11761,7 +11616,7 @@
           "rotulo": "Escalas"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12195,7 +12050,7 @@
           "rotulo": "Exames"
         }
       ],
-      "arquivos_lidos": 182,
+      "arquivos_lidos": 179,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12501,7 +12356,7 @@
           "rotulo": "Faltas"
         }
       ],
-      "arquivos_lidos": 178,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -12912,7 +12767,7 @@
           "rotulo": "Férias"
         }
       ],
-      "arquivos_lidos": 150,
+      "arquivos_lidos": 149,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -13584,7 +13439,7 @@
           "rotulo": "Compliance Folha"
         }
       ],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13667,7 +13522,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-        "record_pii_access",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -13686,7 +13540,7 @@
         "/folha/calcular"
       ],
       "menu": [],
-      "arquivos_lidos": 231,
+      "arquivos_lidos": 225,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13735,10 +13589,6 @@
         {
           "nome": "usePermissions",
           "arquivo": "src/hooks/usePermissions.ts"
-        },
-        {
-          "nome": "usePiiMask",
-          "arquivo": "src/hooks/usePiiMask.ts"
         },
         {
           "nome": "usePWA",
@@ -14031,7 +13881,7 @@
           "rotulo": "Folha de Pagamento"
         }
       ],
-      "arquivos_lidos": 79,
+      "arquivos_lidos": 76,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14048,10 +13898,6 @@
         {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useExcelExport",
-          "arquivo": "src/hooks/useExcelExport.ts"
         },
         {
           "nome": "useFolha",
@@ -14072,10 +13918,6 @@
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePDFExport",
-          "arquivo": "src/hooks/usePDFExport.ts"
         },
         {
           "nome": "usePermissions",
@@ -14421,7 +14263,7 @@
           "rotulo": "Holerites"
         }
       ],
-      "arquivos_lidos": 183,
+      "arquivos_lidos": 180,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15366,7 +15208,7 @@
           "rotulo": "LGPD"
         }
       ],
-      "arquivos_lidos": 185,
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -15387,10 +15229,6 @@
         {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/index.ts"
-        },
-        {
-          "nome": "useExportacaoDados",
-          "arquivo": "src/hooks/useExportacaoDados.ts"
         },
         {
           "nome": "useGenericCrud",
@@ -15759,7 +15597,7 @@
           "rotulo": "Lotações"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16061,7 +15899,7 @@
           "rotulo": "Reincidência (Analytics)"
         }
       ],
-      "arquivos_lidos": 33,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16074,10 +15912,6 @@
         {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useExcelExport",
-          "arquivo": "src/hooks/useExcelExport.ts"
         },
         {
           "nome": "useGrupo",
@@ -16173,7 +16007,7 @@
           "rotulo": "Medidas Disciplinares"
         }
       ],
-      "arquivos_lidos": 196,
+      "arquivos_lidos": 193,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -16503,7 +16337,7 @@
           "rotulo": "Movimentações"
         }
       ],
-      "arquivos_lidos": 178,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -16978,7 +16812,7 @@
           "rotulo": "Obrigações Fiscais"
         }
       ],
-      "arquivos_lidos": 189,
+      "arquivos_lidos": 186,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -17533,7 +17367,7 @@
           "rotulo": "Passivo Trabalhista"
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17612,7 +17446,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-        "record_pii_access",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -17638,7 +17471,7 @@
           "rotulo": "Pensões"
         }
       ],
-      "arquivos_lidos": 180,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18049,7 +17882,7 @@
           "rotulo": "Pesquisas de Clima"
         }
       ],
-      "arquivos_lidos": 187,
+      "arquivos_lidos": 184,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18354,7 +18187,7 @@
           "rotulo": "Cargos & Salários (PCS)"
         }
       ],
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -18493,7 +18326,7 @@
           "rotulo": "Planos de Saúde"
         }
       ],
-      "arquivos_lidos": 189,
+      "arquivos_lidos": 186,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -18881,7 +18714,7 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 249,
+      "arquivos_lidos": 246,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -19495,7 +19328,7 @@
           "rotulo": "Premiações"
         }
       ],
-      "arquivos_lidos": 210,
+      "arquivos_lidos": 205,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -19813,7 +19646,7 @@
           "rotulo": "Promo Brindes"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20119,7 +19952,7 @@
           "rotulo": "Provisões"
         }
       ],
-      "arquivos_lidos": 107,
+      "arquivos_lidos": 105,
       "hooks": [
         {
           "nome": "useAuth",
@@ -20349,7 +20182,7 @@
           "rotulo": "Recrutamento"
         }
       ],
-      "arquivos_lidos": 221,
+      "arquivos_lidos": 217,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -20794,7 +20627,7 @@
           "rotulo": "Relatórios"
         }
       ],
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -20813,20 +20646,12 @@
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
-          "nome": "useExcelExport",
-          "arquivo": "src/hooks/useExcelExport.ts"
-        },
-        {
           "nome": "useGrupo",
           "arquivo": "src/hooks/useGrupo.ts"
         },
         {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePDFExport",
-          "arquivo": "src/hooks/usePDFExport.ts"
         },
         {
           "nome": "usePermissions",
@@ -20886,13 +20711,10 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "comissao_pode_ver",
-        "get_audit_trail",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "listar_auditoria",
         "log_frontend_error",
         "record_pii_access",
-        "registrar_auditoria",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -20902,10 +20724,7 @@
         "ferias",
         "folha_itens",
         "folhas_pagamento",
-        "log_envio_relatorios",
-        "notificacoes",
         "permissions",
-        "relatorios_agendados",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -20923,7 +20742,7 @@
           "rotulo": "Rubricas"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21339,7 +21158,7 @@
           "rotulo": "Seguros de Vida"
         }
       ],
-      "arquivos_lidos": 189,
+      "arquivos_lidos": 186,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -21681,7 +21500,7 @@
           "rotulo": "Sindicatos"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -21987,7 +21806,7 @@
           "rotulo": "SST"
         }
       ],
-      "arquivos_lidos": 54,
+      "arquivos_lidos": 51,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -22094,7 +21913,6 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
-        "record_pii_access",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
@@ -22129,7 +21947,7 @@
           "rotulo": "Times"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -22430,7 +22248,7 @@
           "rotulo": "Treinamentos"
         }
       ],
-      "arquivos_lidos": 237,
+      "arquivos_lidos": 234,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -22745,7 +22563,7 @@
           "rotulo": "Turnos & Escalas"
         }
       ],
-      "arquivos_lidos": 196,
+      "arquivos_lidos": 193,
       "hooks": [
         {
           "nome": "useAuth",
@@ -23168,7 +22986,7 @@
           "rotulo": "Vales"
         }
       ],
-      "arquivos_lidos": 178,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -23615,7 +23433,7 @@
           "rotulo": "Workflows"
         }
       ],
-      "arquivos_lidos": 182,
+      "arquivos_lidos": 179,
       "hooks": [
         {
           "nome": "useAbaNaUrl",
@@ -24100,7 +23918,6 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
@@ -24215,7 +24032,6 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
@@ -24677,7 +24493,6 @@
       "telas": [
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/CanalContabilidadePage.tsx",
         "src/pages/CanalEticaPage.tsx",
@@ -24757,7 +24572,6 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
@@ -24886,16 +24700,6 @@
         "src/pages/AmbientesDrPage.tsx"
       ]
     },
-    "useExcelExport": {
-      "arquivo": "src/hooks/useExcelExport.ts",
-      "telas": [
-        "src/pages/AuditoriaPage.tsx",
-        "src/pages/ColaboradoresPage.tsx",
-        "src/pages/FolhaPage.tsx",
-        "src/pages/MedidasAnalyticsPage.tsx",
-        "src/pages/RelatoriosPage.tsx"
-      ]
-    },
     "useExcluirAnotacao": {
       "arquivo": "src/hooks/useColaboradorDetalhes.ts",
       "telas": [
@@ -24943,12 +24747,6 @@
       "telas": [
         "src/pages/DashboardExecutivoPage.tsx",
         "src/pages/DashboardPage.tsx"
-      ]
-    },
-    "useExportacaoDados": {
-      "arquivo": "src/hooks/useExportacaoDados.ts",
-      "telas": [
-        "src/pages/LGPDPage.tsx"
       ]
     },
     "useFaltasColaborador": {
@@ -25107,7 +24905,6 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
@@ -25444,7 +25241,6 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
@@ -25539,15 +25335,6 @@
         "src/pages/OrganogramaPage.tsx"
       ]
     },
-    "usePDFExport": {
-      "arquivo": "src/hooks/usePDFExport.ts",
-      "telas": [
-        "src/pages/ColaboradorDetalhesPage.tsx",
-        "src/pages/ColaboradoresPage.tsx",
-        "src/pages/FolhaPage.tsx",
-        "src/pages/RelatoriosPage.tsx"
-      ]
-    },
     "usePWA": {
       "arquivo": "src/hooks/usePWA.ts",
       "telas": [
@@ -25572,7 +25359,6 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
@@ -25747,7 +25533,6 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
@@ -25834,13 +25619,11 @@
       "telas": [
         "src/pages/AdminPontoDivergenciasPage.tsx",
         "src/pages/AdminRegimentoInternoPage.tsx",
-        "src/pages/AuditoriaPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradoresPage.tsx",
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/DocumentosPage.tsx",
         "src/pages/FolhaCompliancePage.tsx",
-        "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/ImportacaoPage.tsx",
@@ -26141,7 +25924,6 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
@@ -26310,7 +26092,6 @@
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
-        "src/pages/BackupPage.tsx",
         "src/pages/BancoHorasPage.tsx",
         "src/pages/BeneficioFormPage.tsx",
         "src/pages/BeneficiosPage.tsx",
