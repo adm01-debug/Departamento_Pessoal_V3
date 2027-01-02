@@ -744,7 +744,8 @@ jobs:
           20261229124000_candidatos_regimento_e_dependente.sql \
           20261226220000_empresas_cnae.sql \
           20261228170000_aviso_pagamento_ferias_sem_repetir.sql \
-          20261229130000_situacao_de_acesso.sql
+          20261229130000_situacao_de_acesso.sql \
+          20261223120000_remove_residuo_bitrix24.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
