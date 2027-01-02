@@ -21,7 +21,7 @@ interface HeaderProps {
 
 export function Header({ onMenuClick, user, className }: HeaderProps) {
   useAuth();
-  const { empresaAtual, userEmpresas, temMultiplasEmpresas, trocarEmpresa } = useEmpresas();
+  const { empresaAtual, userEmpresas, temMultiplasEmpresas, trocarEmpresa, definirEmpresaPadrao } = useEmpresas();
   const { latency, status } = useSystemHealth();
   const handleSearchClick = () => {
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true }));
@@ -102,6 +102,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
               userEmpresas={userEmpresas}
               temMultiplasEmpresas={temMultiplasEmpresas}
               trocarEmpresa={trocarEmpresa}
+              definirEmpresaPadrao={(id) => definirEmpresaPadrao.mutate(id)}
               variant="header"
             />
           </div>

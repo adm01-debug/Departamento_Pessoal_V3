@@ -25,15 +25,17 @@ interface EmpresaSwitcherProps {
 
 export function EmpresaSwitcher({ collapsed = false }: EmpresaSwitcherProps) {
   const { empresaAtual, empresaAtualId, isConsolidado, setModo, trocarEmpresa, temMultiplasEmpresas } = useEmpresas();
-  const { empresas, coresPorEmpresa, regimePorEmpresa, totalAtivas } = useGrupo();
+  const { empresas, coresPorEmpresa, regimePorEmpresa } = useGrupo();
   const [open, setOpen] = useState(false);
 
   const empresasVisiveis = useMemo(() => empresas.filter((e) => e.ativa), [empresas]);
 
   // E069: consolidado ↔ empresa única só faz sentido com mais de uma empresa
-  // ativa. Com zero ou uma, o seletor não oferece escolha de modo.
-  const empresasAtivas = empresas.length > 0 ? empresasVisiveis.length : totalAtivas;
-  if (empresasAtivas <= 1 && !temMultiplasEmpresas) return null;
+  // ativa. `useGrupo` aplica o mesmo escopo do usuário (RLS), então esta é a
+  // fonte do guard; `totalAtivas` não entra para não abrir o seletor com o
+  // único vínculo do usuário.
+  if (empresasVisiveis.length <= 1) return null;
+  const totalAtivas = empresasVisiveis.length;
 
   const labelPrincipal = isConsolidado
     ? 'Grupo Consolidado'

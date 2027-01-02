@@ -24,9 +24,9 @@ export function EmpresaProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const { userEmpresas, todasEmpresas, empresaAtual, loadingEmpresas, trocarEmpresa } = useEmpresas();
 
-  // get_my_user_empresas devolve só os ids do vínculo (sem `empresa`); os dados
-  // vêm de `todasEmpresas`. Mantém `ue.empresa` como fallback para quem ainda
-  // fornece o objeto embutido.
+  // E069: get_my_user_empresas devolve só os ids do vínculo (sem `empresa`);
+  // os dados vêm de `todasEmpresas`, cruzados por empresa_id. Mantém
+  // `ue.empresa` como fallback para quem ainda fornece o objeto embutido.
   const empresas: Empresa[] = (userEmpresas || [])
     .map((ue) => ue.empresa ?? todasEmpresas?.find((e) => e.id === ue.empresa_id))
     .filter((e): e is Empresa => !!e);
