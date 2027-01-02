@@ -13,7 +13,7 @@ on:
         required: false
         default: 'authenticated'
         type: choice
-        options: [public, authenticated, authenticated-non-admin, mobile-smoke, all]
+        options: [public, authenticated, authenticated-readonly, authenticated-non-admin, mobile-smoke, all]
       ref:
         description: 'Branch/SHA a testar (vazio = branch atual)'
         required: false
@@ -103,6 +103,106 @@ jobs:
         if: always()
         with:
           name: playwright-public-report-${{ github.run_id }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  # Etapa 269 do QA (achado TS-12): antes desta etapa, de 103 testes E2E só os
+  # 24 do projeto `public` bloqueavam merge; os 79 autenticados só rodavam
+  # depois do push em main, quando o defeito já estava em produção. As specs
+  # deste job abrem tela, conferem título/tabela/estado vazio e NÃO escrevem
+  # nada — por isso podem rodar no SHA da PR sem expor as credenciais de
+  # escrita do canônico às quatro identidades E2E. A garantia de que nenhuma
+  # spec que escreve entrou aqui é automática: scripts/e2e/guarda-somente-leitura.mjs
+  # roda antes do Playwright e reprova a PR se achar clique de escrita.
+  playwright-readonly:
+    name: Playwright autenticado somente-leitura (PR)
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04 # ver playwright-public acima: ubuntu-latest=26.04 falta pacotes de fonte
+    timeout-minutes: 20
+    env:
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      VITE_SUPABASE_FUNCTIONS_BASE: /functions/v1
+      E2E_USER_EMAIL: ${{ secrets.E2E_USER_EMAIL }}
+      E2E_USER_PASSWORD: ${{ secrets.E2E_USER_PASSWORD }}
+      E2E_TOTP_SECRET: ${{ secrets.E2E_TOTP_SECRET }}
+      E2E_BASE_URL: http://127.0.0.1:4173
+      VITE_E2E_BYPASS_MFA: 'true'
+      CI: true
+      CI_BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Validate readonly E2E configuration
+        run: |
+          missing=()
+          for name in VITE_SUPABASE_URL VITE_SUPABASE_PUBLISHABLE_KEY E2E_USER_EMAIL E2E_USER_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              missing+=("$name")
+            fi
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            printf '::error::Required readonly E2E configuration is missing: %s\n' "${missing[*]}"
+            exit 1
+          fi
+          test "$VITE_SUPABASE_URL" = 'https://frjbfeamybqsejlvmqbl.supabase.co' || { echo '::error::Readonly E2E target is not canonical'; exit 1; }
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      # Portão antes do Playwright: as specs em e2e/authenticated-readonly/
+      # precisam continuar sem escrita. Sem este passo, alguém moveria uma
+      # spec que salva registro para cá e a suíte passaria a escrever no
+      # canônico a partir de uma PR.
+      - name: Portão somente-leitura das specs (etapa 269)
+        run: node scripts/e2e/guarda-somente-leitura.mjs
+
+      - name: Cache Playwright browsers
+        id: playwright-readonly-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+
+      - name: Install Playwright browsers
+        if: steps.playwright-readonly-cache.outputs.cache-hit != 'true'
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Install Playwright system deps
+        if: steps.playwright-readonly-cache.outputs.cache-hit == 'true'
+        run: ./node_modules/.bin/playwright install-deps chromium
+
+      - name: Run readonly Playwright E2E
+        run: npm run test:e2e:readonly
+
+      # Etapa 282 do QA (achado TS-14). Este job roda com
+      # `VITE_E2E_BYPASS_MFA=true` (acima), que desliga o segundo fator no app.
+      # O projeto `mfa-gate` sobe um SEGUNDO dev server na porta 4174 com a
+      # variável REMOVIDA do ambiente (`env -u`, em playwright.config.ts) e roda
+      # a única spec que percebe o portão de MFA sumindo de `/admin/*`.
+      # Sem este passo, remover o `MfaGate` do `AdminRoute` passaria verde.
+      - name: Run MFA gate Playwright E2E (sem bypass, porta 4174)
+        run: npm run test:e2e:mfa
+
+      - name: Upload readonly Playwright report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: playwright-readonly-report-${{ github.run_id }}
           path: |
             playwright-report/
             test-results/
