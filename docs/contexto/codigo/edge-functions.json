@@ -147,6 +147,7 @@
   "supabase/functions/_shared/trainingImages/supabaseDeps.ts",
   "supabase/functions/_shared/trainingImages/types.ts",
   "supabase/functions/_shared/trainingImages/uuid.ts",
+  "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
   "supabase/functions/_shared/webPush.test.ts",
   "supabase/functions/_shared/webPush.ts"
  ],

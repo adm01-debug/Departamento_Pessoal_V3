@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5e82fc61dc9b51a1ecdca1d94f78a2c864d2ba04",
+  "sha": "429b108643a2e29f1f9c0fe5de8907851361d247",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2027-01-02 12:24 UTC",
-  "files_total": 5813,
-  "code_files": 5053,
-  "code_lines": 741669
+  "generated_at": "2027-01-02 12:59 UTC",
+  "files_total": 5814,
+  "code_files": 5054,
+  "code_lines": 741793
  },
  "version": "1.3.2",
- "facts_hash": "00b013c956d6dbda",
+ "facts_hash": "d0a05ed4aa945542",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -423,7 +423,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1841,
-   ".ts": 1515,
+   ".ts": 1516,
    ".tsx": 1371,
    ".mjs": 298,
    ".cjs": 12,
@@ -128372,8 +128372,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 407,
-   "lines": 51069,
+   "files": 408,
+   "lines": 51193,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -257467,6 +257467,54 @@
    {
     "file": "supabase/functions/_shared/timestamp.test.ts",
     "name": "ehDataISO aceita AAAA-MM-DD real e recusa o resto"
+   },
+   {
+    "file": "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
+    "name": "2026 usa as quatro faixas de 7,5% a 14% e corta no teto"
+   },
+   {
+    "file": "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
+    "name": "na virada 12/2026 -> 01/2027 a tabela de 2026 vale como provisória e o aviso aparece"
+   },
+   {
+    "file": "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
+    "name": "sem portaria, quem recusa não calcula INSS em 2027 e nunca usa zero"
+   },
+   {
+    "file": "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
+    "name": "1ª parcela é metade sem INSS; INSS e IRRF só saem na 2ª parcela, sobre o valor cheio"
+   },
+   {
+    "file": "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
+    "name": "FGTS de 8% (Lei 8.036/1990 art. 15) sobre o que é pago em cada parcela, tela e Edge pela mesma função"
+   },
+   {
+    "file": "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
+    "name": "proporcional segue os avos: 6/12 de 5.000 dá 2.500 cheio e 1.250 na 1ª parcela"
+   },
+   {
+    "file": "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
+    "name": "virada 12/2026 -> 01/2027: a competência de janeiro usa a referência dela, sem mudar o cheio"
+   },
+   {
+    "file": "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
+    "name": "tabela de 2026: isento até 8.214,40 e 7,5% acima, com a dedução de 616,08"
+   },
+   {
+    "file": "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
+    "name": "tabela muda em maio de 2025 e continua a mesma em 2027 até a Receita publicar outra"
+   },
+   {
+    "file": "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
+    "name": "2026: piso no mínimo, 80% da faixa 1, 50% acima com teto de 2.518,65"
+   },
+   {
+    "file": "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
+    "name": "vira no dia 11 de janeiro: 10/01 ainda é 2026; 2027 não publicada fica a confirmar"
+   },
+   {
+    "file": "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
+    "name": "salário mínimo de 2027 é 1.743,00 (Decreto 13.219/2026) e o seguro fica a confirmar"
    },
    {
     "file": "supabase/functions/_shared/webPush.test.ts",
@@ -415197,6 +415245,26 @@
     "function getTraceContext"
    ]
   },
+  "supabase/functions/_shared/verbasLegais2027.e689.test.ts": {
+   "path": "supabase/functions/_shared/verbasLegais2027.e689.test.ts",
+   "lines": 124,
+   "is_test": true,
+   "doc": "E689: 13º, INSS da 1ª parcela, PLR e seguro-desemprego conferidos contra a norma antes da folha de 2027. Tela e Edge leem a fonte única (tabelasLegais.ts); os testes aqui travam os valores da lei e a troca de exercício.",
+   "tests": [
+    "2026 usa as quatro faixas de 7,5% a 14% e corta no teto",
+    "na virada 12/2026 -> 01/2027 a tabela de 2026 vale como provisória e o aviso aparece",
+    "sem portaria, quem recusa não calcula INSS em 2027 e nunca usa zero",
+    "1ª parcela é metade sem INSS; INSS e IRRF só saem na 2ª parcela, sobre o valor cheio",
+    "FGTS de 8% (Lei 8.036/1990 art. 15) sobre o que é pago em cada parcela, tela e Edge pela mesma função",
+    "proporcional segue os avos: 6/12 de 5.000 dá 2.500 cheio e 1.250 na 1ª parcela",
+    "virada 12/2026 -> 01/2027: a competência de janeiro usa a referência dela, sem mudar o cheio",
+    "tabela de 2026: isento até 8.214,40 e 7,5% acima, com a dedução de 616,08",
+    "tabela muda em maio de 2025 e continua a mesma em 2027 até a Receita publicar outra",
+    "2026: piso no mínimo, 80% da faixa 1, 50% acima com teto de 2.518,65",
+    "vira no dia 11 de janeiro: 10/01 ainda é 2026; 2027 não publicada fica a confirmar",
+    "salário mínimo de 2027 é 1.743,00 (Decreto 13.219/2026) e o seguro fica a confirmar"
+   ]
+  },
   "supabase/functions/_shared/webPush.test.ts": {
    "path": "supabase/functions/_shared/webPush.test.ts",
    "lines": 319,
@@ -436140,10 +436208,19 @@
   }
  },
  "git": {
-  "sha": "5e82fc61dc9b51a1ecdca1d94f78a2c864d2ba04",
+  "sha": "429b108643a2e29f1f9c0fe5de8907851361d247",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "429b108",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "test(folha): 13º, INSS da 1ª parcela, PLR e seguro-desemprego conferidos contra a lei (E689) (#2248)",
+    "files": [
+     "supabase/functions/_shared/verbasLegais2027.e689.test.ts"
+    ]
+   },
    {
     "sha": "5e82fc6",
     "date": "2027-01-02",
@@ -436774,30 +436851,16 @@
      "supabase/migrations/20261226220000_empresas_cnae.verify.sql",
      "supabase/rollback/20261226220000_empresas_cnae_rollback.sql"
     ]
-   },
-   {
-    "sha": "50aca41",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(colaboradores): leitura entre sistemas diz quem saiu e quando (#2138)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "scripts/tests/asserts-situacao-de-acesso.sql",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261229130000_situacao_de_acesso.sql",
-     "supabase/migrations/20261229130000_situacao_de_acesso.verify.sql",
-     "supabase/rollback/20261229130000_situacao_de_acesso_rollback.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    5
+    4
    ],
    [
     "src/integrations/supabase/types.ts",
-    5
+    4
    ],
    [
     "scripts/automation.config.json",

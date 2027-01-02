@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5e82fc61dc9b51a1ecdca1d94f78a2c864d2ba04",
+  "commit": "429b108643a2e29f1f9c0fe5de8907851361d247",
   "branch": "main",
-  "data_commit": "2027-01-02T12:23:54Z",
+  "data_commit": "2027-01-02T09:58:05-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "429b108",
+    "data": "2027-01-02",
+    "assunto": "test(folha): 13º, INSS da 1ª parcela, PLR e seguro-desemprego conferidos contra a lei (E689) (#2248)"
+   },
    {
     "sha": "5e82fc6",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "57b2066",
     "data": "2026-12-30",
     "assunto": "feat(empresas): campo CNAE principal no cadastro de empresa (#2191)"
-   },
-   {
-    "sha": "fc1d585",
-    "data": "2026-12-30",
-    "assunto": "chore(ci): para de publicar prévia da Vercel em ramo de agente (#2073)"
    }
   ],
-  "arquivos_mudados_7d": 1238,
+  "arquivos_mudados_7d": 1239,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -152,11 +152,11 @@
     "mudancas": 189
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 174
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 175
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "src/hooks/__tests__",
     "mudancas": 174
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5795,
-  "arquivos_codigo": 3214,
-  "linhas_codigo": 609607,
+  "arquivos_total": 5796,
+  "arquivos_codigo": 3215,
+  "linhas_codigo": 609731,
   "rotas": 128,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 467,
   "migrations": 1716,
   "cron_jobs": 47,
-  "testes": 1280,
+  "testes": 1281,
   "workflows": 24,
   "scripts": 305,
   "docs_md": 473
@@ -1391,8 +1391,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 407,
-   "linhas": 51069
+   "arquivos": 408,
+   "linhas": 51193
   },
   "supabase/tests": {
    "arquivos": 3,
