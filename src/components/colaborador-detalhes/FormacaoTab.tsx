@@ -213,7 +213,7 @@ export function FormacaoTab({
                           </Button>
                         }
                         titulo="Excluir formação?"
-                        descricao={`${f.curso || f.tipo_escolaridade || 'A formação'} sai da ficha do colaborador. Não há como desfazer.`}
+                        descricao={`${f.curso || f.tipo_escolaridade || 'A formação'} sai da ficha do colaborador. O RH pode restaurar em Registros excluídos.`}
                         onConfirm={() => excluir.mutate(f.id)}
                         pendente={excluir.isPending}
                       />

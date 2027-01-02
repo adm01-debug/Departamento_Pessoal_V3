@@ -1388,7 +1388,7 @@ export function RewardsSimulator() {
       </div>
       <ConfirmDialog
         titulo={`Excluir o cenário ${cenarioAExcluir ? nomeDoCenario(cenarioAExcluir) : ''}?`}
-        descricao="O cenário sai da lista de simulações salvas e não pode ser recuperado. Não há como desfazer."
+        descricao="O cenário sai da lista de simulações salvas. O RH pode restaurar em Registros excluídos."
         onConfirm={async () => {
           if (!cenarioAExcluir) return;
           deleteMutation.mutate([cenarioAExcluir.id]);

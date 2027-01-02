@@ -1,5 +1,5 @@
 import { calcularFerias as coreCalcularFerias } from '@/calculators/beneficios';
-import type { Referencia } from '@/calculators/tabelas';
+import { avisoProvisorio, conferirTabelas, type Referencia } from '@/calculators/tabelas';
 
 export interface CalculoFeriasParams {
   salarioBase: number;
@@ -26,6 +26,8 @@ export interface CalculoFeriasResult {
   inss: number;
   irrf: number;
   liquido: number;
+  /** Tabelas oficiais que ainda não saíram; o valor usa a última publicada. */
+  tabelasProvisorias?: string[];
 }
 
 export const calculoFerias = {
@@ -39,7 +41,7 @@ export const calculoFerias = {
   }: CalculoFeriasParams): CalculoFeriasResult => {
     // Abono pecuniário no máximo 10 dias
     const diasAbonoEfetivo = Math.min(diasAbono, 10);
-    return coreCalcularFerias(
+    const resultado = coreCalcularFerias(
       salarioBase,
       diasFerias,
       diasAbonoEfetivo,
@@ -47,6 +49,8 @@ export const calculoFerias = {
       emDobra,
       competencia
     ) as CalculoFeriasResult;
+    const tabelasProvisorias = conferirTabelas(competencia, ['INSS', 'IRRF']);
+    return tabelasProvisorias.length > 0 ? { ...resultado, tabelasProvisorias } : resultado;
   },
 };
 
@@ -57,6 +61,7 @@ export interface FeriasCalcView {
   inss?: number;
   irrf?: number;
   liquido?: number;
+  aviso_provisorio?: string;
 }
 
 /**
@@ -64,11 +69,16 @@ export interface FeriasCalcView {
  * `calculoFerias.calcular` local, snake_case da edge `calcular-ferias`) para
  * as chaves que o card de resultado da tela realmente lê.
  */
-export const toFeriasCalcView = (r: Record<string, unknown>): FeriasCalcView => ({
-  ferias_brutas: (r.valor_ferias ?? r.valorFerias) as number | undefined,
-  terco_constitucional: (r.terco_constitucional ?? r.tercoConstitucional) as number | undefined,
-  abono_pecuniario: (r.valor_abono ?? r.valorAbono) as number | undefined,
-  inss: r.inss as number | undefined,
-  irrf: r.irrf as number | undefined,
-  liquido: r.liquido as number | undefined,
-});
+export const toFeriasCalcView = (r: Record<string, unknown>): FeriasCalcView => {
+  // A edge devolve `tabelas_provisorias`; o cálculo local, `tabelasProvisorias`.
+  const provisorias = (r.tabelas_provisorias ?? r.tabelasProvisorias) as string[] | undefined;
+  return {
+    ferias_brutas: (r.valor_ferias ?? r.valorFerias) as number | undefined,
+    terco_constitucional: (r.terco_constitucional ?? r.tercoConstitucional) as number | undefined,
+    abono_pecuniario: (r.valor_abono ?? r.valorAbono) as number | undefined,
+    inss: r.inss as number | undefined,
+    irrf: r.irrf as number | undefined,
+    liquido: r.liquido as number | undefined,
+    ...(provisorias?.length ? { aviso_provisorio: avisoProvisorio(provisorias) } : {}),
+  };
+};

@@ -221,7 +221,7 @@ export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumen
                       </Button>
                     }
                     titulo="Excluir este documento?"
-                    descricao="O arquivo sai do armazenamento e a ficha do afastamento deixa de listá-lo. Não há como desfazer."
+                    descricao="O documento sai da ficha do afastamento. O RH pode restaurar em Registros excluídos."
                     onConfirm={() => handleExcluir(doc.id)}
                   />
                 </div>

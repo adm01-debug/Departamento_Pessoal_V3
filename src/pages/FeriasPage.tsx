@@ -344,6 +344,11 @@ export default function FeriasPage() {
                             <span className="text-primary">{fmt(calcResult.liquido)}</span>
                           </div>
                         )}
+                        {calcResult.aviso_provisorio && (
+                          <p role="alert" className="font-medium text-warning">
+                            {calcResult.aviso_provisorio}
+                          </p>
+                        )}
                       </CardContent>
                     </Card>
                   )}

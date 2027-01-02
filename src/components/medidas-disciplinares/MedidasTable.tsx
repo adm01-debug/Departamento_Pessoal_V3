@@ -371,7 +371,7 @@ export function MedidasTable({
                             </Button>
                           }
                           titulo={`Excluir a ${rotuloTipoMedida(m)} de ${m.colaborador?.nome_completo ?? 'colaborador'} em ${formatDate(m.data_ocorrencia)}?`}
-                          descricao="O registro sai da lista e não pode ser recuperado."
+                          descricao="O registro sai da lista. O RH pode restaurar em Registros excluídos."
                           onConfirm={() => onExcluir(m.id)}
                         />
                       </div>
@@ -451,7 +451,7 @@ export function MedidasTable({
                         </Button>
                       }
                       titulo={`Excluir a ${rotuloTipoMedida(m)} de ${m.colaborador?.nome_completo ?? 'colaborador'} em ${formatDate(m.data_ocorrencia)}?`}
-                      descricao="O registro sai da lista e não pode ser recuperado."
+                      descricao="O registro sai da lista. O RH pode restaurar em Registros excluídos."
                       onConfirm={() => onExcluir(m.id)}
                     />
                   </div>

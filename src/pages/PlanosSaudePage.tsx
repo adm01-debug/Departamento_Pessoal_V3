@@ -572,7 +572,7 @@ export default function PlanosSaudePage() {
                               </Button>
                             }
                             titulo={`Excluir o plano ${p.operadora}?`}
-                            descricao="Os beneficiários vinculados a este plano também são removidos. Não há como desfazer."
+                            descricao="Os beneficiários vinculados a este plano também são removidos. O RH pode restaurar em Registros excluídos."
                             onConfirm={() => excluirPlano.mutate(p.id)}
                             pendente={excluirPlano.isPending}
                           />

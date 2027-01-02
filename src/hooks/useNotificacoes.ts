@@ -98,22 +98,29 @@ export function useNotificacoes() {
     onSuccess: () => invalidarNotificacoes(queryClient),
   });
 
+  // Uma por vez: o banco recusa exclusão em massa, e cada linha fica guardada em `registros_excluidos`.
   const limparAntigas = useMutation({
     mutationFn: async () => {
       const dataLimite = addDays(new Date(), -30).toISOString();
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('notificacoes')
-        .delete()
+        .select('id')
         .lt('created_at', dataLimite)
         .eq('lida', true)
         .eq('empresa_id', empresaAtualId!);
       if (error) throw error;
+      for (const { id } of data ?? []) {
+        const { error: erro } = await supabase
+          .from('notificacoes')
+          .delete()
+          .eq('id', id)
+          .eq('empresa_id', empresaAtualId!);
+        if (erro) throw erro;
+      }
     },
-    onSuccess: () => {
-      invalidarNotificacoes(queryClient);
-      toast.success('Notificações antigas apagadas');
-    },
+    onSuccess: () => toast.success('Notificações antigas apagadas'),
     onError: () => toast.error('Não foi possível apagar as notificações antigas'),
+    onSettled: () => invalidarNotificacoes(queryClient),
   });
 
   const criarNotificacao = useMutation({
@@ -353,10 +360,10 @@ export function useNotificacoes() {
     marcarComoLida: marcarComoLida.mutate,
     marcarTodasComoLidas: marcarTodasComoLidas.mutate,
     excluirNotificacao: excluirNotificacao.mutate,
-    limparAntigas: limparAntigas.mutateAsync,
-    limpandoAntigas: limparAntigas.isPending,
     gerarNotificacoesAutomaticas: gerarNotificacoesAutomaticas.mutate,
     criarNotificacao: criarNotificacao.mutateAsync,
     isGerando: gerarNotificacoesAutomaticas.isPending,
+    limparAntigas: limparAntigas.mutateAsync,
+    limpandoAntigas: limparAntigas.isPending,
   };
 }
