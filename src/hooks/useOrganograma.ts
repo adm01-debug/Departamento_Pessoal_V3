@@ -22,9 +22,13 @@ export function useOrganograma() {
     queryKey: ['organograma_hierarquico', empresaId],
     enabled: true,
     queryFn: async () => {
-      // Buscar departamentos com informações de parentesco
-      // Removido filtro de empresa_id para departamentos pois não existe no schema externo
-      const { data: deps, error: depsError } = await supabase.from('departamentos').select('*').order('nome');
+      // Buscar departamentos com informações de parentesco, só da empresa
+      // selecionada (a coluna empresa_id existe; sem o filtro o organograma
+      // mostrava a estrutura de outras empresas e escondia os colaboradores
+      // cujo departamento homônimo não era da mesma empresa — E069).
+      const { data: deps, error: depsError } = empresaId
+        ? await supabase.from('departamentos').select('*').eq('empresa_id', empresaId).order('nome')
+        : { data: [], error: null };
 
       if (depsError) throw depsError;
 
