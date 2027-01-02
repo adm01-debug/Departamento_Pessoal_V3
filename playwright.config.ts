@@ -77,6 +77,19 @@ export default defineConfig({
         storageState: 'e2e/.auth/user.json',
       },
     },
+    // 3a) Specs autenticadas SOMENTE-LEITURA (etapa 269 do QA · achado TS-12).
+    // Abrem tela, conferem título/tabela/estado vazio e nunca escrevem. Rodam
+    // antes do merge (job `playwright-readonly`, check obrigatório) porque não
+    // precisam das credenciais de escrita do canônico.
+    {
+      name: 'authenticated-readonly',
+      testMatch: /authenticated-readonly\/.*\.spec\.ts/,
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: 'e2e/.auth/user.json',
+      },
+    },
     // 3b) Specs autenticadas como usuário SEM privilégios (RBAC)
     {
       name: 'authenticated-non-admin',
