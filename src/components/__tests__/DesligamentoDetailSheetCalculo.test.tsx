@@ -395,3 +395,20 @@ describe('DesligamentoDetailSheet — pagamento da rescisão', () => {
     expect(screen.queryByTestId('pagar-rescisao')).toBeNull();
   });
 });
+
+describe('DesligamentoDetailSheet — rescisão calculada com tabela provisória (E028)', () => {
+  it.each([
+    ['com a marca no cálculo, mostra o aviso', { tabelasProvisorias: ['INSS'] }, true],
+    ['sem a marca, não mostra', {}, false],
+  ])('%s', (_caso, detalhes, provisorio) => {
+    render(
+      <DesligamentoDetailSheet
+        desligamento={registro({ data_desligamento: '2027-01-08', valor_liquido: 5000, detalhes_calculo: detalhes })}
+        open
+        onClose={vi.fn()}
+      />
+    );
+
+    expect(screen.queryByText(/PROVISÓRIO: .* de INSS\./) !== null).toBe(provisorio);
+  });
+});

@@ -379,7 +379,8 @@ function FeriasFormBody({
                 </dd>
               </div>
             </dl>
-            {dataInicio && !tabelaPublicada(dataInicio.slice(0, 7)) && (
+            {(calculoPreview.tabelasProvisorias?.length ||
+              (dataInicio && !tabelaPublicada(dataInicio.slice(0, 7)))) && (
               <p className="mt-1.5 font-medium text-warning">
                 PROVISÓRIO: a tabela oficial do mês das férias ainda não saiu. Será preciso recalcular.
               </p>

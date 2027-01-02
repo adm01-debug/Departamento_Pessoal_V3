@@ -38,6 +38,7 @@ import { DesligamentoChecklist } from './DesligamentoChecklist';
 import { ETAPA_FLUXO, ETAPA_LABELS, TIPO_LABELS } from './desligamentosComum';
 import { dataValida, indiceEtapa } from './desligamentosDerivacoes';
 import { formatCPF, formatCurrency, formatDate, formatDateTime } from '@/utils/format';
+import { avisoProvisorio } from '@/calculators/tabelas';
 import { desligamentoService } from '@/services/desligamentoService';
 import type { DesligamentoComColaborador } from '@/services/desligamentoService';
 import type { Updatable } from '@/integrations/supabase/database.types';
@@ -870,6 +871,11 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                       {formatCurrency(d.valor_liquido)}
                     </span>
                   </div>
+                  {d.detalhes_calculo?.tabelasProvisorias?.length ? (
+                    <p role="alert" className="mt-2 text-sm font-medium text-warning">
+                      {avisoProvisorio(d.detalhes_calculo.tabelasProvisorias)}
+                    </p>
+                  ) : null}
                 </motion.div>
               </EntradaPresenca>
 
