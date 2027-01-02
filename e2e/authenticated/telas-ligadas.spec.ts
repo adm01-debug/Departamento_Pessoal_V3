@@ -35,21 +35,36 @@ test.describe('Telas ligadas — prova no app logado', () => {
   });
 
   test('faixas de INSS e IRRF do banco chegam ao app pela edge tabelas-dominio', async ({ page }) => {
-    // Exercício fixo: é o publicado no banco, e o teste não pode virar vermelho na virada do ano.
-    const linhas: Record<string, number> = { 'inss/2026': 0, 'irrf/2026': 0 };
+    // A tela confere o ano em vigor e o seguinte, que podem ainda não ter tabela oficial. Por isso
+    // são duas provas: a tela consulta a edge com sucesso, e a mesma sessão recebe a tabela de 2026.
+    const anoEmVigor = new Date().getFullYear();
+    const respondidas = new Set<string>();
+    let consulta: { url: string; headers: Record<string, string> } | undefined;
     page.on('response', async (r) => {
-      if (!r.url().includes('/functions/v1/tabelas-dominio') || r.request().method() !== 'POST') return;
-      const { type, ano } = r.request().postDataJSON() as { type: string; ano?: number };
-      const corpo = (await r.json().catch(() => null)) as { data?: unknown[] } | null;
-      const total = r.ok() ? (corpo?.data?.length ?? 0) : 0;
-      console.log(`[prova] tabelas-dominio ${type}/${ano}: HTTP ${r.status()}, ${total} linhas`);
-      const chave = `${type}/${ano}`;
-      if (chave in linhas) linhas[chave] = total;
+      const pedido = r.request();
+      if (!r.url().includes('/functions/v1/tabelas-dominio') || pedido.method() !== 'POST') return;
+      const { type, ano } = pedido.postDataJSON() as { type: string; ano?: number };
+      console.log(`[prova] tabelas-dominio ${type}/${ano}: HTTP ${r.status()}`);
+      if (!r.ok()) return;
+      consulta ??= { url: r.url(), headers: await pedido.allHeaders() };
+      respondidas.add(`${type}/${ano}`);
     });
 
     await page.goto('/folha');
 
-    await expect.poll(() => linhas['inss/2026'], { timeout: 30_000 }).toBeGreaterThan(0);
-    await expect.poll(() => linhas['irrf/2026'], { timeout: 30_000 }).toBeGreaterThan(0);
+    await expect
+      .poll(() => [...respondidas], { timeout: 30_000 })
+      .toEqual(expect.arrayContaining([`inss/${anoEmVigor}`, `irrf/${anoEmVigor}`]));
+
+    const { url, headers } = consulta!;
+    for (const type of ['inss', 'irrf']) {
+      const resposta = await page.request.post(url, {
+        headers: { apikey: headers.apikey, authorization: headers.authorization },
+        data: { type, ano: 2026 },
+      });
+      const { data } = (await resposta.json()) as { data?: unknown[] };
+      console.log(`[prova] tabelas-dominio ${type}/2026: HTTP ${resposta.status()}, ${data?.length ?? 0} linhas`);
+      expect(data?.length ?? 0, `${type}/2026`).toBeGreaterThan(0);
+    }
   });
 });
