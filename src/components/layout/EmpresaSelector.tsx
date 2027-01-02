@@ -13,22 +13,22 @@ import { useEmpresas, type UserEmpresa } from '@/hooks/useEmpresas';
 // MESMOS tokens de tempo do resto do sistema, nao numeros a parte.
 
 interface EmpresaSelectorProps {
-  collapsed: boolean;
-  empresaAtual: {
+  collapsed?: boolean;
+  empresaAtual?: {
     id: string;
     nome_fantasia?: string | null;
     razao_social?: string | null;
     cnpj?: string | null;
   } | null;
-  userEmpresas:
+  userEmpresas?:
     | Array<{
         empresa_id: string;
         is_default?: boolean | null;
         empresa?: { nome_fantasia?: string | null; razao_social?: string | null } | null;
       }>
     | undefined;
-  temMultiplasEmpresas: boolean;
-  trocarEmpresa: (id: string) => void;
+  temMultiplasEmpresas?: boolean;
+  trocarEmpresa?: (id: string) => void;
   /** Define a empresa como padrão de abertura do usuário (RPC set_own_default_empresa). */
   definirEmpresaPadrao?: (id: string) => void;
   /** `padrao` explícito vindo de useEmpresas; ausente, usa `is_default` do vínculo. */
@@ -45,11 +45,11 @@ interface EmpresaSelectorProps {
  * Nome único do seletor.
  * O antigo components/empresa/EmpresaSelector foi consolidado aqui na E069.
  */
-export function EmpresaSelector(props: EmpresaSelectorProps) {
+export function EmpresaSelector(props: EmpresaSelectorProps = {}) {
   // Com props explícitas (sidebar via AppSidebar e testes), usa só elas. Sem
   // props (sidebar sem props), puxa de useEmpresas, que é a fonte onde
   // userEmpresas e todasEmpresas vivem separados.
-  if (!props.empresaAtual && !props.userEmpresas) return <SeletorLigado {...props} />;
+  if (!props.empresaAtual && !props.userEmpresas) return <SeletorLigado collapsed={props.collapsed} variant={props.variant} />;
   return <SeletorConteudo {...props} />;
 }
 
@@ -82,10 +82,10 @@ function SeletorLigado(props: Pick<EmpresaSelectorProps, 'collapsed' | 'variant'
 }
 
 function SeletorConteudo({
-  collapsed,
+  collapsed = false,
   empresaAtual,
   userEmpresas,
-  temMultiplasEmpresas,
+  temMultiplasEmpresas = false,
   trocarEmpresa,
   definirEmpresaPadrao,
   empresaPadraoId,
@@ -201,7 +201,7 @@ function SeletorConteudo({
                   <div key={ue.empresa_id} className="flex items-center gap-0.5">
                     <button
                       onClick={() => {
-                        trocarEmpresa(ue.empresa_id);
+                        trocarEmpresa?.(ue.empresa_id);
                         setMenuOpen(false);
                       }}
                       className={cn(

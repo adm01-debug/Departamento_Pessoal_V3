@@ -228,27 +228,25 @@ export function useEmpresas(): UseEmpresasReturn {
 
   // Atualizar empresa
   const atualizarEmpresa = useMutation({
-    mutationFn: async (empresa: Partial<Empresa> & { id: string }) => {
+    mutationFn: async ({ id, ...dados }: Partial<Empresa> & { id: string }) => {
       if (!isAdmin) throw new Error('Apenas administradores podem atualizar empresas.');
-      const { id, ...payload } = empresa;
-      const validatedPayload = validateTablePayload('empresas', payload);
       const { data, error } = await supabase
         .from('empresas')
-        .update(validatedPayload)
+        .update(validateTablePayload('empresas', dados, 'useEmpresas:empresas'))
         .eq('id', id)
         .select()
-        .single();
+        .maybeSingle();
+
       if (error) throw error;
-      return ensureSingleResult(data, 'empresa atualizada');
+      return ensureSingleResult(data, 'empresa');
     },
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['todas-empresas'] });
       queryClient.invalidateQueries({ queryKey: ['user-empresas'] });
-      queryClient.invalidateQueries({ queryKey: ['empresas'] });
-      queryClient.invalidateQueries({ queryKey: ['grupo-empresas-escopo'] });
-      toast.success('Empresa atualizada com sucesso!');
+      toast.success('Empresa atualizada!');
     },
     onError: (error: Error) => {
-      toast.error('Erro ao atualizar empresa: ' + error.message);
+      toast.error(safeErrorMessage(error, 'Erro ao atualizar empresa.'));
     },
   });
   // Associar usuário a empresa

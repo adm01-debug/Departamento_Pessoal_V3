@@ -7,6 +7,7 @@ import UsuariosPage from '@/pages/UsuariosPage';
 
 const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),
+  from: vi.fn(),
   convidar: vi.fn(),
   desativar: vi.fn(),
   listarBloqueios: vi.fn(),
@@ -15,7 +16,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { rpc: mocks.rpc },
+  supabase: { rpc: mocks.rpc, from: mocks.from },
 }));
 
 vi.mock('@/contexts/EmpresaContext', () => ({
@@ -55,14 +56,25 @@ const renderPage = () => {
 };
 
 const PERFIS = [
-  { id: 'u1', nome: 'Ana Souza', telefone: '11999990000', role_display: 'RH' },
-  { id: 'u2', nome: 'Bruno Lima', telefone: null, role_display: 'Gestor' },
+  { id: 'u1', user_id: 'u1', nome: 'Ana Souza', telefone: '11999990000', role_display: 'RH' },
+  { id: 'u2', user_id: 'u2', nome: 'Bruno Lima', telefone: null, role_display: 'Gestor' },
+  { id: 'u3', user_id: 'u3', nome: 'Carla Outra Empresa', telefone: null, role_display: 'RH' },
 ];
+
+// E069: vínculos da empresa atual (u1 e u2 vinculados; u3 é de outra empresa).
+function mockVinculos(userIds: string[] = ['u1', 'u2'], error: { message: string } | null = null) {
+  mocks.from.mockReturnValue({
+    select: () => ({
+      eq: () => Promise.resolve({ data: userIds.map((user_id) => ({ user_id })), error }),
+    }),
+  });
+}
 
 describe('UsuariosPage — convite e desativação', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.rpc.mockResolvedValue({ data: PERFIS, error: null });
+    mockVinculos();
     mocks.convidar.mockResolvedValue({ user_id: 'u3' });
     mocks.desativar.mockResolvedValue({ user_id: 'u2', bloqueado: true, papeis_removidos: ['gestor'] });
     mocks.listarBloqueios.mockResolvedValue({ bloqueios: [] });
@@ -73,6 +85,29 @@ describe('UsuariosPage — convite e desativação', () => {
     expect(await screen.findByText('Ana Souza')).toBeInTheDocument();
     expect(screen.getByText('Bruno Lima')).toBeInTheDocument();
     expect(mocks.rpc).toHaveBeenCalledWith('admin_list_profiles');
+  });
+
+  it('mostra só os usuários vinculados à empresa atual', async () => {
+    renderPage();
+    expect(await screen.findByText('Ana Souza')).toBeInTheDocument();
+    expect(screen.getByText('Bruno Lima')).toBeInTheDocument();
+    expect(screen.queryByText('Carla Outra Empresa')).toBeNull();
+    expect(mocks.from).toHaveBeenCalledWith('user_empresas');
+  });
+
+  it('lista vazia quando ninguém está vinculado à empresa atual', async () => {
+    mockVinculos([]);
+    renderPage();
+    await waitFor(() => expect(mocks.from).toHaveBeenCalledWith('user_empresas'));
+    expect(await screen.findByText(/Nenhum usuário/i)).toBeInTheDocument();
+    expect(screen.queryByText('Ana Souza')).toBeNull();
+  });
+
+  it('mostra erro (e não a lista inteira) quando a leitura dos vínculos falha', async () => {
+    mockVinculos(['u1'], { message: 'permission denied for table user_empresas' });
+    renderPage();
+    expect(await screen.findByTestId('usuarios-erro')).toBeInTheDocument();
+    expect(screen.queryByText('Ana Souza')).toBeNull();
   });
 
   it('só deixa enviar o convite com e-mail válido', async () => {
@@ -142,6 +177,7 @@ describe('UsuariosPage — contas travadas por erro de senha', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.rpc.mockResolvedValue({ data: PERFIS, error: null });
+    mockVinculos();
     mocks.listarBloqueios.mockResolvedValue({
       bloqueios: [
         {

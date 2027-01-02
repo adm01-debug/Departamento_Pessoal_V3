@@ -46,13 +46,13 @@ export function EmpresaSwitcher({ collapsed = false }: EmpresaSwitcherProps) {
   // (get_my_user_empresas não traz o objeto `empresa`). Sem vínculos, o escopo
   // do usuário é `todasEmpresas`; `useGrupo` só entra como fallback nos testes
   // que não mockam useEmpresas com listas.
-  const todas = todasEmpresas ?? [];
   const empresasEscopo = useMemo(() => {
+    const todas = todasEmpresas ?? [];
     if (!userEmpresas?.length) return todas.length > 0 ? todas : empresasDoGrupo;
     return userEmpresas
       .map((ue) => ue.empresa ?? todas.find((e) => e.id === ue.empresa_id))
       .filter((e): e is NonNullable<typeof e> => !!e);
-  }, [todas, userEmpresas, empresasDoGrupo]);
+  }, [todasEmpresas, userEmpresas, empresasDoGrupo]);
 
   const empresasVisiveis = useMemo(
     () => empresasEscopo.filter((e) => e.ativa !== false),
