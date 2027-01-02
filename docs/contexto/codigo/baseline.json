@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "429b108643a2e29f1f9c0fe5de8907851361d247",
+  "commit": "28f1aff5f3812cad4b42be21803a0d240e983c9e",
   "branch": "main",
-  "data_commit": "2027-01-02T09:58:05-03:00",
+  "data_commit": "2027-01-02T10:33:09-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "28f1aff",
+    "data": "2027-01-02",
+    "assunto": "fix(ui): tira quatro promessas falsas das telas (E045) (#2252)"
+   },
    {
     "sha": "429b108",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "ce2e49c",
     "data": "2026-12-30",
     "assunto": "feat(folha): tabelas legais por competência, férias na folha do mês e divisor 210 (substitui a #2095) (#2183)"
-   },
-   {
-    "sha": "57b2066",
-    "data": "2026-12-30",
-    "assunto": "feat(empresas): campo CNAE principal no cadastro de empresa (#2191)"
    }
   ],
-  "arquivos_mudados_7d": 1239,
+  "arquivos_mudados_7d": 1241,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 116
+    "mudancas": 117
    },
    {
     "pasta": "src/components/dashboard",
@@ -258,6 +258,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/ColaboradorFormPage.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/pages/PassivoTrabalhistaPage.tsx",
     "mudancas": 10
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "src/components/horas-extras/CabecalhoSolicitacoes.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/ColaboradorFormPage.tsx",
     "mudancas": 9
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5796,
   "arquivos_codigo": 3215,
-  "linhas_codigo": 609731,
+  "linhas_codigo": 609786,
   "rotas": 128,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1316,7 +1316,7 @@
   },
   "src/components": {
    "arquivos": 1377,
-   "linhas": 262563
+   "linhas": 262557
   },
   "src/constants": {
    "arquivos": 15,
@@ -1352,7 +1352,7 @@
   },
   "src/pages": {
    "arquivos": 202,
-   "linhas": 68859
+   "linhas": 68920
   },
   "src/providers": {
    "arquivos": 6,

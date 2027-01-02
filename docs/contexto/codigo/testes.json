@@ -8057,12 +8057,12 @@
   {
    "arquivo": "src/pages/__tests__/CanalEticaPage.test.tsx",
    "tipo": "unit",
-   "linhas": 131,
+   "linhas": 174,
    "testa": [
     "src/pages/CanalEticaPage.tsx",
     "src/services/comunicacaoService.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/pages/__tests__/CienciaMedidaPage.test.tsx",

@@ -7177,7 +7177,7 @@
     "PortalMeusDadosTab"
    ],
    "export_default": null,
-   "linhas": 224,
+   "linhas": 218,
    "dominio": "components/portal",
    "hooks_locais": [
     "usePreferenciasNotificacao"
@@ -9493,7 +9493,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 269,
+   "usado_por": 267,
    "orfao": false
   },
   {
@@ -10364,7 +10364,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 71,
+   "usado_por": 70,
    "orfao": false
   },
   {
@@ -11139,7 +11139,7 @@
     "CanalContabilidadePage"
    ],
    "export_default": "CanalContabilidadePage",
-   "linhas": 544,
+   "linhas": 565,
    "dominio": "pages",
    "hooks_locais": [
     "useAbaNaUrl",
@@ -11156,7 +11156,7 @@
     "CanalEticaPage"
    ],
    "export_default": "CanalEticaPage",
-   "linhas": 324,
+   "linhas": 329,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -11270,7 +11270,7 @@
     "ColaboradorFormPage"
    ],
    "export_default": "ColaboradorFormPage",
-   "linhas": 584,
+   "linhas": 580,
    "dominio": "pages",
    "hooks_locais": [
     "useAbaNaUrl",
@@ -11632,7 +11632,7 @@
     "EmpresaFormPage"
    ],
    "export_default": "EmpresaFormPage",
-   "linhas": 395,
+   "linhas": 391,
    "dominio": "pages",
    "hooks_locais": [
     "useAbaNaUrl",

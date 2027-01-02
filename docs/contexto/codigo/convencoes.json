@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ui): tira quatro promessas falsas das telas (E045) (#2252)",
    "test(folha): 13º, INSS da 1ª parcela, PLR e seguro-desemprego conferidos contra a lei (E689) (#2248)",
    "fix: aviso de exclusão diz que o RH pode restaurar (só mergear depois da migration 20261226230000) (#2214)",
    "fix(folha): aviso de INSS provisório nas telas de férias e rescisão (E028) (#2259)",
-   "test(folha): prova a troca das tabelas de 2027 e o aviso no holerite (#2260)",
-   "fix(testes): deixa a main verde na virada do ano e na auditoria de política restritiva (#2256)"
+   "test(folha): prova a troca das tabelas de 2027 e o aviso no holerite (#2260)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
