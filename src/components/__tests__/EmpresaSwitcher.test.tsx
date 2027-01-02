@@ -37,7 +37,16 @@ const MOCK_EMPRESA = {
   cnpj: '00.000.000/0001-00',
   ativa: true,
 };
+const MOCK_EMPRESA_BETA = {
+  id: 'e2',
+  nome_fantasia: 'Empresa Beta',
+  razao_social: 'Beta Ltda',
+  cnpj: '11.111.111/0001-11',
+  ativa: true,
+};
 
+// E069: o switcher só aparece com mais de uma empresa ativa no escopo do
+// usuário; o cenário padrão tem dois vínculos (e1 e e2).
 function setupEmpresas(overrides: Record<string, unknown> = {}) {
   vi.mocked(useEmpresas).mockReturnValue({
     empresaAtual: MOCK_EMPRESA,
@@ -47,13 +56,18 @@ function setupEmpresas(overrides: Record<string, unknown> = {}) {
     setModo: vi.fn(),
     trocarEmpresa: vi.fn(),
     temMultiplasEmpresas: true,
+    todasEmpresas: [MOCK_EMPRESA, MOCK_EMPRESA_BETA],
+    userEmpresas: [
+      { empresa_id: 'e1', is_default: true, empresa: MOCK_EMPRESA },
+      { empresa_id: 'e2', is_default: false, empresa: MOCK_EMPRESA_BETA },
+    ],
     ...overrides,
   } as never);
   vi.mocked(useGrupo).mockReturnValue({
-    empresas: [MOCK_EMPRESA],
-    coresPorEmpresa: { e1: '#3b82f6' },
-    regimePorEmpresa: { e1: { labelCurto: 'Lucro Real' } },
-    totalAtivas: 1,
+    empresas: [MOCK_EMPRESA, MOCK_EMPRESA_BETA],
+    coresPorEmpresa: { e1: '#3b82f6', e2: '#22c55e' },
+    regimePorEmpresa: { e1: { labelCurto: 'Lucro Real' }, e2: { labelCurto: 'Simples' } },
+    totalAtivas: 2,
   } as never);
 }
 
@@ -110,15 +124,39 @@ describe('EmpresaSwitcher', () => {
     expect(names.length).toBeGreaterThanOrEqual(1);
   });
 
-  it('renders Nenhuma empresa disponível when empresas empty', () => {
-    setupEmpresas({ temMultiplasEmpresas: false });
+  it('não renderiza nada quando o escopo ativo tem uma única empresa', () => {
+    setupEmpresas({
+      temMultiplasEmpresas: false,
+      todasEmpresas: [MOCK_EMPRESA],
+      userEmpresas: [{ empresa_id: 'e1', is_default: true }],
+    });
+    vi.mocked(useGrupo).mockReturnValue({
+      empresas: [MOCK_EMPRESA],
+      coresPorEmpresa: {},
+      regimePorEmpresa: {},
+      totalAtivas: 1,
+    } as never);
+    const { container } = render(<EmpresaSwitcher />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('não renderiza nada sem empresas no escopo', () => {
+    setupEmpresas({ temMultiplasEmpresas: false, todasEmpresas: [], userEmpresas: [] });
     vi.mocked(useGrupo).mockReturnValue({
       empresas: [],
       coresPorEmpresa: {},
       regimePorEmpresa: {},
       totalAtivas: 0,
     } as never);
+    const { container } = render(<EmpresaSwitcher />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('renderiza quando há dois vínculos sem o objeto empresa (cruza com todasEmpresas)', () => {
+    setupEmpresas({
+      userEmpresas: [{ empresa_id: 'e1', is_default: true }, { empresa_id: 'e2', is_default: false }],
+    });
     render(<EmpresaSwitcher />);
-    expect(screen.getByText(/Nenhuma empresa disponível/)).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Grupo/i })).toBeInTheDocument();
   });
 });

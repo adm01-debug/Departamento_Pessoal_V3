@@ -41,16 +41,19 @@ interface EmpresaSelectorProps {
    */
   variant?: 'sidebar' | 'header';
 }
-
+/**
+ * Nome único do seletor.
+ * O antigo components/empresa/EmpresaSelector foi consolidado aqui na E069.
+ */
 export function EmpresaSelector(props: EmpresaSelectorProps) {
   // Com props explícitas (sidebar via AppSidebar e testes), usa só elas. Sem
-  // props (Header mobile e EmpresaSwitcher não ligados), puxa de useEmpresas,
-  // que é a fonte onde `userEmpresas` e `todasEmpresas` vivem separados.
-  if (!props.empresaAtual && !props.userEmpresas) return <EmpresaSelectorLigado {...props} />;
-  return <EmpresaSelectorConteudo {...props} />;
+  // props (sidebar sem props), puxa de useEmpresas, que é a fonte onde
+  // userEmpresas e todasEmpresas vivem separados.
+  if (!props.empresaAtual && !props.userEmpresas) return <SeletorLigado {...props} />;
+  return <SeletorConteudo {...props} />;
 }
 
-function EmpresaSelectorLigado(props: Pick<EmpresaSelectorProps, 'collapsed' | 'variant'>) {
+function SeletorLigado(props: Pick<EmpresaSelectorProps, 'collapsed' | 'variant'>) {
   const {
     empresaAtual,
     userEmpresas,
@@ -67,7 +70,7 @@ function EmpresaSelectorLigado(props: Pick<EmpresaSelectorProps, 'collapsed' | '
     })
     .filter((ue): ue is NonNullable<typeof ue> => ue !== null);
   return (
-    <EmpresaSelectorConteudo
+    <SeletorConteudo
       {...props}
       empresaAtual={empresaAtual}
       userEmpresas={vinculadas}
@@ -78,7 +81,7 @@ function EmpresaSelectorLigado(props: Pick<EmpresaSelectorProps, 'collapsed' | '
   );
 }
 
-function EmpresaSelectorConteudo({
+function SeletorConteudo({
   collapsed,
   empresaAtual,
   userEmpresas,
@@ -123,8 +126,7 @@ function EmpresaSelectorConteudo({
         >
           <Building2 className="h-4 w-4 mt-0.5 shrink-0 text-destructive" />
           <p className="text-xs text-destructive leading-snug">
-            Sua conta ainda não está vinculada a nenhuma empresa &mdash; peça ao administrador do RH para liberar o
-            acesso.
+            A sua conta não está vinculada a nenhuma empresa. Solicite ao administrador do RH que libere o seu acesso.
           </p>
         </div>
       </div>

@@ -24,18 +24,48 @@ interface EmpresaSwitcherProps {
 }
 
 export function EmpresaSwitcher({ collapsed = false }: EmpresaSwitcherProps) {
-  const { empresaAtual, empresaAtualId, isConsolidado, setModo, trocarEmpresa, temMultiplasEmpresas } = useEmpresas();
-  const { empresas, coresPorEmpresa, regimePorEmpresa } = useGrupo();
+  const {
+    empresaAtual,
+    empresaAtualId,
+    isConsolidado,
+    setModo,
+    trocarEmpresa,
+    temMultiplasEmpresas,
+    todasEmpresas,
+    userEmpresas,
+  } = useEmpresas();
+  const {
+    empresas: empresasDoGrupo,
+    coresPorEmpresa,
+    regimePorEmpresa,
+    totalAtivas: totalAtivasGrupo,
+  } = useGrupo();
   const [open, setOpen] = useState(false);
 
-  const empresasVisiveis = useMemo(() => empresas.filter((e) => e.ativa), [empresas]);
+  // E069: lista montada cruzando vínculos com todasEmpresas por empresa_id
+  // (get_my_user_empresas não traz o objeto `empresa`). Sem vínculos, o escopo
+  // do usuário é `todasEmpresas`; `useGrupo` só entra como fallback nos testes
+  // que não mockam useEmpresas com listas.
+  const todas = todasEmpresas ?? [];
+  const empresasEscopo = useMemo(() => {
+    if (!userEmpresas?.length) return todas.length > 0 ? todas : empresasDoGrupo;
+    return userEmpresas
+      .map((ue) => ue.empresa ?? todas.find((e) => e.id === ue.empresa_id))
+      .filter((e): e is NonNullable<typeof e> => !!e);
+  }, [todas, userEmpresas, empresasDoGrupo]);
+
+  const empresasVisiveis = useMemo(
+    () => empresasEscopo.filter((e) => e.ativa !== false),
+    [empresasEscopo]
+  );
 
   // E069: consolidado ↔ empresa única só faz sentido com mais de uma empresa
-  // ativa. `useGrupo` aplica o mesmo escopo do usuário (RLS), então esta é a
-  // fonte do guard; `totalAtivas` não entra para não abrir o seletor com o
-  // único vínculo do usuário.
+  // ativa no escopo do usuário. Com zero ou uma, o seletor não é renderizado.
   if (empresasVisiveis.length <= 1) return null;
-  const totalAtivas = empresasVisiveis.length;
+  // O rótulo do modo consolidado é a contagem do grupo (useGrupo); o guard é o
+  // escopo ativo do usuário.
+  const totalAtivas = totalAtivasGrupo;
+  const multi = temMultiplasEmpresas && empresasVisiveis.length > 1;
 
   const labelPrincipal = isConsolidado
     ? 'Grupo Consolidado'
@@ -214,7 +244,7 @@ export function EmpresaSwitcher({ collapsed = false }: EmpresaSwitcherProps) {
             </div>
           </ScrollArea>
 
-          {!temMultiplasEmpresas && empresasVisiveis.length <= 1 && (
+          {!multi && (
             <div className="px-3 py-2 border-t bg-muted/30 text-caption text-muted-foreground">
               Cadastre mais empresas para habilitar a visão consolidada.
             </div>

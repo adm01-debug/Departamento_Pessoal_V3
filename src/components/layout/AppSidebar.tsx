@@ -75,7 +75,8 @@ import { usePWA } from '@/hooks/usePWA';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { EmpresaSelector } from '@/components/empresa/EmpresaSelector';
+import { EmpresaSelector } from '@/components/layout/EmpresaSelector';
+import { EmpresaSwitcher } from '@/components/layout/EmpresaSwitcher';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
@@ -859,7 +860,8 @@ export function AppSidebar({ onSearchOpen, collapsed = false, onToggleCollapsed 
           </div>
           {!collapsed && (
             <div className="pt-1">
-              <EmpresaSelector />
+              <EmpresaSelector collapsed={false} />
+              <EmpresaSwitcher />
             </div>
           )}
         </div>
