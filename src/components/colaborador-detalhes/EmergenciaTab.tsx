@@ -221,7 +221,7 @@ export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
                           </Button>
                         }
                         titulo="Excluir contato de emergência?"
-                        descricao={`${c.nome || 'O contato'} sai da ficha do colaborador. Não há como desfazer.`}
+                        descricao={`${c.nome || 'O contato'} sai da ficha do colaborador. O RH pode restaurar em Registros excluídos.`}
                         onConfirm={() => excluir.mutateAsync(c.id).then(() => undefined)}
                         pendente={excluir.isPending}
                       />

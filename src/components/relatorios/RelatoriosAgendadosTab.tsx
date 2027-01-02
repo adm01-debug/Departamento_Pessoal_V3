@@ -316,7 +316,7 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
                         </Button>
                       }
                       titulo={`Excluir o agendamento de "${a.nome}"?`}
-                      descricao="O relatório deixa de ser enviado nos próximos ciclos. Não há como desfazer."
+                      descricao="O relatório deixa de ser enviado nos próximos ciclos. O RH pode restaurar em Registros excluídos."
                       onConfirm={() => excluir.mutateAsync(a.id)}
                       pendente={excluir.isPending}
                     />

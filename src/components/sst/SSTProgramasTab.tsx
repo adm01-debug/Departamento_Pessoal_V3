@@ -490,7 +490,8 @@ export function SSTProgramasTab() {
           <DialogHeader>
             <DialogTitle>Excluir programa</DialogTitle>
             <DialogDescription>
-              O laudo sai da aba e deixa de contar para o painel de validade. Não há como desfazer.
+              O laudo sai da aba e deixa de contar para o painel de validade. O RH pode restaurar em Registros
+              excluídos.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

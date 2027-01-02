@@ -853,7 +853,7 @@ export default function RecrutamentoPage() {
                                         setVagaDaCandidatura('');
                                         setCandidatoParaVaga(cand);
                                       }}
-                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-all"
+                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 transition-all"
                                     >
                                       <Plus className="h-4 w-4" />
                                     </Button>
@@ -866,7 +866,7 @@ export default function RecrutamentoPage() {
                                         setCandidatoEditando(cand);
                                         setFormCandidatoAberto(true);
                                       }}
-                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-all"
+                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 transition-all"
                                     >
                                       <Pencil className="h-4 w-4" />
                                     </Button>
@@ -876,7 +876,7 @@ export default function RecrutamentoPage() {
                                       aria-label={`Excluir ${cand.nome}`}
                                       data-testid={`excluir-candidato-${cand.id}`}
                                       onClick={() => setCandidatoParaExcluir(cand)}
-                                      className="rounded-xl hover:bg-destructive/10 text-destructive opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100transition-all"
+                                      className="rounded-xl hover:bg-destructive/10 text-destructive opacity-100 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:focus-visible:opacity-100 transition-all"
                                     >
                                       <Trash2 className="h-4 w-4" />
                                     </Button>
@@ -975,8 +975,8 @@ export default function RecrutamentoPage() {
             <AlertDialogHeader>
               <AlertDialogTitle>Excluir o candidato "{candidatoParaExcluir?.nome}"?</AlertDialogTitle>
               <AlertDialogDescription>
-                As candidaturas e os currículos deste candidato também serão apagados. Esta ação não pode ser desfeita —
-                use para atender pedido de exclusão de dados (LGPD).
+                As candidaturas e os currículos deste candidato também saem da lista. O RH pode restaurar em Registros
+                excluídos. Pedido de exclusão feito pelo titular (LGPD) é registrado na tela LGPD para decisão.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
@@ -1005,7 +1005,8 @@ export default function RecrutamentoPage() {
             <AlertDialogHeader>
               <AlertDialogTitle>Excluir a vaga "{vagaParaExcluir?.titulo}"?</AlertDialogTitle>
               <AlertDialogDescription>
-                As candidaturas vinculadas a esta vaga também serão excluídas. Esta ação não pode ser desfeita.
+                As candidaturas vinculadas a esta vaga também serão excluídas. O RH pode restaurar em Registros
+                excluídos.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

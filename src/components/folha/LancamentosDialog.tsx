@@ -250,7 +250,7 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
                             </Button>
                           }
                           titulo="Excluir este lançamento?"
-                          descricao="O lançamento sai do cálculo da competência aberta e o valor deixa de ser pago. Não há como desfazer."
+                          descricao="O lançamento sai do cálculo da competência aberta e o valor deixa de ser pago. O RH pode restaurar em Registros excluídos."
                           onConfirm={() => excluirMutation.mutateAsync(ev.id)}
                           pendente={excluirMutation.isPending}
                         />
