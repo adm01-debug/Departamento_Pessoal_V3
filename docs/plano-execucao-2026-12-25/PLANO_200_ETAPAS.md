@@ -2857,15 +2857,16 @@ Nos textos, um número entre parênteses, como (0846), é o final de um ID da li
 - **Escopo, NÃO fazer:** Não traduzir telas aqui. Não mexer no visual do cabeçalho: a E001 do PLANO-150 (PR #1874) altera Header e LanguageSelector; conferir se já entrou e rebasear.
 - **Arquivos e objetos:** `src/components/layout/Header.tsx`; `src/components/i18n/LanguageSelector.tsx`; `src/hooks/useTranslation.ts`; `src/components/RouteErrorBoundary.tsx`; `src/components/ui/command-palette.tsx`; `src/pages/GeradorDocumentosPage.tsx`; `src/App.tsx`
 - **Checklist de conclusão:**
-  - [ ] `rg -n "LanguageSelector" src` devolve 0 linhas (se D44 = A)
-  - [ ] `rg -n "/empresas/\$\{" src/components/ui/command-palette.tsx` devolve 0 linhas
-  - [ ] Teste novo: com o logger falhando, a tela de erro não mostra "Relatório de erro enviado"
-  - [ ] Teste novo: clicar numa categoria reduz a lista de modelos
-  - [ ] Teste novo: erro forçado em /contratacao mostra a tela de erro, não página em branco
+  - [x] `rg -n "LanguageSelector" src` devolve 0 linhas (se D44 = A)
+  - [x] `rg -n "/empresas/\$\{" src/components/ui/command-palette.tsx` devolve 0 linhas
+  - [x] Teste novo: com o logger falhando, a tela de erro não mostra "Relatório de erro enviado"
+  - [x] Teste novo: clicar numa categoria reduz a lista de modelos
+  - [x] Teste novo: erro forçado em /contratacao mostra a tela de erro, não página em branco
   - [ ] PR mergeada na base com CI verde (link)
   - [ ] Deploy confirmado: Vercel em Ready no SHA do merge
   - [ ] Comportamento verificado em produção com consulta, log ou requisição real colada na PR
-  - [ ] Inventário atualizado: os 12 IDs de E046 na seção 7 → resolvido (E046)
+  - [x] Inventário atualizado: os 12 IDs de E046 na seção 7 → resolvido (E046)
+- **Execução (E046, 01/01/2027):** branch `copilot/fix-honestidade-telas-270101-1015` (PR #2249). D44 (sem resposta) = Vale A: LanguageSelector, useTranslation e locales removidos. Local: `tsc --noEmit` 0 erros (src), `tsc -p tsconfig.tests.json` 0 erros nos tocados, eslint 0 erros, `format:check:changed` ok, ratchets any/warnings ok; `vitest run` 5 arquivos/112 testes verdes (RouteErrorBoundary 6, GeradorDocumentosPage.e046 1, LazyPage.contratacao.e046 1, command-palette.empresa-rota 1, command-palette.busca 103). Pendente: CI, deploy e prova logada (E494).
 - **Evidência a anexar:** Saída dos testes novos e gravação curta da busca abrindo a edição de uma empresa.
 - **Rollback:** Reverter a PR; nada é gravado de forma diferente no banco.
 - **Se travar:** Sem resposta à D44: Vale A: a E046 retira o seletor e a tradução fica adiada. Se a pendência externa (PR #1874 (E001 do PLANO-150) no Header) seguir aberta nos mesmos arquivos: não abrir outra por cima, marcar ⛔ e avisar. PR aberta nos mesmos arquivos ou permissão negada pelo banco: parar, colar o erro exato e marcar ⛔.
@@ -7800,7 +7801,7 @@ Cada um dos 8.155 itens abertos aparece uma única vez, aqui ou na seção 8. A 
 | E043 (3) | `ponto-jorn-` 0413, 0442, 0447 |
 | E044 (41) | `VA-` 24, 41 · `esocial-fi-` 0022, 0023, 0024, 0025, 0028, 0098, 0157, 0158, 0159, 0161, 0241, 0242, 0243, 0264, 0265, 0267, 0278, 0325, 0326, 0327, 0328, 0541, 0542, 0554, 0556, 0573, 0578, 0613, 0614, 0615, 0661, 0669, 0670 · `integracoe-` 0039, 0225, 0383, 0401, 0506 · `relatorios-` 0287 |
 | E045 (7) | `VA-` 34, 37 · `colaborado-` 0471, 0543, 0544, 0547, 0548 |
-| E046 (12) | `infra-ci-d-` 0281 · `ui-ux-desi-` 0001, 0048, 0049, 0804, 0929, 0980, 0992, 1071, 1077, 1109, 1178 |
+| E046 (12) | `infra-ci-d-` 0281 · `ui-ux-desi-` 0001, 0048, 0049, 0804, 0929, 0980, 0992, 1071, 1077, 1109, 1178 — resolvido (E046) |
 | E048 (27) | `AUD-16-` 5 · `VA-` 47 · `integracoe-` 0077 · `seguranca--` 0082, 0132, 0172, 0246, 0262, 0274, 0275, 0376, 0379, 0488, 0664, 0674, 0675, 0677, 0692, 0733, 0737, 0808, 0955, 0963, 0978, 1004 · `testes-qua-` 1686, 1687 |
 | E049 (18) | `AUD-3-` 4 · `seguranca--` 0272, 0425, 0426, 0445, 0451, 0454, 0801, 0994, 0999, 1064, 1120, 1265, 1390, 1392, 1393, 1407, 1432 |
 | E050 (38) | `AUD-2-` 3 · `infra-ci-d-` 1055 · `seguranca--` 0019, 0180, 0206, 0238, 0326, 0435, 0456, 0470, 0658, 0667, 0673, 0701, 0710, 0730, 0759, 0805, 0816, 0907, 0943, 1110, 1116, 1220, 1360, 1363, 1373, 1379, 1387, 1524 · `testes-qua-` 1618, 1619, 1622, 1623, 1624, 1625, 1627, 1631 |

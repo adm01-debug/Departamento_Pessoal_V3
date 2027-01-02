@@ -257,6 +257,7 @@ export default function GeradorDocumentosPage() {
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
   const [selectedColaborador, setSelectedColaborador] = useState<string>('');
   const [generating, setGenerating] = useState(false);
+  const [categoriaAtiva, setCategoriaAtiva] = useState<string>('Todos');
 
   const {
     data: colaboradores = [],
@@ -325,7 +326,17 @@ export default function GeradorDocumentosPage() {
           {['Todos', ...new Set(TEMPLATES.map((t) => t.category))].map((cat) => (
             <Badge
               key={cat}
-              variant="outline"
+              variant={categoriaAtiva === cat ? 'default' : 'outline'}
+              role="button"
+              tabIndex={0}
+              aria-pressed={categoriaAtiva === cat}
+              onClick={() => setCategoriaAtiva(cat)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setCategoriaAtiva(cat);
+                }
+              }}
               className="cursor-pointer hover:bg-primary/10 transition-colors font-body"
             >
               {cat}
@@ -335,49 +346,55 @@ export default function GeradorDocumentosPage() {
 
         {/* Templates grid */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {TEMPLATES.map(({ id, title, description, icon: Icon, gradient, category }, i) => (
-            <motion.div
-              key={id}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
-            >
-              <Card
-                className="group border hover:border-primary/40 shadow-elevated hover:shadow-glow transition-all duration-300 rounded-2xl overflow-hidden cursor-pointer"
-                onClick={() => setSelectedTemplate(id)}
+          {TEMPLATES.filter((t) => categoriaAtiva === 'Todos' || t.category === categoriaAtiva).map(
+            ({ id, title, description, icon: Icon, gradient, category }, i) => (
+              <motion.div
+                key={id}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.05 }}
               >
-                <div
-                  className={cn(
-                    'h-[2px] bg-gradient-to-r opacity-60 group-hover:opacity-100 transition-opacity',
-                    gradient
-                  )}
-                />
-                <CardHeader className="pb-2">
-                  <div className="flex items-start justify-between">
-                    <div
-                      className={cn(
-                        'p-2.5 rounded-xl bg-gradient-to-br shadow-lg group-hover:scale-110 transition-transform',
-                        gradient
-                      )}
-                    >
-                      <Icon className="h-5 w-5 text-primary-foreground" />
+                <Card
+                  className="group border hover:border-primary/40 shadow-elevated hover:shadow-glow transition-all duration-300 rounded-2xl overflow-hidden cursor-pointer"
+                  onClick={() => setSelectedTemplate(id)}
+                >
+                  <div
+                    className={cn(
+                      'h-[2px] bg-gradient-to-r opacity-60 group-hover:opacity-100 transition-opacity',
+                      gradient
+                    )}
+                  />
+                  <CardHeader className="pb-2">
+                    <div className="flex items-start justify-between">
+                      <div
+                        className={cn(
+                          'p-2.5 rounded-xl bg-gradient-to-br shadow-lg group-hover:scale-110 transition-transform',
+                          gradient
+                        )}
+                      >
+                        <Icon className="h-5 w-5 text-primary-foreground" />
+                      </div>
+                      <Badge variant="outline" className="text-[10px] font-body">
+                        {category}
+                      </Badge>
                     </div>
-                    <Badge variant="outline" className="text-[10px] font-body">
-                      {category}
-                    </Badge>
-                  </div>
-                  <CardTitle className="text-heading font-display mt-3">{title}</CardTitle>
-                  <CardDescription className="text-xs font-body">{description}</CardDescription>
-                </CardHeader>
-                <CardContent className="pt-0">
-                  <Button variant="ghost" size="sm" className="w-full rounded-xl text-xs font-body hover:bg-primary/5">
-                    <FileText className="h-3.5 w-3.5 mr-1.5" />
-                    Gerar Documento
-                  </Button>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
+                    <CardTitle className="text-heading font-display mt-3">{title}</CardTitle>
+                    <CardDescription className="text-xs font-body">{description}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="w-full rounded-xl text-xs font-body hover:bg-primary/5"
+                    >
+                      <FileText className="h-3.5 w-3.5 mr-1.5" />
+                      Gerar Documento
+                    </Button>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            )
+          )}
         </div>
 
         {/* Generation Dialog */}
