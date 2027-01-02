@@ -304,10 +304,10 @@ VA-30,Planejado e nunca iniciado,excluído,substituido,"a tabela em uso é epis 
 VA-31,Planejado e nunca iniciado,adiado,D25,"CIPA, SESMT, DDS, APR e PT: cinco módulos novos sem nada pronto; hoje cabem em controle externo"
 VA-32,Regra de negocio indefinida (decisao sua),etapa,E124,
 VA-33,Implementado com falha,etapa,E067,
-VA-34,"Existe, mas falta ligar de ponta a ponta",etapa,E045,
+VA-34,"Existe, mas falta ligar de ponta a ponta",excluído,resolvido (E045),CanalContabilidadePage.tsx: aviso de registro interno; contador nao e notificado e contato cadastrado e exibido para o RH avisar (E045)
 VA-35,Iniciado e abandonado,etapa,E115,
 VA-36,Iniciado e abandonado,etapa,E115,
-VA-37,Regra de negocio indefinida (decisao sua),etapa,E045,
+VA-37,Regra de negocio indefinida (decisao sua),excluído,resolvido (E045),"CanalEticaPage.tsx: ""Nao registrar meu nome"" com aviso de login e de quem le (RH/admin); anonimo=false gravado (E045)"
 VA-38,Parado ou bloqueado,adiado,D02,"transmitir ao governo exige certificado ICP-Brasil A1, cliente SOAP e assinatura XMLDSig; recomendação é não fazer agora"
 VA-39,Planejado e nunca iniciado,adiado,D02,"transmitir ao governo exige certificado ICP-Brasil A1, cliente SOAP e assinatura XMLDSig; recomendação é não fazer agora"
 VA-40,Implementado com falha,etapa,E127,
@@ -1563,7 +1563,7 @@ colaborado-0465,parcial,etapa,E069,
 colaborado-0466,parcial,etapa,E069,
 colaborado-0468,parcial,etapa,E115,
 colaborado-0469,parcial,etapa,E115,
-colaborado-0471,implementado_errado,etapa,E045,
+colaborado-0471,implementado_errado,excluído,resolvido (E045),ColaboradorFormPage.tsx: controle Alterar Foto removido; icone enquanto nao houver armazenamento (E045)
 colaborado-0472,parcial,etapa,E149,
 colaborado-0482,nao_verificavel,excluído,substituido,bucket avatars agora é privado (public=false) e PerfilPage.tsx:81 usa URL assinada
 colaborado-0483,nao_verificavel,etapa,E085,
@@ -1579,11 +1579,11 @@ colaborado-0517,parcial,etapa,E130,
 colaborado-0527,parcial,adiado,D48,várias lotações por colaborador: a tabela lotacoes está vazia; a lotação principal já tem tela e permissão no banco
 colaborado-0537,nao_implementado,etapa,E071,
 colaborado-0539,parcial,adiado,D48,"editar fator, excluir plano e editar pesquisa do Plano de Cargos: módulo com 0 planos cadastrados"
-colaborado-0543,parcial,etapa,E045,
-colaborado-0544,parcial,etapa,E045,
+colaborado-0543,parcial,excluído,resolvido (E045),ColaboradorFormPage.tsx: controle de foto removido; icone no lugar (E045)
+colaborado-0544,parcial,excluído,resolvido (E045),EmpresaFormPage.tsx: controle Logo Empresa removido; icone no lugar (E045)
 colaborado-0546,parcial,excluído,resolvido,EmpresaFormPage.tsx:246 tem o interruptor Empresa ativa e o banco tem encerrada_em (etapas QA 168 e 154)
-colaborado-0547,parcial,etapa,E045,
-colaborado-0548,parcial,etapa,E045,
+colaborado-0547,parcial,excluído,resolvido (E045),PortalMeusDadosTab.tsx: campo endereco removido; orientacao para pedir mudanca ao RH (E045)
+colaborado-0548,parcial,excluído,resolvido (E045),PortalMeusDadosTab.tsx: so telefone e alteravel pelo portal; aviso de contato com RH (E045)
 colaborado-0551,parcial,etapa,E150,
 colaborado-0553,parcial,etapa,E069,
 colaborado-0556,parcial,etapa,E150,
